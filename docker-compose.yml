@@ -1,0 +1,46 @@
+# Lancement complet : docker compose up --build  →  http://localhost:8080
+# Développement : docker compose up db  (puis `pnpm dev`, voir le README)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mia
+      POSTGRES_PASSWORD: mia
+      POSTGRES_DB: mia
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mia -d mia']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://mia:mia@db:5432/mia
+      WEB_URL: http://localhost:8080
+      # En local, sans HTTPS. À passer à true derrière HTTPS en production.
+      COOKIE_SECURE: 'false'
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - '8080:80'
+    depends_on:
+      - api
+
+volumes:
+  db-data:
