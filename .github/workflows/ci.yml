@@ -1,0 +1,59 @@
+name: Intégration continue
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifications:
+    name: Style, typage, tests et construction
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: mia
+          POSTGRES_PASSWORD: mia
+          POSTGRES_DB: mia_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mia -d mia_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://mia:mia@localhost:5432/mia_test
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Paquet partagé
+        run: pnpm --filter @mia/shared build
+      - name: Style (Prettier)
+        run: pnpm format:check
+      - name: Lint (ESLint)
+        run: pnpm lint
+      - name: Typage (TypeScript)
+        run: pnpm typecheck
+      - name: Migrations à jour avec le schéma
+        working-directory: apps/api
+        # Échoue si une modification du schéma n'a pas sa migration versionnée.
+        run: |
+          pnpm exec drizzle-kit check
+          pnpm exec drizzle-kit generate
+          git diff --exit-code --stat drizzle
+          test -z "$(git status --porcelain drizzle)"
+      - name: Tests (unitaires et intégration)
+        run: pnpm test
+      - name: Construction
+        run: pnpm build

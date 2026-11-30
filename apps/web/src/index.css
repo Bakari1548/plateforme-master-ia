@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Jetons de design repris des maquettes. */
+@theme {
+  --color-ink: #16181d;
+  --color-paper: #f6f6f2;
+  --color-surface: #ffffff;
+  --color-line: #e3e3dd;
+  --color-muted: #5b5f68;
+  --color-accent: #3d4edb;
+  --color-accent-hover: #2b3ab0;
+  --color-accent-soft: #e4e5f9;
+  --color-amber: #c26a12;
+  --color-amber-soft: #fbebd6;
+  --color-amber-ink: #6e3a08;
+  --color-success: #1f7a4d;
+  --color-success-soft: #e6f4ec;
+  --color-danger: #a33a2a;
+  --color-danger-soft: #fbece9;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', Inter, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
