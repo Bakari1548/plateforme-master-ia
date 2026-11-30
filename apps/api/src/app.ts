@@ -5,6 +5,9 @@ import express, { type Express } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import type { Env } from './config/env.js';
+import { learningRoutes } from './modules/assessments/learning.routes.js';
+import type { QuizAdminController } from './modules/assessments/quiz-admin.controller.js';
+import type { QuizController } from './modules/assessments/quiz.controller.js';
 import type { AuthController } from './modules/auth/auth.controller.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import type { ContentAdminController } from './modules/content-admin/content-admin.controller.js';
@@ -12,6 +15,7 @@ import { contentAdminRoutes } from './modules/content-admin/content-admin.routes
 import type { CurriculumController } from './modules/curriculum/curriculum.controller.js';
 import { curriculumRoutes } from './modules/curriculum/curriculum.routes.js';
 import { errorHandler, notFoundHandler } from './shared/http/error-handler.js';
+import type { ProgressController } from './modules/progress/progress.controller.js';
 import { originCheck } from './shared/http/origin-check.js';
 import { loadSession, type SessionReader } from './shared/http/session.js';
 
@@ -21,6 +25,9 @@ export interface AppDeps {
   authController: AuthController;
   curriculumController: CurriculumController;
   contentAdminController: ContentAdminController;
+  quizController: QuizController;
+  quizAdminController: QuizAdminController;
+  progressController: ProgressController;
 }
 
 const ADMIN_PREFIX = '/api/v1/admin';
@@ -32,6 +39,9 @@ export function createApp({
   authController,
   curriculumController,
   contentAdminController,
+  quizController,
+  quizAdminController,
+  progressController,
 }: AppDeps): Express {
   const app = express();
 
@@ -72,7 +82,8 @@ export function createApp({
   api.use(loadSession(sessionReader));
   api.use('/auth', authRoutes(authController, sensitiveLimiter));
   api.use('/courses', curriculumRoutes(curriculumController));
-  api.use('/admin', contentAdminRoutes(contentAdminController));
+  api.use('/admin', contentAdminRoutes(contentAdminController, quizAdminController));
+  api.use(learningRoutes(quizController, progressController));
 
   app.use('/api/v1', api);
   app.use(notFoundHandler);

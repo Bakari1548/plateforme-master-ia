@@ -78,11 +78,42 @@ content/bloc-0/semaine-01/
   lecon.md       la leçon (Markdown ; formules entre $…$ ou $$…$$)
   tp.md          le TP guidé
   exercices.md   « ## Exercice … », puis « ### Correction »
+  quiz.md        le quiz de la semaine (format ci-dessous)
 ```
+
+### Format de `quiz.md`
+
+Un « Seuil : 70 » facultatif avant la première question fixe le seuil de réussite (70 % par défaut). Chaque question commence par « ## », suivie de lignes d'en-tête, de l'énoncé, puis de l'explication :
+
+```markdown
+## Question 1
+
+Type : choix unique (choix unique | choix multiples | vrai ou faux | numérique)
+Thème : Dérivées
+Difficulté : moyen (facile | moyen | difficile ; moyen par défaut)
+
+Quelle est la dérivée de $x^2 \sin x$ ?
+
+- [x] $2x \sin x + x^2 \cos x$
+- [ ] $2x \cos x$
+
+### Explication
+
+Règle du produit : …
+```
+
+- **Choix** : une ligne par choix ; `- [x]` marque une bonne réponse (exactement une pour « choix unique »).
+- **Vrai ou faux** : ajoutez `Réponse : vrai` ou `Réponse : faux` dans l'en-tête.
+- **Numérique** : `Réponse : 2,5` et, si besoin, `Tolérance : 0,01`.
+- Les questions et les choix sont **mélangés** à chaque tentative : une explication ne doit jamais dire « la première proposition » ou « la question précédente ».
+
+À l'import, une question modifiée passe à la version suivante (les tentatives déjà corrigées gardent leur score) ; une question retirée du fichier est désactivée, pas supprimée. Si `quiz.md` est absent, le quiz existant de la semaine n'est pas touché.
 
 1. Regroupez le contenu en un fichier d'import : `pnpm content:bundle` (crée `content/dist/contenu.json` et signale toute erreur de format).
 2. Dans la plateforme, **Administration › Import** : choisissez le fichier, lancez la simulation, puis importez.
 3. Les nouvelles semaines arrivent en **brouillon** : relisez-les (bouton « Aperçu de la page apprenant »), puis publiez-les depuis **Administration › Contenu**. Une semaine déjà publiée garde son statut ; toute modification de son contenu crée une nouvelle version.
+
+Le quiz se modifie aussi directement dans **Administration › Contenu › (semaine) › Quiz de la semaine**.
 
 Un administrateur voit le parcours **comme un apprenant** (avec les blocs verrouillés), sauf dans l'administration et en aperçu, où brouillons et blocs fermés sont visibles.
 

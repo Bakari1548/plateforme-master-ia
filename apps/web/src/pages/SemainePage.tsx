@@ -1,10 +1,11 @@
 import type { WeekDetail } from '@mia/shared';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
-import { ChevronLeftIcon, ChevronRightIcon } from '../components/icons';
+import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from '../components/icons';
 import { LessonRenderer } from '../components/LessonRenderer';
 import { Alert } from '../components/ui';
 import { useCourse, useWeek } from '../features/curriculum/use-curriculum';
+import { formatScore, useSetLabDone, useWeekQuiz } from '../features/quiz/use-quiz';
 
 const TABS = [
   { id: 'lecon', label: 'Leçon' },
@@ -71,6 +72,7 @@ export function SemainePage() {
         </p>
         <h1 className="mt-1 font-display text-3xl font-semibold">{week.title}</h1>
         <p className="mt-2 max-w-3xl text-[15px] text-muted">{week.objective}</p>
+        {preview ? null : <ProgressStrip week={week} />}
 
         <div
           role="tablist"
@@ -99,7 +101,7 @@ export function SemainePage() {
           aria-labelledby={`onglet-${tab}`}
           className="max-w-3xl py-6"
         >
-          <TabContent tab={tab} week={week} />
+          <TabContent tab={tab} week={week} preview={preview} />
         </div>
 
         <div className="flex max-w-3xl justify-between gap-3 border-t border-line pt-4">
@@ -127,7 +129,7 @@ export function SemainePage() {
   );
 }
 
-function TabContent({ tab, week }: { tab: TabId; week: WeekDetail }) {
+function TabContent({ tab, week, preview }: { tab: TabId; week: WeekDetail; preview: boolean }) {
   switch (tab) {
     case 'lecon':
       return week.lessonMarkdown ? (
@@ -155,10 +157,15 @@ function TabContent({ tab, week }: { tab: TabId; week: WeekDetail }) {
         </ol>
       );
     case 'tp':
-      return week.labMarkdown ? (
-        <LessonRenderer markdown={week.labMarkdown} />
-      ) : (
-        <Empty>TP en préparation.</Empty>
+      return (
+        <>
+          {week.labMarkdown ? (
+            <LessonRenderer markdown={week.labMarkdown} />
+          ) : (
+            <Empty>TP en préparation.</Empty>
+          )}
+          {preview ? null : <LabToggle week={week} />}
+        </>
       );
     case 'ressources':
       return week.resources.length === 0 ? (
@@ -183,8 +190,131 @@ function TabContent({ tab, week }: { tab: TabId; week: WeekDetail }) {
         </ul>
       );
     case 'quiz':
-      return <Empty>Les quiz arrivent avec la prochaine itération.</Empty>;
+      if (preview) {
+        return (
+          <Alert tone="info">
+            En aperçu, le quiz se gère depuis{' '}
+            <Link to={`/admin/contenu/semaines/${week.number}`} className="font-semibold underline">
+              l’éditeur de la semaine
+            </Link>
+            . Il se passe depuis la vue apprenant, une fois la semaine publiée.
+          </Alert>
+        );
+      }
+      return week.hasQuiz ? (
+        <QuizTab week={week} />
+      ) : (
+        <Empty>Pas de quiz cette semaine : la semaine est terminée quand le TP est fait.</Empty>
+      );
   }
+}
+
+/** Où en est la semaine (PAR-04, RG-02) : TP, quiz, semaine terminée. */
+function ProgressStrip({ week }: { week: WeekDetail }) {
+  const { labDone, quizPassed, bestQuizScore, completed } = week.progress;
+  const items = [
+    { done: labDone, label: labDone ? 'TP fait' : 'TP à faire' },
+    ...(week.hasQuiz
+      ? [
+          {
+            done: quizPassed,
+            label: quizPassed
+              ? `Quiz réussi (${formatScore(bestQuizScore ?? 0)})`
+              : bestQuizScore !== null
+                ? `Quiz : meilleur score ${formatScore(bestQuizScore)}`
+                : 'Quiz à passer',
+          },
+        ]
+      : []),
+  ];
+  return (
+    <ul aria-label="Avancement de la semaine" className="mt-3 flex flex-wrap gap-2 text-[13px]">
+      {items.map((item) => (
+        <li
+          key={item.label}
+          className={`flex min-h-8 items-center gap-1.5 rounded-full px-3 ${item.done ? 'bg-success-soft font-semibold text-success' : 'bg-[#ececE6] text-muted'}`}
+        >
+          {item.done ? <CheckIcon /> : null}
+          {item.label}
+        </li>
+      ))}
+      {completed ? (
+        <li className="flex min-h-8 items-center rounded-full bg-ink px-3 font-semibold text-paper">
+          Semaine terminée
+        </li>
+      ) : null}
+    </ul>
+  );
+}
+
+function LabToggle({ week }: { week: WeekDetail }) {
+  const setLab = useSetLabDone(week.id);
+  const done = week.progress.labDone;
+  return (
+    <div className="mt-8 flex flex-col gap-2 rounded-2xl border border-line bg-surface p-5">
+      <p className="font-semibold">{done ? 'TP terminé' : 'Vous avez terminé ce TP ?'}</p>
+      <p className="text-sm text-muted">
+        {week.hasQuiz
+          ? 'La semaine sera terminée quand le TP sera fait et le quiz réussi.'
+          : 'Cocher le TP termine la semaine.'}
+      </p>
+      <button
+        type="button"
+        aria-pressed={done}
+        disabled={setLab.isPending}
+        onClick={() => setLab.mutate(!done)}
+        className={`mt-1 inline-flex min-h-12 items-center gap-2 self-start rounded-xl px-5 text-[15px] font-semibold disabled:opacity-60 ${done ? 'border-[1.5px] border-success bg-success-soft text-success' : 'bg-accent text-white hover:bg-accent-hover'}`}
+      >
+        {done ? (
+          <>
+            <CheckIcon /> TP fait — annuler
+          </>
+        ) : (
+          'Marquer le TP comme fait'
+        )}
+      </button>
+      {setLab.error ? <Alert tone="error">{setLab.error.message}</Alert> : null}
+    </div>
+  );
+}
+
+function QuizTab({ week }: { week: WeekDetail }) {
+  const { data: quiz, isPending, error } = useWeekQuiz(week.id);
+  if (isPending) return <p className="text-muted">Chargement…</p>;
+  if (error) return <Alert tone="error">{error.message}</Alert>;
+  if (!quiz) return <Empty>Le quiz de cette semaine est en préparation.</Empty>;
+  return (
+    <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-6">
+      <h2 className="font-display text-xl font-semibold">{quiz.title}</h2>
+      <p className="text-[15px] text-muted">
+        {quiz.questionCount} questions, sans limite de temps · réussi à partir de{' '}
+        {quiz.passThreshold} % · tentatives illimitées.
+      </p>
+      {quiz.attemptCount > 0 ? (
+        <Alert tone={quiz.passed ? 'success' : 'info'}>
+          Meilleur score : {formatScore(quiz.bestScore ?? 0)} en {quiz.attemptCount} tentative
+          {quiz.attemptCount > 1 ? 's' : ''}
+          {quiz.passed ? ' · quiz réussi' : ''}
+        </Alert>
+      ) : null}
+      <div className="flex flex-wrap items-center gap-3">
+        <Link
+          to={`/semaines/${week.number}/quiz`}
+          className="inline-flex min-h-12 items-center rounded-xl bg-accent px-5 text-[15px] font-semibold text-white hover:bg-accent-hover"
+        >
+          {quiz.attemptCount > 0 ? 'Recommencer le quiz' : 'Commencer le quiz'}
+        </Link>
+        {quiz.lastAttemptId ? (
+          <Link
+            to={`/resultats/${quiz.lastAttemptId}`}
+            className="inline-flex min-h-12 items-center px-2 font-semibold text-accent"
+          >
+            Voir la dernière correction
+          </Link>
+        ) : null}
+      </div>
+    </div>
+  );
 }
 
 function Empty({ children }: { children: string }) {

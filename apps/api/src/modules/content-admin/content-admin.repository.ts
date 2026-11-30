@@ -3,6 +3,7 @@ import type {
   ContentStatus,
   ExerciseDto,
   ExerciseInput,
+  QuizBundle,
   ResourceDto,
   ResourceInput,
 } from '@mia/shared';
@@ -47,6 +48,8 @@ export interface ImportableWeek {
   version: number;
   resources: ResourceInput[];
   exercises: ExerciseInput[];
+  /** Quiz actuel (questions actives dans l'ordre), ou null s'il n'y en a pas. */
+  quiz: QuizBundle | null;
 }
 
 export interface ImportPlanItem {
@@ -55,6 +58,8 @@ export interface ImportPlanItem {
   data: NewWeek & { version: number };
   resources: ResourceInput[];
   exercises: ExerciseInput[];
+  /** Quiz à synchroniser ; null : le fichier n'en contient pas, le quiz existant n'est pas touché. */
+  quiz: QuizBundle | null;
 }
 
 /** Écritures de l'administration du contenu (ADM-01, ADM-05). */

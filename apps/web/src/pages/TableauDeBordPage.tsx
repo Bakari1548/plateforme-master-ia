@@ -1,11 +1,14 @@
 import { Link } from 'react-router';
 import { useCurrentUser } from '../features/auth/use-auth';
 import { nextWeekToStudy, useCourse } from '../features/curriculum/use-curriculum';
+import { formatScore, useHistory } from '../features/quiz/use-quiz';
 
-/** Tableau de bord (PRO-01, première version) : la semaine à reprendre et l'état des blocs. */
+/** Tableau de bord (PRO-01) : la semaine à reprendre, la progression et les derniers quiz. */
 export function TableauDeBordPage() {
   const { data: user } = useCurrentUser();
   const { data: course } = useCourse();
+  const { data: history } = useHistory();
+  const recent = history?.slice(0, 5) ?? [];
   const next = course ? nextWeekToStudy(course) : null;
   const nextBlock = next ? course?.blocks.find((b) => b.weeks.some((w) => w.id === next.id)) : null;
   const totalWeeks = course?.blocks.reduce((n, b) => n + b.weeks.length, 0) ?? 0;
@@ -88,6 +91,46 @@ export function TableauDeBordPage() {
           </ul>
         </section>
       </div>
+
+      <section
+        aria-labelledby="derniers-quiz"
+        className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-6"
+      >
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="derniers-quiz" className="font-display text-lg font-semibold">
+            Derniers quiz
+          </h2>
+          {recent.length > 0 ? (
+            <Link to="/historique" className="text-sm font-semibold text-accent">
+              Tout l’historique
+            </Link>
+          ) : null}
+        </div>
+        {recent.length === 0 ? (
+          <p className="text-[15px] text-muted">
+            Vos scores apparaîtront ici après votre premier quiz.
+          </p>
+        ) : (
+          <ul className="flex flex-col divide-y divide-line">
+            {recent.map((entry) => (
+              <li key={entry.attemptId}>
+                <Link
+                  to={`/resultats/${entry.attemptId}`}
+                  className="flex min-h-12 items-center gap-3 py-2 text-[15px] hover:text-accent"
+                >
+                  <span className="min-w-0 flex-1 truncate">{entry.title}</span>
+                  <span className="font-semibold">{formatScore(entry.scorePercent)}</span>
+                  <span
+                    className={`w-24 text-right text-sm font-semibold ${entry.passed ? 'text-success' : 'text-amber-ink'}`}
+                  >
+                    {entry.passed ? 'Réussi' : 'À retenter'}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </main>
   );
 }

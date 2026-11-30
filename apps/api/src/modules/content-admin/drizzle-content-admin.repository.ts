@@ -2,18 +2,28 @@ import type {
   BlockUpdateInput,
   ExerciseDto,
   ExerciseInput,
+  QuizBundle,
   ResourceDto,
   ResourceInput,
 } from '@mia/shared';
 import { and, asc, eq, inArray, max, ne } from 'drizzle-orm';
 import type { Database } from '../../infrastructure/database/client.js';
 import {
+  assessmentQuestions,
+  assessments,
   blocks,
   courses,
   exercises,
+  questions,
   resources,
   weeks,
 } from '../../infrastructure/database/schema.js';
+import {
+  canonicalQuestion,
+  questionColumns,
+  toQuestionInput,
+} from '../assessments/question-mapping.js';
+import { quizTitle } from '../assessments/quiz-admin.service.js';
 import type {
   AdminBlock,
   AdminWeek,
@@ -226,10 +236,12 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         .orderBy(asc(exercises.position)),
     ]);
 
+    const quizzes = await this.loadQuizzes(ids);
     const result = new Map<number, ImportableWeek>();
     for (const week of weekRows) {
       result.set(week.number, {
         ...week,
+        quiz: quizzes.get(week.id) ?? null,
         // Même ordre de clés que le schéma d'import, pour une comparaison fiable.
         resources: resourceRows
           .filter((r) => r.weekId === week.id)
@@ -270,8 +282,35 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
             .insert(exercises)
             .values(item.exercises.map((e, i) => ({ ...e, weekId, position: i + 1 })));
         }
+        if (item.quiz) await syncQuiz(tx, weekId, item.data.number, item.quiz);
       }
     });
+  }
+
+  /** Quiz actuels des semaines (questions actives dans l'ordre), pour la comparaison à l'import. */
+  private async loadQuizzes(weekIds: string[]): Promise<Map<string, QuizBundle>> {
+    const quizRows = await this.db
+      .select({
+        id: assessments.id,
+        weekId: assessments.weekId,
+        passThreshold: assessments.passThreshold,
+      })
+      .from(assessments)
+      .where(and(inArray(assessments.weekId, weekIds), eq(assessments.type, 'QUIZ')));
+    const result = new Map<string, QuizBundle>();
+    for (const quiz of quizRows) {
+      const rows = await this.db
+        .select({ question: questions })
+        .from(assessmentQuestions)
+        .innerJoin(questions, eq(assessmentQuestions.questionId, questions.id))
+        .where(and(eq(assessmentQuestions.assessmentId, quiz.id), eq(questions.isActive, true)))
+        .orderBy(asc(assessmentQuestions.position));
+      result.set(quiz.weekId!, {
+        passThreshold: quiz.passThreshold,
+        questions: rows.map((r) => toQuestionInput(r.question)),
+      });
+    }
+    return result;
   }
 
   private async nextPosition(
@@ -286,4 +325,77 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       .where(eq(target.weekId, weekId));
     return (row?.value ?? 0) + 1;
   }
+}
+
+/**
+ * Synchronise le quiz d'une semaine avec le fichier, question par question selon leur position :
+ * une question modifiée passe à la version suivante, une question en trop est retirée du quiz
+ * (gardée inactive pour les tentatives passées), une question nouvelle est créée.
+ */
+async function syncQuiz(
+  tx: Tx,
+  weekId: string,
+  weekNumber: number,
+  quiz: QuizBundle,
+): Promise<void> {
+  let [assessment] = await tx
+    .select({ id: assessments.id })
+    .from(assessments)
+    .where(and(eq(assessments.weekId, weekId), eq(assessments.type, 'QUIZ')))
+    .limit(1);
+  if (!assessment) {
+    [assessment] = await tx
+      .insert(assessments)
+      .values({
+        type: 'QUIZ',
+        title: quizTitle(weekNumber),
+        weekId,
+        passThreshold: quiz.passThreshold,
+        status: 'PUBLISHED',
+      })
+      .returning({ id: assessments.id });
+  } else {
+    await tx
+      .update(assessments)
+      .set({ passThreshold: quiz.passThreshold })
+      .where(eq(assessments.id, assessment.id));
+  }
+  const quizId = assessment!.id;
+
+  const current = await tx
+    .select({ question: questions })
+    .from(assessmentQuestions)
+    .innerJoin(questions, eq(assessmentQuestions.questionId, questions.id))
+    .where(and(eq(assessmentQuestions.assessmentId, quizId), eq(questions.isActive, true)))
+    .orderBy(asc(assessmentQuestions.position));
+
+  const orderedIds: string[] = [];
+  for (const [index, input] of quiz.questions.entries()) {
+    const existing = current[index]?.question;
+    if (existing) {
+      if (canonicalQuestion(toQuestionInput(existing)) !== canonicalQuestion(input)) {
+        await tx
+          .update(questions)
+          .set({ ...questionColumns(input), version: existing.version + 1 })
+          .where(eq(questions.id, existing.id));
+      }
+      orderedIds.push(existing.id);
+    } else {
+      const [created] = await tx
+        .insert(questions)
+        .values({ ...questionColumns(input), weekId, usage: 'QUIZ' })
+        .returning({ id: questions.id });
+      orderedIds.push(created!.id);
+    }
+  }
+  const removed = current.slice(quiz.questions.length).map((r) => r.question.id);
+  if (removed.length > 0) {
+    await tx.update(questions).set({ isActive: false }).where(inArray(questions.id, removed));
+  }
+  await tx.delete(assessmentQuestions).where(eq(assessmentQuestions.assessmentId, quizId));
+  await tx
+    .insert(assessmentQuestions)
+    .values(
+      orderedIds.map((questionId, i) => ({ assessmentId: quizId, questionId, position: i + 1 })),
+    );
 }

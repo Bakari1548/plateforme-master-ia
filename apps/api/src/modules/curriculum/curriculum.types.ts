@@ -35,3 +35,19 @@ export interface WeekDetailRecord extends WeekRecord {
   resources: ResourceDto[];
   exercises: ExerciseDto[];
 }
+
+/** Référence minimale d'une semaine, pour vérifier l'accès d'un apprenant. */
+export interface WeekRef {
+  id: string;
+  number: number;
+  status: ContentStatus;
+  courseId: string;
+  block: { id: string; number: number; status: ContentStatus };
+}
+
+export interface WeekProgressRecord {
+  labDone: boolean;
+  quizPassed: boolean;
+  bestQuizScore: number | null;
+  completedAt: Date | null;
+}

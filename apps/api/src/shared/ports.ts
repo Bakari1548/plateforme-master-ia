@@ -7,6 +7,11 @@ export interface Clock {
   now(): Date;
 }
 
+/** Hasard injecté : mélange des questions et des choix, remplaçable par un ordre fixe dans les tests. */
+export interface RandomSource {
+  shuffle<T>(items: readonly T[]): T[];
+}
+
 export interface PasswordHasher {
   hash(plain: string): Promise<string>;
   verify(hash: string, plain: string): Promise<boolean>;

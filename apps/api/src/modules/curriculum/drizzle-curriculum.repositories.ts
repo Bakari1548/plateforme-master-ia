@@ -1,6 +1,7 @@
 import { and, asc, eq, isNotNull } from 'drizzle-orm';
 import type { Database } from '../../infrastructure/database/client.js';
 import {
+  assessments,
   blockUnlocks,
   blocks,
   courses,
@@ -15,7 +16,13 @@ import type {
   EnrollmentRepository,
   LearnerProgressReader,
 } from './curriculum.repositories.js';
-import type { BlockRecord, CourseRecord, WeekDetailRecord } from './curriculum.types.js';
+import type {
+  BlockRecord,
+  CourseRecord,
+  WeekDetailRecord,
+  WeekProgressRecord,
+  WeekRef,
+} from './curriculum.types.js';
 
 export class DrizzleCourseReadRepository implements CourseReadRepository {
   constructor(private readonly db: Database) {}
@@ -122,6 +129,37 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
       exercises: exerciseRows,
     };
   }
+
+  async findWeekRefById(weekId: string): Promise<WeekRef | null> {
+    const [row] = await this.db
+      .select({
+        id: weeks.id,
+        number: weeks.number,
+        status: weeks.status,
+        courseId: blocks.courseId,
+        block: { id: blocks.id, number: blocks.number, status: blocks.status },
+      })
+      .from(weeks)
+      .innerJoin(blocks, eq(weeks.blockId, blocks.id))
+      .where(eq(weeks.id, weekId))
+      .limit(1);
+    return row ?? null;
+  }
+
+  async hasPublishedQuiz(weekId: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: assessments.id })
+      .from(assessments)
+      .where(
+        and(
+          eq(assessments.weekId, weekId),
+          eq(assessments.type, 'QUIZ'),
+          eq(assessments.status, 'PUBLISHED'),
+        ),
+      )
+      .limit(1);
+    return Boolean(row);
+  }
 }
 
 export class DrizzleLearnerProgressReader implements LearnerProgressReader {
@@ -150,6 +188,20 @@ export class DrizzleLearnerProgressReader implements LearnerProgressReader {
         ),
       );
     return new Set(rows.map((r) => r.weekId));
+  }
+
+  async weekProgress(userId: string, weekId: string): Promise<WeekProgressRecord | null> {
+    const [row] = await this.db
+      .select({
+        labDone: weekProgress.labDone,
+        quizPassed: weekProgress.quizPassed,
+        bestQuizScore: weekProgress.bestQuizScore,
+        completedAt: weekProgress.completedAt,
+      })
+      .from(weekProgress)
+      .where(and(eq(weekProgress.userId, userId), eq(weekProgress.weekId, weekId)))
+      .limit(1);
+    return row ?? null;
   }
 }
 

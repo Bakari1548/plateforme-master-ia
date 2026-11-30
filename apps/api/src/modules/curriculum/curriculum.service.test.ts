@@ -70,10 +70,28 @@ function service(unlocked: string[] = [], completed: string[] = []) {
     findCourse: async (slug) => (slug === course.slug ? course : null),
     listBlocksWithWeeks: async () => blocks,
     findWeekByNumber: async (_c, n) => detail(n),
+    findWeekRefById: async (id) => {
+      const block = blocks.find((b) => b.weeks.some((w) => w.id === id));
+      const w = block?.weeks.find((x) => x.id === id);
+      return block && w
+        ? {
+            id: w.id,
+            number: w.number,
+            status: w.status,
+            courseId: course.id,
+            block: { id: block.id, number: block.number, status: block.status },
+          }
+        : null;
+    },
+    hasPublishedQuiz: async (weekId) => weekId === 'w1',
   };
   const progress: LearnerProgressReader = {
     unlockedBlockIds: async () => new Set(unlocked),
     completedWeekIds: async () => new Set(completed),
+    weekProgress: async (_u, weekId) =>
+      completed.includes(weekId)
+        ? { labDone: true, quizPassed: true, bestQuizScore: 90, completedAt: new Date() }
+        : null,
   };
   return new CurriculumService(courses, progress);
 }
@@ -125,7 +143,23 @@ describe('CurriculumService.getOverview', () => {
 describe('CurriculumService.getWeek', () => {
   it('renvoie une semaine publiée du bloc 0 avec ses voisines visibles', async () => {
     const result = await service().getWeek('parcours', 1, learner);
-    expect(result).toMatchObject({ number: 1, previousWeekNumber: null, nextWeekNumber: 3 });
+    expect(result).toMatchObject({
+      number: 1,
+      previousWeekNumber: null,
+      nextWeekNumber: 3,
+      hasQuiz: true,
+    });
+    expect(result.progress).toEqual({
+      labDone: false,
+      quizPassed: false,
+      bestQuizScore: null,
+      completed: false,
+    });
+  });
+
+  it('inclut l’avancement de l’apprenant', async () => {
+    const result = await service([], ['w1']).getWeek('parcours', 1, learner);
+    expect(result.progress).toMatchObject({ completed: true, bestQuizScore: 90 });
   });
 
   it('refuse une semaine d’un bloc verrouillé (403)', async () => {
@@ -154,5 +188,19 @@ describe('CurriculumService.getWeek', () => {
       previousWeekNumber: 1,
       nextWeekNumber: 3,
     });
+  });
+});
+
+describe('CurriculumService.checkWeekAccess', () => {
+  it('accepte une semaine publiée d’un bloc ouvert', async () => {
+    await expect(service().checkWeekAccess('w1', learner)).resolves.toMatchObject({ number: 1 });
+  });
+
+  it('refuse un bloc verrouillé, une semaine en brouillon ou inconnue', async () => {
+    await expect(service().checkWeekAccess('w3', learner)).rejects.toBeInstanceOf(ForbiddenError);
+    await expect(service().checkWeekAccess('w2', learner)).rejects.toBeInstanceOf(NotFoundError);
+    await expect(service().checkWeekAccess('inconnue', learner)).rejects.toBeInstanceOf(
+      NotFoundError,
+    );
   });
 });

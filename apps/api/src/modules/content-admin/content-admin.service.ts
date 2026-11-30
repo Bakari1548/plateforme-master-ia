@@ -4,6 +4,7 @@ import type {
   CurrentUser,
   ExerciseDto,
   ExerciseInput,
+  ImportAction,
   ImportReport,
   ResourceDto,
   ResourceInput,
@@ -11,6 +12,7 @@ import type {
   WeekUpdateInput,
 } from '@mia/shared';
 import { ConflictError, NotFoundError, ValidationError } from '../../shared/errors.js';
+import { canonicalQuestion } from '../assessments/question-mapping.js';
 import type { AuditLog } from '../audit/audit.js';
 import type {
   ContentAdminRepository,
@@ -162,46 +164,33 @@ export class ContentAdminService {
         status: 'DRAFT' as const,
       };
 
+      const quiz = week.quiz ?? null;
+      const children = { resources: week.resources, exercises: week.exercises, quiz };
+      const quizQuestions = quiz?.questions.length ?? 0;
+      const line = (action: ImportAction, newWeekVersion: number | null) => ({
+        number: week.number,
+        title: week.title,
+        action,
+        newWeekVersion,
+        quizQuestions,
+      });
+
       if (!current) {
-        plan.push({
-          action: 'CREATE',
-          weekId: null,
-          data: { ...data, version: 1 },
-          resources: week.resources,
-          exercises: week.exercises,
-        });
-        report.weeks.push({
-          number: week.number,
-          title: week.title,
-          action: 'CREATE',
-          newWeekVersion: 1,
-        });
+        plan.push({ action: 'CREATE', weekId: null, data: { ...data, version: 1 }, ...children });
+        report.weeks.push(line('CREATE', 1));
         report.created += 1;
-      } else if (
-        hasChanged(current, { ...data, resources: week.resources, exercises: week.exercises })
-      ) {
+      } else if (hasChanged(current, { ...data, ...children })) {
         const version = current.version + 1;
         plan.push({
           action: 'UPDATE',
           weekId: current.id,
           data: { ...data, version },
-          resources: week.resources,
-          exercises: week.exercises,
+          ...children,
         });
-        report.weeks.push({
-          number: week.number,
-          title: week.title,
-          action: 'UPDATE',
-          newWeekVersion: version,
-        });
+        report.weeks.push(line('UPDATE', version));
         report.updated += 1;
       } else {
-        report.weeks.push({
-          number: week.number,
-          title: week.title,
-          action: 'UNCHANGED',
-          newWeekVersion: null,
-        });
+        report.weeks.push(line('UNCHANGED', null));
         report.unchanged += 1;
       }
     }
@@ -246,12 +235,16 @@ export class ContentAdminService {
   }
 }
 
-/** Compare le contenu (le statut n'est pas importé pour une semaine existante). */
+/**
+ * Compare le contenu (le statut n'est pas importé pour une semaine existante).
+ * Un fichier sans quiz ne modifie pas le quiz existant : on ne le compare alors pas.
+ */
 function hasChanged(
   current: ImportableWeek,
   next: Omit<ImportableWeek, 'id' | 'version'>,
 ): boolean {
   return (
+    (next.quiz !== null && quizChanged(current.quiz, next.quiz)) ||
     current.blockId !== next.blockId ||
     current.title !== next.title ||
     current.objective !== next.objective ||
@@ -260,5 +253,16 @@ function hasChanged(
     current.labMarkdown !== next.labMarkdown ||
     JSON.stringify(current.resources) !== JSON.stringify(next.resources) ||
     JSON.stringify(current.exercises) !== JSON.stringify(next.exercises)
+  );
+}
+
+function quizChanged(
+  current: ImportableWeek['quiz'],
+  next: NonNullable<ImportableWeek['quiz']>,
+): boolean {
+  if (!current || current.passThreshold !== next.passThreshold) return true;
+  if (current.questions.length !== next.questions.length) return true;
+  return current.questions.some(
+    (q, i) => canonicalQuestion(q) !== canonicalQuestion(next.questions[i]!),
   );
 }
