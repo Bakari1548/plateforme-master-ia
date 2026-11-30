@@ -1,17 +1,30 @@
-import type { BlockRecord, CourseRecord, WeekDetailRecord } from './curriculum.types.js';
+import type {
+  BlockRecord,
+  CourseRecord,
+  WeekDetailRecord,
+  WeekProgressRecord,
+  WeekRef,
+} from './curriculum.types.js';
+
+/** Une semaine a-t-elle un quiz publié ? (sinon, le TP suffit pour la terminer : RG-02). */
+export interface QuizPresenceReader {
+  hasPublishedQuiz(weekId: string): Promise<boolean>;
+}
 
 /** Lecture du contenu de la formation. */
-export interface CourseReadRepository {
+export interface CourseReadRepository extends QuizPresenceReader {
   findCourse(slug: string): Promise<CourseRecord | null>;
   /** Blocs triés par numéro, avec leurs semaines triées (brouillons compris : le service filtre). */
   listBlocksWithWeeks(courseId: string): Promise<BlockRecord[]>;
   findWeekByNumber(courseId: string, number: number): Promise<WeekDetailRecord | null>;
+  findWeekRefById(weekId: string): Promise<WeekRef | null>;
 }
 
 /** Ce qu'il faut savoir de l'avancement d'un apprenant pour afficher le parcours. */
 export interface LearnerProgressReader {
   unlockedBlockIds(userId: string, courseId: string): Promise<Set<string>>;
   completedWeekIds(userId: string, courseId: string): Promise<Set<string>>;
+  weekProgress(userId: string, weekId: string): Promise<WeekProgressRecord | null>;
 }
 
 export interface EnrollmentRepository {

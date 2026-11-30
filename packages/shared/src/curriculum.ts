@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { quizBundleSchema } from './assessments.js';
 
 /** Parcours : types de réponse et schémas d'administration (PAR-01 à PAR-03, ADM-01, ADM-05). */
 
@@ -57,6 +58,14 @@ export interface ExerciseDto {
   version: number;
 }
 
+/** Avancement de l'apprenant sur une semaine (PAR-04, RG-02). */
+export interface WeekProgressDto {
+  labDone: boolean;
+  quizPassed: boolean;
+  bestQuizScore: number | null;
+  completed: boolean;
+}
+
 export interface WeekDetail {
   id: string;
   number: number;
@@ -72,6 +81,9 @@ export interface WeekDetail {
   exercises: ExerciseDto[];
   previousWeekNumber: number | null;
   nextWeekNumber: number | null;
+  /** Vrai si la semaine a un quiz publié (sinon, le TP suffit pour la terminer). */
+  hasQuiz: boolean;
+  progress: WeekProgressDto;
 }
 
 // ---------- Schémas d'administration ----------
@@ -138,6 +150,7 @@ export const contentBundleSchema = z.object({
         labMarkdown: markdown.default(''),
         resources: z.array(resourceInputSchema).default([]),
         exercises: z.array(exerciseInputSchema).default([]),
+        quiz: quizBundleSchema.optional(),
       }),
     )
     .min(1, { message: 'Le fichier ne contient aucune semaine.' })
@@ -162,7 +175,13 @@ export type ImportAction = 'CREATE' | 'UPDATE' | 'UNCHANGED';
 
 export interface ImportReport {
   dryRun: boolean;
-  weeks: { number: number; title: string; action: ImportAction; newWeekVersion: number | null }[];
+  weeks: {
+    number: number;
+    title: string;
+    action: ImportAction;
+    newWeekVersion: number | null;
+    quizQuestions: number;
+  }[];
   created: number;
   updated: number;
   unchanged: number;

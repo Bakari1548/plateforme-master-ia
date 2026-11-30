@@ -2,7 +2,9 @@ import type { BlockSummary, CourseOverview, CurrentUser, WeekDetail } from '@mia
 import { FIRST_BLOCK_NUMBER } from '../../config/constants.js';
 import { ForbiddenError, NotFoundError } from '../../shared/errors.js';
 import type { CourseReadRepository, LearnerProgressReader } from './curriculum.repositories.js';
-import type { BlockRecord, CourseRecord } from './curriculum.types.js';
+import type { BlockRecord, CourseRecord, WeekRef } from './curriculum.types.js';
+
+const WEEK_NOT_FOUND = 'Cette semaine n’existe pas ou n’est pas encore publiée.';
 
 /**
  * Règles d'accès au parcours (PAR-01, PAR-02, RG-01, RG-13) :
@@ -58,21 +60,14 @@ export class CurriculumService {
     const course = await this.requireCourse(slug);
     const isAdmin = preview && isAdministrator(viewer);
     const week = await this.courses.findWeekByNumber(course.id, number);
-    const visible =
-      week && (isAdmin || (week.status === 'PUBLISHED' && week.block.status === 'PUBLISHED'));
-    if (!week || !visible)
-      throw new NotFoundError('Cette semaine n’existe pas ou n’est pas encore publiée.');
+    if (!week) throw new NotFoundError(WEEK_NOT_FOUND);
+    await this.assertAccess({ ...week, courseId: course.id }, viewer, isAdmin);
 
-    if (!isAdmin) {
-      const unlocked = await this.progress.unlockedBlockIds(viewer.id, course.id);
-      if (!isOpen(week.block, unlocked)) {
-        throw new ForbiddenError(
-          'Ce bloc n’est pas encore ouvert. Terminez d’abord le bloc précédent.',
-        );
-      }
-    }
-
-    const neighbours = await this.neighbourWeekNumbers(course, number, isAdmin);
+    const [neighbours, progress, hasQuiz] = await Promise.all([
+      this.neighbourWeekNumbers(course, number, isAdmin),
+      this.progress.weekProgress(viewer.id, week.id),
+      this.courses.hasPublishedQuiz(week.id),
+    ]);
     return {
       id: week.id,
       number: week.number,
@@ -88,7 +83,42 @@ export class CurriculumService {
       exercises: week.exercises,
       previousWeekNumber: neighbours.previous,
       nextWeekNumber: neighbours.next,
+      hasQuiz,
+      progress: {
+        labDone: progress?.labDone ?? false,
+        quizPassed: progress?.quizPassed ?? false,
+        bestQuizScore: progress?.bestQuizScore ?? null,
+        completed: Boolean(progress?.completedAt),
+      },
     };
+  }
+
+  /**
+   * Vérifie qu'un apprenant peut travailler sur une semaine (quiz, TP) : semaine publiée,
+   * dans un bloc publié et ouvert pour lui. Utilisé par les modules quiz et progression.
+   */
+  async checkWeekAccess(weekId: string, viewer: CurrentUser, preview = false): Promise<WeekRef> {
+    const week = await this.courses.findWeekRefById(weekId);
+    if (!week) throw new NotFoundError(WEEK_NOT_FOUND);
+    await this.assertAccess(week, viewer, preview && isAdministrator(viewer));
+    return week;
+  }
+
+  private async assertAccess(
+    week: Pick<WeekRef, 'status' | 'courseId' | 'block'>,
+    viewer: CurrentUser,
+    isAdmin: boolean,
+  ): Promise<void> {
+    if (isAdmin) return;
+    if (week.status !== 'PUBLISHED' || week.block.status !== 'PUBLISHED') {
+      throw new NotFoundError(WEEK_NOT_FOUND);
+    }
+    const unlocked = await this.progress.unlockedBlockIds(viewer.id, week.courseId);
+    if (!isOpen(week.block, unlocked)) {
+      throw new ForbiddenError(
+        'Ce bloc n’est pas encore ouvert. Terminez d’abord le bloc précédent.',
+      );
+    }
   }
 
   private async requireCourse(slug: string): Promise<CourseRecord> {

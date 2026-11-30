@@ -38,6 +38,8 @@ const week: WeekDetail = {
   ],
   previousWeekNumber: null,
   nextWeekNumber: 2,
+  hasQuiz: true,
+  progress: { labDone: false, quizPassed: false, bestQuizScore: 40, completed: false },
 };
 
 const course: CourseOverview = {
@@ -68,8 +70,24 @@ const course: CourseOverview = {
 };
 
 function mockApi(weekResponse: Response) {
-  vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+  return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
     const url = String(input);
+    if (url.endsWith('/weeks/w1/lab')) {
+      const { done } = JSON.parse(String(init?.body)) as { done: boolean };
+      return json(200, { ...week.progress, labDone: done });
+    }
+    if (url.endsWith('/weeks/w1/quiz')) {
+      return json(200, {
+        assessmentId: 'a1',
+        title: 'Quiz · Semaine 1',
+        passThreshold: 70,
+        questionCount: 10,
+        bestScore: 40,
+        passed: false,
+        attemptCount: 1,
+        lastAttemptId: 't1',
+      });
+    }
     if (url.includes('/weeks/')) return weekResponse.clone();
     return new Response(JSON.stringify(course), {
       status: 200,
@@ -120,6 +138,30 @@ describe('SemainePage', () => {
       'https://fr.khanacademy.org',
     );
     expect(screen.getByRole('link', { name: /Semaine 2/ })).toHaveAttribute('href', '/semaines/2');
+  });
+
+  it('montre l’avancement, présente le quiz et permet de cocher le TP', async () => {
+    const fetchMock = mockApi(json(200, week));
+    renderAt('/semaines/1');
+    const strip = await screen.findByRole('list', { name: 'Avancement de la semaine' });
+    expect(strip).toHaveTextContent('TP à faire');
+    expect(strip).toHaveTextContent('Quiz : meilleur score 40 %');
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Quiz' }));
+    expect(await screen.findByText(/Meilleur score : 40 % en 1 tentative/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Recommencer le quiz' })).toHaveAttribute(
+      'href',
+      '/semaines/1/quiz',
+    );
+    expect(screen.getByRole('link', { name: 'Voir la dernière correction' })).toHaveAttribute(
+      'href',
+      '/resultats/t1',
+    );
+
+    await userEvent.click(screen.getByRole('tab', { name: 'TP guidé' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Marquer le TP comme fait' }));
+    const call = fetchMock.mock.calls.find(([url]) => String(url).endsWith('/weeks/w1/lab'));
+    expect(call?.[1]).toMatchObject({ method: 'PUT', body: JSON.stringify({ done: true }) });
   });
 
   it('explique qu’un bloc est verrouillé', async () => {

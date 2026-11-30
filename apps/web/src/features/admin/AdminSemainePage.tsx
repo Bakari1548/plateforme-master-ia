@@ -20,8 +20,9 @@ import { Alert, Button, TextArea, TextField } from '../../components/ui';
 import { applyServerErrors } from '../../lib/form-errors';
 import { contentAdminApi } from '../../services/curriculum-api';
 import { useInvalidateCurriculum, useWeek } from '../curriculum/use-curriculum';
+import { QuizEditor } from './QuizEditor';
 
-/** Édition d'une semaine : informations, leçon, TP, ressources, exercices (ADM-01). */
+/** Édition d'une semaine : informations, leçon, TP, ressources, exercices, quiz (ADM-01, ADM-02). */
 export function AdminSemainePage() {
   const number = Number(useParams().numero);
   const { data: week, isPending, error } = useWeek(number, { preview: true });
@@ -54,6 +55,7 @@ export function AdminSemainePage() {
       <WeekForm key={`${week.id}-${week.version}`} week={week} />
       <ResourcesEditor week={week} />
       <ExercisesEditor week={week} />
+      <QuizEditor week={week} />
       <DeleteWeek week={week} />
     </div>
   );
@@ -449,7 +451,8 @@ function DeleteWeek({ week }: { week: WeekDetail }) {
         Supprimer la semaine
       </h2>
       <p className="text-sm text-muted">
-        La leçon, le TP, les ressources et les exercices seront définitivement supprimés.
+        La leçon, le TP, les ressources, les exercices et le quiz seront définitivement supprimés,
+        avec les tentatives et l’avancement des apprenants sur cette semaine.
       </p>
       {remove.error ? <Alert tone="error">{remove.error.message}</Alert> : null}
       {confirming ? (

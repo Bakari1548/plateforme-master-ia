@@ -6,6 +6,7 @@ import { RequireAuth } from '../features/auth/RequireAuth';
 import { AccueilPage } from '../pages/AccueilPage';
 import { AVenirPage, PageIntrouvable } from '../pages/AVenirPage';
 import { ConnexionPage } from '../pages/ConnexionPage';
+import { HistoriquePage } from '../pages/HistoriquePage';
 import { InscriptionPage } from '../pages/InscriptionPage';
 import { MotDePasseOubliePage } from '../pages/MotDePasseOubliePage';
 import { ParcoursPage } from '../pages/ParcoursPage';
@@ -43,7 +44,15 @@ export const router = createBrowserRouter([
         ...lazyPage(() => import('../pages/SemainePage').then((m) => ({ default: m.SemainePage }))),
       },
       { path: '/projets', element: <AVenirPage title="Projets" /> },
-      { path: '/historique', element: <AVenirPage title="Historique" /> },
+      {
+        path: '/semaines/:numero/quiz',
+        ...lazyPage(() => import('../pages/QuizPage')),
+      },
+      {
+        path: '/resultats/:attemptId',
+        ...lazyPage(() => import('../pages/ResultatPage')),
+      },
+      { path: '/historique', element: <HistoriquePage /> },
       {
         path: '/admin',
         element: (

@@ -8,7 +8,17 @@ export interface UserEmailVerifiedEvent {
   occurredAt: Date;
 }
 
-export type DomainEvent = UserEmailVerifiedEvent;
+/** Un quiz hebdomadaire vient d'être corrigé (écouté par la progression). */
+export interface QuizCompletedEvent {
+  type: 'QuizCompleted';
+  userId: string;
+  weekId: string;
+  scorePercent: number;
+  passed: boolean;
+  occurredAt: Date;
+}
+
+export type DomainEvent = UserEmailVerifiedEvent | QuizCompletedEvent;
 export type DomainEventType = DomainEvent['type'];
 export type EventOf<T extends DomainEventType> = Extract<DomainEvent, { type: T }>;
 export type EventHandler<T extends DomainEventType> = (event: EventOf<T>) => Promise<void>;

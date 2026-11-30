@@ -17,6 +17,7 @@ import type {
   Notifier,
   PasswordHasher,
   PasswordResetMessage,
+  RandomSource,
   TokenService,
 } from '../src/shared/ports.js';
 
@@ -141,5 +142,13 @@ export class InMemoryAuthTokenRepository implements AuthTokenRepository {
     for (const t of this.tokens) {
       if (t.userId === userId && t.type === type && t.usedAt === null) t.usedAt = now;
     }
+  }
+}
+
+/** Aléatoire déterministe : renvoie l'ordre reçu, ou l'ordre inverse. */
+export class FixedRandom implements RandomSource {
+  constructor(private readonly reverse = false) {}
+  shuffle<T>(items: readonly T[]): T[] {
+    return this.reverse ? [...items].reverse() : [...items];
   }
 }
