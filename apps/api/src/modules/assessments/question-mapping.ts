@@ -20,10 +20,12 @@ export function questionColumns(input: QuestionInput) {
 
 /** Saisie équivalente à une question enregistrée (pour l'administration et la comparaison à l'import). */
 export function toQuestionInput(
-  q: Pick<QuestionRow, keyof QuestionRecord> | QuestionRecord,
+  q: Pick<QuestionRow, Exclude<keyof QuestionRecord, 'weekNumber' | 'weekTitle'>> | QuestionRecord,
+  weekNumber?: number | null,
 ): QuestionInput {
   const base = {
     theme: q.theme,
+    ...(weekNumber !== undefined ? { weekNumber } : {}),
     difficulty: q.difficulty,
     prompt: q.prompt,
     explanation: q.explanation,
@@ -55,10 +57,14 @@ export function toQuestionInput(
   }
 }
 
-/** Forme canonique (ordre des clés fixe) : deux questions identiques donnent la même chaîne. */
+/**
+ * Forme canonique (ordre des clés fixe) : deux questions identiques donnent la même chaîne.
+ * La semaine de rattachement (examens) en fait partie.
+ */
 export function canonicalQuestion(input: QuestionInput): string {
   const c = questionColumns(input);
   return JSON.stringify([
+    input.weekNumber ?? null,
     c.type,
     c.theme,
     c.difficulty,

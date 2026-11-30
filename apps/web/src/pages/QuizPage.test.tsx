@@ -14,7 +14,10 @@ const week = { id: 'w1', number: 1, title: 'Bien démarrer' } as WeekDetail;
 
 const started: StartedAttempt = {
   attemptId: 't1',
+  kind: 'QUIZ',
   title: 'Quiz · Semaine 1',
+  expiresAt: null,
+  answers: {},
   questions: [
     {
       questionId: 'q1',
@@ -33,8 +36,13 @@ const started: StartedAttempt = {
 
 const result: AttemptResult = {
   attemptId: 't1',
+  kind: 'QUIZ',
   title: 'Quiz · Semaine 1',
   weekNumber: 1,
+  blockNumber: null,
+  closedByTimeout: false,
+  nextAttemptAt: null,
+  report: { byTheme: [], weeksToReview: [] },
   scorePercent: 66.7,
   passed: false,
   passThreshold: 70,

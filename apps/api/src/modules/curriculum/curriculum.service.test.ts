@@ -23,6 +23,8 @@ const blocks: BlockRecord[] = [
     objective: '',
     hasProject: false,
     status: 'PUBLISHED',
+    hasExam: false,
+    hasDiagnostic: true,
     weeks: [week('w1', 1), week('w2', 2, 'DRAFT')],
   },
   {
@@ -32,6 +34,8 @@ const blocks: BlockRecord[] = [
     objective: '',
     hasProject: false,
     status: 'PUBLISHED',
+    hasExam: true,
+    hasDiagnostic: false,
     weeks: [week('w3', 3)],
   },
   {
@@ -41,6 +45,8 @@ const blocks: BlockRecord[] = [
     objective: '',
     hasProject: true,
     status: 'DRAFT',
+    hasExam: false,
+    hasDiagnostic: false,
     weeks: [week('w15', 15)],
   },
 ];
@@ -65,7 +71,18 @@ function detail(number: number): WeekDetailRecord | null {
   return null;
 }
 
-function service(unlocked: string[] = [], completed: string[] = []) {
+const blockRef = (b: BlockRecord | undefined) =>
+  b
+    ? {
+        id: b.id,
+        number: b.number,
+        status: b.status,
+        hasProject: b.hasProject,
+        courseId: course.id,
+      }
+    : null;
+
+function service(unlocked: string[] = [], completed: string[] = [], passedExams: string[] = []) {
   const courses: CourseReadRepository = {
     findCourse: async (slug) => (slug === course.slug ? course : null),
     listBlocksWithWeeks: async () => blocks,
@@ -84,6 +101,8 @@ function service(unlocked: string[] = [], completed: string[] = []) {
         : null;
     },
     hasPublishedQuiz: async (weekId) => weekId === 'w1',
+    findBlockRef: async (id) => blockRef(blocks.find((b) => b.id === id)),
+    findBlockByNumber: async (_c, n) => blockRef(blocks.find((b) => b.number === n)),
   };
   const progress: LearnerProgressReader = {
     unlockedBlockIds: async () => new Set(unlocked),
@@ -92,6 +111,10 @@ function service(unlocked: string[] = [], completed: string[] = []) {
       completed.includes(weekId)
         ? { labDone: true, quizPassed: true, bestQuizScore: 90, completedAt: new Date() }
         : null,
+    evaluationState: async () => ({
+      diagnosticDone: passedExams.length > 0,
+      passedExamBlockIds: new Set(passedExams),
+    }),
   };
   return new CurriculumService(courses, progress);
 }
@@ -200,6 +223,31 @@ describe('CurriculumService.checkWeekAccess', () => {
     await expect(service().checkWeekAccess('w3', learner)).rejects.toBeInstanceOf(ForbiddenError);
     await expect(service().checkWeekAccess('w2', learner)).rejects.toBeInstanceOf(NotFoundError);
     await expect(service().checkWeekAccess('inconnue', learner)).rejects.toBeInstanceOf(
+      NotFoundError,
+    );
+  });
+});
+
+describe('CurriculumService : évaluations des blocs', () => {
+  it('signale le diagnostic disponible et les examens publiés ou réussis', async () => {
+    const overview = await service(['b1'], [], ['b1']).getOverview('parcours', learner);
+    expect(overview.diagnostic).toEqual({ available: true, done: true });
+    expect(overview.blocks.map((b) => [b.number, b.hasExam, b.examPassed])).toEqual([
+      [0, false, false],
+      [1, true, true],
+    ]);
+  });
+
+  it('checkBlockAccess et resolveBlock exigent un bloc publié et ouvert', async () => {
+    await expect(service().checkBlockAccess('b0', learner)).resolves.toMatchObject({ number: 0 });
+    await expect(service().checkBlockAccess('b1', learner)).rejects.toBeInstanceOf(ForbiddenError);
+    await expect(service(['b1']).resolveBlock('parcours', 1, learner)).resolves.toMatchObject({
+      id: 'b1',
+    });
+    await expect(service().resolveBlock('parcours', 2, learner)).rejects.toBeInstanceOf(
+      NotFoundError,
+    );
+    await expect(service().resolveBlock('parcours', 9, learner)).rejects.toBeInstanceOf(
       NotFoundError,
     );
   });

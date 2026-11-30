@@ -6,8 +6,8 @@ import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import type { Env } from './config/env.js';
 import { learningRoutes } from './modules/assessments/learning.routes.js';
-import type { QuizAdminController } from './modules/assessments/quiz-admin.controller.js';
-import type { QuizController } from './modules/assessments/quiz.controller.js';
+import type { EvaluationAdminController } from './modules/assessments/evaluation-admin.controller.js';
+import type { LearningController } from './modules/assessments/learning.controller.js';
 import type { AuthController } from './modules/auth/auth.controller.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import type { ContentAdminController } from './modules/content-admin/content-admin.controller.js';
@@ -16,6 +16,7 @@ import type { CurriculumController } from './modules/curriculum/curriculum.contr
 import { curriculumRoutes } from './modules/curriculum/curriculum.routes.js';
 import { errorHandler, notFoundHandler } from './shared/http/error-handler.js';
 import type { ProgressController } from './modules/progress/progress.controller.js';
+import type { LearnersAdminController } from './modules/unlocking/learners-admin.controller.js';
 import { originCheck } from './shared/http/origin-check.js';
 import { loadSession, type SessionReader } from './shared/http/session.js';
 
@@ -25,8 +26,9 @@ export interface AppDeps {
   authController: AuthController;
   curriculumController: CurriculumController;
   contentAdminController: ContentAdminController;
-  quizController: QuizController;
-  quizAdminController: QuizAdminController;
+  learningController: LearningController;
+  evaluationAdminController: EvaluationAdminController;
+  learnersAdminController: LearnersAdminController;
   progressController: ProgressController;
 }
 
@@ -39,8 +41,9 @@ export function createApp({
   authController,
   curriculumController,
   contentAdminController,
-  quizController,
-  quizAdminController,
+  learningController,
+  evaluationAdminController,
+  learnersAdminController,
   progressController,
 }: AppDeps): Express {
   const app = express();
@@ -82,8 +85,11 @@ export function createApp({
   api.use(loadSession(sessionReader));
   api.use('/auth', authRoutes(authController, sensitiveLimiter));
   api.use('/courses', curriculumRoutes(curriculumController));
-  api.use('/admin', contentAdminRoutes(contentAdminController, quizAdminController));
-  api.use(learningRoutes(quizController, progressController));
+  api.use(
+    '/admin',
+    contentAdminRoutes(contentAdminController, evaluationAdminController, learnersAdminController),
+  );
+  api.use(learningRoutes(learningController, progressController));
 
   app.use('/api/v1', api);
   app.use(notFoundHandler);

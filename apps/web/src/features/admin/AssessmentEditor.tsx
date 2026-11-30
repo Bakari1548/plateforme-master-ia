@@ -3,9 +3,11 @@ import {
   QUESTION_TYPES,
   QUESTION_TYPE_LABELS,
   questionInputSchema,
+  type AdminAssessment,
   type AdminQuestion,
-  type AdminQuiz,
+  type AssessmentType,
   type Difficulty,
+  type DrawRule,
   type QuestionInput,
   type QuestionType,
   type WeekDetail,
@@ -14,7 +16,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { type FormEvent, useId, useState } from 'react';
 import { LessonRenderer } from '../../components/LessonRenderer';
 import { Alert, Button, TextArea, TextField } from '../../components/ui';
-import { quizAdminApi } from '../../services/learning-api';
+import { evaluationAdminApi, type EvaluationTarget } from '../../services/learning-api';
 
 const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   EASY: 'Facile',
@@ -22,13 +24,13 @@ const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   HARD: 'Difficile',
 };
 
-const adminQuizKey = (weekId: string) => ['admin', 'quiz', weekId] as const;
+const assessmentKey = (target: EvaluationTarget) => ['admin', 'assessment', target] as const;
 
-/** Rafraîchit le quiz édité, puis tout ce qui en dépend côté apprenant (onglet Quiz, avancement). */
-function useApplyQuiz(weekId: string) {
+/** Rafraîchit l'évaluation éditée, puis tout ce qui en dépend côté apprenant (parcours, avancement). */
+function useApplyAssessment(target: EvaluationTarget) {
   const queryClient = useQueryClient();
-  return async (quiz: AdminQuiz) => {
-    queryClient.setQueryData(adminQuizKey(weekId), quiz);
+  return async (assessment: AdminAssessment) => {
+    queryClient.setQueryData(assessmentKey(target), assessment);
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: ['quiz'] }),
       queryClient.invalidateQueries({ queryKey: ['curriculum'] }),
@@ -36,59 +38,85 @@ function useApplyQuiz(weekId: string) {
   };
 }
 
-/** Quiz de la semaine (ADM-02) : seuil, publication, et questions des quatre types. */
+const INTRO: Record<AssessmentType, string> = {
+  QUIZ: 'Créé et publié avec la première question ; visible des apprenants quand la semaine est publiée.',
+  DIAGNOSTIC:
+    'Il ne se passe qu’une fois : il reste en brouillon tant que vous ne le publiez pas. Le thème de chaque question est son domaine.',
+  EXAM: 'Questions tirées au hasard dans la banque, selon la répartition par thème. Publication possible seulement si la banque suffit.',
+};
+
+/** Quiz de la semaine (ADM-02). */
 export function QuizEditor({ week }: { week: WeekDetail }) {
+  return (
+    <AssessmentEditor
+      target={{ kind: 'WEEK_QUIZ', weekId: week.id }}
+      heading="Quiz de la semaine"
+    />
+  );
+}
+
+/** Édition d'une évaluation : réglages propres à son type, puis questions des quatre types. */
+export function AssessmentEditor({
+  target,
+  heading,
+}: {
+  target: EvaluationTarget;
+  heading: string;
+}) {
   const {
-    data: quiz,
+    data: assessment,
     isPending,
     error,
   } = useQuery({
-    queryKey: adminQuizKey(week.id),
-    queryFn: () => quizAdminApi.get(week.id),
+    queryKey: assessmentKey(target),
+    queryFn: () => evaluationAdminApi.get(target),
   });
   const [adding, setAdding] = useState(false);
+  const headingId = useId();
 
   return (
     <section
-      aria-labelledby="quiz"
+      aria-labelledby={headingId}
       className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5"
     >
       <div>
-        <h2 id="quiz" className="font-display text-xl font-semibold">
-          Quiz de la semaine
+        <h2 id={headingId} className="font-display text-xl font-semibold">
+          {heading}
         </h2>
         <p className="mt-1 text-sm text-muted">
-          Modifier une question crée une nouvelle version : les tentatives déjà corrigées gardent
-          leur score.
+          {assessment ? `${INTRO[assessment.type]} ` : ''}Modifier une question crée une nouvelle
+          version : les tentatives déjà corrigées gardent leur score.
         </p>
       </div>
       {isPending ? <p className="text-muted">Chargement…</p> : null}
       {error ? <Alert tone="error">{error.message}</Alert> : null}
-      {quiz ? (
+      {assessment ? (
         <>
-          {quiz.assessmentId ? (
-            <QuizSettings
-              key={`${quiz.passThreshold}-${quiz.status}`}
-              weekId={week.id}
-              quiz={quiz}
-            />
-          ) : (
-            <p className="text-sm text-muted">
-              Pas encore de quiz : il est créé, publié, avec la première question.
-            </p>
-          )}
+          <AssessmentSettings
+            key={JSON.stringify([
+              assessment.passThreshold,
+              assessment.status,
+              assessment.durationMinutes,
+              assessment.retryDelayHours,
+              assessment.drawRules,
+            ])}
+            target={target}
+            assessment={assessment}
+          />
+          {assessment.type === 'EXAM' ? <ThemeTable assessment={assessment} /> : null}
           <ol className="flex flex-col gap-3">
-            {quiz.questions.map((question, index) => (
+            {assessment.questions.map((question, index) => (
               <QuestionItem
                 key={`${question.id}-${question.version}`}
-                weekId={week.id}
+                target={target}
+                type={assessment.type}
                 index={index}
                 question={question}
               />
             ))}
           </ol>
           {adding ? (
-            <QuestionForm weekId={week.id} onDone={() => setAdding(false)} />
+            <QuestionForm target={target} type={assessment.type} onDone={() => setAdding(false)} />
           ) : (
             <Button variant="secondary" className="self-start" onClick={() => setAdding(true)}>
               Ajouter une question
@@ -100,18 +128,59 @@ export function QuizEditor({ week }: { week: WeekDetail }) {
   );
 }
 
-function QuizSettings({ weekId, quiz }: { weekId: string; quiz: AdminQuiz }) {
-  const apply = useApplyQuiz(weekId);
-  const [threshold, setThreshold] = useState(String(quiz.passThreshold));
-  const [status, setStatus] = useState(quiz.status);
+const selectClass = 'h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px]';
+
+const intIn = (raw: string, min: number, max: number) => {
+  const value = Number(raw);
+  return Number.isInteger(value) && value >= min && value <= max ? value : null;
+};
+
+function AssessmentSettings({
+  target,
+  assessment,
+}: {
+  target: EvaluationTarget;
+  assessment: AdminAssessment;
+}) {
+  const apply = useApplyAssessment(target);
+  const exam = assessment.type === 'EXAM';
+  const [threshold, setThreshold] = useState(String(assessment.passThreshold));
+  const [duration, setDuration] = useState(String(assessment.durationMinutes ?? 60));
+  const [delay, setDelay] = useState(String(assessment.retryDelayHours ?? 48));
+  const [rules, setRules] = useState<{ theme: string; count: string }[]>(
+    (assessment.drawRules ?? []).map((r) => ({ theme: r.theme, count: String(r.count) })),
+  );
+  const [status, setStatus] = useState(assessment.status);
   const statusId = useId();
+
+  const values = {
+    threshold: intIn(threshold, 1, 100),
+    duration: intIn(duration, 5, 600),
+    delay: intIn(delay, 0, 720),
+    rules: rules.map((r) => ({ theme: r.theme.trim(), count: intIn(r.count, 1, 100) })),
+  };
+  const rulesInvalid = values.rules.some((r) => r.theme.length < 2 || r.count === null);
+  const invalid =
+    (assessment.type !== 'DIAGNOSTIC' && values.threshold === null) ||
+    (exam && (values.duration === null || values.delay === null || rulesInvalid));
+
   const save = useMutation({
     mutationFn: () =>
-      quizAdminApi.updateSettings(weekId, { passThreshold: Number(threshold), status }),
+      evaluationAdminApi.updateSettings(target, {
+        status,
+        ...(assessment.type !== 'DIAGNOSTIC' ? { passThreshold: values.threshold! } : {}),
+        ...(exam
+          ? {
+              durationMinutes: values.duration!,
+              retryDelayHours: values.delay!,
+              drawRules: values.rules as DrawRule[],
+            }
+          : {}),
+      }),
     onSuccess: apply,
   });
-  const value = Number(threshold);
-  const invalid = !Number.isInteger(value) || value < 1 || value > 100;
+  const themes = assessment.themes.map((t) => t.theme);
+  const drawn = values.rules.reduce((n, r) => n + (r.count ?? 0), 0);
 
   return (
     <form
@@ -120,52 +189,162 @@ function QuizSettings({ weekId, quiz }: { weekId: string; quiz: AdminQuiz }) {
         event.preventDefault();
         if (!invalid) save.mutate();
       }}
-      className="flex flex-wrap items-end gap-4 rounded-xl bg-paper p-4"
+      className="flex flex-col gap-4 rounded-xl bg-paper p-4"
     >
-      <div className="w-40">
-        <TextField
-          label="Seuil de réussite (%)"
-          inputMode="numeric"
-          value={threshold}
-          onChange={(event) => setThreshold(event.target.value)}
-          error={invalid ? 'Entre 1 et 100.' : undefined}
-        />
+      <div className="flex flex-wrap items-end gap-4">
+        {assessment.type !== 'DIAGNOSTIC' ? (
+          <div className="w-40">
+            <TextField
+              label="Seuil de réussite (%)"
+              inputMode="numeric"
+              value={threshold}
+              onChange={(event) => setThreshold(event.target.value)}
+              error={values.threshold === null ? 'Entre 1 et 100.' : undefined}
+            />
+          </div>
+        ) : null}
+        {exam ? (
+          <>
+            <div className="w-36">
+              <TextField
+                label="Durée (min)"
+                inputMode="numeric"
+                value={duration}
+                onChange={(event) => setDuration(event.target.value)}
+                error={values.duration === null ? 'Entre 5 et 600.' : undefined}
+              />
+            </div>
+            <div className="w-48">
+              <TextField
+                label="Délai avant de retenter (h)"
+                inputMode="numeric"
+                value={delay}
+                onChange={(event) => setDelay(event.target.value)}
+                error={values.delay === null ? 'Entre 0 et 720.' : undefined}
+              />
+            </div>
+          </>
+        ) : null}
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={statusId} className="text-sm font-semibold">
+            Statut
+          </label>
+          <select
+            id={statusId}
+            value={status}
+            onChange={(event) => setStatus(event.target.value as AdminAssessment['status'])}
+            className={selectClass}
+          >
+            <option value="PUBLISHED">Publié</option>
+            <option value="DRAFT">Brouillon (caché aux apprenants)</option>
+          </select>
+        </div>
       </div>
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor={statusId} className="text-sm font-semibold">
-          Statut
-        </label>
-        <select
-          id={statusId}
-          value={status}
-          onChange={(event) => setStatus(event.target.value as AdminQuiz['status'])}
-          className="h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px]"
-        >
-          <option value="PUBLISHED">Publié</option>
-          <option value="DRAFT">Brouillon (caché aux apprenants)</option>
-        </select>
-      </div>
-      <Button type="submit" variant="secondary" loading={save.isPending}>
-        Enregistrer
-      </Button>
+
+      {exam ? (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-1 text-sm font-semibold">
+            Répartition par thème · {drawn} question{drawn > 1 ? 's' : ''} par examen
+          </legend>
+          {rules.map((rule, i) => (
+            <div key={i} className="flex flex-wrap items-center gap-2">
+              <input
+                aria-label={`Thème ${i + 1}`}
+                list="themes-examen"
+                value={rule.theme}
+                onChange={(event) =>
+                  setRules(rules.map((r, j) => (j === i ? { ...r, theme: event.target.value } : r)))
+                }
+                className="h-11 min-w-48 flex-1 rounded-lg border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px]"
+              />
+              <input
+                aria-label={`Nombre de questions « ${rule.theme || `thème ${i + 1}`} »`}
+                inputMode="numeric"
+                value={rule.count}
+                onChange={(event) =>
+                  setRules(rules.map((r, j) => (j === i ? { ...r, count: event.target.value } : r)))
+                }
+                className="h-11 w-20 rounded-lg border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px]"
+              />
+              <button
+                type="button"
+                onClick={() => setRules(rules.filter((_, j) => j !== i))}
+                className="min-h-11 px-2 text-sm font-semibold text-danger"
+              >
+                Retirer
+              </button>
+            </div>
+          ))}
+          <datalist id="themes-examen">
+            {themes.map((theme) => (
+              <option key={theme} value={theme} />
+            ))}
+          </datalist>
+          <button
+            type="button"
+            onClick={() => setRules([...rules, { theme: '', count: '1' }])}
+            className="min-h-11 self-start text-sm font-semibold text-accent"
+          >
+            + Ajouter un thème
+          </button>
+          {rulesInvalid ? (
+            <p className="text-sm text-danger">
+              Chaque ligne demande un thème et un nombre (1 à 100).
+            </p>
+          ) : null}
+        </fieldset>
+      ) : null}
+
       {save.error ? <Alert tone="error">{save.error.message}</Alert> : null}
+      <Button type="submit" variant="secondary" loading={save.isPending} className="self-start">
+        Enregistrer les réglages
+      </Button>
     </form>
   );
 }
 
+/** Banque d'un examen : questions disponibles et à tirer, par thème (RG-05). */
+function ThemeTable({ assessment }: { assessment: AdminAssessment }) {
+  if (assessment.themes.length === 0) return null;
+  return (
+    <table className="w-full max-w-xl text-sm">
+      <thead>
+        <tr className="text-left text-muted">
+          <th className="py-1.5 font-semibold">Thème</th>
+          <th className="py-1.5 font-semibold">Dans la banque</th>
+          <th className="py-1.5 font-semibold">À tirer</th>
+        </tr>
+      </thead>
+      <tbody>
+        {assessment.themes.map((t) => (
+          <tr key={t.theme} className="border-t border-line">
+            <td className="py-1.5">{t.theme}</td>
+            <td className={`py-1.5 ${t.available < t.required ? 'font-semibold text-danger' : ''}`}>
+              {t.available}
+            </td>
+            <td className="py-1.5">{t.required}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 function QuestionItem({
-  weekId,
+  target,
+  type,
   index,
   question,
 }: {
-  weekId: string;
+  target: EvaluationTarget;
+  type: AssessmentType;
   index: number;
   question: AdminQuestion;
 }) {
-  const apply = useApplyQuiz(weekId);
+  const apply = useApplyAssessment(target);
   const [editing, setEditing] = useState(false);
   const remove = useMutation({
-    mutationFn: () => quizAdminApi.removeQuestion(question.id),
+    mutationFn: () => evaluationAdminApi.removeQuestion(question.id),
     onSuccess: apply,
   });
 
@@ -173,7 +352,8 @@ function QuestionItem({
     return (
       <li>
         <QuestionForm
-          weekId={weekId}
+          target={target}
+          type={type}
           question={question}
           title={`Question ${index + 1}`}
           onDone={() => setEditing(false)}
@@ -185,7 +365,9 @@ function QuestionItem({
     <li className="flex flex-col gap-2 rounded-xl border border-line p-4">
       <p className="text-[13px] text-muted">
         Question {index + 1} · {QUESTION_TYPE_LABELS[question.type]} · {question.theme} ·{' '}
-        {DIFFICULTY_LABELS[question.difficulty]} · version {question.version}
+        {DIFFICULTY_LABELS[question.difficulty]}
+        {question.weekNumber ? ` · semaine ${question.weekNumber}` : ''} · version{' '}
+        {question.version}
       </p>
       <LessonRenderer markdown={question.prompt} className="prose-p:my-1" />
       <p className="text-sm">
@@ -244,6 +426,8 @@ interface Draft {
   trueFalse: boolean;
   numeric: string;
   tolerance: string;
+  /** Examens : semaine de rattachement (texte saisi). */
+  week: string;
 }
 
 const emptyDraft = (): Draft => ({
@@ -259,10 +443,12 @@ const emptyDraft = (): Draft => ({
   trueFalse: true,
   numeric: '',
   tolerance: '',
+  week: '',
 });
 
 function toDraft(q: AdminQuestion): Draft {
   const draft = { ...emptyDraft(), type: q.type, theme: q.theme, difficulty: q.difficulty };
+  draft.week = q.weekNumber ? String(q.weekNumber) : '';
   draft.prompt = q.prompt;
   draft.explanation = q.explanation;
   if (q.type === 'SINGLE_CHOICE' || q.type === 'MULTIPLE_CHOICE') {
@@ -282,6 +468,7 @@ const toNumber = (raw: string) => (raw.trim() === '' ? NaN : Number(raw.trim().r
 /** Brouillon → données envoyées à l'API ; la validation reprend exactement le schéma de l'API. */
 function fromDraft(d: Draft): unknown {
   const base = {
+    ...(d.week.trim() ? { weekNumber: toNumber(d.week) } : { weekNumber: null }),
     type: d.type,
     theme: d.theme,
     difficulty: d.difficulty,
@@ -310,17 +497,19 @@ const nextChoiceId = (choices: DraftChoice[]) =>
   'abcdefgh'.split('').find((letter) => !choices.some((c) => c.id === letter)) ?? 'z';
 
 function QuestionForm({
-  weekId,
+  target,
+  type,
   question,
   title = 'Nouvelle question',
   onDone,
 }: {
-  weekId: string;
+  target: EvaluationTarget;
+  type: AssessmentType;
   question?: AdminQuestion;
   title?: string;
   onDone: () => void;
 }) {
-  const apply = useApplyQuiz(weekId);
+  const apply = useApplyAssessment(target);
   const [draft, setDraft] = useState<Draft>(() => (question ? toDraft(question) : emptyDraft()));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const typeId = useId();
@@ -328,8 +517,8 @@ function QuestionForm({
   const save = useMutation({
     mutationFn: (input: QuestionInput) =>
       question
-        ? quizAdminApi.updateQuestion(question.id, input)
-        : quizAdminApi.addQuestion(weekId, input),
+        ? evaluationAdminApi.updateQuestion(question.id, input)
+        : evaluationAdminApi.addQuestion(target, input),
     onSuccess: async (quiz) => {
       await apply(quiz);
       onDone();
@@ -366,7 +555,6 @@ function QuestionForm({
   };
 
   const hasChoices = draft.type === 'SINGLE_CHOICE' || draft.type === 'MULTIPLE_CHOICE';
-  const selectClass = 'h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px]';
 
   return (
     <form
@@ -396,13 +584,31 @@ function QuestionForm({
         </div>
         <div className="min-w-52 flex-1">
           <TextField
-            label="Thème"
+            label={type === 'DIAGNOSTIC' ? 'Domaine' : 'Thème'}
             value={draft.theme}
             onChange={(event) => set('theme', event.target.value)}
             error={errors.theme}
-            hint="Sert au suivi des points faibles."
+            hint={
+              type === 'EXAM'
+                ? 'Sert au tirage et au rapport par thème.'
+                : type === 'DIAGNOSTIC'
+                  ? 'Le profil de l’apprenant est établi par domaine.'
+                  : 'Sert au suivi des points faibles.'
+            }
           />
         </div>
+        {type === 'EXAM' ? (
+          <div className="w-36">
+            <TextField
+              label="Semaine"
+              inputMode="numeric"
+              value={draft.week}
+              onChange={(event) => set('week', event.target.value)}
+              error={errors.weekNumber ?? undefined}
+              hint="Facultatif"
+            />
+          </div>
+        ) : null}
         <div className="flex flex-col gap-1.5">
           <label htmlFor={difficultyId} className="text-sm font-semibold">
             Difficulté

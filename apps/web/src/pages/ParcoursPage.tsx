@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { CheckIcon, LockIcon } from '../components/icons';
 import { useCourse } from '../features/curriculum/use-curriculum';
 
-/** Les 7 blocs et leurs semaines, avec l'état de chacun (PAR-01). */
+/** Les 7 blocs, leurs semaines et leur évaluation (diagnostic, examen), avec l'état de chacun (PAR-01). */
 export function ParcoursPage() {
   const { data: course, isPending, error } = useCourse();
 
@@ -83,10 +83,58 @@ export function ParcoursPage() {
                   ))}
                 </ul>
               )}
+              <BlockEvaluation
+                locked={locked}
+                to={block.number === 0 ? '/diagnostic' : `/blocs/${block.number}/examen`}
+                label={block.number === 0 ? 'Test de diagnostic' : 'Examen de bilan'}
+                show={block.number === 0 ? (course?.diagnostic.available ?? false) : block.hasExam}
+                done={block.number === 0 ? (course?.diagnostic.done ?? false) : block.examPassed}
+                doneLabel={block.number === 0 ? 'Passé' : 'Réussi'}
+              />
             </section>
           );
         })}
       </div>
     </main>
+  );
+}
+
+function BlockEvaluation({
+  show,
+  locked,
+  to,
+  label,
+  done,
+  doneLabel,
+}: {
+  show: boolean;
+  locked: boolean;
+  to: string;
+  label: string;
+  done: boolean;
+  doneLabel: string;
+}) {
+  if (!show) return null;
+  const content = (
+    <>
+      <span className="flex-1 font-semibold">{label}</span>
+      {done ? (
+        <span className="flex items-center gap-1 text-xs font-semibold text-success">
+          <CheckIcon /> {doneLabel}
+        </span>
+      ) : null}
+    </>
+  );
+  return locked ? (
+    <p className="mt-2 flex min-h-11 items-center gap-2 rounded-xl bg-[#ececE6] px-3 text-sm text-muted">
+      {content}
+    </p>
+  ) : (
+    <Link
+      to={to}
+      className="mt-2 flex min-h-11 items-center gap-2 rounded-xl bg-accent-soft px-3 text-sm text-accent-hover hover:bg-[#d9dbf6]"
+    >
+      {content}
+    </Link>
   );
 }

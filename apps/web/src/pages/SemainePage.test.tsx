@@ -46,6 +46,7 @@ const course: CourseOverview = {
   slug: 'parcours-master-ia',
   title: 'Parcours',
   description: '',
+  diagnostic: { available: false, done: false },
   blocks: [
     {
       id: 'b0',
@@ -55,6 +56,8 @@ const course: CourseOverview = {
       hasProject: false,
       status: 'PUBLISHED',
       state: 'OPEN',
+      hasExam: false,
+      examPassed: false,
       weeks: [
         {
           id: 'w1',

@@ -12,10 +12,13 @@ import type {
   WeekUpdateInput,
 } from '@mia/shared';
 import { ConflictError, NotFoundError, ValidationError } from '../../shared/errors.js';
+import { DIAGNOSTIC_TITLE, examTitle } from '../assessments/evaluation-admin.service.js';
 import { canonicalQuestion } from '../assessments/question-mapping.js';
 import type { AuditLog } from '../audit/audit.js';
 import type {
+  AssessmentImportItem,
   ContentAdminRepository,
+  ImportableAssessment,
   ImportPlanItem,
   ImportableWeek,
   WeekPatch,
@@ -148,7 +151,14 @@ export class ContentAdminService {
 
     const existing = await this.repo.findWeeksForImport(courseId, numbers);
     const plan: ImportPlanItem[] = [];
-    const report: ImportReport = { dryRun, weeks: [], created: 0, updated: 0, unchanged: 0 };
+    const report: ImportReport = {
+      dryRun,
+      weeks: [],
+      assessments: [],
+      created: 0,
+      updated: 0,
+      unchanged: 0,
+    };
 
     for (const week of bundle.weeks) {
       const blockId = blockIds.get(week.blockNumber)!;
@@ -195,15 +205,100 @@ export class ContentAdminService {
       }
     }
 
-    if (!dryRun && plan.length > 0) {
-      await this.repo.applyImport(plan);
+    const assessmentPlan = await this.planAssessments(courseId, bundle, blockIds, report);
+
+    if (!dryRun && (plan.length > 0 || assessmentPlan.length > 0)) {
+      await this.repo.applyImport(plan, assessmentPlan);
       await this.log(actor, 'CONTENT_IMPORTED', 'course', courseId, {
         created: report.created,
         updated: report.updated,
         weeks: plan.map((p) => p.data.number),
+        assessments: assessmentPlan.map((a) => a.title),
       });
     }
     return report;
+  }
+
+  /**
+   * Diagnostic (bloc 0) et examens de bilan du fichier : vérifie les blocs et les semaines citées,
+   * puis compare avec l'existant. Un fichier sans diagnostic ou sans examen ne touche pas à l'existant.
+   */
+  private async planAssessments(
+    courseId: string,
+    bundle: ContentBundle,
+    blockIds: Map<number, string>,
+    report: ImportReport,
+  ): Promise<AssessmentImportItem[]> {
+    if (!bundle.diagnostic && bundle.exams.length === 0) return [];
+
+    const unknown = bundle.exams.filter((e) => !blockIds.has(e.blockNumber));
+    if (unknown.length > 0 || (bundle.diagnostic && !blockIds.has(0))) {
+      const list = [
+        ...(bundle.diagnostic && !blockIds.has(0) ? ['bloc 0 (diagnostic)'] : []),
+        ...unknown.map((e) => `bloc ${e.blockNumber} (examen)`),
+      ];
+      throw new ValidationError(`Blocs inconnus : ${list.join(', ')}.`);
+    }
+
+    // Une question d'examen ne peut citer qu'une semaine de son bloc (dans le fichier ou en base).
+    const weekBlocks = await this.repo.weekBlockNumbers(courseId);
+    for (const week of bundle.weeks) weekBlocks.set(week.number, week.blockNumber);
+    const misplaced = bundle.exams.flatMap((exam) =>
+      exam.questions
+        .filter((q) => q.weekNumber && weekBlocks.get(q.weekNumber) !== exam.blockNumber)
+        .map((q) => `examen du bloc ${exam.blockNumber} → semaine ${q.weekNumber}`),
+    );
+    if (misplaced.length > 0) {
+      throw new ValidationError(
+        `Semaines absentes du bloc de l’examen : ${[...new Set(misplaced)].join(', ')}.`,
+      );
+    }
+
+    const current = await this.repo.findAssessmentsForImport(courseId);
+    const items: AssessmentImportItem[] = [];
+    const consider = (item: AssessmentImportItem, before: ImportableAssessment | null) => {
+      const action: ImportAction = !before
+        ? 'CREATE'
+        : assessmentChanged(before, item)
+          ? 'UPDATE'
+          : 'UNCHANGED';
+      report.assessments.push({ label: item.title, action, questions: item.questions.length });
+      if (action !== 'UNCHANGED') items.push(item);
+    };
+
+    if (bundle.diagnostic) {
+      consider(
+        {
+          type: 'DIAGNOSTIC',
+          blockId: blockIds.get(0)!,
+          blockNumber: 0,
+          title: DIAGNOSTIC_TITLE,
+          passThreshold: 0,
+          durationMinutes: null,
+          retryDelayHours: null,
+          drawRules: null,
+          questions: bundle.diagnostic.questions.map(({ weekNumber: _w, ...q }) => q),
+        },
+        current.diagnostic,
+      );
+    }
+    for (const exam of bundle.exams) {
+      consider(
+        {
+          type: 'EXAM',
+          blockId: blockIds.get(exam.blockNumber)!,
+          blockNumber: exam.blockNumber,
+          title: examTitle(exam.blockNumber),
+          passThreshold: exam.passThreshold,
+          durationMinutes: exam.durationMinutes,
+          retryDelayHours: exam.retryDelayHours,
+          drawRules: exam.drawRules,
+          questions: exam.questions.map((q) => ({ ...q, weekNumber: q.weekNumber ?? null })),
+        },
+        current.exams.get(exam.blockNumber) ?? null,
+      );
+    }
+    return items;
   }
 
   private async requireWeek(id: string) {
@@ -255,6 +350,21 @@ function hasChanged(
     JSON.stringify(current.exercises) !== JSON.stringify(next.exercises)
   );
 }
+
+function assessmentChanged(current: ImportableAssessment, next: ImportableAssessment): boolean {
+  return (
+    current.passThreshold !== next.passThreshold ||
+    current.durationMinutes !== next.durationMinutes ||
+    current.retryDelayHours !== next.retryDelayHours ||
+    rulesKey(current.drawRules) !== rulesKey(next.drawRules) ||
+    current.questions.length !== next.questions.length ||
+    current.questions.some((q, i) => canonicalQuestion(q) !== canonicalQuestion(next.questions[i]!))
+  );
+}
+
+/** Les objets JSON relus de PostgreSQL n'ont pas forcément leurs clés dans le même ordre. */
+const rulesKey = (rules: ImportableAssessment['drawRules']) =>
+  JSON.stringify(rules?.map((r) => [r.theme, r.count]) ?? null);
 
 function quizChanged(
   current: ImportableWeek['quiz'],

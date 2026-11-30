@@ -7,7 +7,9 @@
  *     lecon.md       la leçon complète (Markdown, formules entre $…$ ou $$…$$)
  *     tp.md          l'énoncé du TP guidé (facultatif)
  *     exercices.md   « ## Exercice … » puis « ### Correction » (facultatif)
- *     quiz.md        les questions du quiz hebdomadaire (facultatif, format décrit dans parseQuiz)
+ *     quiz.md        les questions du quiz hebdomadaire (facultatif, format : parseQuestionFile)
+ *   content/bloc-0/diagnostic.md   le test de diagnostic (facultatif)
+ *   content/bloc-<n>/examen.md     l'examen de bilan du bloc (facultatif)
  *
  * Usage : pnpm content:bundle [dossier-source] [fichier-de-sortie]
  */
@@ -67,7 +69,7 @@ const DIFFICULTY: Record<string, Difficulty> = {
   moyen: 'MEDIUM',
   difficile: 'HARD',
 };
-const HEADER = /^(Type|Thème|Difficulté|Réponse|Tolérance|Seuil)\s*:\s*(.+)$/;
+const HEADER = /^(Type|Thème|Difficulté|Réponse|Tolérance|Semaine)\s*:\s*(.+)$/;
 const CHOICE = /^- \[([ xX])\] (.+)$/;
 
 function parseNumber(raw: string, where: string): number {
@@ -76,16 +78,20 @@ function parseNumber(raw: string, where: string): number {
   return value;
 }
 
+type QuestionDraft = Record<string, unknown>;
+
 /**
- * Lit quiz.md. Un éventuel « Seuil : 70 » avant la première question fixe le seuil de réussite.
+ * Lit un fichier de questions (quiz.md, diagnostic.md, examen.md). Avant la première question,
+ * des lignes de réglage (« Seuil : 70 », « Durée : 60 », « Délai : 48 », « Tirage : Thème = 3 »).
  * Chaque question :
  *
  *   ## Question …
  *   Type : choix unique | choix multiples | vrai ou faux | numérique
- *   Thème : Dérivées
+ *   Thème : Dérivées                                (le domaine, pour le diagnostic)
  *   Difficulté : facile | moyen | difficile        (facultatif, moyen par défaut)
  *   Réponse : vrai | faux | 2,5                     (vrai ou faux, numérique)
  *   Tolérance : 0,01                                (numérique, facultatif)
+ *   Semaine : 5                                     (examens, facultatif : « semaines à revoir »)
  *
  *   Énoncé en Markdown…
  *   - [x] bon choix                                 (choix : une ligne chacun)
@@ -96,12 +102,17 @@ function parseNumber(raw: string, where: string): number {
  *
  * Le résultat est validé ensuite par le même schéma que l'API.
  */
-type QuizInput = ContentBundleInput['weeks'][number]['quiz'];
-
-export function parseQuiz(markdown: string, source: string): QuizInput {
-  if (!markdown.trim()) return undefined;
+export function parseQuestionFile(
+  markdown: string,
+  source: string,
+): { settings: Map<string, string[]>; questions: QuestionDraft[] } {
   const [preamble = '', ...sections] = markdown.split(/^## .*$/m);
-  const threshold = preamble.match(/^Seuil\s*:\s*(.+)$/m)?.[1];
+  const settings = new Map<string, string[]>();
+  for (const line of preamble.split('\n')) {
+    const match = /^(Seuil|Durée|Délai|Tirage)\s*:\s*(.+)$/.exec(line.trim());
+    if (match) settings.set(match[1]!, [...(settings.get(match[1]!) ?? []), match[2]!.trim()]);
+  }
+
   const questions = sections.map((section, index) => {
     const where = `${source}, question ${index + 1}`;
     const [body = '', explanation] = section.split(/^### Explication\s*$/m);
@@ -138,6 +149,7 @@ export function parseQuiz(markdown: string, source: string): QuizInput {
       difficulty,
       prompt: prompt.join('\n').trim(),
       explanation: explanation.trim(),
+      ...(meta.Semaine ? { weekNumber: parseNumber(meta.Semaine, where) } : {}),
     };
     const asChoices = choices.map(({ id, text }) => ({ id, text }));
     const correct = choices.filter((c) => c.correct).map((c) => c.id);
@@ -165,10 +177,56 @@ export function parseQuiz(markdown: string, source: string): QuizInput {
         };
     }
   });
+  return { settings, questions };
+}
+
+type Bundle = ContentBundleInput;
+
+const setting = (settings: Map<string, string[]>, key: string, source: string) => {
+  const value = settings.get(key)?.[0];
+  return value === undefined ? {} : { [key]: parseNumber(value, `${source} (${key})`) };
+};
+
+/** quiz.md d'une semaine : « Seuil » facultatif. */
+export function parseQuiz(markdown: string, source: string): Bundle['weeks'][number]['quiz'] {
+  if (!markdown.trim()) return undefined;
+  const { settings, questions } = parseQuestionFile(markdown, source);
+  const threshold = setting(settings, 'Seuil', source).Seuil;
   return {
-    ...(threshold ? { passThreshold: parseNumber(threshold, source) } : {}),
+    ...(threshold !== undefined ? { passThreshold: threshold } : {}),
     questions,
-  } as QuizInput; // validé ensuite par contentBundleSchema
+  } as Bundle['weeks'][number]['quiz']; // validé ensuite par contentBundleSchema
+}
+
+/** bloc-0/diagnostic.md : le thème de chaque question est son domaine (RG-04). */
+export function parseDiagnostic(markdown: string, source: string): Bundle['diagnostic'] {
+  if (!markdown.trim()) return undefined;
+  return { questions: parseQuestionFile(markdown, source).questions } as Bundle['diagnostic'];
+}
+
+/** bloc-N/examen.md : seuil, durée (min), délai avant de retenter (h), tirage par thème, banque. */
+export function parseExam(
+  markdown: string,
+  blockNumber: number,
+  source: string,
+): NonNullable<Bundle['exams']>[number] | undefined {
+  if (!markdown.trim()) return undefined;
+  const { settings, questions } = parseQuestionFile(markdown, source);
+  const drawRules = (settings.get('Tirage') ?? []).map((raw) => {
+    const match = /^(.+?)\s*=\s*(\d+)$/.exec(raw);
+    if (!match)
+      throw new Error(`${source} : « Tirage : ${raw} » doit s'écrire « Tirage : Thème = 3 ».`);
+    return { theme: match[1]!.trim(), count: Number(match[2]) };
+  });
+  const value = (key: string) => setting(settings, key, source)[key];
+  return {
+    blockNumber,
+    ...(value('Seuil') !== undefined ? { passThreshold: value('Seuil') } : {}),
+    ...(value('Durée') !== undefined ? { durationMinutes: value('Durée') } : {}),
+    ...(value('Délai') !== undefined ? { retryDelayHours: value('Délai') } : {}),
+    drawRules,
+    questions,
+  } as NonNullable<Bundle['exams']>[number];
 }
 
 function readOptional(path: string): string {
@@ -209,9 +267,27 @@ export function bundleContent(sourceDir: string): ContentBundle {
     };
   });
 
+  const blockDirs = readdirSync(sourceDir)
+    .filter((block) => /^bloc-\d+$/.test(block) && statSync(join(sourceDir, block)).isDirectory())
+    .sort((a, b) => blockNumberOf(a) - blockNumberOf(b));
+  const diagnostic = parseDiagnostic(
+    readOptional(join(sourceDir, 'bloc-0', 'diagnostic.md')),
+    'bloc-0/diagnostic.md',
+  );
+  const exams = blockDirs.flatMap((block) => {
+    const exam = parseExam(
+      readOptional(join(sourceDir, block, 'examen.md')),
+      blockNumberOf(block),
+      `${block}/examen.md`,
+    );
+    return exam ? [exam] : [];
+  });
+
   // Même validation que l'API : un fichier qui passe ici sera accepté à l'import.
-  return contentBundleSchema.parse({ weeks });
+  return contentBundleSchema.parse({ weeks, diagnostic, exams });
 }
+
+const blockNumberOf = (dir: string) => Number(dir.replace('bloc-', ''));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
@@ -224,6 +300,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.info(
       `[contenu] ${bundle.weeks.length} semaine(s) regroupée(s) dans ${relative(process.cwd(), output)}`,
     );
+    if (bundle.diagnostic) {
+      console.info(`  - test de diagnostic · ${bundle.diagnostic.questions.length} question(s)`);
+    }
+    for (const exam of bundle.exams) {
+      const drawn = exam.drawRules.reduce((n, r) => n + r.count, 0);
+      console.info(
+        `  - examen du bloc ${exam.blockNumber} · ${drawn} question(s) tirée(s) dans une banque de ${exam.questions.length}`,
+      );
+    }
     for (const week of bundle.weeks) {
       console.info(
         `  - semaine ${week.number} (bloc ${week.blockNumber}) : ${week.title} · ${week.exercises.length} exercice(s), ${week.resources.length} ressource(s), ${week.quiz?.questions.length ?? 0} question(s) de quiz`,

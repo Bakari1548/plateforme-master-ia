@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { bundleContent, parseExercises, parseQuiz } from './bundle-content.js';
+import { bundleContent, parseExam, parseExercises, parseQuiz } from './bundle-content.js';
 
 describe('parseExercises', () => {
   it('sépare les exercices et leurs corrections', () => {
@@ -107,6 +107,51 @@ describe('parseQuiz', () => {
   });
 });
 
+describe('parseExam', () => {
+  it('lit les réglages, la répartition et la semaine de chaque question', () => {
+    const md = [
+      'Seuil : 86',
+      'Durée : 45',
+      'Délai : 48',
+      'Tirage : Vecteurs = 2',
+      'Tirage : Matrices = 1',
+      '## Question 1',
+      'Type : vrai ou faux',
+      'Thème : Vecteurs',
+      'Semaine : 3',
+      'Réponse : vrai',
+      'Énoncé.',
+      '### Explication',
+      'Parce que.',
+    ].join('\n');
+    expect(parseExam(md, 1, 'examen.md')).toEqual({
+      blockNumber: 1,
+      passThreshold: 86,
+      durationMinutes: 45,
+      retryDelayHours: 48,
+      drawRules: [
+        { theme: 'Vecteurs', count: 2 },
+        { theme: 'Matrices', count: 1 },
+      ],
+      questions: [
+        {
+          type: 'TRUE_FALSE',
+          theme: 'Vecteurs',
+          difficulty: 'MEDIUM',
+          prompt: 'Énoncé.',
+          explanation: 'Parce que.',
+          weekNumber: 3,
+          correctAnswer: true,
+        },
+      ],
+    });
+  });
+
+  it('signale une répartition mal écrite', () => {
+    expect(() => parseExam('Tirage : Vecteurs deux\n', 1, 'examen.md')).toThrow(/Thème = 3/);
+  });
+});
+
 describe('bundleContent', () => {
   it('regroupe le contenu du dépôt en un fichier valide', () => {
     const contentDir = fileURLToPath(new URL('../../../../content', import.meta.url));
@@ -117,5 +162,6 @@ describe('bundleContent', () => {
     expect(week1!.lessonMarkdown).toContain('## Objectifs de la semaine');
     expect(week1!.quiz?.questions).toHaveLength(10);
     expect(week1!.quiz?.passThreshold).toBe(70);
+    expect(bundle.diagnostic?.questions.length).toBeGreaterThanOrEqual(20);
   });
 });

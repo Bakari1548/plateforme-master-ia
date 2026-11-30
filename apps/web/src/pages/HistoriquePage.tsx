@@ -13,14 +13,14 @@ export function HistoriquePage() {
       <div>
         <h1 className="font-display text-3xl font-semibold">Historique</h1>
         <p className="mt-1 text-[15px] text-muted">
-          Vos quiz corrigés. Ouvrez-en un pour revoir la correction.
+          Vos quiz, test de diagnostic et examens corrigés. Ouvrez-en un pour revoir la correction.
         </p>
       </div>
       {isPending ? <p className="text-muted">Chargement…</p> : null}
       {error ? <Alert tone="error">{error.message}</Alert> : null}
       {history && history.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-[#c9cad6] p-6 text-center text-muted">
-          Aucun quiz passé pour l’instant. Le premier vous attend à la fin de la semaine 1.
+          Aucune évaluation passée pour l’instant. Commencez par le test de diagnostic.
         </p>
       ) : null}
       {history && history.length > 0 ? (

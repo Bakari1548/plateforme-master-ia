@@ -22,6 +22,9 @@ export interface BlockRecord {
   objective: string;
   hasProject: boolean;
   status: ContentStatus;
+  /** Évaluations publiées rattachées au bloc. */
+  hasExam: boolean;
+  hasDiagnostic: boolean;
   weeks: WeekRecord[];
 }
 
@@ -43,6 +46,21 @@ export interface WeekRef {
   status: ContentStatus;
   courseId: string;
   block: { id: string; number: number; status: ContentStatus };
+}
+
+/** Référence minimale d'un bloc, pour l'examen de bilan et l'ouverture des blocs. */
+export interface BlockRef {
+  id: string;
+  number: number;
+  status: ContentStatus;
+  hasProject: boolean;
+  courseId: string;
+}
+
+/** Résultats d'évaluation qui s'affichent sur le parcours. */
+export interface EvaluationState {
+  diagnosticDone: boolean;
+  passedExamBlockIds: Set<string>;
 }
 
 export interface WeekProgressRecord {
