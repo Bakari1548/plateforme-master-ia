@@ -23,13 +23,14 @@ export interface TestContext {
 }
 
 /** Application complète branchée sur la vraie base de test ; e-mails et horloge simulés. */
-export function createTestContext(): TestContext {
+export function createTestContext(extraEnv: Record<string, string> = {}): TestContext {
   const url = process.env.TEST_DATABASE_URL!;
   const env = loadEnv({
     NODE_ENV: 'test',
     DATABASE_URL: url,
     WEB_URL,
     RATE_LIMIT_ENABLED: 'false',
+    ...extraEnv,
   });
   const connection = connectDatabase(url);
   const notifier = new RecordingNotifier();

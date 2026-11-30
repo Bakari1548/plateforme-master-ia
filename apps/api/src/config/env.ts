@@ -11,6 +11,11 @@ const envSchema = z.object({
   SESSION_TTL_DAYS: z.coerce.number().int().positive().default(14),
   COOKIE_SECURE: booleanFromString.optional(),
   RATE_LIMIT_ENABLED: booleanFromString.default(true),
+  /**
+   * Dossier de l'interface construite (apps/web/dist). S'il est donné, l'API sert aussi
+   * l'interface : une seule origine, comme sur Render.
+   */
+  WEB_DIST_DIR: z.string().min(1).optional(),
 });
 
 export type Env = z.infer<typeof envSchema> & { COOKIE_SECURE: boolean };

@@ -1,6 +1,7 @@
 import type { ApiErrorBody } from '@mia/shared';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import { join, resolve } from 'node:path';
 import express, { type Express } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
@@ -21,7 +22,7 @@ import { originCheck } from './shared/http/origin-check.js';
 import { loadSession, type SessionReader } from './shared/http/session.js';
 
 export interface AppDeps {
-  env: Pick<Env, 'WEB_URL' | 'RATE_LIMIT_ENABLED' | 'NODE_ENV'>;
+  env: Pick<Env, 'WEB_URL' | 'RATE_LIMIT_ENABLED' | 'NODE_ENV' | 'WEB_DIST_DIR'>;
   sessionReader: SessionReader;
   authController: AuthController;
   curriculumController: CurriculumController;
@@ -92,8 +93,27 @@ export function createApp({
   api.use(learningRoutes(learningController, progressController));
 
   app.use('/api/v1', api);
+  if (env.WEB_DIST_DIR) serveWebApp(app, env.WEB_DIST_DIR);
   app.use(notFoundHandler);
   app.use(errorHandler);
 
   return app;
+}
+
+/**
+ * Sert l'interface construite par Vite. Les fichiers de /assets ont un nom unique : cache long.
+ * Toute autre adresse hors /api renvoie index.html, et le routeur React affiche la bonne page.
+ */
+function serveWebApp(app: Express, dir: string): void {
+  const root = resolve(dir);
+  app.use(
+    '/assets',
+    express.static(join(root, 'assets'), { immutable: true, maxAge: '1y', fallthrough: false }),
+  );
+  app.use(express.static(root, { index: false }));
+  app.get(/^(?!\/api\/).*/, (req, res, next) => {
+    if (!req.accepts('html')) return next();
+    res.setHeader('Cache-Control', 'no-cache');
+    res.sendFile(join(root, 'index.html'));
+  });
 }
