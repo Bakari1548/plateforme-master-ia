@@ -15,6 +15,7 @@ const links = [
  */
 export function AppLayout() {
   const { data: user } = useCurrentUser();
+  const isAdmin = user?.roles.includes('ADMIN') ?? false;
   const logout = useLogout();
   const navigate = useNavigate();
 
@@ -27,7 +28,7 @@ export function AppLayout() {
     <div className="flex min-h-dvh flex-col pb-20 md:pb-0">
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl items-center gap-7 px-5 py-2.5 md:px-8">
-          <Logo />
+          <Logo compact />
           <nav aria-label="Navigation principale" className="hidden flex-1 gap-1 md:flex">
             {links.map((link) => (
               <NavLink
@@ -41,7 +42,17 @@ export function AppLayout() {
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex items-center gap-1 sm:gap-3">
+            {isAdmin ? (
+              <NavLink
+                to="/admin"
+                className={({ isActive }) =>
+                  `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${isActive ? 'bg-accent-soft text-accent-hover' : 'text-[#3d4048] hover:bg-paper'}`
+                }
+              >
+                Administration
+              </NavLink>
+            ) : null}
             <span className="hidden text-sm text-muted sm:inline">{user?.name}</span>
             <button
               type="button"

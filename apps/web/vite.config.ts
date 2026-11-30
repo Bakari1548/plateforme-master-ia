@@ -12,6 +12,20 @@ export default defineConfig({
       '/api': process.env.VITE_API_PROXY_TARGET ?? 'http://localhost:3000',
     },
   },
+  build: {
+    // Le plus gros fichier (KaTeX + coloration du code, ~190 Ko compressés) n'est chargé
+    // que sur les pages de leçon, à la demande.
+    chunkSizeWarningLimit: 700,
+    rollupOptions: {
+      output: {
+        // Bibliothèques stables dans leur propre fichier : mises en cache d'une version à l'autre.
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router', '@tanstack/react-query'],
+          forms: ['zod', 'react-hook-form', '@hookform/resolvers'],
+        },
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

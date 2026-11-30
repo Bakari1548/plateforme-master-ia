@@ -13,7 +13,8 @@
     "test:integration": "vitest run --project integration",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=.env src/infrastructure/database/migrate.ts",
-    "db:seed": "tsx --env-file-if-exists=.env src/infrastructure/database/seed.ts"
+    "db:seed": "tsx --env-file-if-exists=.env src/infrastructure/database/seed.ts",
+    "content:bundle": "tsx src/cli/bundle-content.ts"
   },
   "dependencies": {
     "@mia/shared": "workspace:*",

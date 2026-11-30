@@ -68,6 +68,24 @@ Les tests d'intégration de l'API utilisent une vraie base PostgreSQL, **vidée 
 TEST_DATABASE_URL=postgresql://mia:mia@localhost:5432/mia_test pnpm test
 ```
 
+## Ajouter ou corriger du contenu
+
+Le contenu pédagogique est versionné dans `content/`, une semaine par dossier :
+
+```text
+content/bloc-0/semaine-01/
+  semaine.json   { bloc, numero, titre, objectif, heures, ressources: [{ titre, url, type, langue }] }
+  lecon.md       la leçon (Markdown ; formules entre $…$ ou $$…$$)
+  tp.md          le TP guidé
+  exercices.md   « ## Exercice … », puis « ### Correction »
+```
+
+1. Regroupez le contenu en un fichier d'import : `pnpm content:bundle` (crée `content/dist/contenu.json` et signale toute erreur de format).
+2. Dans la plateforme, **Administration › Import** : choisissez le fichier, lancez la simulation, puis importez.
+3. Les nouvelles semaines arrivent en **brouillon** : relisez-les (bouton « Aperçu de la page apprenant »), puis publiez-les depuis **Administration › Contenu**. Une semaine déjà publiée garde son statut ; toute modification de son contenu crée une nouvelle version.
+
+Un administrateur voit le parcours **comme un apprenant** (avec les blocs verrouillés), sauf dans l'administration et en aperçu, où brouillons et blocs fermés sont visibles.
+
 ## Organisation du code
 
 ```text

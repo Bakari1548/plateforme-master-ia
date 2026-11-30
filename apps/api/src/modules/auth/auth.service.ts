@@ -11,6 +11,7 @@ import {
   ForbiddenError,
   UnauthenticatedError,
 } from '../../shared/errors.js';
+import type { EventBus } from '../../shared/events.js';
 import type { Clock, Notifier, PasswordHasher, TokenService } from '../../shared/ports.js';
 import type {
   AuthTokenRepository,
@@ -27,6 +28,7 @@ export interface AuthServiceDeps {
   tokenService: TokenService;
   notifier: Notifier;
   clock: Clock;
+  events: EventBus;
   config: AuthConfig;
 }
 
@@ -86,6 +88,7 @@ export class AuthService {
     const userId = await tokens.consume(tokenService.fingerprint(token), 'EMAIL_VERIFICATION', now);
     if (!userId) throw new BusinessRuleError(INVALID_LINK);
     await users.markEmailVerified(userId, now);
+    await this.deps.events.publish({ type: 'UserEmailVerified', userId, occurredAt: now });
   }
 
   async login(input: LoginInput, userAgent: string | null): Promise<CreatedSession> {

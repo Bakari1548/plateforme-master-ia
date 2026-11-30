@@ -1,9 +1,16 @@
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, Ref } from 'react';
+import type {
+  ButtonHTMLAttributes,
+  InputHTMLAttributes,
+  ReactNode,
+  Ref,
+  TextareaHTMLAttributes,
+} from 'react';
 import { useId } from 'react';
 
 /** Composants d'interface de base, repris des maquettes (cibles tactiles d'au moins 44 px). */
 
-export function Logo() {
+/** `compact` : le nom disparaît sur petit écran, pour laisser de la place aux actions de l'en-tête. */
+export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
       <span
@@ -12,7 +19,9 @@ export function Logo() {
       >
         M·IA
       </span>
-      <span className="font-display text-base font-semibold">Master IA</span>
+      <span className={`font-display text-base font-semibold ${compact ? 'hidden sm:inline' : ''}`}>
+        Master IA
+      </span>
     </span>
   );
 }
@@ -77,6 +86,43 @@ export function TextField({
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={`h-12 rounded-xl border-[1.5px] bg-surface px-3.5 text-[15px] ${error ? 'border-danger' : 'border-[#c9cad6] focus:border-accent'} ${className}`}
+      />
+      {error ? (
+        <p id={`${inputId}-error`} className="text-sm text-danger">
+          {error}
+        </p>
+      ) : hint ? (
+        <p id={`${inputId}-hint`} className="text-sm text-muted">
+          {hint}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+type TextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  label: string;
+  error?: string;
+  hint?: string;
+  ref?: Ref<HTMLTextAreaElement>;
+};
+
+export function TextArea({ label, error, hint, id, className = '', ref, ...props }: TextAreaProps) {
+  const generatedId = useId();
+  const inputId = id ?? generatedId;
+  const describedBy = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={inputId} className="text-sm font-semibold">
+        {label}
+      </label>
+      <textarea
+        {...props}
+        ref={ref}
+        id={inputId}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
+        className={`rounded-xl border-[1.5px] bg-surface p-3.5 font-mono text-sm leading-relaxed ${error ? 'border-danger' : 'border-[#c9cad6] focus:border-accent'} ${className}`}
       />
       {error ? (
         <p id={`${inputId}-error`} className="text-sm text-danger">

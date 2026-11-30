@@ -1,5 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { eq } from 'drizzle-orm';
+import { DEFAULT_COURSE_SLUG as COURSE_SLUG, FIRST_BLOCK_NUMBER } from '../../config/constants.js';
+import { DrizzleEnrollmentRepository } from '../../modules/curriculum/drizzle-curriculum.repositories.js';
 import { Argon2PasswordHasher } from '../argon2-password-hasher.js';
 import { connectDatabase, type Database } from './client.js';
 import { blocks, courses, userRoles, users } from './schema.js';
@@ -55,8 +57,6 @@ export const PARCOURS_BLOCKS = [
   },
 ] as const;
 
-export const COURSE_SLUG = 'parcours-master-ia';
-
 /** Crée la formation et ses blocs ; sans effet s'ils existent déjà. */
 export async function seedCurriculum(db: Database): Promise<string> {
   await db
@@ -111,7 +111,9 @@ export async function seedAdmin(db: Database, env: NodeJS.ProcessEnv): Promise<v
       { userId: admin.id, role: 'ADMIN' },
     ]);
   });
-  console.info(`[seed] Administrateur ${email} créé.`);
+  const admin = await db.query.users.findFirst({ where: eq(users.email, email) });
+  await new DrizzleEnrollmentRepository(db).enroll(admin!.id, COURSE_SLUG, FIRST_BLOCK_NUMBER);
+  console.info(`[seed] Administrateur ${email} créé et inscrit à la formation.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

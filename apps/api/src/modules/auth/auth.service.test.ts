@@ -14,6 +14,7 @@ import {
   RecordingNotifier,
   SequentialTokenService,
 } from '../../../test/fakes.js';
+import { InMemoryEventBus } from '../../infrastructure/in-memory-event-bus.js';
 import { AuthService } from './auth.service.js';
 
 const HOUR = 60 * 60 * 1000;
@@ -25,7 +26,11 @@ function setup() {
   const tokens = new InMemoryAuthTokenRepository();
   const notifier = new RecordingNotifier();
   const clock = new FixedClock();
+  const events = new InMemoryEventBus();
+  const verifiedUserIds: string[] = [];
+  events.subscribe('UserEmailVerified', async (e) => void verifiedUserIds.push(e.userId));
   const service = new AuthService({
+    events,
     users,
     sessions,
     tokens,
@@ -35,7 +40,7 @@ function setup() {
     tokenService: new SequentialTokenService(),
     config: { webUrl: 'http://localhost:5173', sessionTtlDays: 14 },
   });
-  return { service, users, sessions, tokens, notifier, clock };
+  return { service, users, sessions, tokens, notifier, clock, verifiedUserIds };
 }
 
 async function registerAndVerify(ctx: ReturnType<typeof setup>) {
@@ -70,7 +75,9 @@ describe('AuthService — inscription et confirmation (AUTH-01)', () => {
     await ctx.service.register(learner);
     const token = RecordingNotifier.tokenFrom(ctx.notifier.verifications[0]!.link);
     await ctx.service.verifyEmail(token);
-    expect((await ctx.users.findByEmail(learner.email))!.status).toBe('ACTIVE');
+    const user = (await ctx.users.findByEmail(learner.email))!;
+    expect(user.status).toBe('ACTIVE');
+    expect(ctx.verifiedUserIds).toEqual([user.id]);
     await expect(ctx.service.verifyEmail(token)).rejects.toBeInstanceOf(BusinessRuleError);
   });
 

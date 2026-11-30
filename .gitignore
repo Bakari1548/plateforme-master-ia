@@ -9,3 +9,4 @@ apps/api/uploads/
 .DS_Store
 playwright-report/
 test-results/
+content/dist/

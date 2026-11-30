@@ -1,0 +1,27 @@
+{
+  "bloc": 0,
+  "numero": 1,
+  "titre": "Bien démarrer et faire le point en maths",
+  "objectif": "Comprendre l'organisation du parcours, préparer votre environnement de travail et savoir précisément où vous en êtes en mathématiques.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Khan Academy — Mathématiques (lycée et université)",
+      "url": "https://fr.khanacademy.org/math",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Google Colab — notebooks Python dans le navigateur",
+      "url": "https://colab.research.google.com/",
+      "type": "TOOL",
+      "langue": "fr"
+    },
+    {
+      "titre": "Mathematics for Machine Learning (Deisenroth, Faisal, Ong)",
+      "url": "https://mml-book.github.io/",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}
