@@ -76,7 +76,11 @@ export function AdminImportPage() {
         </Alert>
       ) : null}
       {bundle ? (
-        <Alert tone="info">{bundle.weeks.length} semaine(s) trouvée(s) dans le fichier.</Alert>
+        <Alert tone="info">
+          {bundle.weeks.length} semaine(s) trouvée(s) dans le fichier
+          {bundle.diagnostic ? ', avec le test de diagnostic' : ''}
+          {bundle.exams?.length ? `, ${bundle.exams.length} examen(s) de bilan` : ''}.
+        </Alert>
       ) : null}
       {run.error ? <Alert tone="error">{run.error.message}</Alert> : null}
 
@@ -140,6 +144,20 @@ export function AdminImportPage() {
               </tbody>
             </table>
           </div>
+          {report.assessments.length > 0 ? (
+            <>
+              <h3 className="mt-5 font-semibold">Évaluations des blocs</h3>
+              <ul className="mt-2 flex flex-col gap-1 text-sm">
+                {report.assessments.map((a) => (
+                  <li key={a.label}>
+                    <span className="font-semibold">{a.label}</span> · {ACTION_LABELS[a.action]} ·{' '}
+                    {a.questions} question{a.questions > 1 ? 's' : ''}
+                    {a.action === 'CREATE' ? ' · arrive en brouillon, à publier' : ''}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
         </section>
       ) : null}
     </div>
