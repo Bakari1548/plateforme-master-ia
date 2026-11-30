@@ -1,5 +1,8 @@
 import {
   assessmentSettingsSchema,
+  courseSettingsSchema,
+  criteriaInputSchema,
+  projectInputSchema,
   blockUpdateSchema,
   exerciseInputSchema,
   importRequestSchema,
@@ -20,6 +23,7 @@ import {
   weekQuizTarget,
   type EvaluationAdminController,
 } from '../assessments/evaluation-admin.controller.js';
+import type { ProjectAdminController } from '../projects/projects.controller.js';
 import type { LearnersAdminController } from '../unlocking/learners-admin.controller.js';
 import type { ContentAdminController } from './content-admin.controller.js';
 
@@ -31,6 +35,7 @@ export function contentAdminRoutes(
   controller: ContentAdminController,
   evaluations: EvaluationAdminController,
   learners: LearnersAdminController,
+  projects: ProjectAdminController,
 ): Router {
   const router = Router();
   router.use(requireRole('ADMIN'));
@@ -64,6 +69,12 @@ export function contentAdminRoutes(
   }
   router.patch('/questions/:id', question, evaluations.updateQuestion);
   router.delete('/questions/:id', evaluations.removeQuestion);
+
+  router.get('/blocks/:id/project', projects.getForBlock);
+  router.put('/blocks/:id/project', validateBody(projectInputSchema), projects.saveForBlock);
+  router.put('/projects/:id/criteria', validateBody(criteriaInputSchema), projects.replaceCriteria);
+  router.get('/settings', projects.getSettings);
+  router.patch('/settings', validateBody(courseSettingsSchema), projects.updateSettings);
 
   router.get('/learners', learners.list);
   router.post('/users/:id/unlocks', validateBody(manualUnlockSchema), learners.unlock);

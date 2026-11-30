@@ -128,6 +128,17 @@ function BlockCard({ block }: { block: BlockSummary }) {
           <span className="text-muted">{block.hasExam ? 'publié' : 'non publié'}</span>
         ) : null}
       </p>
+      {block.hasProject ? (
+        <p className="flex flex-wrap items-center gap-x-3 text-sm">
+          <span className="text-muted">Projet de fin de bloc :</span>
+          <Link
+            to={`/admin/contenu/blocs/${block.number}/projet`}
+            className="inline-flex min-h-10 items-center font-semibold text-accent"
+          >
+            {block.project ? block.project.title : 'Rédiger le projet'}
+          </Link>
+        </p>
+      ) : null}
     </section>
   );
 }

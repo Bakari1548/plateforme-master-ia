@@ -6,6 +6,7 @@
 import { relations, sql } from 'drizzle-orm';
 import {
   boolean,
+  customType,
   index,
   integer,
   jsonb,
@@ -27,6 +28,8 @@ const updatedAt = () =>
     .defaultNow()
     .$onUpdate(() => new Date());
 const id = () => uuid().primaryKey().defaultRandom();
+/** Données binaires (rapports PDF). */
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => 'bytea' });
 
 // ---------- Énumérations ----------
 
@@ -396,8 +399,13 @@ export const projects = pgTable(
     deliverables: text().notNull(),
     /** Note minimale sur 100 (RG-07). */
     passScore: integer().notNull().default(60),
+    /** Visible des apprenants une fois publié (avec au moins un critère). */
+    status: contentStatusEnum().notNull().default('DRAFT'),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
   },
-  (t) => [index('projects_block_id_idx').on(t.blockId)],
+  // Un seul projet par bloc (blocs 2, 3 et 6).
+  (t) => [uniqueIndex('projects_block_id_key').on(t.blockId)],
 );
 
 export const rubricCriteria = pgTable('rubric_criteria', {
@@ -434,6 +442,20 @@ export const submissions = pgTable(
   },
   (t) => [uniqueIndex('submissions_project_user_version_key').on(t.projectId, t.userId, t.version)],
 );
+
+/**
+ * Fichiers envoyés (rapports PDF), stockés en base derrière l'interface FileStorage : le disque
+ * d'un service gratuit Render est effacé à chaque redémarrage. Un stockage S3 peut le remplacer
+ * sans toucher au métier.
+ */
+export const storedFiles = pgTable('stored_files', {
+  key: varchar({ length: 200 }).primaryKey(),
+  fileName: varchar({ length: 255 }).notNull(),
+  contentType: varchar({ length: 100 }).notNull(),
+  size: integer().notNull(),
+  data: bytea().notNull(),
+  createdAt: createdAt(),
+});
 
 export const reviews = pgTable('reviews', {
   id: id(),
@@ -542,6 +564,7 @@ export const ALL_TABLES_SQL = sql.raw(
     'review_scores',
     'reviews',
     'submissions',
+    'stored_files',
     'rubric_criteria',
     'projects',
     'block_unlocks',

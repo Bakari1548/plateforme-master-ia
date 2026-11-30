@@ -5,6 +5,7 @@ const links = [
   { to: '/admin/diagnostic', label: 'Diagnostic' },
   { to: '/admin/apprenants', label: 'Apprenants' },
   { to: '/admin/import', label: 'Import' },
+  { to: '/admin/parametres', label: 'Paramètres' },
   { to: '/admin/journal', label: 'Journal' },
 ];
 

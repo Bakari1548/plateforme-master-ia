@@ -3,6 +3,7 @@ import type { Request, Response } from 'express';
 import { intParam } from '../../shared/http/params.js';
 import type { AttemptService } from './attempt.service.js';
 import type { EvaluationInfoService } from './evaluation-info.service.js';
+import type { HistoryService } from './history.service.js';
 
 const viewer = (res: Response) => res.locals.user as CurrentUser;
 const param = (req: Request, name: string) => String(req.params[name]);
@@ -12,6 +13,7 @@ export class LearningController {
   constructor(
     private readonly info: EvaluationInfoService,
     private readonly attempts: AttemptService,
+    private readonly historyService: HistoryService,
   ) {}
 
   weekQuiz = async (req: Request, res: Response): Promise<void> => {
@@ -53,6 +55,6 @@ export class LearningController {
   };
 
   history = async (_req: Request, res: Response): Promise<void> => {
-    res.json(await this.attempts.history(viewer(res)));
+    res.json(await this.historyService.forUser(viewer(res)));
   };
 }

@@ -319,10 +319,14 @@ export interface ExamInfo {
 }
 
 /** Une ligne de l'historique de l'apprenant (PRO-02). */
+/** Entrée de l'historique (PRO-02) : tentative corrigée ou version de projet évaluée. */
 export interface HistoryEntry {
+  /** Identifiant de la tentative, ou du dépôt pour un projet. */
   attemptId: string;
   title: string;
-  type: 'QUIZ' | 'DIAGNOSTIC' | 'EXAM';
+  type: 'QUIZ' | 'DIAGNOSTIC' | 'EXAM' | 'PROJECT';
+  /** Page où revoir le résultat. */
+  href: string;
   weekNumber: number | null;
   scorePercent: number;
   passed: boolean;

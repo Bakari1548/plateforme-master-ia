@@ -33,8 +33,35 @@ export interface ExamPassedEvent {
   occurredAt: Date;
 }
 
+/** Un dépôt de projet vient d'être envoyé pour correction (écouté par les notifications). */
+export interface SubmissionSubmittedEvent {
+  type: 'SubmissionSubmitted';
+  submissionId: string;
+  userId: string;
+  occurredAt: Date;
+}
+
+/**
+ * Un dépôt vient d'être évalué : par un correcteur, ou par l'auto-évaluation en mode solo.
+ * Écouté par les notifications et par l'ouverture des blocs (RG-10).
+ */
+export interface SubmissionReviewedEvent {
+  type: 'SubmissionReviewed';
+  submissionId: string;
+  userId: string;
+  blockId: string;
+  decision: 'VALIDATED' | 'CHANGES_REQUESTED';
+  decidedBy: 'SELF' | 'REVIEWER';
+  occurredAt: Date;
+}
+
 export type DomainEvent =
-  UserEmailVerifiedEvent | QuizCompletedEvent | DiagnosticCompletedEvent | ExamPassedEvent;
+  | UserEmailVerifiedEvent
+  | QuizCompletedEvent
+  | DiagnosticCompletedEvent
+  | ExamPassedEvent
+  | SubmissionSubmittedEvent
+  | SubmissionReviewedEvent;
 export type DomainEventType = DomainEvent['type'];
 export type EventOf<T extends DomainEventType> = Extract<DomainEvent, { type: T }>;
 export type EventHandler<T extends DomainEventType> = (event: EventOf<T>) => Promise<void>;

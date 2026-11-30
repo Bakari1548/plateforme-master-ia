@@ -47,6 +47,12 @@ export class CurriculumService {
         state: isAdmin || isOpen(block, unlocked) ? 'OPEN' : 'LOCKED',
         hasExam: block.hasExam,
         examPassed: evaluations.passedExamBlockIds.has(block.id),
+        project: block.project
+          ? {
+              ...block.project,
+              status: evaluations.submissionStatusByProject.get(block.project.id) ?? null,
+            }
+          : null,
         weeks: block.weeks
           .filter((week) => isAdmin || week.status === 'PUBLISHED')
           .map((week) => ({ ...week, completed: completed.has(week.id) })),

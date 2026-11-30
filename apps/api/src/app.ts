@@ -17,6 +17,12 @@ import type { CurriculumController } from './modules/curriculum/curriculum.contr
 import { curriculumRoutes } from './modules/curriculum/curriculum.routes.js';
 import { errorHandler, notFoundHandler } from './shared/http/error-handler.js';
 import type { ProgressController } from './modules/progress/progress.controller.js';
+import type {
+  ProjectAdminController,
+  ProjectsController,
+  ReviewsController,
+} from './modules/projects/projects.controller.js';
+import { projectRoutes } from './modules/projects/projects.routes.js';
 import type { LearnersAdminController } from './modules/unlocking/learners-admin.controller.js';
 import { originCheck } from './shared/http/origin-check.js';
 import { loadSession, type SessionReader } from './shared/http/session.js';
@@ -31,6 +37,9 @@ export interface AppDeps {
   evaluationAdminController: EvaluationAdminController;
   learnersAdminController: LearnersAdminController;
   progressController: ProgressController;
+  projectsController: ProjectsController;
+  reviewsController: ReviewsController;
+  projectAdminController: ProjectAdminController;
 }
 
 const ADMIN_PREFIX = '/api/v1/admin';
@@ -46,6 +55,9 @@ export function createApp({
   evaluationAdminController,
   learnersAdminController,
   progressController,
+  projectsController,
+  reviewsController,
+  projectAdminController,
 }: AppDeps): Express {
   const app = express();
 
@@ -88,9 +100,15 @@ export function createApp({
   api.use('/courses', curriculumRoutes(curriculumController));
   api.use(
     '/admin',
-    contentAdminRoutes(contentAdminController, evaluationAdminController, learnersAdminController),
+    contentAdminRoutes(
+      contentAdminController,
+      evaluationAdminController,
+      learnersAdminController,
+      projectAdminController,
+    ),
   );
   api.use(learningRoutes(learningController, progressController));
+  api.use(projectRoutes(projectsController, reviewsController));
 
   app.use('/api/v1', api);
   if (env.WEB_DIST_DIR) serveWebApp(app, env.WEB_DIST_DIR);

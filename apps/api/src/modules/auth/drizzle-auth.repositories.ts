@@ -16,6 +16,7 @@ import type {
   NewUser,
   StoredSession,
 } from './auth.types.js';
+import { isUniqueViolation } from '../../infrastructure/database/errors.js';
 
 /** Implémentations PostgreSQL (Drizzle) des dépôts d'authentification. */
 
@@ -131,14 +132,6 @@ export class DrizzleAuthTokenRepository implements AuthTokenRepository {
         and(eq(authTokens.userId, userId), eq(authTokens.type, type), isNull(authTokens.usedAt)),
       );
   }
-}
-
-/** Code PostgreSQL 23505 (violation d'unicité), éventuellement enveloppé par Drizzle. */
-function isUniqueViolation(error: unknown): boolean {
-  for (let current: unknown = error; current; current = (current as { cause?: unknown }).cause) {
-    if ((current as { code?: unknown }).code === '23505') return true;
-  }
-  return false;
 }
 
 function toAuthUser(row: typeof users.$inferSelect, roles: Role[]): AuthUser {

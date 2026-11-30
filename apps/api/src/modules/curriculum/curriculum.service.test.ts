@@ -25,6 +25,7 @@ const blocks: BlockRecord[] = [
     status: 'PUBLISHED',
     hasExam: false,
     hasDiagnostic: true,
+    project: null,
     weeks: [week('w1', 1), week('w2', 2, 'DRAFT')],
   },
   {
@@ -36,6 +37,7 @@ const blocks: BlockRecord[] = [
     status: 'PUBLISHED',
     hasExam: true,
     hasDiagnostic: false,
+    project: { id: 'p1', title: 'Projet du bloc 1' },
     weeks: [week('w3', 3)],
   },
   {
@@ -47,6 +49,7 @@ const blocks: BlockRecord[] = [
     status: 'DRAFT',
     hasExam: false,
     hasDiagnostic: false,
+    project: null,
     weeks: [week('w15', 15)],
   },
 ];
@@ -114,6 +117,7 @@ function service(unlocked: string[] = [], completed: string[] = [], passedExams:
     evaluationState: async () => ({
       diagnosticDone: passedExams.length > 0,
       passedExamBlockIds: new Set(passedExams),
+      submissionStatusByProject: new Map([['p1', 'IN_REVIEW' as const]]),
     }),
   };
   return new CurriculumService(courses, progress);
@@ -236,6 +240,11 @@ describe('CurriculumService : évaluations des blocs', () => {
       [0, false, false],
       [1, true, true],
     ]);
+    expect(overview.blocks[1]!.project).toEqual({
+      id: 'p1',
+      title: 'Projet du bloc 1',
+      status: 'IN_REVIEW',
+    });
   });
 
   it('checkBlockAccess et resolveBlock exigent un bloc publié et ouvert', async () => {

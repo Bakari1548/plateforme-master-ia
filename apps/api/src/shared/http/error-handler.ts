@@ -25,7 +25,10 @@ export const errorHandler: ErrorRequestHandler = (err: unknown, _req, res, _next
   // Corps JSON mal formé ou trop volumineux (erreurs levées par express.json()).
   if (isHttpClientError(err)) {
     const body: ApiErrorBody = {
-      error: { code: 'VALIDATION_ERROR', message: 'Requête invalide.' },
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: err.status === 413 ? 'Fichier ou requête trop volumineux.' : 'Requête invalide.',
+      },
     };
     res.status(err.status).json(body);
     return;

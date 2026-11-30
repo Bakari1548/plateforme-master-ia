@@ -1,3 +1,4 @@
+import type { HistoryEntry } from '@mia/shared';
 import { Link } from 'react-router';
 import { useCurrentUser } from '../features/auth/use-auth';
 import { nextWeekToStudy, useCourse } from '../features/curriculum/use-curriculum';
@@ -142,7 +143,7 @@ export function TableauDeBordPage() {
             {recent.map((entry) => (
               <li key={entry.attemptId}>
                 <Link
-                  to={`/resultats/${entry.attemptId}`}
+                  to={entry.href}
                   className="flex min-h-12 items-center gap-3 py-2 text-[15px] hover:text-accent"
                 >
                   <span className="min-w-0 flex-1 truncate">{entry.title}</span>
@@ -150,7 +151,7 @@ export function TableauDeBordPage() {
                   <span
                     className={`w-24 text-right text-sm font-semibold ${entry.passed ? 'text-success' : 'text-amber-ink'}`}
                   >
-                    {entry.passed ? 'Réussi' : 'À retenter'}
+                    {passedLabel(entry)}
                   </span>
                 </Link>
               </li>
@@ -160,4 +161,9 @@ export function TableauDeBordPage() {
       </section>
     </main>
   );
+}
+
+function passedLabel(entry: HistoryEntry) {
+  if (entry.type === 'PROJECT') return entry.passed ? 'Validé' : 'À corriger';
+  return entry.passed ? 'Réussi' : 'À retenter';
 }

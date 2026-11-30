@@ -12,6 +12,7 @@ import {
   weeks,
 } from '../../infrastructure/database/schema.js';
 import type { AssessmentReadRepository, AttemptRepository } from './assessments.repositories.js';
+import type { HistorySource } from './history.service.js';
 import type {
   AssessmentRecord,
   AttemptGrading,
@@ -127,7 +128,7 @@ export function toQuestionRecord(
   };
 }
 
-export class DrizzleAttemptRepository implements AttemptRepository {
+export class DrizzleAttemptRepository implements AttemptRepository, HistorySource {
   constructor(private readonly db: Database) {}
 
   async create(attempt: NewAttempt): Promise<string> {
@@ -282,6 +283,7 @@ export class DrizzleAttemptRepository implements AttemptRepository {
       attemptId: r.attemptId,
       title: r.title,
       type: r.type,
+      href: `/resultats/${r.attemptId}`,
       weekNumber: r.weekNumber,
       scorePercent: r.scorePercent ?? 0,
       passed: r.passed ?? false,

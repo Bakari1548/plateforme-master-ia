@@ -16,6 +16,7 @@ const links = [
 export function AppLayout() {
   const { data: user } = useCurrentUser();
   const isAdmin = user?.roles.includes('ADMIN') ?? false;
+  const isReviewer = isAdmin || (user?.roles.includes('REVIEWER') ?? false);
   const logout = useLogout();
   const navigate = useNavigate();
 
@@ -43,6 +44,16 @@ export function AppLayout() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1 sm:gap-3">
+            {isReviewer ? (
+              <NavLink
+                to="/correction"
+                className={({ isActive }) =>
+                  `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${isActive ? 'bg-accent-soft text-accent-hover' : 'text-[#3d4048] hover:bg-paper'}`
+                }
+              >
+                Correction
+              </NavLink>
+            ) : null}
             {isAdmin ? (
               <NavLink
                 to="/admin"

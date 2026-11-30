@@ -1,4 +1,4 @@
-import type { ContentStatus, ExerciseDto, ResourceDto } from '@mia/shared';
+import type { ContentStatus, ExerciseDto, ResourceDto, SubmissionStatus } from '@mia/shared';
 
 export interface CourseRecord {
   id: string;
@@ -25,6 +25,8 @@ export interface BlockRecord {
   /** Évaluations publiées rattachées au bloc. */
   hasExam: boolean;
   hasDiagnostic: boolean;
+  /** Projet publié du bloc. */
+  project: { id: string; title: string } | null;
   weeks: WeekRecord[];
 }
 
@@ -61,6 +63,8 @@ export interface BlockRef {
 export interface EvaluationState {
   diagnosticDone: boolean;
   passedExamBlockIds: Set<string>;
+  /** Statut de mon dernier dépôt, par projet. */
+  submissionStatusByProject: Map<string, SubmissionStatus>;
 }
 
 export interface WeekProgressRecord {

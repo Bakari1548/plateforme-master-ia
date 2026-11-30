@@ -39,3 +39,31 @@ export interface Notifier {
   sendEmailVerification(message: EmailVerificationMessage): Promise<void>;
   sendPasswordReset(message: PasswordResetMessage): Promise<void>;
 }
+
+/** Un e-mail à envoyer : texte brut obligatoire, HTML facultatif. */
+export interface OutgoingMail {
+  to: string;
+  toName?: string;
+  subject: string;
+  text: string;
+  html?: string;
+}
+
+/** Envoi effectif d'un e-mail (service transactionnel en production, console en développement). */
+export interface Mailer {
+  send(mail: OutgoingMail): Promise<void>;
+}
+
+export interface StoredFile {
+  fileName: string;
+  contentType: string;
+  size: number;
+  data: Buffer;
+}
+
+/** Stockage des fichiers envoyés (rapports PDF), remplaçable sans toucher au métier. */
+export interface FileStorage {
+  put(key: string, file: StoredFile): Promise<void>;
+  get(key: string): Promise<StoredFile | null>;
+  delete(key: string): Promise<void>;
+}
