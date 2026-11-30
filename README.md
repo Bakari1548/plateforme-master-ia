@@ -140,6 +140,38 @@ Le quiz se modifie aussi directement dans **Administration › Contenu › (sema
 
 Un administrateur voit le parcours **comme un apprenant** (avec les blocs verrouillés), sauf dans l'administration et en aperçu, où brouillons et blocs fermés sont visibles.
 
+## Déploiement sur Render
+
+La plateforme tourne sur Render en formule gratuite, région Francfort :
+
+- **un service web** (Docker, `Dockerfile` à la racine) : l'API sert aussi l'interface construite, sous une seule adresse. Au démarrage, il applique les migrations, met en place les données initiales (formation, blocs, administrateur `ADMIN_*` s'il n'existe pas), puis démarre. Le service gratuit se met en veille après 15 min sans visite ; la première page suivante met environ une minute à s'afficher ;
+- **une base PostgreSQL 17** gratuite. ⚠️ Elle **expire 30 jours après sa création**, et ses données sont supprimées 14 jours plus tard. D'où la sauvegarde quotidienne ci-dessous.
+
+Variables du service web : `DATABASE_URL` (adresse interne de la base), `WEB_URL` (adresse publique du service), `ADMIN_EMAIL`, `ADMIN_NAME` et `ADMIN_PASSWORD`. Ce dernier se saisit uniquement dans le tableau de bord Render, jamais dans le dépôt. `NODE_ENV=production` et `WEB_DIST_DIR` sont fixés par l'image.
+
+Tant qu'aucun service d'e-mails n'est branché, les liens de vérification et de réinitialisation sont seulement écrits dans les journaux du service (Render › Logs). Le compte administrateur, lui, est créé déjà vérifié.
+
+### Sauvegarde quotidienne sur Telegram
+
+Le workflow `.github/workflows/backup-db.yml` lance chaque jour, à 02 h 17 UTC, `scripts/backup-db.sh`. Le script fait un `pg_dump` de la base, le chiffre, puis l'envoie sur Telegram. En cas d'échec, un message d'alerte part à la place. On peut aussi le lancer à la main : onglet **Actions › Sauvegarde quotidienne de la base › Run workflow**.
+
+Mise en place, une seule fois :
+
+1. Dans Telegram, ouvrez **@BotFather**, envoyez `/newbot` et suivez les étapes. Gardez le **jeton** du bot.
+2. Envoyez un message quelconque à votre nouveau bot. Ouvrez ensuite `https://api.telegram.org/bot<JETON>/getUpdates` dans un navigateur et relevez `"chat":{"id":…}` : c'est le **chat id**.
+3. Sur GitHub, ouvrez **Settings › Secrets and variables › Actions** et ajoutez ces secrets :
+   - `TELEGRAM_BOT_TOKEN` : le jeton ;
+   - `TELEGRAM_CHAT_ID` : le chat id ;
+   - `BACKUP_DATABASE_URL` : Render › base › **Connect › External Database URL** ;
+   - `BACKUP_PASSPHRASE` : une phrase secrète longue, que vous gardez ailleurs (sans elle, une sauvegarde chiffrée est illisible).
+4. Facultatif : ajoutez la variable (onglet **Variables**) `DB_EXPIRES_ON` avec la date d'expiration de la base gratuite, au format AAAA-MM-JJ. Les messages vous préviendront dans les 7 derniers jours.
+
+### Changer de base gratuite avant son expiration
+
+1. Créez une nouvelle base gratuite sur Render (PostgreSQL 17, Francfort). Une seule base gratuite est permise à la fois : il faut d'abord supprimer l'ancienne, donc lancer une dernière sauvegarde juste avant.
+2. Restaurez la dernière sauvegarde reçue sur Telegram : `scripts/restore-db.sh master-ia_….dump.gpg "<External URL de la nouvelle base>"`. Il faut PostgreSQL 17 et GPG installés.
+3. Remplacez `DATABASE_URL` du service web par l'**Internal URL** de la nouvelle base. Mettez aussi à jour le secret GitHub `BACKUP_DATABASE_URL` et la variable `DB_EXPIRES_ON`.
+
 ## Organisation du code
 
 ```text
