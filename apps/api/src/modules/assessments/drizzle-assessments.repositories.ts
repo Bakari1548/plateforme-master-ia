@@ -1,4 +1,5 @@
-import type { AnswerValue, HistoryEntry } from '@mia/shared';
+import type { AnswerValue, AssessmentType, HistoryEntry } from '@mia/shared';
+import { alias } from 'drizzle-orm/pg-core';
 import { and, asc, desc, eq, isNotNull, isNull, max, sql } from 'drizzle-orm';
 import type { Database } from '../../infrastructure/database/client.js';
 import {
@@ -6,24 +7,28 @@ import {
   assessments,
   attemptAnswers,
   attempts,
+  blocks,
   questions,
   weeks,
 } from '../../infrastructure/database/schema.js';
-import type { AttemptRepository, QuizReadRepository } from './assessments.repositories.js';
+import type { AssessmentReadRepository, AttemptRepository } from './assessments.repositories.js';
 import type {
+  AssessmentRecord,
   AttemptGrading,
   AttemptStats,
   NewAttempt,
   QuestionRecord,
   QuestionSnapshot,
-  QuizRecord,
   StoredAttempt,
 } from './assessments.types.js';
 
-export class DrizzleQuizReadRepository implements QuizReadRepository {
+/** Semaine de rattachement d'une question (distincte de la semaine d'un quiz). */
+const questionWeeks = alias(weeks, 'question_weeks');
+
+export class DrizzleAssessmentReadRepository implements AssessmentReadRepository {
   constructor(private readonly db: Database) {}
 
-  async findPublishedQuizForWeek(weekId: string): Promise<QuizRecord | null> {
+  async findPublishedQuizForWeek(weekId: string): Promise<AssessmentRecord | null> {
     const [row] = await this.db
       .select({ id: assessments.id })
       .from(assessments)
@@ -38,19 +43,43 @@ export class DrizzleQuizReadRepository implements QuizReadRepository {
     return row ? this.findAssessment(row.id) : null;
   }
 
-  async findAssessment(id: string): Promise<QuizRecord | null> {
+  async findPublishedForBlock(
+    type: Exclude<AssessmentType, 'QUIZ'>,
+    blockId: string,
+  ): Promise<AssessmentRecord | null> {
     const [row] = await this.db
-      .select({ assessment: assessments, weekNumber: weeks.number })
+      .select({ id: assessments.id })
+      .from(assessments)
+      .where(
+        and(
+          eq(assessments.blockId, blockId),
+          eq(assessments.type, type),
+          eq(assessments.status, 'PUBLISHED'),
+        ),
+      )
+      .limit(1);
+    return row ? this.findAssessment(row.id) : null;
+  }
+
+  async findAssessment(id: string): Promise<AssessmentRecord | null> {
+    const [row] = await this.db
+      .select({ assessment: assessments, weekNumber: weeks.number, blockNumber: blocks.number })
       .from(assessments)
       .leftJoin(weeks, eq(assessments.weekId, weeks.id))
+      .leftJoin(blocks, eq(assessments.blockId, blocks.id))
       .where(eq(assessments.id, id))
       .limit(1);
     if (!row) return null;
 
     const questionRows = await this.db
-      .select({ question: questions })
+      .select({
+        question: questions,
+        weekNumber: questionWeeks.number,
+        weekTitle: questionWeeks.title,
+      })
       .from(assessmentQuestions)
       .innerJoin(questions, eq(assessmentQuestions.questionId, questions.id))
+      .leftJoin(questionWeeks, eq(questions.weekId, questionWeeks.id))
       .where(and(eq(assessmentQuestions.assessmentId, id), eq(questions.isActive, true)))
       .orderBy(asc(assessmentQuestions.position));
 
@@ -61,14 +90,27 @@ export class DrizzleQuizReadRepository implements QuizReadRepository {
       title: assessment.title,
       weekId: assessment.weekId,
       weekNumber: row.weekNumber,
+      blockId: assessment.blockId,
+      blockNumber: row.blockNumber,
       passThreshold: assessment.passThreshold,
+      durationMinutes: assessment.durationMinutes,
+      retryDelayHours: assessment.retryDelayHours,
+      drawRules: assessment.drawRules ?? null,
       status: assessment.status,
-      questions: questionRows.map(({ question }) => toQuestionRecord(question)),
+      questions: questionRows.map((r) =>
+        toQuestionRecord(r.question, { number: r.weekNumber, title: r.weekTitle }),
+      ),
     };
   }
 }
 
-export function toQuestionRecord(q: typeof questions.$inferSelect): QuestionRecord {
+/** Ancien nom. */
+export const DrizzleQuizReadRepository = DrizzleAssessmentReadRepository;
+
+export function toQuestionRecord(
+  q: typeof questions.$inferSelect,
+  week: { number: number | null; title: string | null } = { number: null, title: null },
+): QuestionRecord {
   return {
     id: q.id,
     type: q.type,
@@ -80,6 +122,8 @@ export function toQuestionRecord(q: typeof questions.$inferSelect): QuestionReco
     tolerance: q.tolerance,
     explanation: q.explanation,
     version: q.version,
+    weekNumber: week.number,
+    weekTitle: week.title,
   };
 }
 
@@ -94,6 +138,7 @@ export class DrizzleAttemptRepository implements AttemptRepository {
           userId: attempt.userId,
           assessmentId: attempt.assessmentId,
           startedAt: attempt.startedAt,
+          expiresAt: attempt.expiresAt,
         })
         .returning({ id: attempts.id });
       const attemptId = row!.id;
@@ -122,6 +167,8 @@ export class DrizzleAttemptRepository implements AttemptRepository {
       id: attempt.id,
       userId: attempt.userId,
       assessmentId: attempt.assessmentId,
+      startedAt: attempt.startedAt,
+      expiresAt: attempt.expiresAt,
       submittedAt: attempt.submittedAt,
       scorePercent: attempt.scorePercent,
       passed: attempt.passed,
@@ -133,6 +180,26 @@ export class DrizzleAttemptRepository implements AttemptRepository {
         isCorrect: a.isCorrect,
       })),
     };
+  }
+
+  async saveAnswer(
+    attemptId: string,
+    questionId: string,
+    answer: AnswerValue | null,
+  ): Promise<boolean> {
+    // Une seule requête : la réponse n'est écrite que si la tentative n'est pas encore corrigée.
+    const updated = await this.db
+      .update(attemptAnswers)
+      .set({ answer })
+      .where(
+        and(
+          eq(attemptAnswers.attemptId, attemptId),
+          eq(attemptAnswers.questionId, questionId),
+          sql`exists (select 1 from ${attempts} where ${attempts.id} = ${attemptId} and ${attempts.submittedAt} is null)`,
+        ),
+      )
+      .returning({ id: attemptAnswers.id });
+    return updated.length > 0;
   }
 
   async saveGrading(id: string, grading: AttemptGrading): Promise<boolean> {
@@ -161,11 +228,8 @@ export class DrizzleAttemptRepository implements AttemptRepository {
   }
 
   async stats(userId: string, assessmentId: string): Promise<AttemptStats> {
-    const done = and(
-      eq(attempts.userId, userId),
-      eq(attempts.assessmentId, assessmentId),
-      isNotNull(attempts.submittedAt),
-    );
+    const mine = and(eq(attempts.userId, userId), eq(attempts.assessmentId, assessmentId));
+    const done = and(mine, isNotNull(attempts.submittedAt));
     const [aggregate] = await this.db
       .select({
         best: max(attempts.scorePercent),
@@ -175,16 +239,25 @@ export class DrizzleAttemptRepository implements AttemptRepository {
       .from(attempts)
       .where(done);
     const [last] = await this.db
-      .select({ id: attempts.id })
+      .select({ id: attempts.id, submittedAt: attempts.submittedAt, passed: attempts.passed })
       .from(attempts)
       .where(done)
       .orderBy(desc(attempts.submittedAt))
+      .limit(1);
+    const [ongoing] = await this.db
+      .select({ id: attempts.id, expiresAt: attempts.expiresAt })
+      .from(attempts)
+      .where(and(mine, isNull(attempts.submittedAt)))
+      .orderBy(desc(attempts.startedAt))
       .limit(1);
     return {
       bestScore: aggregate?.best ?? null,
       passed: aggregate?.passed ?? false,
       count: aggregate?.count ?? 0,
       lastAttemptId: last?.id ?? null,
+      lastSubmittedAt: last?.submittedAt ?? null,
+      lastPassed: last?.passed ?? null,
+      ongoing: ongoing ?? null,
     };
   }
 

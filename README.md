@@ -79,6 +79,8 @@ content/bloc-0/semaine-01/
   tp.md          le TP guidé
   exercices.md   « ## Exercice … », puis « ### Correction »
   quiz.md        le quiz de la semaine (format ci-dessous)
+content/bloc-0/diagnostic.md   le test de diagnostic (le thème de chaque question est son domaine)
+content/bloc-<n>/examen.md     l'examen de bilan du bloc : réglages, répartition et banque de questions
 ```
 
 ### Format de `quiz.md`
@@ -107,13 +109,34 @@ Règle du produit : …
 - **Numérique** : `Réponse : 2,5` et, si besoin, `Tolérance : 0,01`.
 - Les questions et les choix sont **mélangés** à chaque tentative : une explication ne doit jamais dire « la première proposition » ou « la question précédente ».
 
-À l'import, une question modifiée passe à la version suivante (les tentatives déjà corrigées gardent leur score) ; une question retirée du fichier est désactivée, pas supprimée. Si `quiz.md` est absent, le quiz existant de la semaine n'est pas touché.
+### Test de diagnostic et examens de bilan
+
+`diagnostic.md` et `examen.md` suivent le même format de questions. Dans `diagnostic.md`, le **thème** est le domaine (Analyse, Algèbre linéaire…) : le profil de l'apprenant est établi par domaine. Un `examen.md` commence par ses réglages, puis la banque de questions :
+
+```markdown
+Seuil : 86 (70 par défaut ; 86 pour le bloc 1)
+Durée : 60 (minutes)
+Délai : 48 (heures avant de retenter après un échec)
+Tirage : Algèbre linéaire = 6
+Tirage : Analyse = 4 (une ligne par thème : nombre de questions tirées)
+
+## Question 1
+
+Type : choix unique
+Thème : Algèbre linéaire
+Semaine : 5 (facultatif : sert au rapport « semaines à revoir »)
+…
+```
+
+La banque doit contenir assez de questions de chaque thème pour le tirage (vérifié par `pnpm content:bundle`), et une question ne peut citer qu'une semaine de son bloc. Un diagnostic ou un examen importé pour la première fois arrive **en brouillon** : relisez-le, puis publiez-le depuis **Administration › Diagnostic** ou **Administration › Contenu › Gérer l'examen**. Le diagnostic ne se passe qu'une fois : ne le publiez que complet.
+
+À l'import, une question modifiée passe à la version suivante (les tentatives déjà corrigées gardent leur score) ; une question retirée du fichier est désactivée, pas supprimée. Un fichier absent (`quiz.md`, `diagnostic.md`, `examen.md`) laisse intacte l’évaluation existante.
 
 1. Regroupez le contenu en un fichier d'import : `pnpm content:bundle` (crée `content/dist/contenu.json` et signale toute erreur de format).
 2. Dans la plateforme, **Administration › Import** : choisissez le fichier, lancez la simulation, puis importez.
 3. Les nouvelles semaines arrivent en **brouillon** : relisez-les (bouton « Aperçu de la page apprenant »), puis publiez-les depuis **Administration › Contenu**. Une semaine déjà publiée garde son statut ; toute modification de son contenu crée une nouvelle version.
 
-Le quiz se modifie aussi directement dans **Administration › Contenu › (semaine) › Quiz de la semaine**.
+Le quiz se modifie aussi directement dans **Administration › Contenu › (semaine) › Quiz de la semaine** ; le diagnostic et les examens, dans leurs pages d'administration. **Administration › Apprenants** montre les blocs ouverts de chacun et permet d'ouvrir un bloc à la main (action inscrite au journal).
 
 Un administrateur voit le parcours **comme un apprenant** (avec les blocs verrouillés), sauf dans l'administration et en aperçu, où brouillons et blocs fermés sont visibles.
 

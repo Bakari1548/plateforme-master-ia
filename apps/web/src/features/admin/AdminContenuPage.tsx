@@ -112,6 +112,22 @@ function BlockCard({ block }: { block: BlockSummary }) {
           </table>
         </div>
       )}
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 text-sm">
+        <span className="text-muted">
+          {block.number === 0 ? 'Évaluation du bloc :' : 'Examen de bilan :'}
+        </span>
+        <Link
+          to={
+            block.number === 0 ? '/admin/diagnostic' : `/admin/contenu/blocs/${block.number}/examen`
+          }
+          className="inline-flex min-h-10 items-center font-semibold text-accent"
+        >
+          {block.number === 0 ? 'Test de diagnostic' : 'Gérer l’examen'}
+        </Link>
+        {block.number > 0 ? (
+          <span className="text-muted">{block.hasExam ? 'publié' : 'non publié'}</span>
+        ) : null}
+      </p>
     </section>
   );
 }

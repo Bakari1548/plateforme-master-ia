@@ -18,7 +18,23 @@ export interface QuizCompletedEvent {
   occurredAt: Date;
 }
 
-export type DomainEvent = UserEmailVerifiedEvent | QuizCompletedEvent;
+/** Le test de diagnostic vient d'être corrigé (écouté par l'ouverture des blocs : RG-10). */
+export interface DiagnosticCompletedEvent {
+  type: 'DiagnosticCompleted';
+  userId: string;
+  occurredAt: Date;
+}
+
+/** Un examen de bilan vient d'être réussi (écouté par l'ouverture des blocs : RG-10). */
+export interface ExamPassedEvent {
+  type: 'ExamPassed';
+  userId: string;
+  blockId: string;
+  occurredAt: Date;
+}
+
+export type DomainEvent =
+  UserEmailVerifiedEvent | QuizCompletedEvent | DiagnosticCompletedEvent | ExamPassedEvent;
 export type DomainEventType = DomainEvent['type'];
 export type EventOf<T extends DomainEventType> = Extract<DomainEvent, { type: T }>;
 export type EventHandler<T extends DomainEventType> = (event: EventOf<T>) => Promise<void>;

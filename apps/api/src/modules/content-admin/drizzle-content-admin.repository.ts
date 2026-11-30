@@ -18,13 +18,12 @@ import {
   resources,
   weeks,
 } from '../../infrastructure/database/schema.js';
-import {
-  canonicalQuestion,
-  questionColumns,
-  toQuestionInput,
-} from '../assessments/question-mapping.js';
-import { quizTitle } from '../assessments/quiz-admin.service.js';
+import { syncQuestions, type Tx } from '../assessments/drizzle-question-sync.js';
+import { toQuestionInput } from '../assessments/question-mapping.js';
+import { quizTitle } from '../assessments/evaluation-admin.service.js';
 import type {
+  AssessmentImportItem,
+  ImportableAssessment,
   AdminBlock,
   AdminWeek,
   ContentAdminRepository,
@@ -33,8 +32,6 @@ import type {
   NewWeek,
   WeekPatch,
 } from './content-admin.repository.js';
-
-type Tx = Parameters<Parameters<Database['transaction']>[0]>[0];
 
 const resourceColumns = {
   id: resources.id,
@@ -257,7 +254,58 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     return result;
   }
 
-  async applyImport(plan: ImportPlanItem[]): Promise<void> {
+  async weekBlockNumbers(courseId: string): Promise<Map<number, number>> {
+    const rows = await this.db
+      .select({ week: weeks.number, block: blocks.number })
+      .from(weeks)
+      .innerJoin(blocks, eq(weeks.blockId, blocks.id))
+      .where(eq(blocks.courseId, courseId));
+    return new Map(rows.map((r) => [r.week, r.block]));
+  }
+
+  async findAssessmentsForImport(courseId: string) {
+    const rows = await this.db
+      .select({
+        id: assessments.id,
+        type: assessments.type,
+        blockNumber: blocks.number,
+        passThreshold: assessments.passThreshold,
+        durationMinutes: assessments.durationMinutes,
+        retryDelayHours: assessments.retryDelayHours,
+        drawRules: assessments.drawRules,
+      })
+      .from(assessments)
+      .innerJoin(blocks, eq(assessments.blockId, blocks.id))
+      .where(and(eq(blocks.courseId, courseId), inArray(assessments.type, ['DIAGNOSTIC', 'EXAM'])));
+    let diagnostic: ImportableAssessment | null = null;
+    const exams = new Map<number, ImportableAssessment>();
+    for (const row of rows) {
+      const list = await this.db
+        .select({ question: questions, weekNumber: weeks.number })
+        .from(assessmentQuestions)
+        .innerJoin(questions, eq(assessmentQuestions.questionId, questions.id))
+        .leftJoin(weeks, eq(questions.weekId, weeks.id))
+        .where(and(eq(assessmentQuestions.assessmentId, row.id), eq(questions.isActive, true)))
+        .orderBy(asc(assessmentQuestions.position));
+      const current: ImportableAssessment = {
+        passThreshold: row.passThreshold,
+        durationMinutes: row.durationMinutes,
+        retryDelayHours: row.retryDelayHours,
+        drawRules: row.drawRules ?? null,
+        questions: list.map((r) =>
+          toQuestionInput(r.question, row.type === 'EXAM' ? r.weekNumber : undefined),
+        ),
+      };
+      if (row.type === 'DIAGNOSTIC') diagnostic = current;
+      else exams.set(row.blockNumber, current);
+    }
+    return { diagnostic, exams };
+  }
+
+  async applyImport(
+    plan: ImportPlanItem[],
+    assessmentItems: AssessmentImportItem[],
+  ): Promise<void> {
     await this.db.transaction(async (tx) => {
       for (const item of plan) {
         let weekId: string;
@@ -284,6 +332,8 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         }
         if (item.quiz) await syncQuiz(tx, weekId, item.data.number, item.quiz);
       }
+      // Après les semaines : une question d'examen peut citer une semaine créée par ce même import.
+      for (const item of assessmentItems) await syncBlockAssessment(tx, item);
     });
   }
 
@@ -327,11 +377,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
   }
 }
 
-/**
- * Synchronise le quiz d'une semaine avec le fichier, question par question selon leur position :
- * une question modifiée passe à la version suivante, une question en trop est retirée du quiz
- * (gardée inactive pour les tentatives passées), une question nouvelle est créée.
- */
+/** Synchronise le quiz d'une semaine avec le fichier (créé publié : sa semaine décide de la visibilité). */
 async function syncQuiz(
   tx: Tx,
   weekId: string,
@@ -360,42 +406,57 @@ async function syncQuiz(
       .set({ passThreshold: quiz.passThreshold })
       .where(eq(assessments.id, assessment.id));
   }
-  const quizId = assessment!.id;
+  await syncQuestions(
+    tx,
+    assessment!.id,
+    'QUIZ',
+    quiz.questions.map((input) => ({ input, weekId })),
+  );
+}
 
-  const current = await tx
-    .select({ question: questions })
-    .from(assessmentQuestions)
-    .innerJoin(questions, eq(assessmentQuestions.questionId, questions.id))
-    .where(and(eq(assessmentQuestions.assessmentId, quizId), eq(questions.isActive, true)))
-    .orderBy(asc(assessmentQuestions.position));
+/**
+ * Synchronise le diagnostic ou l'examen d'un bloc. Une nouvelle évaluation arrive en brouillon,
+ * à relire puis publier ; une évaluation existante garde son statut.
+ */
+async function syncBlockAssessment(tx: Tx, item: AssessmentImportItem): Promise<void> {
+  const settings = {
+    passThreshold: item.passThreshold,
+    durationMinutes: item.durationMinutes,
+    retryDelayHours: item.retryDelayHours,
+    drawRules: item.drawRules,
+  };
+  let [assessment] = await tx
+    .select({ id: assessments.id })
+    .from(assessments)
+    .where(and(eq(assessments.blockId, item.blockId), eq(assessments.type, item.type)))
+    .limit(1);
+  if (!assessment) {
+    [assessment] = await tx
+      .insert(assessments)
+      .values({
+        ...settings,
+        type: item.type,
+        title: item.title,
+        blockId: item.blockId,
+        status: 'DRAFT',
+      })
+      .returning({ id: assessments.id });
+  } else {
+    await tx.update(assessments).set(settings).where(eq(assessments.id, assessment.id));
+  }
 
-  const orderedIds: string[] = [];
-  for (const [index, input] of quiz.questions.entries()) {
-    const existing = current[index]?.question;
-    if (existing) {
-      if (canonicalQuestion(toQuestionInput(existing)) !== canonicalQuestion(input)) {
-        await tx
-          .update(questions)
-          .set({ ...questionColumns(input), version: existing.version + 1 })
-          .where(eq(questions.id, existing.id));
-      }
-      orderedIds.push(existing.id);
-    } else {
-      const [created] = await tx
-        .insert(questions)
-        .values({ ...questionColumns(input), weekId, usage: 'QUIZ' })
-        .returning({ id: questions.id });
-      orderedIds.push(created!.id);
-    }
-  }
-  const removed = current.slice(quiz.questions.length).map((r) => r.question.id);
-  if (removed.length > 0) {
-    await tx.update(questions).set({ isActive: false }).where(inArray(questions.id, removed));
-  }
-  await tx.delete(assessmentQuestions).where(eq(assessmentQuestions.assessmentId, quizId));
-  await tx
-    .insert(assessmentQuestions)
-    .values(
-      orderedIds.map((questionId, i) => ({ assessmentId: quizId, questionId, position: i + 1 })),
-    );
+  const blockWeeks = await tx
+    .select({ id: weeks.id, number: weeks.number })
+    .from(weeks)
+    .where(eq(weeks.blockId, item.blockId));
+  const weekIds = new Map(blockWeeks.map((w) => [w.number, w.id]));
+  await syncQuestions(
+    tx,
+    assessment!.id,
+    item.type,
+    item.questions.map((input) => ({
+      input,
+      weekId: input.weekNumber ? (weekIds.get(input.weekNumber) ?? null) : null,
+    })),
+  );
 }

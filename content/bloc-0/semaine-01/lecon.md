@@ -17,7 +17,7 @@ Le parcours compte **50 semaines** réparties en **7 blocs**. Chaque semaine sui
 3. **Le TP guidé** : un travail pratique en Python, à faire de préférence le week-end.
 4. **Le quiz** : une dizaine de questions. Une semaine est terminée quand le quiz est réussi à 70 % et que le TP est fait.
 
-À la fin de chaque bloc, un **examen de bilan** (et, pour certains blocs, un projet) ouvre le bloc suivant. Ce n'est pas une sanction : c'est la garantie que les bases sont solides avant d'aller plus loin.
+À la fin de chaque bloc, un **examen de bilan** (et, pour certains blocs, un projet) ouvre le bloc suivant. Ce n'est pas une sanction : c'est la garantie que les bases sont solides avant d'aller plus loin. Seule exception : le bloc 1 s'ouvre dès que vous avez passé le test de diagnostic, quel que soit votre score.
 
 > **Conseil de rythme.** Avec 10 à 12 heures par semaine, répartissez votre travail : trois soirs de théorie (1 h 30), deux soirs d'exercices (1 h), et 4 à 5 heures le week-end pour le TP.
 
@@ -48,7 +48,7 @@ print(A @ B)   # produit matriciel : [[2 1] [4 3]]
 
 ## 3. Le test de diagnostic
 
-Le test couvre cinq domaines : **analyse**, **fonctions de plusieurs variables**, **algèbre linéaire**, **probabilités** et **statistiques**. Il se passe sans aide, en 2 à 3 heures.
+Le test couvre cinq domaines : **analyse**, **fonctions de plusieurs variables**, **algèbre linéaire**, **probabilités** et **statistiques**, avec 5 questions par domaine. Il se passe sans aide et sans limite de temps (comptez environ 1 h 30), et **une seule fois** : vos réponses sont enregistrées au fur et à mesure, vous pouvez donc l'interrompre et le reprendre plus tard.
 
 Pour chaque domaine, la plateforme vous classe :
 
@@ -79,7 +79,7 @@ En IA, cette règle (et sa cousine, la dérivation des fonctions composées) est
 ## À retenir
 
 - Une semaine = leçon, exercices corrigés, TP, quiz. Terminée quand le quiz est réussi à 70 % et le TP fait.
-- Un bloc s'ouvre après l'examen de bilan du bloc précédent (et son projet, s'il y en a un).
+- Un bloc s'ouvre après l'examen de bilan du bloc précédent (et son projet, s'il y en a un) ; le bloc 1 s'ouvre dès le test de diagnostic passé.
 - Google Colab suffit pour commencer ; un environnement local se met en place en quatre commandes.
 - Le test de diagnostic classe chaque domaine en « maîtrisé », « à revoir » ou « à apprendre ».
 - Règle du produit : $(uv)' = u'v + uv'$.

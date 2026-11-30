@@ -20,7 +20,7 @@ import { Alert, Button, TextArea, TextField } from '../../components/ui';
 import { applyServerErrors } from '../../lib/form-errors';
 import { contentAdminApi } from '../../services/curriculum-api';
 import { useInvalidateCurriculum, useWeek } from '../curriculum/use-curriculum';
-import { QuizEditor } from './QuizEditor';
+import { QuizEditor } from './AssessmentEditor';
 
 /** Édition d'une semaine : informations, leçon, TP, ressources, exercices, quiz (ADM-01, ADM-02). */
 export function AdminSemainePage() {

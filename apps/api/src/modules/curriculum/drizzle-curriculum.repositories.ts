@@ -1,7 +1,8 @@
-import { and, asc, eq, isNotNull } from 'drizzle-orm';
+import { and, asc, eq, inArray, isNotNull } from 'drizzle-orm';
 import type { Database } from '../../infrastructure/database/client.js';
 import {
   assessments,
+  attempts,
   blockUnlocks,
   blocks,
   courses,
@@ -18,7 +19,9 @@ import type {
 } from './curriculum.repositories.js';
 import type {
   BlockRecord,
+  BlockRef,
   CourseRecord,
+  EvaluationState,
   WeekDetailRecord,
   WeekProgressRecord,
   WeekRef,
@@ -65,9 +68,22 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
       .where(eq(blocks.courseId, courseId))
       .orderBy(asc(blocks.number), asc(weeks.number));
 
+    const evaluations = await this.db
+      .select({ blockId: assessments.blockId, type: assessments.type })
+      .from(assessments)
+      .innerJoin(blocks, eq(assessments.blockId, blocks.id))
+      .where(and(eq(blocks.courseId, courseId), eq(assessments.status, 'PUBLISHED')));
+    const has = (blockId: string, type: 'EXAM' | 'DIAGNOSTIC') =>
+      evaluations.some((e) => e.blockId === blockId && e.type === type);
+
     const byId = new Map<string, BlockRecord>();
     for (const { block, week } of rows) {
-      const record = byId.get(block.id) ?? { ...block, weeks: [] };
+      const record = byId.get(block.id) ?? {
+        ...block,
+        hasExam: has(block.id, 'EXAM'),
+        hasDiagnostic: has(block.id, 'DIAGNOSTIC'),
+        weeks: [],
+      };
       if (week) record.weeks.push(week);
       byId.set(block.id, record);
     }
@@ -146,6 +162,24 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
     return row ?? null;
   }
 
+  async findBlockRef(blockId: string): Promise<BlockRef | null> {
+    const [row] = await this.db
+      .select(blockRefColumns)
+      .from(blocks)
+      .where(eq(blocks.id, blockId))
+      .limit(1);
+    return row ?? null;
+  }
+
+  async findBlockByNumber(courseId: string, number: number): Promise<BlockRef | null> {
+    const [row] = await this.db
+      .select(blockRefColumns)
+      .from(blocks)
+      .where(and(eq(blocks.courseId, courseId), eq(blocks.number, number)))
+      .limit(1);
+    return row ?? null;
+  }
+
   async hasPublishedQuiz(weekId: string): Promise<boolean> {
     const [row] = await this.db
       .select({ id: assessments.id })
@@ -161,6 +195,14 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
     return Boolean(row);
   }
 }
+
+const blockRefColumns = {
+  id: blocks.id,
+  number: blocks.number,
+  status: blocks.status,
+  hasProject: blocks.hasProject,
+  courseId: blocks.courseId,
+};
 
 export class DrizzleLearnerProgressReader implements LearnerProgressReader {
   constructor(private readonly db: Database) {}
@@ -202,6 +244,32 @@ export class DrizzleLearnerProgressReader implements LearnerProgressReader {
       .where(and(eq(weekProgress.userId, userId), eq(weekProgress.weekId, weekId)))
       .limit(1);
     return row ?? null;
+  }
+
+  async evaluationState(userId: string, courseId: string): Promise<EvaluationState> {
+    const rows = await this.db
+      .selectDistinct({
+        type: assessments.type,
+        blockId: assessments.blockId,
+        passed: attempts.passed,
+      })
+      .from(attempts)
+      .innerJoin(assessments, eq(attempts.assessmentId, assessments.id))
+      .innerJoin(blocks, eq(assessments.blockId, blocks.id))
+      .where(
+        and(
+          eq(attempts.userId, userId),
+          eq(blocks.courseId, courseId),
+          isNotNull(attempts.submittedAt),
+          inArray(assessments.type, ['DIAGNOSTIC', 'EXAM']),
+        ),
+      );
+    return {
+      diagnosticDone: rows.some((r) => r.type === 'DIAGNOSTIC'),
+      passedExamBlockIds: new Set(
+        rows.filter((r) => r.type === 'EXAM' && r.passed).map((r) => r.blockId!),
+      ),
+    };
   }
 }
 

@@ -3,6 +3,8 @@ import type {
   ContentStatus,
   ExerciseDto,
   ExerciseInput,
+  DrawRule,
+  QuestionInput,
   QuizBundle,
   ResourceDto,
   ResourceInput,
@@ -62,6 +64,24 @@ export interface ImportPlanItem {
   quiz: QuizBundle | null;
 }
 
+/** Réglages et questions d'un diagnostic ou d'un examen, tels qu'à l'import (pour comparer). */
+export interface ImportableAssessment {
+  passThreshold: number;
+  durationMinutes: number | null;
+  retryDelayHours: number | null;
+  drawRules: DrawRule[] | null;
+  /** Dans l'ordre ; `weekNumber` renseigné pour les questions d'examen rattachées à une semaine. */
+  questions: QuestionInput[];
+}
+
+export interface AssessmentImportItem extends ImportableAssessment {
+  type: 'DIAGNOSTIC' | 'EXAM';
+  blockId: string;
+  blockNumber: number;
+  /** Une nouvelle évaluation arrive en brouillon ; une existante garde son statut. */
+  title: string;
+}
+
 /** Écritures de l'administration du contenu (ADM-01, ADM-05). */
 export interface ContentAdminRepository {
   findCourseId(slug: string): Promise<string | null>;
@@ -87,6 +107,12 @@ export interface ContentAdminRepository {
   deleteExercise(id: string): Promise<void>;
 
   findWeeksForImport(courseId: string, numbers: number[]): Promise<Map<number, ImportableWeek>>;
+  /** Numéro de bloc de chaque semaine existante (pour rattacher les questions d'examen). */
+  weekBlockNumbers(courseId: string): Promise<Map<number, number>>;
+  /** Diagnostic et examens actuels, par numéro de bloc. */
+  findAssessmentsForImport(
+    courseId: string,
+  ): Promise<{ diagnostic: ImportableAssessment | null; exams: Map<number, ImportableAssessment> }>;
   /** Applique tout le plan dans une seule transaction : tout ou rien. */
-  applyImport(plan: ImportPlanItem[]): Promise<void>;
+  applyImport(plan: ImportPlanItem[], assessments: AssessmentImportItem[]): Promise<void>;
 }

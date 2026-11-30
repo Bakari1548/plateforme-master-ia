@@ -2,14 +2,20 @@ import type { BlockSummary, CourseOverview, CurrentUser, WeekDetail } from '@mia
 import { FIRST_BLOCK_NUMBER } from '../../config/constants.js';
 import { ForbiddenError, NotFoundError } from '../../shared/errors.js';
 import type { CourseReadRepository, LearnerProgressReader } from './curriculum.repositories.js';
-import type { BlockRecord, CourseRecord, WeekRef } from './curriculum.types.js';
+import type { BlockRecord, BlockRef, CourseRecord, WeekRef } from './curriculum.types.js';
 
 const WEEK_NOT_FOUND = 'Cette semaine n’existe pas ou n’est pas encore publiée.';
+const BLOCK_NOT_FOUND = 'Ce bloc n’existe pas ou n’est pas encore publié.';
+/** Message d'un bloc fermé : le bloc 1 s'ouvre avec le diagnostic, les suivants avec l'examen (RG-10). */
+const lockedMessage = (blockNumber: number) =>
+  blockNumber === 1
+    ? 'Ce bloc s’ouvre dès que vous avez passé le test de diagnostic.'
+    : 'Ce bloc n’est pas encore ouvert. Terminez d’abord le bloc précédent.';
 
 /**
  * Règles d'accès au parcours (PAR-01, PAR-02, RG-01, RG-13) :
  * - un apprenant ne voit que le contenu publié ;
- * - le bloc 0 est toujours ouvert, les autres seulement après ouverture (examen et projet : itération 3) ;
+ * - le bloc 0 est toujours ouvert, les autres une fois ouverts (diagnostic, examen et projet : RG-10, RG-11) ;
  * - en mode aperçu, un administrateur voit tout, brouillons compris, pour relire le contenu.
  *   Sans aperçu, il voit le parcours comme un apprenant (le porteur du projet est aussi apprenant).
  */
@@ -22,10 +28,11 @@ export class CurriculumService {
   async getOverview(slug: string, viewer: CurrentUser, preview = false): Promise<CourseOverview> {
     const course = await this.requireCourse(slug);
     const isAdmin = preview && isAdministrator(viewer);
-    const [blocks, unlocked, completed] = await Promise.all([
+    const [blocks, unlocked, completed, evaluations] = await Promise.all([
       this.courses.listBlocksWithWeeks(course.id),
       this.progress.unlockedBlockIds(viewer.id, course.id),
       this.progress.completedWeekIds(viewer.id, course.id),
+      this.progress.evaluationState(viewer.id, course.id),
     ]);
 
     const visibleBlocks: BlockSummary[] = blocks
@@ -38,6 +45,8 @@ export class CurriculumService {
         hasProject: block.hasProject,
         status: block.status,
         state: isAdmin || isOpen(block, unlocked) ? 'OPEN' : 'LOCKED',
+        hasExam: block.hasExam,
+        examPassed: evaluations.passedExamBlockIds.has(block.id),
         weeks: block.weeks
           .filter((week) => isAdmin || week.status === 'PUBLISHED')
           .map((week) => ({ ...week, completed: completed.has(week.id) })),
@@ -47,6 +56,10 @@ export class CurriculumService {
       slug: course.slug,
       title: course.title,
       description: course.description,
+      diagnostic: {
+        available: blocks.some((b) => b.hasDiagnostic && b.status === 'PUBLISHED'),
+        done: evaluations.diagnosticDone,
+      },
       blocks: visibleBlocks,
     };
   }
@@ -104,6 +117,28 @@ export class CurriculumService {
     return week;
   }
 
+  /** Vérifie qu'un apprenant peut passer l'évaluation d'un bloc : bloc publié et ouvert pour lui. */
+  async checkBlockAccess(blockId: string, viewer: CurrentUser): Promise<BlockRef> {
+    const block = await this.courses.findBlockRef(blockId);
+    if (!block) throw new NotFoundError(BLOCK_NOT_FOUND);
+    await this.assertBlockAccess(block, viewer);
+    return block;
+  }
+
+  async resolveBlock(slug: string, number: number, viewer: CurrentUser): Promise<BlockRef> {
+    const course = await this.requireCourse(slug);
+    const block = await this.courses.findBlockByNumber(course.id, number);
+    if (!block) throw new NotFoundError(BLOCK_NOT_FOUND);
+    await this.assertBlockAccess(block, viewer);
+    return block;
+  }
+
+  private async assertBlockAccess(block: BlockRef, viewer: CurrentUser): Promise<void> {
+    if (block.status !== 'PUBLISHED') throw new NotFoundError(BLOCK_NOT_FOUND);
+    const unlocked = await this.progress.unlockedBlockIds(viewer.id, block.courseId);
+    if (!isOpen(block, unlocked)) throw new ForbiddenError(lockedMessage(block.number));
+  }
+
   private async assertAccess(
     week: Pick<WeekRef, 'status' | 'courseId' | 'block'>,
     viewer: CurrentUser,
@@ -115,9 +150,7 @@ export class CurriculumService {
     }
     const unlocked = await this.progress.unlockedBlockIds(viewer.id, week.courseId);
     if (!isOpen(week.block, unlocked)) {
-      throw new ForbiddenError(
-        'Ce bloc n’est pas encore ouvert. Terminez d’abord le bloc précédent.',
-      );
+      throw new ForbiddenError(lockedMessage(week.block.number));
     }
   }
 

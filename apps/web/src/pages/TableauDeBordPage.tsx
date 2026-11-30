@@ -3,7 +3,7 @@ import { useCurrentUser } from '../features/auth/use-auth';
 import { nextWeekToStudy, useCourse } from '../features/curriculum/use-curriculum';
 import { formatScore, useHistory } from '../features/quiz/use-quiz';
 
-/** Tableau de bord (PRO-01) : la semaine à reprendre, la progression et les derniers quiz. */
+/** Tableau de bord (PRO-01) : la semaine à reprendre, la progression et les derniers résultats. */
 export function TableauDeBordPage() {
   const { data: user } = useCurrentUser();
   const { data: course } = useCourse();
@@ -21,6 +21,29 @@ export function TableauDeBordPage() {
         <p className="text-sm text-muted">Bonjour, {user?.name}</p>
         <h1 className="mt-1 font-display text-3xl font-semibold">Votre parcours</h1>
       </div>
+
+      {course?.diagnostic.available && !course.diagnostic.done ? (
+        <section
+          aria-labelledby="diagnostic"
+          className="flex flex-wrap items-center gap-4 rounded-2xl border-2 border-accent bg-accent-soft p-5 md:p-6"
+        >
+          <div className="min-w-60 flex-1">
+            <h2 id="diagnostic" className="font-display text-xl font-semibold">
+              Première étape : le test de diagnostic
+            </h2>
+            <p className="mt-1 text-[15px] text-[#3d4048]">
+              25 questions, sans limite de temps, une seule fois. Il vous dit où concentrer vos
+              efforts et ouvre le bloc 1.
+            </p>
+          </div>
+          <Link
+            to="/diagnostic"
+            className="inline-flex min-h-12 items-center rounded-xl bg-accent px-5 text-[15px] font-semibold text-white hover:bg-accent-hover"
+          >
+            Passer le test
+          </Link>
+        </section>
+      ) : null}
 
       <div className="flex flex-wrap items-start gap-6">
         <section className="flex flex-[2_1_480px] flex-col gap-3 rounded-2xl bg-ink p-6 text-paper md:p-7">
@@ -84,7 +107,11 @@ export function TableauDeBordPage() {
                   {block.number} · {block.title}
                 </span>
                 <span className={block.state === 'LOCKED' ? '' : 'font-semibold text-amber-ink'}>
-                  {block.state === 'LOCKED' ? 'Verrouillé' : 'Ouvert'}
+                  {block.state === 'LOCKED'
+                    ? 'Verrouillé'
+                    : block.examPassed
+                      ? 'Examen réussi'
+                      : 'Ouvert'}
                 </span>
               </li>
             ))}
@@ -93,12 +120,12 @@ export function TableauDeBordPage() {
       </div>
 
       <section
-        aria-labelledby="derniers-quiz"
+        aria-labelledby="derniers-resultats"
         className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-6"
       >
         <div className="flex items-baseline justify-between gap-3">
-          <h2 id="derniers-quiz" className="font-display text-lg font-semibold">
-            Derniers quiz
+          <h2 id="derniers-resultats" className="font-display text-lg font-semibold">
+            Derniers résultats
           </h2>
           {recent.length > 0 ? (
             <Link to="/historique" className="text-sm font-semibold text-accent">
@@ -108,7 +135,7 @@ export function TableauDeBordPage() {
         </div>
         {recent.length === 0 ? (
           <p className="text-[15px] text-muted">
-            Vos scores apparaîtront ici après votre premier quiz.
+            Vos scores apparaîtront ici après votre première évaluation.
           </p>
         ) : (
           <ul className="flex flex-col divide-y divide-line">

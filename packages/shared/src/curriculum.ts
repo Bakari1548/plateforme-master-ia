@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { quizBundleSchema } from './assessments.js';
+import { diagnosticBundleSchema, examBundleSchema, quizBundleSchema } from './assessments.js';
 
 /** Parcours : types de réponse et schémas d'administration (PAR-01 à PAR-03, ADM-01, ADM-05). */
 
@@ -31,6 +31,9 @@ export interface BlockSummary {
   hasProject: boolean;
   status: ContentStatus;
   state: BlockState;
+  /** Examen de bilan publié, et réussi par l'apprenant (TEST-02, RG-10). */
+  hasExam: boolean;
+  examPassed: boolean;
   weeks: WeekSummary[];
 }
 
@@ -38,6 +41,8 @@ export interface CourseOverview {
   slug: string;
   title: string;
   description: string;
+  /** Test de diagnostic : publié ? déjà passé ? (TEST-01, RG-04). */
+  diagnostic: { available: boolean; done: boolean };
   blocks: BlockSummary[];
 }
 
@@ -155,6 +160,14 @@ export const contentBundleSchema = z.object({
     )
     .min(1, { message: 'Le fichier ne contient aucune semaine.' })
     .max(100),
+  diagnostic: diagnosticBundleSchema.optional(),
+  exams: z
+    .array(examBundleSchema)
+    .max(20)
+    .refine((list) => new Set(list.map((e) => e.blockNumber)).size === list.length, {
+      message: 'Deux examens pour le même bloc.',
+    })
+    .default([]),
 });
 
 export const importRequestSchema = z.object({
@@ -182,6 +195,8 @@ export interface ImportReport {
     newWeekVersion: number | null;
     quizQuestions: number;
   }[];
+  /** Évaluations hors semaines : diagnostic et examens de bilan. */
+  assessments: { label: string; action: ImportAction; questions: number }[];
   created: number;
   updated: number;
   unchanged: number;

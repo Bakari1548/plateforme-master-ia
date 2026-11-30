@@ -30,6 +30,27 @@ export function useStartAttempt() {
   return useMutation({ mutationFn: learningApi.startAttempt });
 }
 
+export function useResumeAttempt() {
+  return useMutation({ mutationFn: learningApi.resumeAttempt });
+}
+
+export function useDiagnostic() {
+  return useQuery({
+    queryKey: ['quiz', 'diagnostic'],
+    queryFn: learningApi.diagnostic,
+    retry: false,
+  });
+}
+
+export function useExam(blockNumber: number) {
+  return useQuery({
+    queryKey: ['quiz', 'exam', blockNumber],
+    queryFn: () => learningApi.exam(blockNumber),
+    enabled: Number.isInteger(blockNumber) && blockNumber >= 0,
+    retry: false,
+  });
+}
+
 /** Après une correction : le quiz, l'historique et la progression du parcours changent. */
 function useRefreshAfterProgress() {
   const queryClient = useQueryClient();
@@ -58,6 +79,10 @@ export function useSetLabDone(weekId: string) {
     onSuccess: () => refresh(),
   });
 }
+
+const dateTime = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
+/** Date et heure à la française, dans le fuseau du navigateur. */
+export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
 
 /** Score affiché à la française : 66,7 %. */
 export const formatScore = (score: number) =>

@@ -1,7 +1,9 @@
 import {
+  assessmentSettingsSchema,
   blockUpdateSchema,
   exerciseInputSchema,
   importRequestSchema,
+  manualUnlockSchema,
   questionInputSchema,
   quizSettingsSchema,
   resourceInputSchema,
@@ -12,13 +14,23 @@ import express, { Router } from 'express';
 import { validateIdParam } from '../../shared/http/params.js';
 import { requireRole } from '../../shared/http/session.js';
 import { validateBody } from '../../shared/http/validate.js';
-import type { QuizAdminController } from '../assessments/quiz-admin.controller.js';
+import {
+  blockExamTarget,
+  diagnosticTarget,
+  weekQuizTarget,
+  type EvaluationAdminController,
+} from '../assessments/evaluation-admin.controller.js';
+import type { LearnersAdminController } from '../unlocking/learners-admin.controller.js';
 import type { ContentAdminController } from './content-admin.controller.js';
 
-/** Administration du contenu, réservée aux administrateurs (ADM-01, ADM-05, NF-03). */
+/**
+ * Administration, réservée aux administrateurs : contenu, évaluations, import, journal,
+ * apprenants (ADM-01, ADM-02, ADM-05, NF-03, RG-11).
+ */
 export function contentAdminRoutes(
   controller: ContentAdminController,
-  quiz: QuizAdminController,
+  evaluations: EvaluationAdminController,
+  learners: LearnersAdminController,
 ): Router {
   const router = Router();
   router.use(requireRole('ADMIN'));
@@ -40,11 +52,21 @@ export function contentAdminRoutes(
   router.patch('/exercises/:id', validateBody(exerciseInputSchema), controller.updateExercise);
   router.delete('/exercises/:id', controller.deleteExercise);
 
-  router.get('/weeks/:id/quiz', quiz.get);
-  router.patch('/weeks/:id/quiz', validateBody(quizSettingsSchema), quiz.updateSettings);
-  router.post('/weeks/:id/quiz/questions', validateBody(questionInputSchema), quiz.addQuestion);
-  router.patch('/questions/:id', validateBody(questionInputSchema), quiz.updateQuestion);
-  router.delete('/questions/:id', quiz.removeQuestion);
+  const question = validateBody(questionInputSchema);
+  for (const [path, target, settings] of [
+    ['/weeks/:id/quiz', weekQuizTarget, quizSettingsSchema],
+    ['/diagnostic', diagnosticTarget, assessmentSettingsSchema],
+    ['/blocks/:id/exam', blockExamTarget, assessmentSettingsSchema],
+  ] as const) {
+    router.get(path, evaluations.get(target));
+    router.patch(path, validateBody(settings), evaluations.updateSettings(target));
+    router.post(`${path}/questions`, question, evaluations.addQuestion(target));
+  }
+  router.patch('/questions/:id', question, evaluations.updateQuestion);
+  router.delete('/questions/:id', evaluations.removeQuestion);
+
+  router.get('/learners', learners.list);
+  router.post('/users/:id/unlocks', validateBody(manualUnlockSchema), learners.unlock);
 
   router.post('/import', validateBody(importRequestSchema), controller.importContent);
 

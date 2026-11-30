@@ -53,6 +53,8 @@ export const router = createBrowserRouter([
         ...lazyPage(() => import('../pages/ResultatPage')),
       },
       { path: '/historique', element: <HistoriquePage /> },
+      { path: '/diagnostic', ...lazyPage(() => import('../pages/DiagnosticPage')) },
+      { path: '/blocs/:numero/examen', ...lazyPage(() => import('../pages/ExamPage')) },
       {
         path: '/admin',
         element: (
@@ -75,6 +77,30 @@ export const router = createBrowserRouter([
             ...lazyPage(() =>
               import('../features/admin/AdminSemainePage').then((m) => ({
                 default: m.AdminSemainePage,
+              })),
+            ),
+          },
+          {
+            path: 'contenu/blocs/:numero/examen',
+            ...lazyPage(() =>
+              import('../features/admin/AdminEvaluationPages').then((m) => ({
+                default: m.AdminExamenPage,
+              })),
+            ),
+          },
+          {
+            path: 'diagnostic',
+            ...lazyPage(() =>
+              import('../features/admin/AdminEvaluationPages').then((m) => ({
+                default: m.AdminDiagnosticPage,
+              })),
+            ),
+          },
+          {
+            path: 'apprenants',
+            ...lazyPage(() =>
+              import('../features/admin/AdminApprenantsPage').then((m) => ({
+                default: m.AdminApprenantsPage,
               })),
             ),
           },
