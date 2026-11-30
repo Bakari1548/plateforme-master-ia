@@ -20,8 +20,24 @@ STAMP="$(date -u +%Y-%m-%d_%H%M)"
 WORKDIR="$(mktemp -d)"
 trap 'rm -rf "$WORKDIR"' EXIT
 
+# Appel à l'API Telegram ; en cas de refus, affiche la raison donnée par Telegram
+# (par exemple « chat not found »), sans jamais afficher le jeton.
+telegram() {
+  local method="$1"
+  shift
+  local response
+  if ! response="$(curl -sS "${API}/${method}" "$@")"; then
+    echo "Telegram injoignable (${method})." >&2
+    return 1
+  fi
+  if [[ "$response" != *'"ok":true'* ]]; then
+    echo "Telegram a refusé ${method} : $(sed -n 's/.*"description":"\([^"]*\)".*/\1/p' <<<"$response")" >&2
+    return 1
+  fi
+}
+
 notify_failure() {
-  curl -fsS -o /dev/null "${API}/sendMessage" \
+  telegram sendMessage \
     --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
     --form-string "text=⚠️ Master IA : la sauvegarde du ${STAMP} a échoué. Voir l'onglet Actions du dépôt." || true
 }
@@ -53,7 +69,7 @@ if [[ -n "${DB_EXPIRES_ON:-}" ]]; then
 fi
 
 # Les bots Telegram acceptent des fichiers jusqu'à 50 Mo.
-curl -fsS -o /dev/null "${API}/sendDocument" \
+telegram sendDocument \
   --form-string "chat_id=${TELEGRAM_CHAT_ID}" \
   --form-string "caption=${CAPTION}" \
   -F "document=@${FILE}"
