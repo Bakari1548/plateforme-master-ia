@@ -36,6 +36,8 @@ export interface AuthConfig {
   /** Adresse de l'interface, pour construire les liens envoyés par e-mail. */
   webUrl: string;
   sessionTtlDays: number;
+  /** Faux : le compte est actif dès l'inscription, sans lien de confirmation (AUTH-01). */
+  emailVerificationRequired: boolean;
 }
 
 export interface CreatedSession {
@@ -60,8 +62,15 @@ export class AuthService {
 
   constructor(private readonly deps: AuthServiceDeps) {}
 
-  async register(input: RegisterInput): Promise<void> {
-    const { users, hasher } = this.deps;
+  /**
+   * Crée le compte. Avec confirmation : envoie le lien et renvoie null. Sans confirmation : active
+   * le compte et ouvre directement une session.
+   */
+  async register(
+    input: RegisterInput,
+    userAgent: string | null = null,
+  ): Promise<CreatedSession | null> {
+    const { users, hasher, config } = this.deps;
     if (await users.findByEmail(input.email)) {
       throw new ConflictError('Un compte existe déjà avec cette adresse e-mail.');
     }
@@ -71,7 +80,11 @@ export class AuthService {
       passwordHash: await hasher.hash(input.password),
       roles: ['LEARNER'],
     });
-    await this.sendVerificationEmail(user);
+    if (config.emailVerificationRequired) {
+      await this.sendVerificationEmail(user);
+      return null;
+    }
+    return this.openSession(await this.activate(user), userAgent);
   }
 
   /** Renvoie un lien de confirmation ; même réponse que le compte existe ou non. */
@@ -91,6 +104,14 @@ export class AuthService {
     await this.deps.events.publish({ type: 'UserEmailVerified', userId, occurredAt: now });
   }
 
+  /** Confirme le compte sans lien (confirmation désactivée) ; mêmes effets qu'un lien cliqué. */
+  private async activate(user: AuthUser): Promise<AuthUser> {
+    const now = this.deps.clock.now();
+    await this.deps.users.markEmailVerified(user.id, now);
+    await this.deps.events.publish({ type: 'UserEmailVerified', userId: user.id, occurredAt: now });
+    return { ...user, status: 'ACTIVE', emailVerifiedAt: now };
+  }
+
   async login(input: LoginInput, userAgent: string | null): Promise<CreatedSession> {
     const { users, hasher } = this.deps;
     const user = await users.findByEmail(input.email);
@@ -104,6 +125,10 @@ export class AuthService {
     }
     if (user.status === 'DISABLED') {
       throw new ForbiddenError('Ce compte est désactivé.');
+    }
+    if (user.status === 'PENDING_VERIFICATION' && !this.deps.config.emailVerificationRequired) {
+      // Compte créé quand la confirmation était exigée : il s'active à la première connexion.
+      return this.openSession(await this.activate(user), userAgent);
     }
     if (user.status === 'PENDING_VERIFICATION') {
       throw new ForbiddenError('Confirmez votre adresse e-mail avant de vous connecter.', {

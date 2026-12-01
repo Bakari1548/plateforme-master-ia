@@ -3,6 +3,7 @@ import type {
   ForgotPasswordInput,
   LoginInput,
   MessageResponse,
+  RegisterResponse,
   RegisterInput,
   ResetPasswordInput,
   VerifyEmailInput,
@@ -22,10 +23,19 @@ export class AuthController {
     private readonly cookie: SessionCookieConfig,
   ) {}
 
-  register = async (req: Request, res: Response<MessageResponse>): Promise<void> => {
-    await this.auth.register(req.body as RegisterInput);
+  register = async (req: Request, res: Response<RegisterResponse>): Promise<void> => {
+    const session = await this.auth.register(
+      req.body as RegisterInput,
+      req.get('user-agent') ?? null,
+    );
+    if (session) {
+      setSessionCookie(res, session.token, session.expiresAt, this.cookie);
+      res.status(201).json({ message: 'Compte créé. Bienvenue !', user: session.user });
+      return;
+    }
     res.status(201).json({
       message: 'Compte créé. Un lien de confirmation vient de vous être envoyé par e-mail.',
+      user: null,
     });
   };
 

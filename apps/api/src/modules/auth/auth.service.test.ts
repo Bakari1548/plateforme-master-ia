@@ -20,7 +20,7 @@ import { AuthService } from './auth.service.js';
 const HOUR = 60 * 60 * 1000;
 const learner = { name: 'Awa Diop', email: 'awa@example.sn', password: 'motdepasse42' };
 
-function setup() {
+function setup({ emailVerificationRequired = true } = {}) {
   const users = new InMemoryUserRepository();
   const sessions = new InMemorySessionRepository();
   const tokens = new InMemoryAuthTokenRepository();
@@ -38,7 +38,7 @@ function setup() {
     clock,
     hasher: new FakePasswordHasher(),
     tokenService: new SequentialTokenService(),
-    config: { webUrl: 'http://localhost:5173', sessionTtlDays: 14 },
+    config: { webUrl: 'http://localhost:5173', sessionTtlDays: 14, emailVerificationRequired },
   });
   return { service, users, sessions, tokens, notifier, clock, verifiedUserIds };
 }
@@ -100,6 +100,45 @@ describe('AuthService — inscription et confirmation (AUTH-01)', () => {
   it('ne renvoie rien pour une adresse inconnue', async () => {
     await ctx.service.resendVerification('inconnu@example.sn');
     expect(ctx.notifier.verifications).toHaveLength(0);
+  });
+});
+
+describe('AuthService — inscription sans confirmation d’e-mail', () => {
+  it('active le compte, ouvre une session et n’envoie aucun lien', async () => {
+    const ctx = setup({ emailVerificationRequired: false });
+    const session = await ctx.service.register(learner, 'Firefox');
+    const user = (await ctx.users.findByEmail(learner.email))!;
+    expect(user.status).toBe('ACTIVE');
+    expect(user.emailVerifiedAt).not.toBeNull();
+    expect(session?.user).toMatchObject({ email: learner.email, emailVerified: true });
+    expect(await ctx.service.getSessionUser(session!.token)).toMatchObject({ id: user.id });
+    // Même effet qu'un lien cliqué : l'inscription à la formation suit l'événement.
+    expect(ctx.verifiedUserIds).toEqual([user.id]);
+    expect(ctx.notifier.verifications).toHaveLength(0);
+  });
+
+  it('active à la connexion un compte resté en attente de confirmation', async () => {
+    const before = setup();
+    await before.service.register(learner);
+    const after = setup({ emailVerificationRequired: false });
+    await after.users.create({
+      name: learner.name,
+      email: 'ancien@example.sn',
+      passwordHash: (await before.users.findByEmail(learner.email))!.passwordHash,
+      roles: ['LEARNER'],
+    });
+    const session = await after.service.login(
+      { email: 'ancien@example.sn', password: learner.password },
+      null,
+    );
+    expect(session.user.emailVerified).toBe(true);
+    expect((await after.users.findByEmail('ancien@example.sn'))!.status).toBe('ACTIVE');
+    expect(after.verifiedUserIds).toHaveLength(1);
+  });
+
+  it('avec confirmation exigée, l’inscription ne connecte pas', async () => {
+    const ctx = setup();
+    await expect(ctx.service.register(learner)).resolves.toBeNull();
   });
 });
 

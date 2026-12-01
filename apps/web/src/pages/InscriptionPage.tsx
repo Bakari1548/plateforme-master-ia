@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { registerSchema, type RegisterInput } from '@mia/shared';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthLayout } from '../components/AuthLayout';
 import { Alert, Button, TextField } from '../components/ui';
 import { useRegister } from '../features/auth/use-auth';
@@ -10,6 +10,7 @@ import { applyServerErrors } from '../lib/form-errors';
 
 export function InscriptionPage() {
   const register = useRegister();
+  const navigate = useNavigate();
   const [serverError, setServerError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const form = useForm<RegisterInput>({ resolver: zodResolver(registerSchema) });
@@ -18,7 +19,11 @@ export function InscriptionPage() {
   const onSubmit = form.handleSubmit(async (values) => {
     setServerError(null);
     try {
-      await register.mutateAsync(values);
+      const { user } = await register.mutateAsync(values);
+      if (user) {
+        navigate('/tableau-de-bord', { replace: true });
+        return;
+      }
       setSentTo(values.email);
     } catch (error) {
       setServerError(applyServerErrors(error, form.setError, ['name', 'email', 'password']));

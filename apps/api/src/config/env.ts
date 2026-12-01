@@ -12,6 +12,11 @@ const envSchema = z.object({
   COOKIE_SECURE: booleanFromString.optional(),
   RATE_LIMIT_ENABLED: booleanFromString.default(true),
   /**
+   * Confirmation de l'adresse e-mail à l'inscription. Désactivée par défaut tant qu'aucun service
+   * d'e-mails n'est branché : le compte est alors actif et connecté dès sa création.
+   */
+  EMAIL_VERIFICATION_REQUIRED: booleanFromString.default(false),
+  /**
    * Dossier de l'interface construite (apps/web/dist). S'il est donné, l'API sert aussi
    * l'interface : une seule origine, comme sur Render.
    */
