@@ -1,0 +1,39 @@
+{
+  "bloc": 0,
+  "numero": 2,
+  "titre": "Python scientifique pour développeur",
+  "objectif": "Manipuler des données avec NumPy et pandas, les représenter en graphiques, et faire vos premiers pas en algèbre linéaire avec le code comme appui.",
+  "heures": 12,
+  "ressources": [
+    {
+      "titre": "NumPy — Guide de démarrage rapide (officiel)",
+      "url": "https://numpy.org/doc/stable/user/quickstart.html",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "pandas — 10 minutes pour découvrir pandas (officiel)",
+      "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "Python Data Science Handbook (Jake VanderPlas), gratuit en ligne",
+      "url": "https://jakevdp.github.io/PythonDataScienceHandbook/",
+      "type": "BOOK",
+      "langue": "en"
+    },
+    {
+      "titre": "Kaggle Learn — Pandas (exercices interactifs)",
+      "url": "https://www.kaggle.com/learn/pandas",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "Tutoriel seaborn (officiel)",
+      "url": "https://seaborn.pydata.org/tutorial.html",
+      "type": "COURSE",
+      "langue": "en"
+    }
+  ]
+}
