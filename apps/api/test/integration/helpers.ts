@@ -31,6 +31,7 @@ export function createTestContext(extraEnv: Record<string, string> = {}): TestCo
     DATABASE_URL: url,
     WEB_URL,
     RATE_LIMIT_ENABLED: 'false',
+    EMAIL_VERIFICATION_REQUIRED: 'true',
     ...extraEnv,
   });
   const connection = connectDatabase(url);

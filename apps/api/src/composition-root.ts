@@ -118,7 +118,11 @@ export function buildApp(env: Env, db: Database, overrides: Overrides = {}): Exp
     notifier: overrides.notifier ?? new EmailNotifier(mailer),
     clock,
     events,
-    config: { webUrl: env.WEB_URL, sessionTtlDays: env.SESSION_TTL_DAYS },
+    config: {
+      webUrl: env.WEB_URL,
+      sessionTtlDays: env.SESSION_TTL_DAYS,
+      emailVerificationRequired: env.EMAIL_VERIFICATION_REQUIRED,
+    },
   });
 
   const courseReader = new DrizzleCourseReadRepository(db);
