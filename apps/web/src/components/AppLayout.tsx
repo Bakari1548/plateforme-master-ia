@@ -64,11 +64,20 @@ export function AppLayout() {
                 Administration
               </NavLink>
             ) : null}
-            <span className="hidden text-sm text-muted sm:inline">{user?.name}</span>
+            <NavLink
+              to="/profil"
+              aria-label={`Mon compte (${user?.name ?? ''})`}
+              className={({ isActive }) =>
+                `flex min-h-11 items-center rounded-lg px-3 text-sm ${isActive ? 'bg-accent-soft font-semibold text-accent-hover' : 'text-muted hover:bg-paper'}`
+              }
+            >
+              <span className="hidden sm:inline">{user?.name}</span>
+              <span className="sm:hidden">Mon compte</span>
+            </NavLink>
             <button
               type="button"
               onClick={onLogout}
-              className="min-h-11 rounded-lg px-3 text-sm font-semibold text-accent hover:bg-accent-soft"
+              className="hidden min-h-11 rounded-lg px-3 text-sm font-semibold text-accent hover:bg-accent-soft sm:block"
             >
               Se déconnecter
             </button>

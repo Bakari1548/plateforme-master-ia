@@ -30,6 +30,9 @@ export function AdminJournalPage() {
                   DATE
                 </th>
                 <th scope="col" className="border-b border-line px-4 py-3">
+                  AUTEUR
+                </th>
+                <th scope="col" className="border-b border-line px-4 py-3">
                   ACTION
                 </th>
                 <th scope="col" className="border-b border-line px-4 py-3">
@@ -45,6 +48,9 @@ export function AdminJournalPage() {
                 <tr key={log.id}>
                   <td className="border-b border-[#efefea] px-4 py-2.5 whitespace-nowrap">
                     {dateFormat.format(new Date(log.createdAt))}
+                  </td>
+                  <td className="border-b border-[#efefea] px-4 py-2.5 whitespace-nowrap">
+                    {log.actorName ?? <span className="text-muted">Compte supprimé</span>}
                   </td>
                   <td className="border-b border-[#efefea] px-4 py-2.5 font-semibold">
                     {log.action}

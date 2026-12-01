@@ -8,8 +8,11 @@ export interface AuditEntry {
   details?: Record<string, unknown>;
 }
 
-export interface AuditLogView extends AuditEntry {
+export interface AuditLogView extends Omit<AuditEntry, 'actorId'> {
   id: string;
+  /** Nuls quand le compte de l'auteur a été supprimé. */
+  actorId: string | null;
+  actorName: string | null;
   createdAt: Date;
 }
 

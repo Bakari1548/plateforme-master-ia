@@ -67,6 +67,7 @@ export const router = createBrowserRouter([
         ...lazyPage(() => import('../pages/ResultatPage')),
       },
       { path: '/historique', element: <HistoriquePage /> },
+      { path: '/profil', ...lazyPage(() => import('../pages/ProfilPage')) },
       { path: '/diagnostic', ...lazyPage(() => import('../pages/DiagnosticPage')) },
       { path: '/blocs/:numero/fiches', ...lazyPage(() => import('../pages/FichesBlocPage')) },
       { path: '/blocs/:numero/examen', ...lazyPage(() => import('../pages/ExamPage')) },
@@ -78,7 +79,11 @@ export const router = createBrowserRouter([
           </RequireAuth>
         ),
         children: [
-          { index: true, element: <Navigate to="/admin/contenu" replace /> },
+          { index: true, element: <Navigate to="/admin/vue-ensemble" replace /> },
+          {
+            path: 'vue-ensemble',
+            ...lazyPage(() => import('../features/admin/AdminVueEnsemblePage')),
+          },
           {
             path: 'contenu',
             ...lazyPage(() =>

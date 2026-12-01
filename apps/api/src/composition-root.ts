@@ -8,6 +8,15 @@ import { CryptoTokenService } from './infrastructure/crypto-token-service.js';
 import type { Database } from './infrastructure/database/client.js';
 import { CryptoRandom } from './infrastructure/crypto-random.js';
 import { DatabaseFileStorage } from './infrastructure/database-file-storage.js';
+import { AccountController } from './modules/account/account.controller.js';
+import { AccountService } from './modules/account/account.service.js';
+import { DrizzleAccountRepository } from './modules/account/drizzle-account.repository.js';
+import {
+  DrizzleStatsRepository,
+  DrizzleUserAccessRepository,
+} from './modules/user-admin/drizzle-user-admin.repositories.js';
+import { UserAdminController } from './modules/user-admin/user-admin.controller.js';
+import { UserAdminService } from './modules/user-admin/user-admin.service.js';
 import { InMemoryEventBus } from './infrastructure/in-memory-event-bus.js';
 import { SystemClock } from './infrastructure/system-clock.js';
 import { AttemptService } from './modules/assessments/attempt.service.js';
@@ -120,12 +129,16 @@ export function buildApp(env: Env, db: Database, overrides: Overrides = {}): Exp
   const events = new InMemoryEventBus();
   registerEnrollmentListener(events, new DrizzleEnrollmentRepository(db));
 
+  const userRepository = new DrizzleUserRepository(db);
+  const hasher = overrides.hasher ?? new Argon2PasswordHasher();
+  const tokenService = new CryptoTokenService();
+  const files = overrides.files ?? new DatabaseFileStorage(db);
   const authService = new AuthService({
-    users: new DrizzleUserRepository(db),
+    users: userRepository,
     sessions: new DrizzleSessionRepository(db),
     tokens: new DrizzleAuthTokenRepository(db),
-    hasher: overrides.hasher ?? new Argon2PasswordHasher(),
-    tokenService: new CryptoTokenService(),
+    hasher,
+    tokenService,
     notifier: overrides.notifier ?? new EmailNotifier(mailer),
     clock,
     events,
@@ -181,7 +194,7 @@ export function buildApp(env: Env, db: Database, overrides: Overrides = {}): Exp
     projects: projectReader,
     submissions: submissionRepository,
     access: curriculumService,
-    files: overrides.files ?? new DatabaseFileStorage(db),
+    files,
     clock,
     events,
   });
@@ -231,6 +244,25 @@ export function buildApp(env: Env, db: Database, overrides: Overrides = {}): Exp
     env,
     sessionReader: authService,
     authController: new AuthController(authService, { secure: env.COOKIE_SECURE }),
+    accountController: new AccountController(
+      new AccountService({
+        accounts: new DrizzleAccountRepository(db),
+        users: userRepository,
+        hasher,
+        tokenService,
+        files,
+        clock,
+      }),
+      { secure: env.COOKIE_SECURE },
+    ),
+    userAdminController: new UserAdminController(
+      new UserAdminService(
+        new DrizzleUserAccessRepository(db),
+        new DrizzleStatsRepository(db),
+        auditLog,
+        clock,
+      ),
+    ),
     curriculumController: new CurriculumController(curriculumService),
     contentAdminController: new ContentAdminController(contentAdminService, auditLog),
     learningController: new LearningController(

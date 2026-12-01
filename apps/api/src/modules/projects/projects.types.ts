@@ -17,7 +17,8 @@ export interface ProjectRecord {
 export interface ReviewRecord {
   id: string;
   type: 'SELF' | 'REVIEWER';
-  authorId: string;
+  /** Nul quand le compte du correcteur a été supprimé. */
+  authorId: string | null;
   authorName: string;
   comment: string | null;
   totalScore: number;

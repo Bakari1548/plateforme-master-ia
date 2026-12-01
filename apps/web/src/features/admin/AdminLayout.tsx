@@ -1,9 +1,10 @@
 import { NavLink, Outlet } from 'react-router';
 
 const links = [
+  { to: '/admin/vue-ensemble', label: 'Vue d’ensemble' },
   { to: '/admin/contenu', label: 'Contenu' },
   { to: '/admin/diagnostic', label: 'Diagnostic' },
-  { to: '/admin/apprenants', label: 'Apprenants' },
+  { to: '/admin/apprenants', label: 'Utilisateurs' },
   { to: '/admin/import', label: 'Import' },
   { to: '/admin/signalements', label: 'Signalements' },
   { to: '/admin/parametres', label: 'Paramètres' },
