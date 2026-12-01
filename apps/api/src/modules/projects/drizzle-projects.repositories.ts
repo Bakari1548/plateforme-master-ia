@@ -278,7 +278,7 @@ export class DrizzleSubmissionRepository
     const reviewRows = await this.db
       .select({ review: reviews, authorName: users.name })
       .from(reviews)
-      .innerJoin(users, eq(reviews.authorId, users.id))
+      .leftJoin(users, eq(reviews.authorId, users.id))
       .where(inArray(reviews.submissionId, ids))
       .orderBy(asc(reviews.createdAt));
     const scoreRows = reviewRows.length
@@ -297,7 +297,7 @@ export class DrizzleSubmissionRepository
       id: r.review.id,
       type: r.review.type,
       authorId: r.review.authorId,
-      authorName: r.authorName,
+      authorName: r.authorName ?? 'Compte supprimé',
       comment: r.review.comment,
       totalScore: r.review.totalScore,
       createdAt: r.review.createdAt,

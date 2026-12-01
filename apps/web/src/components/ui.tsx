@@ -27,7 +27,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
 }
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'danger';
   loading?: boolean;
 };
 
@@ -39,10 +39,11 @@ export function Button({
   className = '',
   ...props
 }: ButtonProps) {
-  const styles =
-    variant === 'primary'
-      ? 'bg-accent text-white hover:bg-accent-hover disabled:bg-accent/50'
-      : 'border-[1.5px] border-[#c9cad6] bg-surface text-ink hover:bg-paper';
+  const styles = {
+    primary: 'bg-accent text-white hover:bg-accent-hover disabled:bg-accent/50',
+    secondary: 'border-[1.5px] border-[#c9cad6] bg-surface text-ink hover:bg-paper',
+    danger: 'bg-danger text-white hover:bg-danger/90 disabled:bg-danger/50',
+  }[variant];
   return (
     <button
       {...props}

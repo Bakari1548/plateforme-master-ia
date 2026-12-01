@@ -27,7 +27,9 @@ export const curriculumApi = {
 
 export interface AuditLogEntry {
   id: string;
-  actorId: string;
+  /** Nuls quand le compte de l'auteur a été supprimé. */
+  actorId: string | null;
+  actorName: string | null;
   action: string;
   entityType: string;
   entityId: string;

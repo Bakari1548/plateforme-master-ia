@@ -10,7 +10,8 @@ const email = z
   .toLowerCase()
   .pipe(z.email({ message: 'Adresse e-mail invalide.' }));
 
-const password = z
+/** Règle des mots de passe : longueur, au moins une lettre et un chiffre. */
+export const passwordSchema = z
   .string()
   .min(PASSWORD_MIN_LENGTH, {
     message: `Le mot de passe doit contenir au moins ${PASSWORD_MIN_LENGTH} caractères.`,
@@ -24,14 +25,16 @@ const password = z
 
 const token = z.string().trim().min(20, { message: 'Lien invalide.' }).max(200);
 
+export const nameSchema = z
+  .string()
+  .trim()
+  .min(2, { message: 'Le nom doit contenir au moins 2 caractères.' })
+  .max(80, { message: 'Le nom doit contenir au plus 80 caractères.' });
+
 export const registerSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, { message: 'Le nom doit contenir au moins 2 caractères.' })
-    .max(80, { message: 'Le nom doit contenir au plus 80 caractères.' }),
+  name: nameSchema,
   email,
-  password,
+  password: passwordSchema,
 });
 
 export const loginSchema = z.object({
@@ -43,7 +46,7 @@ export const verifyEmailSchema = z.object({ token });
 
 export const forgotPasswordSchema = z.object({ email });
 
-export const resetPasswordSchema = z.object({ token, password });
+export const resetPasswordSchema = z.object({ token, password: passwordSchema });
 
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;

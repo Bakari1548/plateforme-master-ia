@@ -1,5 +1,5 @@
-import { Link } from 'react-router';
-import { Logo } from '../components/ui';
+import { Link, useSearchParams } from 'react-router';
+import { Alert, Logo } from '../components/ui';
 
 const blocks = [
   ['0', 'Diagnostic et Python', '2 semaines'],
@@ -12,6 +12,7 @@ const blocks = [
 ] as const;
 
 export function AccueilPage() {
+  const accountDeleted = useSearchParams()[0].has('compte-supprime');
   return (
     <div className="min-h-dvh">
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 md:px-8">
@@ -33,6 +34,9 @@ export function AccueilPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-5 md:px-8">
+        {accountDeleted ? (
+          <Alert tone="success">Votre compte et vos données ont été supprimés.</Alert>
+        ) : null}
         <section className="flex max-w-2xl flex-col gap-4 py-8 md:py-14">
           <span className="self-start rounded-full bg-amber-soft px-3 py-1.5 text-xs font-semibold text-amber-ink">
             50 semaines · 10 à 12 h par semaine

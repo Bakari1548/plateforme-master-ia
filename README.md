@@ -157,6 +157,12 @@ Chaque semaine a un onglet **Ma fiche** : l'apprenant y écrit sa fiche de révi
 
 Sous la leçon, chaque exercice et chaque question corrigée, un lien **Signaler une erreur** envoie un signalement. Les administrateurs le reçoivent par e-mail et le traitent dans **Administration › Signalements** (corrigé ou rejeté, avec une note facultative). Un apprenant peut avoir au plus 20 signalements en attente.
 
+### Comptes et vue d'ensemble
+
+**Mon compte** (en haut à droite) permet de modifier son nom, son niveau d'études et son objectif, et de changer son mot de passe (les autres appareils sont alors déconnectés). On peut aussi y télécharger toutes ses données en JSON, ou supprimer son compte en recopiant « SUPPRIMER » : tout ce qui lui appartient est effacé, rapports de projet compris. Les corrections et les actions d'administration faites par ce compte restent, sans auteur. Le seul administrateur actif ne peut pas supprimer son compte.
+
+**Administration › Utilisateurs** attribue les rôles de correcteur et d'administrateur, désactive ou réactive un compte (un compte désactivé est déconnecté tout de suite) et ouvre un bloc à la main. Un administrateur ne peut ni se retirer son rôle ni se désactiver lui-même. **Administration › Vue d'ensemble** résume le travail en attente, l'activité des apprenants, les résultats des 30 derniers jours et la progression par bloc.
+
 Un administrateur voit le parcours **comme un apprenant** (avec les blocs verrouillés), sauf dans l'administration et en aperçu, où brouillons et blocs fermés sont visibles.
 
 ## Déploiement sur Render

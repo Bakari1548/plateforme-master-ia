@@ -462,9 +462,8 @@ export const reviews = pgTable('reviews', {
   submissionId: uuid()
     .notNull()
     .references(() => submissions.id, { onDelete: 'cascade' }),
-  authorId: uuid()
-    .notNull()
-    .references(() => users.id, { onDelete: 'cascade' }),
+  /** Nul quand le compte de l'auteur a été supprimé : la correction reste pour l'apprenant. */
+  authorId: uuid().references(() => users.id, { onDelete: 'set null' }),
   type: reviewTypeEnum().notNull(),
   comment: text(),
   totalScore: real().notNull(),
@@ -527,9 +526,8 @@ export const auditLogs = pgTable(
   'audit_logs',
   {
     id: id(),
-    actorId: uuid()
-      .notNull()
-      .references(() => users.id, { onDelete: 'restrict' }),
+    /** Nul quand le compte de l'auteur a été supprimé : l'action reste au journal. */
+    actorId: uuid().references(() => users.id, { onDelete: 'set null' }),
     /** Par exemple « BLOCK_UNLOCKED_MANUALLY ». */
     action: varchar({ length: 80 }).notNull(),
     entityType: varchar({ length: 80 }).notNull(),
