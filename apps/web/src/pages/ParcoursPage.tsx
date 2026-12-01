@@ -101,6 +101,14 @@ export function ParcoursPage() {
                   doneLabel="Validé"
                 />
               ) : null}
+              {!locked && block.weeks.length > 0 ? (
+                <Link
+                  to={`/blocs/${block.number}/fiches`}
+                  className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent"
+                >
+                  Mes fiches de révision
+                </Link>
+              ) : null}
             </section>
           );
         })}

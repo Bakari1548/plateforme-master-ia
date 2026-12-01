@@ -41,6 +41,17 @@ import {
 } from './modules/projects/projects.controller.js';
 import { ReviewService } from './modules/projects/review.service.js';
 import { ProgressController } from './modules/progress/progress.controller.js';
+import { registerReportNotifications } from './modules/notifications/report-notifications.js';
+import { ContentReportService } from './modules/revision/content-report.service.js';
+import {
+  DrizzleContentReportRepository,
+  DrizzleNoteRepository,
+} from './modules/revision/drizzle-revision.repositories.js';
+import { NoteService } from './modules/revision/note.service.js';
+import {
+  ContentReportsController,
+  NotesController,
+} from './modules/revision/revision.controller.js';
 import { ProgressService, registerProgressListener } from './modules/progress/progress.js';
 import { DrizzleUnlockRepository } from './modules/unlocking/drizzle-unlocking.repository.js';
 import { LearnersAdminController } from './modules/unlocking/learners-admin.controller.js';
@@ -189,6 +200,27 @@ export function buildApp(env: Env, db: Database, overrides: Overrides = {}): Exp
     webUrl: env.WEB_URL,
   });
 
+  const reportRepository = new DrizzleContentReportRepository(db);
+  const noteService = new NoteService(
+    new DrizzleNoteRepository(db),
+    curriculumService,
+    reportRepository,
+    clock,
+  );
+  const reportService = new ContentReportService(
+    reportRepository,
+    curriculumService,
+    auditLog,
+    clock,
+    events,
+  );
+  registerReportNotifications(events, {
+    mailer,
+    reports: reportRepository,
+    admins: reportRepository,
+    webUrl: env.WEB_URL,
+  });
+
   const contentAdminService = new ContentAdminService(
     new DrizzleContentAdminRepository(db),
     auditLog,
@@ -220,6 +252,8 @@ export function buildApp(env: Env, db: Database, overrides: Overrides = {}): Exp
     progressController: new ProgressController(progressService),
     projectsController: new ProjectsController(projectService),
     reviewsController: new ReviewsController(reviewService),
+    notesController: new NotesController(noteService),
+    contentReportsController: new ContentReportsController(reportService),
     projectAdminController: new ProjectAdminController(
       new ProjectAdminService(new DrizzleProjectAdminRepository(db), auditLog, DEFAULT_COURSE_SLUG),
     ),

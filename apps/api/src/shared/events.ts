@@ -55,13 +55,22 @@ export interface SubmissionReviewedEvent {
   occurredAt: Date;
 }
 
+/** Un apprenant a signalé une erreur dans le contenu (PAR-06) : les administrateurs sont prévenus. */
+export interface ContentReportedEvent {
+  type: 'ContentReported';
+  reportId: string;
+  userId: string;
+  occurredAt: Date;
+}
+
 export type DomainEvent =
   | UserEmailVerifiedEvent
   | QuizCompletedEvent
   | DiagnosticCompletedEvent
   | ExamPassedEvent
   | SubmissionSubmittedEvent
-  | SubmissionReviewedEvent;
+  | SubmissionReviewedEvent
+  | ContentReportedEvent;
 export type DomainEventType = DomainEvent['type'];
 export type EventOf<T extends DomainEventType> = Extract<DomainEvent, { type: T }>;
 export type EventHandler<T extends DomainEventType> = (event: EventOf<T>) => Promise<void>;

@@ -6,6 +6,7 @@ import { Alert } from '../components/ui';
 import { QuestionView } from '../features/quiz/QuestionView';
 import { formatDateTime, formatScore, useAttemptResult } from '../features/quiz/use-quiz';
 import { DiagnosticProfile } from './DiagnosticPage';
+import { ReportButton } from '../features/revision/ReportButton';
 
 const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
 
@@ -147,6 +148,10 @@ export function ResultatPage() {
               </p>
               <LessonRenderer markdown={q.explanation} className="mt-1 text-[15px] prose-p:my-1" />
             </div>
+            <ReportButton
+              target={{ questionId: q.questionId }}
+              label="Signaler une erreur dans cette question"
+            />
           </li>
         ))}
       </ol>

@@ -68,6 +68,7 @@ export const router = createBrowserRouter([
       },
       { path: '/historique', element: <HistoriquePage /> },
       { path: '/diagnostic', ...lazyPage(() => import('../pages/DiagnosticPage')) },
+      { path: '/blocs/:numero/fiches', ...lazyPage(() => import('../pages/FichesBlocPage')) },
       { path: '/blocs/:numero/examen', ...lazyPage(() => import('../pages/ExamPage')) },
       {
         path: '/admin',
@@ -129,6 +130,10 @@ export const router = createBrowserRouter([
                 default: m.AdminImportPage,
               })),
             ),
+          },
+          {
+            path: 'signalements',
+            ...lazyPage(() => import('../features/admin/AdminSignalementsPage')),
           },
           {
             path: 'parametres',

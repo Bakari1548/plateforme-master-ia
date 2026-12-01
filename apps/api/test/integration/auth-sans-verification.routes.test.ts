@@ -4,6 +4,8 @@ import { createTestContext, resetWithCurriculum } from './helpers.js';
 
 // Configuration de production actuelle : pas de service d'e-mails, donc pas de confirmation.
 const ctx = createTestContext({ EMAIL_VERIFICATION_REQUIRED: 'false' });
+// Même base, ancienne configuration : pour créer un compte resté en attente de confirmation.
+const before = createTestContext({ EMAIL_VERIFICATION_REQUIRED: 'true' });
 const learner = { name: 'Awa Diop', email: 'awa@example.sn', password: 'motdepasse42' };
 
 beforeEach(async () => {
@@ -13,6 +15,7 @@ beforeEach(async () => {
 
 afterAll(async () => {
   await ctx.connection.close();
+  await before.connection.close();
 });
 
 describe('Inscription sans confirmation d’e-mail', () => {
@@ -34,5 +37,17 @@ describe('Inscription sans confirmation d’e-mail', () => {
       .post('/api/v1/auth/login')
       .send({ email: learner.email, password: learner.password })
       .expect(200);
+  });
+
+  it('active à la connexion un compte créé quand la confirmation était exigée', async () => {
+    await request(before.app).post('/api/v1/auth/register').send(learner).expect(201);
+    const agent = request.agent(ctx.app);
+    const res = await agent
+      .post('/api/v1/auth/login')
+      .send({ email: learner.email, password: learner.password })
+      .expect(200);
+    expect(res.body).toMatchObject({ email: learner.email, emailVerified: true });
+    const course = await agent.get('/api/v1/courses/parcours-master-ia').expect(200);
+    expect(course.body.blocks[0]).toMatchObject({ number: 0, state: 'OPEN' });
   });
 });

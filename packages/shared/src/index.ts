@@ -6,3 +6,4 @@ export * from './auth.js';
 export * from './curriculum.js';
 export * from './admin.js';
 export * from './projects.js';
+export * from './revision.js';
