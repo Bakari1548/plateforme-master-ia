@@ -18,6 +18,11 @@ import { curriculumRoutes } from './modules/curriculum/curriculum.routes.js';
 import { errorHandler, notFoundHandler } from './shared/http/error-handler.js';
 import type { ProgressController } from './modules/progress/progress.controller.js';
 import type {
+  ContentReportsController,
+  NotesController,
+} from './modules/revision/revision.controller.js';
+import { revisionRoutes } from './modules/revision/revision.routes.js';
+import type {
   ProjectAdminController,
   ProjectsController,
   ReviewsController,
@@ -40,6 +45,8 @@ export interface AppDeps {
   projectsController: ProjectsController;
   reviewsController: ReviewsController;
   projectAdminController: ProjectAdminController;
+  notesController: NotesController;
+  contentReportsController: ContentReportsController;
 }
 
 const ADMIN_PREFIX = '/api/v1/admin';
@@ -58,6 +65,8 @@ export function createApp({
   projectsController,
   reviewsController,
   projectAdminController,
+  notesController,
+  contentReportsController,
 }: AppDeps): Express {
   const app = express();
 
@@ -98,6 +107,8 @@ export function createApp({
   api.use(loadSession(sessionReader));
   api.use('/auth', authRoutes(authController, sensitiveLimiter));
   api.use('/courses', curriculumRoutes(curriculumController));
+  // Avant l'administration du contenu : /admin/reports a ses propres gardes.
+  api.use(revisionRoutes(notesController, contentReportsController));
   api.use(
     '/admin',
     contentAdminRoutes(

@@ -151,6 +151,12 @@ L'apprenant dépose le lien de son dépôt GitHub (et une démo s'il en a une), 
 
 Les rapports PDF sont gardés dans la base (le disque des services gratuits Render est effacé à chaque déploiement) : ils font donc partie de la sauvegarde quotidienne.
 
+### Fiches de révision et signalements
+
+Chaque semaine a un onglet **Ma fiche** : l'apprenant y écrit sa fiche de révision en Markdown (formules entre `$…$`), enregistrée toute seule. **Parcours › Mes fiches de révision** rassemble les fiches d'un bloc ; le bouton « Imprimer ou enregistrer en PDF » passe par la fenêtre d'impression du navigateur.
+
+Sous la leçon, chaque exercice et chaque question corrigée, un lien **Signaler une erreur** envoie un signalement. Les administrateurs le reçoivent par e-mail et le traitent dans **Administration › Signalements** (corrigé ou rejeté, avec une note facultative). Un apprenant peut avoir au plus 20 signalements en attente.
+
 Un administrateur voit le parcours **comme un apprenant** (avec les blocs verrouillés), sauf dans l'administration et en aperçu, où brouillons et blocs fermés sont visibles.
 
 ## Déploiement sur Render

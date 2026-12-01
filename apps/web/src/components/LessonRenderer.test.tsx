@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { LessonRenderer } from './LessonRenderer';
@@ -31,5 +32,16 @@ describe('LessonRenderer', () => {
     const link = screen.getByRole('link', { name: 'Khan Academy' });
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+});
+
+describe('Version de KaTeX', () => {
+  it('la feuille de style vient de la même version que le rendu de rehype-katex', () => {
+    // Deux versions différentes nomment autrement leurs classes : ≠, fractions et matrices
+    // s'affichent alors mal. Le paquet katex de l'interface sert uniquement la feuille de style.
+    const fromRehype = createRequire(createRequire(import.meta.url).resolve('rehype-katex'));
+    const rendered = fromRehype('katex/package.json') as { version: string };
+    const styles = createRequire(import.meta.url)('katex/package.json') as { version: string };
+    expect(styles.version).toBe(rendered.version);
   });
 });

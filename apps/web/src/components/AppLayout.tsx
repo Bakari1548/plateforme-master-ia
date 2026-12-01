@@ -27,7 +27,7 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-dvh flex-col pb-20 md:pb-0">
-      <header className="border-b border-line bg-surface">
+      <header className="border-b border-line bg-surface print:hidden">
         <div className="mx-auto flex max-w-6xl items-center gap-7 px-5 py-2.5 md:px-8">
           <Logo compact />
           <nav aria-label="Navigation principale" className="hidden flex-1 gap-1 md:flex">
@@ -82,7 +82,7 @@ export function AppLayout() {
 
       <nav
         aria-label="Navigation principale"
-        className="fixed inset-x-0 bottom-0 grid grid-cols-4 border-t border-line bg-surface px-2 pb-3 pt-1.5 md:hidden"
+        className="fixed inset-x-0 bottom-0 grid grid-cols-4 border-t border-line bg-surface px-2 pb-3 pt-1.5 md:hidden print:hidden"
       >
         {links.map((link) => (
           <NavLink

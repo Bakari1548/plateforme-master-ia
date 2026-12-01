@@ -1,11 +1,13 @@
 import type { WeekDetail } from '@mia/shared';
 import { useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router';
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from '../components/icons';
 import { LessonRenderer } from '../components/LessonRenderer';
 import { Alert } from '../components/ui';
 import { useCourse, useWeek } from '../features/curriculum/use-curriculum';
 import { formatScore, useSetLabDone, useWeekQuiz } from '../features/quiz/use-quiz';
+import { NoteEditor } from '../features/revision/NoteEditor';
+import { ReportButton } from '../features/revision/ReportButton';
 
 const TABS = [
   { id: 'lecon', label: 'Leçon' },
@@ -13,6 +15,7 @@ const TABS = [
   { id: 'tp', label: 'TP guidé' },
   { id: 'ressources', label: 'Ressources' },
   { id: 'quiz', label: 'Quiz' },
+  { id: 'fiche', label: 'Ma fiche' },
 ] as const;
 type TabId = (typeof TABS)[number]['id'];
 
@@ -23,7 +26,9 @@ export function SemainePage() {
   const preview = useSearchParams()[0].get('apercu') === '1';
   const { data: week, isPending, error } = useWeek(number, { preview });
   const { data: course } = useCourse({ preview });
-  const [tab, setTab] = useState<TabId>('lecon');
+  // Les liens « Modifier » des fiches du bloc ouvrent directement l'onglet « Ma fiche ».
+  const requestedTab = (useLocation().state as { tab?: string } | null)?.tab;
+  const [tab, setTab] = useState<TabId>(TABS.find((t) => t.id === requestedTab)?.id ?? 'lecon');
 
   if (isPending)
     return <p className="mx-auto max-w-6xl px-5 py-8 text-muted md:px-8">Chargement…</p>;
@@ -133,7 +138,17 @@ function TabContent({ tab, week, preview }: { tab: TabId; week: WeekDetail; prev
   switch (tab) {
     case 'lecon':
       return week.lessonMarkdown ? (
-        <LessonRenderer markdown={week.lessonMarkdown} />
+        <>
+          <LessonRenderer markdown={week.lessonMarkdown} />
+          {preview ? null : (
+            <div className="mt-6 border-t border-line pt-2">
+              <ReportButton
+                target={{ weekId: week.id }}
+                label="Signaler une erreur dans la leçon"
+              />
+            </div>
+          )}
+        </>
       ) : (
         <Empty>Leçon en préparation.</Empty>
       );
@@ -152,6 +167,11 @@ function TabContent({ tab, week, preview }: { tab: TabId; week: WeekDetail; prev
                 </summary>
                 <LessonRenderer markdown={exercise.solutionMarkdown} className="mt-3" />
               </details>
+              {preview ? null : (
+                <div className="mt-2">
+                  <ReportButton target={{ exerciseId: exercise.id }} />
+                </div>
+              )}
             </li>
           ))}
         </ol>
@@ -189,6 +209,15 @@ function TabContent({ tab, week, preview }: { tab: TabId; week: WeekDetail; prev
           ))}
         </ul>
       );
+    case 'fiche':
+      if (preview) {
+        return (
+          <Alert tone="info">
+            Les fiches sont personnelles : elles s’écrivent depuis la vue apprenant.
+          </Alert>
+        );
+      }
+      return <NoteEditor weekId={week.id} blockNumber={week.block.number} />;
     case 'quiz':
       if (preview) {
         return (
