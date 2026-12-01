@@ -27,8 +27,15 @@ export function useLogout() {
   });
 }
 
+/** Inscription ; sans confirmation d'e-mail, la session est ouverte tout de suite. */
 export function useRegister() {
-  return useMutation({ mutationFn: authApi.register });
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: authApi.register,
+    onSuccess: ({ user }) => {
+      if (user) queryClient.setQueryData(currentUserKey, user);
+    },
+  });
 }
 
 export function useResendVerification() {

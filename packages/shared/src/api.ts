@@ -33,6 +33,15 @@ export interface ApiErrorBody {
   };
 }
 
+/**
+ * Réponse à l'inscription : `user` est rempli quand le compte est actif tout de suite (confirmation
+ * de l'e-mail désactivée) ; la session est alors déjà ouverte.
+ */
+export interface RegisterResponse {
+  message: string;
+  user: CurrentUser | null;
+}
+
 export interface MessageResponse {
   message: string;
 }

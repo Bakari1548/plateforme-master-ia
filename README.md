@@ -172,6 +172,8 @@ Render bloque l'envoi SMTP depuis les services gratuits : les e-mails partent do
 
 Sans ces variables, les e-mails sont seulement écrits dans les journaux du service (Render › Logs), avec un avertissement en production. Le compte administrateur, lui, est créé déjà vérifié.
 
+**Confirmation de l'adresse à l'inscription** : désactivée par défaut (`EMAIL_VERIFICATION_REQUIRED=false`). Un nouveau compte est alors actif et connecté dès sa création, et un compte resté en attente s'active à sa prochaine connexion. Une fois Brevo branché, ajoutez `EMAIL_VERIFICATION_REQUIRED=true` sur Render pour exiger le lien de confirmation. La réinitialisation du mot de passe, elle, passe toujours par un lien envoyé par e-mail : sans Brevo, il faut le lire dans les journaux du service.
+
 ### Sauvegarde quotidienne sur Telegram
 
 Le workflow `.github/workflows/backup-db.yml` lance chaque jour, à 02 h 17 UTC, `scripts/backup-db.sh`. Le script fait un `pg_dump` de la base, le chiffre, puis l'envoie sur Telegram. En cas d'échec, un message d'alerte part à la place. On peut aussi le lancer à la main : onglet **Actions › Sauvegarde quotidienne de la base › Run workflow**.
