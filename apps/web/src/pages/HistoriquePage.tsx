@@ -1,3 +1,4 @@
+import type { HistoryEntry } from '@mia/shared';
 import { Link } from 'react-router';
 import { Alert } from '../components/ui';
 import { formatScore, useHistory } from '../features/quiz/use-quiz';
@@ -13,7 +14,8 @@ export function HistoriquePage() {
       <div>
         <h1 className="font-display text-3xl font-semibold">Historique</h1>
         <p className="mt-1 text-[15px] text-muted">
-          Vos quiz, test de diagnostic et examens corrigés. Ouvrez-en un pour revoir la correction.
+          Vos quiz, test de diagnostic, examens et projets corrigés. Ouvrez-en un pour revoir la
+          correction.
         </p>
       </div>
       {isPending ? <p className="text-muted">Chargement…</p> : null}
@@ -28,7 +30,7 @@ export function HistoriquePage() {
           {history.map((entry) => (
             <li key={entry.attemptId}>
               <Link
-                to={`/resultats/${entry.attemptId}`}
+                to={entry.href}
                 className="flex min-h-16 flex-wrap items-center gap-x-4 gap-y-1 px-5 py-3 hover:bg-paper"
               >
                 <span className="min-w-0 flex-1">
@@ -43,7 +45,7 @@ export function HistoriquePage() {
                 <span
                   className={`rounded-full px-2.5 py-1 text-xs font-semibold ${entry.passed ? 'bg-success-soft text-success' : 'bg-amber-soft text-amber-ink'}`}
                 >
-                  {entry.passed ? 'Réussi' : 'À retenter'}
+                  {passedLabel(entry)}
                 </span>
               </Link>
             </li>
@@ -55,3 +57,8 @@ export function HistoriquePage() {
 }
 
 export default HistoriquePage;
+
+function passedLabel(entry: HistoryEntry) {
+  if (entry.type === 'PROJECT') return entry.passed ? 'Validé' : 'À corriger';
+  return entry.passed ? 'Réussi' : 'À retenter';
+}

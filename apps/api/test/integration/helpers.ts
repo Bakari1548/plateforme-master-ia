@@ -9,7 +9,7 @@ import {
 } from '../../src/infrastructure/database/client.js';
 import { ALL_TABLES_SQL, userRoles, users } from '../../src/infrastructure/database/schema.js';
 import { seedCurriculum } from '../../src/infrastructure/database/seed.js';
-import { FakePasswordHasher, FixedClock, RecordingNotifier } from '../fakes.js';
+import { FakePasswordHasher, FixedClock, RecordingMailer, RecordingNotifier } from '../fakes.js';
 
 export const PASSWORD = 'motdepasse42';
 
@@ -19,6 +19,7 @@ export interface TestContext {
   app: Express;
   connection: DatabaseConnection;
   notifier: RecordingNotifier;
+  mailer: RecordingMailer;
   clock: FixedClock;
 }
 
@@ -34,14 +35,16 @@ export function createTestContext(extraEnv: Record<string, string> = {}): TestCo
   });
   const connection = connectDatabase(url);
   const notifier = new RecordingNotifier();
+  const mailer = new RecordingMailer();
   const clock = new FixedClock(new Date());
   const app = buildApp(env, connection.db, {
     notifier,
     clock,
+    mailer,
     // Hachage rapide : la vraie implémentation Argon2 est testée séparément.
     hasher: new FakePasswordHasher(),
   });
-  return { app, connection, notifier, clock };
+  return { app, connection, notifier, mailer, clock };
 }
 
 export async function resetDatabase(connection: DatabaseConnection): Promise<void> {
@@ -58,20 +61,22 @@ export async function resetWithCurriculum(connection: DatabaseConnection): Promi
 export async function signedInAgent(
   ctx: TestContext,
   email: string,
-  options: { admin?: boolean } = {},
+  options: { admin?: boolean; reviewer?: boolean; name?: string } = {},
 ) {
   await request(ctx.app)
     .post('/api/v1/auth/register')
-    .send({ name: 'Test', email, password: PASSWORD })
+    .send({ name: options.name ?? 'Test', email, password: PASSWORD })
     .expect(201);
   const token = RecordingNotifier.tokenFrom(ctx.notifier.verifications.at(-1)!.link);
   await request(ctx.app).post('/api/v1/auth/verify-email').send({ token }).expect(200);
-  if (options.admin) {
+  if (options.admin || options.reviewer) {
     const [user] = await ctx.connection.db
       .select({ id: users.id })
       .from(users)
       .where(eq(users.email, email));
-    await ctx.connection.db.insert(userRoles).values({ userId: user!.id, role: 'ADMIN' });
+    await ctx.connection.db
+      .insert(userRoles)
+      .values({ userId: user!.id, role: options.admin ? 'ADMIN' : 'REVIEWER' });
   }
   const agent = request.agent(ctx.app);
   await agent.post('/api/v1/auth/login').send({ email, password: PASSWORD }).expect(200);

@@ -91,6 +91,16 @@ export function ParcoursPage() {
                 done={block.number === 0 ? (course?.diagnostic.done ?? false) : block.examPassed}
                 doneLabel={block.number === 0 ? 'Passé' : 'Réussi'}
               />
+              {block.project ? (
+                <BlockEvaluation
+                  show
+                  locked={locked}
+                  to={`/projets/${block.project.id}`}
+                  label={`Projet : ${block.project.title}`}
+                  done={block.project.status === 'VALIDATED'}
+                  doneLabel="Validé"
+                />
+              ) : null}
             </section>
           );
         })}

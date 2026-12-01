@@ -9,6 +9,8 @@ export interface UnlockRepository {
   findBlock(blockId: string): Promise<BlockRef | null>;
   findBlockByNumber(courseId: string, number: number): Promise<BlockRef | null>;
   userExists(userId: string): Promise<boolean>;
+  hasPassedExam(userId: string, blockId: string): Promise<boolean>;
+  hasValidatedProject(userId: string, blockId: string): Promise<boolean>;
   /** Ouvre le bloc ; renvoie false s'il l'était déjà (sans rien modifier). */
   unlock(
     userId: string,
@@ -25,9 +27,8 @@ export interface LearnerDirectory {
 /**
  * Ouverture des blocs (TEST-03, RG-10, RG-11) :
  * - le bloc 1 s'ouvre dès que le test de diagnostic est fait ;
- * - le bloc N+1 s'ouvre quand l'examen du bloc N est réussi, si le bloc N n'a pas de projet.
- *   Pour les blocs à projet (2, 3 et 6), l'ouverture viendra de la validation du projet
- *   (itération « Projets ») ;
+ * - le bloc N+1 s'ouvre quand l'examen du bloc N est réussi et, pour un bloc à projet (2, 3 et 6),
+ *   quand ce projet est validé : le second des deux événements ouvre le bloc ;
  * - un administrateur peut ouvrir un bloc à la main ; l'action est tracée.
  */
 export class UnlockService {
@@ -46,7 +47,18 @@ export class UnlockService {
 
   async onExamPassed(userId: string, blockId: string): Promise<void> {
     const block = await this.repo.findBlock(blockId);
-    if (!block || block.hasProject) return;
+    if (!block) return;
+    if (block.hasProject && !(await this.repo.hasValidatedProject(userId, blockId))) return;
+    await this.openNext(userId, block);
+  }
+
+  async onProjectValidated(userId: string, blockId: string): Promise<void> {
+    const block = await this.repo.findBlock(blockId);
+    if (!block || !(await this.repo.hasPassedExam(userId, blockId))) return;
+    await this.openNext(userId, block);
+  }
+
+  private async openNext(userId: string, block: BlockRef): Promise<void> {
     const next = await this.repo.findBlockByNumber(block.courseId, block.number + 1);
     if (next) await this.repo.unlock(userId, next.id, 'AUTOMATIC', null);
   }
@@ -80,5 +92,8 @@ export function registerUnlockListeners(events: EventBus, unlocks: UnlockService
   });
   events.subscribe('ExamPassed', async ({ userId, blockId }) => {
     await unlocks.onExamPassed(userId, blockId);
+  });
+  events.subscribe('SubmissionReviewed', async ({ userId, blockId, decision }) => {
+    if (decision === 'VALIDATED') await unlocks.onProjectValidated(userId, blockId);
   });
 }

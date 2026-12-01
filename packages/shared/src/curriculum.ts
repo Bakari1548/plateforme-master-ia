@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { diagnosticBundleSchema, examBundleSchema, quizBundleSchema } from './assessments.js';
+import type { SubmissionStatus } from './projects.js';
 
 /** Parcours : types de réponse et schémas d'administration (PAR-01 à PAR-03, ADM-01, ADM-05). */
 
@@ -34,6 +35,8 @@ export interface BlockSummary {
   /** Examen de bilan publié, et réussi par l'apprenant (TEST-02, RG-10). */
   hasExam: boolean;
   examPassed: boolean;
+  /** Projet de fin de bloc publié, et statut de mon dernier dépôt (PROJ-01, PROJ-05). */
+  project: { id: string; title: string; status: SubmissionStatus | null } | null;
   weeks: WeekSummary[];
 }
 

@@ -4,8 +4,11 @@ import { Navigate, useLocation } from 'react-router';
 import { FullPageMessage } from '../../components/FullPageMessage';
 import { useCurrentUser } from './use-auth';
 
-/** Garde de route : exige une session, et éventuellement un rôle. Le serveur revérifie toujours. */
-export function RequireAuth({ children, role }: { children: ReactNode; role?: Role }) {
+/**
+ * Garde de route : exige une session, et éventuellement un rôle parmi ceux donnés.
+ * Le serveur revérifie toujours.
+ */
+export function RequireAuth({ children, role }: { children: ReactNode; role?: Role | Role[] }) {
   const { data: user, isPending, isError } = useCurrentUser();
   const location = useLocation();
 
@@ -17,7 +20,8 @@ export function RequireAuth({ children, role }: { children: ReactNode; role?: Ro
   if (!user) {
     return <Navigate to="/connexion" replace state={{ from: location.pathname }} />;
   }
-  if (role && !user.roles.includes(role)) {
+  const allowed = role === undefined ? [] : Array.isArray(role) ? role : [role];
+  if (allowed.length > 0 && !allowed.some((r) => user.roles.includes(r))) {
     return <FullPageMessage>Vous n’avez pas accès à cette page.</FullPageMessage>;
   }
   return <>{children}</>;

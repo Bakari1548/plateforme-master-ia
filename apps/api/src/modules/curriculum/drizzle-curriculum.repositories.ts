@@ -1,9 +1,11 @@
-import { and, asc, eq, inArray, isNotNull } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNotNull } from 'drizzle-orm';
 import type { Database } from '../../infrastructure/database/client.js';
 import {
   assessments,
   attempts,
   blockUnlocks,
+  projects,
+  submissions,
   blocks,
   courses,
   enrollments,
@@ -75,6 +77,15 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
       .where(and(eq(blocks.courseId, courseId), eq(assessments.status, 'PUBLISHED')));
     const has = (blockId: string, type: 'EXAM' | 'DIAGNOSTIC') =>
       evaluations.some((e) => e.blockId === blockId && e.type === type);
+    const publishedProjects = await this.db
+      .select({ id: projects.id, title: projects.title, blockId: projects.blockId })
+      .from(projects)
+      .innerJoin(blocks, eq(projects.blockId, blocks.id))
+      .where(and(eq(blocks.courseId, courseId), eq(projects.status, 'PUBLISHED')));
+    const projectOf = (blockId: string) => {
+      const found = publishedProjects.find((p) => p.blockId === blockId);
+      return found ? { id: found.id, title: found.title } : null;
+    };
 
     const byId = new Map<string, BlockRecord>();
     for (const { block, week } of rows) {
@@ -82,6 +93,7 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
         ...block,
         hasExam: has(block.id, 'EXAM'),
         hasDiagnostic: has(block.id, 'DIAGNOSTIC'),
+        project: projectOf(block.id),
         weeks: [],
       };
       if (week) record.weeks.push(week);
@@ -264,7 +276,18 @@ export class DrizzleLearnerProgressReader implements LearnerProgressReader {
           inArray(assessments.type, ['DIAGNOSTIC', 'EXAM']),
         ),
       );
+    const latest = await this.db
+      .selectDistinctOn([submissions.projectId], {
+        projectId: submissions.projectId,
+        status: submissions.status,
+      })
+      .from(submissions)
+      .innerJoin(projects, eq(submissions.projectId, projects.id))
+      .innerJoin(blocks, eq(projects.blockId, blocks.id))
+      .where(and(eq(submissions.userId, userId), eq(blocks.courseId, courseId)))
+      .orderBy(submissions.projectId, desc(submissions.version));
     return {
+      submissionStatusByProject: new Map(latest.map((r) => [r.projectId, r.status])),
       diagnosticDone: rows.some((r) => r.type === 'DIAGNOSTIC'),
       passedExamBlockIds: new Set(
         rows.filter((r) => r.type === 'EXAM' && r.passed).map((r) => r.blockId!),

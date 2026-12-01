@@ -1,15 +1,16 @@
 import type React from 'react';
-import { createBrowserRouter, Navigate } from 'react-router';
+import { createBrowserRouter, Navigate, Outlet } from 'react-router';
 import { AppLayout } from '../components/AppLayout';
 import { AdminLayout } from '../features/admin/AdminLayout';
 import { RequireAuth } from '../features/auth/RequireAuth';
 import { AccueilPage } from '../pages/AccueilPage';
-import { AVenirPage, PageIntrouvable } from '../pages/AVenirPage';
+import { PageIntrouvable } from '../pages/AVenirPage';
 import { ConnexionPage } from '../pages/ConnexionPage';
 import { HistoriquePage } from '../pages/HistoriquePage';
 import { InscriptionPage } from '../pages/InscriptionPage';
 import { MotDePasseOubliePage } from '../pages/MotDePasseOubliePage';
 import { ParcoursPage } from '../pages/ParcoursPage';
+import { ProjetsPage } from '../pages/ProjetsPage';
 import { ReinitialiserMotDePassePage } from '../pages/ReinitialiserMotDePassePage';
 import { TableauDeBordPage } from '../pages/TableauDeBordPage';
 import { VerifierEmailPage } from '../pages/VerifierEmailPage';
@@ -43,7 +44,20 @@ export const router = createBrowserRouter([
         path: '/semaines/:numero',
         ...lazyPage(() => import('../pages/SemainePage').then((m) => ({ default: m.SemainePage }))),
       },
-      { path: '/projets', element: <AVenirPage title="Projets" /> },
+      { path: '/projets', element: <ProjetsPage /> },
+      { path: '/projets/:id', ...lazyPage(() => import('../pages/ProjetPage')) },
+      {
+        path: '/correction',
+        element: (
+          <RequireAuth role={['REVIEWER', 'ADMIN']}>
+            <Outlet />
+          </RequireAuth>
+        ),
+        children: [
+          { index: true, ...lazyPage(() => import('../pages/CorrectionPage')) },
+          { path: ':id', ...lazyPage(() => import('../pages/CorrectionDetailPage')) },
+        ],
+      },
       {
         path: '/semaines/:numero/quiz',
         ...lazyPage(() => import('../pages/QuizPage')),
@@ -89,6 +103,10 @@ export const router = createBrowserRouter([
             ),
           },
           {
+            path: 'contenu/blocs/:numero/projet',
+            ...lazyPage(() => import('../features/admin/AdminProjetPage')),
+          },
+          {
             path: 'diagnostic',
             ...lazyPage(() =>
               import('../features/admin/AdminEvaluationPages').then((m) => ({
@@ -111,6 +129,10 @@ export const router = createBrowserRouter([
                 default: m.AdminImportPage,
               })),
             ),
+          },
+          {
+            path: 'parametres',
+            ...lazyPage(() => import('../features/admin/AdminParametresPage')),
           },
           {
             path: 'journal',

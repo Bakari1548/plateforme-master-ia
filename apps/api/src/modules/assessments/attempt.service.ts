@@ -4,7 +4,6 @@ import {
   type AttemptQuestion,
   type AttemptResult,
   type CurrentUser,
-  type HistoryEntry,
   type StartedAttempt,
   type SubmitAttemptInput,
 } from '@mia/shared';
@@ -183,10 +182,6 @@ export class AttemptService {
         explanation: a.snapshot.explanation,
       })),
     };
-  }
-
-  history(viewer: CurrentUser): Promise<HistoryEntry[]> {
-    return this.deps.attempts.history(viewer.id, 50);
   }
 
   /** Corrige la tentative en cours si son heure limite est passée (appelé avant toute lecture d'état). */

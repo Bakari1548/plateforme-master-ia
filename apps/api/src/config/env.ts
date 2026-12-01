@@ -16,6 +16,13 @@ const envSchema = z.object({
    * l'interface : une seule origine, comme sur Render.
    */
   WEB_DIST_DIR: z.string().min(1).optional(),
+  /**
+   * E-mails par l'API HTTP de Brevo (les ports SMTP sont bloqués sur Render gratuit).
+   * Sans clé, les e-mails s'affichent dans les journaux.
+   */
+  BREVO_API_KEY: z.string().min(1).optional(),
+  MAIL_FROM_EMAIL: z.email().optional(),
+  MAIL_FROM_NAME: z.string().min(1).default('Parcours Master IA'),
 });
 
 export type Env = z.infer<typeof envSchema> & { COOKIE_SECURE: boolean };

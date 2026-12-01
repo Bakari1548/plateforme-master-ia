@@ -54,6 +54,7 @@ const course: CourseOverview = {
       title: 'Diagnostic et Python',
       objective: '',
       hasProject: false,
+      project: null,
       status: 'PUBLISHED',
       state: 'OPEN',
       hasExam: false,

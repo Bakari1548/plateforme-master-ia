@@ -17,6 +17,8 @@ import type {
   Notifier,
   PasswordHasher,
   PasswordResetMessage,
+  Mailer,
+  OutgoingMail,
   RandomSource,
   TokenService,
 } from '../src/shared/ports.js';
@@ -150,5 +152,13 @@ export class FixedRandom implements RandomSource {
   constructor(private readonly reverse = false) {}
   shuffle<T>(items: readonly T[]): T[] {
     return this.reverse ? [...items].reverse() : [...items];
+  }
+}
+
+/** Garde les e-mails « envoyés » pour les vérifier. */
+export class RecordingMailer implements Mailer {
+  readonly sent: OutgoingMail[] = [];
+  async send(mail: OutgoingMail): Promise<void> {
+    this.sent.push(mail);
   }
 }

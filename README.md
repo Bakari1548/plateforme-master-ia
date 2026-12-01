@@ -138,6 +138,19 @@ La banque doit contenir assez de questions de chaque thème pour le tirage (vér
 
 Le quiz se modifie aussi directement dans **Administration › Contenu › (semaine) › Quiz de la semaine** ; le diagnostic et les examens, dans leurs pages d'administration. **Administration › Apprenants** montre les blocs ouverts de chacun et permet d'ouvrir un bloc à la main (action inscrite au journal).
 
+### Projets de fin de bloc
+
+Les blocs 2, 3 et 6 se terminent par un projet. Il se rédige dans **Administration › Contenu › (bloc) › Projet de fin de bloc** : énoncé, livrables, seuil de validation (60 / 100 par défaut) et grille d'évaluation. Un projet ne se publie qu'avec au moins un critère. Une fois qu'un critère a servi à une correction, il ne peut plus être supprimé ni changer de barème.
+
+L'apprenant dépose le lien de son dépôt GitHub (et une démo s'il en a une), son rapport en PDF (5 Mo au plus) et son auto-évaluation avec la grille, puis envoie sa version. Une version est validée si sa note atteint le seuil et qu'aucun critère obligatoire n'est à zéro ; sinon, il prépare une nouvelle version. Le bloc suivant s'ouvre quand l'examen est réussi **et** le projet validé.
+
+**Administration › Paramètres** choisit le mode de correction :
+
+- **mode solo** (par défaut) : à l'envoi, l'auto-évaluation décide. C'est le mode pour suivre le parcours seul ;
+- **correcteur obligatoire** : la version attend la notation d'un correcteur (rôle `REVIEWER` ou administrateur), dans le menu **Correction**. Un correcteur ne corrige pas ses propres dépôts, et un commentaire est obligatoire.
+
+Les rapports PDF sont gardés dans la base (le disque des services gratuits Render est effacé à chaque déploiement) : ils font donc partie de la sauvegarde quotidienne.
+
 Un administrateur voit le parcours **comme un apprenant** (avec les blocs verrouillés), sauf dans l'administration et en aperçu, où brouillons et blocs fermés sont visibles.
 
 ## Déploiement sur Render
@@ -149,7 +162,15 @@ La plateforme tourne sur Render en formule gratuite, région Francfort :
 
 Variables du service web : `DATABASE_URL` (adresse interne de la base), `WEB_URL` (adresse publique du service), `ADMIN_EMAIL`, `ADMIN_NAME` et `ADMIN_PASSWORD`. Ce dernier se saisit uniquement dans le tableau de bord Render, jamais dans le dépôt. `NODE_ENV=production` et `WEB_DIST_DIR` sont fixés par l'image.
 
-Tant qu'aucun service d'e-mails n'est branché, les liens de vérification et de réinitialisation sont seulement écrits dans les journaux du service (Render › Logs). Le compte administrateur, lui, est créé déjà vérifié.
+### E-mails avec Brevo
+
+Render bloque l'envoi SMTP depuis les services gratuits : les e-mails partent donc par l'API HTTP de **Brevo** (gratuit jusqu'à 300 e-mails par jour). Ils servent à vérifier l'adresse, à réinitialiser le mot de passe, à prévenir les correcteurs d'un nouveau dépôt et l'apprenant d'une correction.
+
+1. Créez un compte sur [brevo.com](https://www.brevo.com), puis, dans **Senders, Domains & Dedicated IPs › Senders**, ajoutez et vérifiez l'adresse d'expédition (un lien de confirmation vous est envoyé).
+2. Dans **SMTP & API › API Keys**, créez une clé API (elle commence par `xkeysib-`).
+3. Sur Render, ajoutez au service web : `BREVO_API_KEY` (la clé), `MAIL_FROM_EMAIL` (l'adresse vérifiée) et, si vous le souhaitez, `MAIL_FROM_NAME` (par défaut « Parcours Master IA »).
+
+Sans ces variables, les e-mails sont seulement écrits dans les journaux du service (Render › Logs), avec un avertissement en production. Le compte administrateur, lui, est créé déjà vérifié.
 
 ### Sauvegarde quotidienne sur Telegram
 

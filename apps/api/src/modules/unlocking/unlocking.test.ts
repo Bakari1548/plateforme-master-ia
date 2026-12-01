@@ -25,6 +25,14 @@ const block = (number: number, hasProject = false): BlockRef => ({
 class FakeUnlocks implements UnlockRepository {
   readonly blocks = [block(0), block(1), block(2, true), block(3, true)];
   readonly opened: { userId: string; blockId: string; reason: string }[] = [];
+  readonly passedExams = new Set<string>();
+  readonly validatedProjects = new Set<string>();
+  async hasPassedExam(_userId: string, blockId: string) {
+    return this.passedExams.has(blockId);
+  }
+  async hasValidatedProject(_userId: string, blockId: string) {
+    return this.validatedProjects.has(blockId);
+  }
   async findCourseId(slug: string) {
     return slug === 'parcours' ? 'c' : null;
   }
@@ -77,6 +85,44 @@ describe('UnlockService (RG-10, RG-11)', () => {
   it('un bloc à projet ne s’ouvre pas sur le seul examen', async () => {
     await service.onExamPassed('u1', 'b2');
     expect(repo.opened).toEqual([]);
+  });
+
+  it('bloc à projet : le second des deux (examen, projet validé) ouvre le bloc suivant', async () => {
+    const events = new InMemoryEventBus();
+    registerUnlockListeners(events, service);
+    const reviewed = (decision: 'VALIDATED' | 'CHANGES_REQUESTED') =>
+      events.publish({
+        type: 'SubmissionReviewed',
+        submissionId: 's1',
+        userId: 'u1',
+        blockId: 'b2',
+        decision,
+        decidedBy: 'REVIEWER',
+        occurredAt: new Date(),
+      });
+
+    // Projet validé avant l'examen : rien ne s'ouvre encore.
+    repo.validatedProjects.add('b2');
+    await reviewed('VALIDATED');
+    expect(repo.opened).toEqual([]);
+
+    // Examen réussi ensuite : le bloc 3 s'ouvre.
+    repo.passedExams.add('b2');
+    await events.publish({
+      type: 'ExamPassed',
+      userId: 'u1',
+      blockId: 'b2',
+      occurredAt: new Date(),
+    });
+    expect(repo.opened.map((o) => o.blockId)).toEqual(['b3']);
+  });
+
+  it('examen réussi d’abord, puis projet validé', async () => {
+    repo.passedExams.add('b2');
+    await service.onExamPassed('u1', 'b2');
+    expect(repo.opened).toEqual([]);
+    await service.onProjectValidated('u1', 'b2');
+    expect(repo.opened.map((o) => o.blockId)).toEqual(['b3']);
   });
 
   it('l’ouverture manuelle est tracée une seule fois', async () => {

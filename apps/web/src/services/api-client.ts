@@ -24,15 +24,40 @@ export class ApiError extends Error {
 type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 /** Client HTTP unique de l'interface : JSON, cookies de session, erreurs typées. */
-export async function apiRequest<T>(method: Method, path: string, body?: unknown): Promise<T> {
+export function apiRequest<T>(method: Method, path: string, body?: unknown): Promise<T> {
+  return send<T>(method, path, {
+    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+}
+
+/** Envoi d'un fichier brut (rapport PDF), son nom dans l'en-tête X-File-Name. */
+export function apiUpload<T>(
+  method: Method,
+  path: string,
+  file: File,
+  contentType = file.type || 'application/octet-stream',
+): Promise<T> {
+  return send<T>(method, path, {
+    headers: {
+      'Content-Type': contentType,
+      'X-File-Name': encodeURIComponent(file.name),
+    },
+    body: file,
+  });
+}
+
+/** Adresse complète d'une ressource de l'API (lien de téléchargement). */
+export const apiUrl = (path: string) => `${BASE_URL}${path}`;
+
+async function send<T>(
+  method: Method,
+  path: string,
+  init: { headers?: Record<string, string>; body?: BodyInit },
+): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${BASE_URL}${path}`, {
-      method,
-      credentials: 'include',
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
+    response = await fetch(`${BASE_URL}${path}`, { method, credentials: 'include', ...init });
   } catch {
     throw new ApiError(
       0,

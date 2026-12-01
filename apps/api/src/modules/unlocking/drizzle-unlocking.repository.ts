@@ -8,6 +8,8 @@ import {
   blocks,
   courses,
   enrollments,
+  projects,
+  submissions,
   userRoles,
   users,
 } from '../../infrastructure/database/schema.js';
@@ -57,6 +59,39 @@ export class DrizzleUnlockRepository implements UnlockRepository, LearnerDirecto
       .select({ id: users.id })
       .from(users)
       .where(eq(users.id, userId))
+      .limit(1);
+    return Boolean(row);
+  }
+
+  async hasPassedExam(userId: string, blockId: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: attempts.id })
+      .from(attempts)
+      .innerJoin(assessments, eq(attempts.assessmentId, assessments.id))
+      .where(
+        and(
+          eq(attempts.userId, userId),
+          eq(assessments.blockId, blockId),
+          eq(assessments.type, 'EXAM'),
+          eq(attempts.passed, true),
+        ),
+      )
+      .limit(1);
+    return Boolean(row);
+  }
+
+  async hasValidatedProject(userId: string, blockId: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: submissions.id })
+      .from(submissions)
+      .innerJoin(projects, eq(submissions.projectId, projects.id))
+      .where(
+        and(
+          eq(submissions.userId, userId),
+          eq(projects.blockId, blockId),
+          eq(submissions.status, 'VALIDATED'),
+        ),
+      )
       .limit(1);
     return Boolean(row);
   }
