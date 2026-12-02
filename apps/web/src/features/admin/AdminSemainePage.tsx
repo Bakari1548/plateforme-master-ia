@@ -21,6 +21,7 @@ import { applyServerErrors } from '../../lib/form-errors';
 import { contentAdminApi } from '../../services/curriculum-api';
 import { useInvalidateCurriculum, useWeek } from '../curriculum/use-curriculum';
 import { QuizEditor } from './AssessmentEditor';
+import { WeekPublishButton } from './WeekPublishButton';
 
 /** Édition d'une semaine : informations, leçon, TP, ressources, exercices, quiz (ADM-01, ADM-02). */
 export function AdminSemainePage() {
@@ -51,8 +52,17 @@ export function AdminSemainePage() {
           Voir comme un apprenant
         </Link>
       </div>
-      {/* La clé force un formulaire neuf quand la semaine change (nouvelle version enregistrée). */}
-      <WeekForm key={`${week.id}-${week.version}`} week={week} />
+      {week.status === 'DRAFT' ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-amber-soft p-4">
+          <p className="text-sm text-amber-ink">
+            <span className="font-semibold">Brouillon</span> : les apprenants ne voient pas encore
+            cette semaine.
+          </p>
+          <WeekPublishButton week={week} />
+        </div>
+      ) : null}
+      {/* La clé force un formulaire neuf quand la semaine change (version ou statut). */}
+      <WeekForm key={`${week.id}-${week.version}-${week.status}`} week={week} />
       <ResourcesEditor week={week} />
       <ExercisesEditor week={week} />
       <QuizEditor week={week} />

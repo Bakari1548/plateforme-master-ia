@@ -9,6 +9,7 @@ import { Alert, Button, TextField } from '../../components/ui';
 import { applyServerErrors } from '../../lib/form-errors';
 import { contentAdminApi } from '../../services/curriculum-api';
 import { useCourse, useInvalidateCurriculum } from '../curriculum/use-curriculum';
+import { WeekPublishButton } from './WeekPublishButton';
 
 /** Liste des blocs et des semaines, publication et création (ADM-01). */
 export function AdminContenuPage() {
@@ -99,12 +100,15 @@ function BlockCard({ block }: { block: BlockSummary }) {
                     <StatusBadge status={week.status} />
                   </td>
                   <td className="border-b border-[#efefea] py-2.5 text-right">
-                    <Link
-                      to={`/admin/contenu/semaines/${week.number}`}
-                      className="inline-flex min-h-10 items-center font-semibold text-accent"
-                    >
-                      Modifier
-                    </Link>
+                    <span className="inline-flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+                      <WeekPublishButton week={week} />
+                      <Link
+                        to={`/admin/contenu/semaines/${week.number}`}
+                        className="inline-flex min-h-10 items-center font-semibold text-accent"
+                      >
+                        Modifier
+                      </Link>
+                    </span>
                   </td>
                 </tr>
               ))}
