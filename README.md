@@ -174,6 +174,18 @@ La plateforme tourne sur Render en formule gratuite, région Francfort :
 
 Variables du service web : `DATABASE_URL` (adresse interne de la base), `WEB_URL` (adresse publique du service), `ADMIN_EMAIL`, `ADMIN_NAME` et `ADMIN_PASSWORD`. Ce dernier se saisit uniquement dans le tableau de bord Render, jamais dans le dépôt. `NODE_ENV=production` et `WEB_DIST_DIR` sont fixés par l'image.
 
+### Éviter la mise en veille
+
+Render endort un service gratuit après 15 minutes sans requête ; le premier visiteur attend ensuite près d'une minute. Pour l'éviter, une requête légère est envoyée régulièrement à `https://plateforme-master-ia.onrender.com/api/v1/health` :
+
+1. **Service externe (recommandé, à la minute près)** : créez un compte gratuit sur [cron-job.org](https://cron-job.org), puis une tâche (_Create cronjob_) avec cette adresse, toutes les 5 minutes (_Every 5 minutes_) et un délai d'attente de 60 secondes. [UptimeRobot](https://uptimerobot.com) fait la même chose (moniteur HTTP(s), intervalle de 5 minutes) et prévient par e-mail si le site tombe.
+2. **Filet de sécurité** : le workflow `.github/workflows/keep-alive.yml` appelle la même adresse toutes les 5 minutes. GitHub peut retarder ces exécutions, d'où le service externe en premier. Pour changer l'adresse, définissez la variable `KEEP_ALIVE_URL` dans les réglages du dépôt.
+
+À savoir :
+
+- Render accorde **750 heures gratuites par mois et par espace de travail**, partagées entre tous ses services gratuits. Un service éveillé en permanence en consomme environ 744 sur un mois de 31 jours. S'il y a d'autres services gratuits dans le même espace, le total peut dépasser 750 heures, et Render suspend alors **tous** les services gratuits jusqu'au mois suivant.
+- GitHub désactive les workflows planifiés d'un dépôt public sans activité depuis 60 jours ; un simple commit les relance.
+
 ### E-mails avec Brevo
 
 Render bloque l'envoi SMTP depuis les services gratuits : les e-mails partent donc par l'API HTTP de **Brevo** (gratuit jusqu'à 300 e-mails par jour). Ils servent à vérifier l'adresse, à réinitialiser le mot de passe, à prévenir les correcteurs d'un nouveau dépôt et l'apprenant d'une correction.

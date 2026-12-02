@@ -1,0 +1,29 @@
+# Garde le service Render gratuit éveillé : Render l'endort après 15 minutes sans requête,
+# et le premier visiteur attend alors près d'une minute. Une requête légère toutes les
+# 5 minutes (le minimum de GitHub Actions) l'en empêche.
+#
+# GitHub peut retarder ou sauter des exécutions planifiées quand ses serveurs sont chargés :
+# ce workflow sert de filet de sécurité derrière un service de ping externe (voir le README).
+name: Maintien en éveil
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Appeler /api/v1/health
+        env:
+          URL: ${{ vars.KEEP_ALIVE_URL || 'https://plateforme-master-ia.onrender.com/api/v1/health' }}
+        # Un réveil prend jusqu'à une minute : on laisse 90 s et deux nouvelles tentatives.
+        run: curl --fail --silent --show-error --max-time 90 --retry 2 --retry-delay 10 "$URL"
