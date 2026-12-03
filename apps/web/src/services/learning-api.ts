@@ -38,6 +38,8 @@ export const learningApi = {
   history: () => apiRequest<HistoryEntry[]>('GET', '/me/history'),
   setLabDone: (weekId: string, done: boolean) =>
     apiRequest<WeekProgressDto>('PUT', `/weeks/${weekId}/lab`, { done }),
+  setLessonDone: (lessonId: string, done: boolean) =>
+    apiRequest<WeekProgressDto>('PUT', `/lessons/${lessonId}/progress`, { done }),
 };
 
 /** Évaluation administrée : quiz d'une semaine, test de diagnostic, examen d'un bloc. */

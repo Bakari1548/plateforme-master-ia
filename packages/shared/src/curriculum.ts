@@ -60,14 +60,30 @@ export interface ResourceDto {
 
 export interface ExerciseDto {
   id: string;
+  /** Cours après lequel l'exercice s'affiche ; nul : exercice de la semaine. */
+  lessonId: string | null;
   position: number;
   statementMarkdown: string;
   solutionMarkdown: string;
   version: number;
 }
 
+/** Un cours de la semaine (Cours 1, Cours 2…), avec son contenu. */
+export interface LessonDto {
+  id: string;
+  position: number;
+  title: string;
+  estimatedMinutes: number | null;
+  contentMarkdown: string;
+  version: number;
+  /** Marqué comme terminé par l'apprenant. */
+  completed: boolean;
+}
+
 /** Avancement de l'apprenant sur une semaine (PAR-04, RG-02). */
 export interface WeekProgressDto {
+  lessonsCompleted: number;
+  lessonsTotal: number;
   labDone: boolean;
   quizPassed: boolean;
   bestQuizScore: number | null;
@@ -80,7 +96,8 @@ export interface WeekDetail {
   title: string;
   objective: string;
   estimatedHours: number | null;
-  lessonMarkdown: string;
+  /** Les cours, dans l'ordre conseillé ; leurs exercices sont dans `exercises` (lessonId). */
+  lessons: LessonDto[];
   labMarkdown: string;
   version: number;
   status: ContentStatus;
@@ -116,7 +133,6 @@ const weekFields = {
   title,
   objective: z.string().trim().min(2).max(2000),
   estimatedHours: z.int().min(1).max(40).nullable(),
-  lessonMarkdown: markdown,
   labMarkdown: markdown,
   status: z.enum(CONTENT_STATUSES),
 };
@@ -125,7 +141,6 @@ export const weekCreateSchema = z.object({
   blockId: z.uuid(),
   ...weekFields,
   estimatedHours: weekFields.estimatedHours.default(null),
-  lessonMarkdown: weekFields.lessonMarkdown.default(''),
   labMarkdown: weekFields.labMarkdown.default(''),
   status: weekFields.status.default('DRAFT'),
 });
@@ -142,24 +157,79 @@ export const resourceInputSchema = z.object({
 export const exerciseInputSchema = z.object({
   statementMarkdown: markdown.min(1, { message: 'Énoncé obligatoire.' }),
   solutionMarkdown: markdown.min(1, { message: 'Correction obligatoire.' }),
+  /** Cours de la même semaine après lequel l'exercice s'affiche ; nul : exercice de la semaine. */
+  lessonId: z.uuid({ message: 'Cours invalide.' }).nullable().default(null),
+});
+
+const lessonFields = {
+  title,
+  estimatedMinutes: z
+    .int({ message: 'Durée en minutes, nombre entier.' })
+    .min(5, { message: 'Durée entre 5 et 600 minutes.' })
+    .max(600, { message: 'Durée entre 5 et 600 minutes.' })
+    .nullable()
+    .default(null),
+  contentMarkdown: markdown.min(1, { message: 'Le contenu du cours est vide.' }),
+};
+
+export const lessonInputSchema = z.object(lessonFields);
+
+/** Nouvel ordre des cours d'une semaine : tous ses cours, chacun une fois. */
+export const lessonOrderSchema = z.object({
+  lessonIds: z
+    .array(z.uuid())
+    .min(1)
+    .max(30)
+    .refine((ids) => new Set(ids).size === ids.length, { message: 'Cours en double.' }),
+});
+
+/** Exercice tel qu'à l'import : rattaché au cours qui le contient dans le fichier. */
+const bundleExerciseSchema = exerciseInputSchema.omit({ lessonId: true });
+
+const bundleLessonSchema = z.object({
+  ...lessonFields,
+  exercises: z.array(bundleExerciseSchema).max(30).default([]),
 });
 
 /** Fichier d'import produit par `pnpm content:bundle` à partir du dossier content/. */
 export const contentBundleSchema = z.object({
   weeks: z
     .array(
-      z.object({
-        blockNumber: z.int().min(0).max(50),
-        number: z.int().min(1).max(500),
-        title,
-        objective: z.string().trim().min(2).max(2000),
-        estimatedHours: z.int().min(1).max(40).nullable().default(null),
-        lessonMarkdown: markdown,
-        labMarkdown: markdown.default(''),
-        resources: z.array(resourceInputSchema).default([]),
-        exercises: z.array(exerciseInputSchema).default([]),
-        quiz: quizBundleSchema.optional(),
-      }),
+      z
+        .object({
+          blockNumber: z.int().min(0).max(50),
+          number: z.int().min(1).max(500),
+          title,
+          objective: z.string().trim().min(2).max(2000),
+          estimatedHours: z.int().min(1).max(40).nullable().default(null),
+          lessons: z.array(bundleLessonSchema).max(30).default([]),
+          /** Ancien format (une seule leçon) : devient un cours unique, titré comme la semaine. */
+          lessonMarkdown: markdown.optional(),
+          labMarkdown: markdown.default(''),
+          resources: z.array(resourceInputSchema).default([]),
+          /** Exercices de la semaine sans cours (en plus de ceux rattachés à un cours). */
+          exercises: z.array(bundleExerciseSchema).default([]),
+          quiz: quizBundleSchema.optional(),
+        })
+        .refine((w) => !(w.lessonMarkdown !== undefined && w.lessons.length > 0), {
+          message: 'Une semaine a soit des cours, soit une leçon unique, pas les deux.',
+        })
+        .transform(({ lessonMarkdown, ...week }) => ({
+          ...week,
+          lessons:
+            week.lessons.length > 0 || !lessonMarkdown?.trim()
+              ? week.lessons
+              : [
+                  {
+                    title: week.title,
+                    estimatedMinutes: null,
+                    contentMarkdown: lessonMarkdown,
+                    // Les exercices d'un fichier à l'ancien format suivent l'unique cours.
+                    exercises: week.exercises,
+                  },
+                ],
+          exercises: week.lessons.length > 0 || !lessonMarkdown?.trim() ? week.exercises : [],
+        })),
     )
     .min(1, { message: 'Le fichier ne contient aucune semaine.' })
     .max(100),
@@ -183,6 +253,11 @@ export type WeekCreateInput = z.infer<typeof weekCreateSchema>;
 export type WeekUpdateInput = z.infer<typeof weekUpdateSchema>;
 export type ResourceInput = z.infer<typeof resourceInputSchema>;
 export type ExerciseInput = z.infer<typeof exerciseInputSchema>;
+export type ExerciseFormInput = z.input<typeof exerciseInputSchema>;
+export type LessonInput = z.infer<typeof lessonInputSchema>;
+export type LessonFormInput = z.input<typeof lessonInputSchema>;
+export type BundleLesson = z.infer<typeof bundleLessonSchema>;
+export type BundleExercise = z.infer<typeof bundleExerciseSchema>;
 export type ContentBundle = z.infer<typeof contentBundleSchema>;
 export type ContentBundleInput = z.input<typeof contentBundleSchema>;
 export type ImportRequest = z.infer<typeof importRequestSchema>;
@@ -196,6 +271,8 @@ export interface ImportReport {
     title: string;
     action: ImportAction;
     newWeekVersion: number | null;
+    /** Nombre de cours de la semaine dans le fichier. */
+    lessons: number;
     quizQuestions: number;
   }[];
   /** Évaluations hors semaines : diagnostic et examens de bilan. */

@@ -49,6 +49,7 @@ const optionalId = z.uuid({ message: 'Identifiant invalide.' }).optional();
 export const contentReportInputSchema = z
   .object({
     weekId: optionalId,
+    lessonId: optionalId,
     questionId: optionalId,
     exerciseId: optionalId,
     message: z
@@ -57,7 +58,7 @@ export const contentReportInputSchema = z
       .min(10, { message: 'Décrivez l’erreur en quelques mots (10 caractères au moins).' })
       .max(2000, { message: '2000 caractères au plus.' }),
   })
-  .refine((input) => input.weekId || input.questionId || input.exerciseId, {
+  .refine((input) => input.weekId || input.lessonId || input.questionId || input.exerciseId, {
     message: 'Précisez ce qui est signalé.',
     path: ['weekId'],
   });
@@ -74,7 +75,7 @@ export const contentReportResolutionSchema = z.object({
 });
 export type ContentReportResolution = z.infer<typeof contentReportResolutionSchema>;
 
-export type ContentReportTargetKind = 'WEEK' | 'QUESTION' | 'EXERCISE';
+export type ContentReportTargetKind = 'WEEK' | 'LESSON' | 'QUESTION' | 'EXERCISE';
 
 /** Signalement vu par l'administration, avec de quoi retrouver le contenu en cause. */
 export interface ContentReportDto {
@@ -85,7 +86,7 @@ export interface ContentReportDto {
   learnerName: string;
   target: {
     kind: ContentReportTargetKind;
-    /** Intitulé lisible : titre de la semaine ou de l'exercice, début de l'énoncé de la question. */
+    /** Intitulé lisible : titre de la semaine ou du cours, exercice, début de l'énoncé de la question. */
     label: string;
     weekNumber: number | null;
   };

@@ -1,11 +1,16 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   exerciseInputSchema,
+  lessonInputSchema,
   resourceInputSchema,
   RESOURCE_TYPES,
   weekUpdateSchema,
   type ExerciseDto,
+  type ExerciseFormInput,
   type ExerciseInput,
+  type LessonDto,
+  type LessonFormInput,
+  type LessonInput,
   type ResourceInput,
   type WeekDetail,
   type WeekUpdateInput,
@@ -23,7 +28,7 @@ import { useInvalidateCurriculum, useWeek } from '../curriculum/use-curriculum';
 import { QuizEditor } from './AssessmentEditor';
 import { WeekPublishButton } from './WeekPublishButton';
 
-/** Édition d'une semaine : informations, leçon, TP, ressources, exercices, quiz (ADM-01, ADM-02). */
+/** Édition d'une semaine : informations, TP, cours, exercices, ressources, quiz (ADM-01, ADM-02). */
 export function AdminSemainePage() {
   const number = Number(useParams().numero);
   const { data: week, isPending, error } = useWeek(number, { preview: true });
@@ -63,8 +68,9 @@ export function AdminSemainePage() {
       ) : null}
       {/* La clé force un formulaire neuf quand la semaine change (version ou statut). */}
       <WeekForm key={`${week.id}-${week.version}-${week.status}`} week={week} />
-      <ResourcesEditor week={week} />
+      <LessonsEditor week={week} />
       <ExercisesEditor week={week} />
+      <ResourcesEditor week={week} />
       <QuizEditor week={week} />
       <DeleteWeek week={week} />
     </div>
@@ -77,7 +83,7 @@ function WeekForm({ week }: { week: WeekDetail }) {
   const invalidate = useInvalidateCurriculum();
   const navigate = useNavigate();
   const [message, setMessage] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
-  const [preview, setPreview] = useState<'lesson' | 'lab' | null>(null);
+  const [preview, setPreview] = useState<'lab' | null>(null);
   const form = useForm<WeekFormValues, unknown, WeekUpdateInput>({
     resolver: zodResolver(weekUpdateSchema),
     defaultValues: {
@@ -85,18 +91,16 @@ function WeekForm({ week }: { week: WeekDetail }) {
       title: week.title,
       objective: week.objective,
       estimatedHours: week.estimatedHours,
-      lessonMarkdown: week.lessonMarkdown,
       labMarkdown: week.labMarkdown,
       status: week.status,
     },
   });
   const { errors, dirtyFields } = form.formState;
-  const lesson = form.watch('lessonMarkdown') ?? '';
   const lab = form.watch('labMarkdown') ?? '';
 
   const onSubmit = form.handleSubmit(async (values) => {
     setMessage(null);
-    // Seuls les champs modifiés sont envoyés (une modification de la leçon ou du TP crée une version).
+    // Seuls les champs modifiés sont envoyés (une modification du TP crée une version).
     const changed = Object.fromEntries(
       Object.entries(values).filter(([key]) => dirtyFields[key as keyof WeekFormValues]),
     ) as WeekUpdateInput;
@@ -166,20 +170,6 @@ function WeekForm({ week }: { week: WeekDetail }) {
         {...form.register('objective')}
       />
 
-      <MarkdownField
-        label="Leçon (Markdown, formules entre $…$)"
-        showPreview={preview === 'lesson'}
-        onTogglePreview={() => setPreview(preview === 'lesson' ? null : 'lesson')}
-        value={lesson}
-        field={
-          <TextArea
-            label="Leçon (Markdown, formules entre $…$)"
-            rows={18}
-            error={errors.lessonMarkdown?.message}
-            {...form.register('lessonMarkdown')}
-          />
-        }
-      />
       <MarkdownField
         label="TP guidé"
         showPreview={preview === 'lab'}
@@ -342,42 +332,262 @@ function ResourcesEditor({ week }: { week: WeekDetail }) {
   );
 }
 
+/** Cours de la semaine (Cours 1, Cours 2…) : ajout, modification, ordre, suppression. */
+function LessonsEditor({ week }: { week: WeekDetail }) {
+  const invalidate = useInvalidateCurriculum();
+  const reorder = useMutation({
+    mutationFn: (ids: string[]) => contentAdminApi.reorderLessons(week.id, ids),
+    onSuccess: invalidate,
+  });
+  const move = (index: number, delta: number) => {
+    const ids = week.lessons.map((l) => l.id);
+    const [id] = ids.splice(index, 1);
+    ids.splice(index + delta, 0, id!);
+    reorder.mutate(ids);
+  };
+
+  return (
+    <section
+      aria-labelledby="cours"
+      className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5"
+    >
+      <div>
+        <h2 id="cours" className="font-display text-xl font-semibold">
+          Cours
+        </h2>
+        <p className="mt-1 text-sm text-muted">
+          Chaque cours traite une notion, dans l’ordre conseillé. L’apprenant marque chacun comme
+          terminé ; la semaine se termine quand tous le sont, avec le TP et le quiz.
+        </p>
+      </div>
+      {reorder.error ? <Alert tone="error">{reorder.error.message}</Alert> : null}
+      {week.lessons.map((lesson, index) => (
+        <LessonForm
+          key={`${lesson.id}-${lesson.version}`}
+          weekId={week.id}
+          lesson={lesson}
+          exerciseCount={week.exercises.filter((e) => e.lessonId === lesson.id).length}
+          moveUp={index > 0 ? () => move(index, -1) : undefined}
+          moveDown={index < week.lessons.length - 1 ? () => move(index, 1) : undefined}
+          moving={reorder.isPending}
+        />
+      ))}
+      <LessonForm key={`nouveau-${week.lessons.length}`} weekId={week.id} />
+    </section>
+  );
+}
+
+function LessonForm({
+  weekId,
+  lesson,
+  exerciseCount = 0,
+  moveUp,
+  moveDown,
+  moving = false,
+}: {
+  weekId: string;
+  lesson?: LessonDto;
+  exerciseCount?: number;
+  moveUp?: () => void;
+  moveDown?: () => void;
+  moving?: boolean;
+}) {
+  const invalidate = useInvalidateCurriculum();
+  const [open, setOpen] = useState(!lesson);
+  const [preview, setPreview] = useState(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const form = useForm<LessonFormInput, unknown, LessonInput>({
+    resolver: zodResolver(lessonInputSchema),
+    defaultValues: {
+      title: lesson?.title ?? '',
+      estimatedMinutes: lesson?.estimatedMinutes ?? null,
+      contentMarkdown: lesson?.contentMarkdown ?? '',
+    },
+  });
+  const content = form.watch('contentMarkdown') ?? '';
+  const remove = useMutation({
+    mutationFn: () => contentAdminApi.deleteLesson(lesson!.id),
+    onSuccess: invalidate,
+  });
+  const { errors } = form.formState;
+
+  const onSubmit = form.handleSubmit(async (values) => {
+    setServerError(null);
+    try {
+      if (lesson) await contentAdminApi.updateLesson(lesson.id, values);
+      else await contentAdminApi.addLesson(weekId, values);
+      await invalidate();
+    } catch (error) {
+      setServerError(
+        applyServerErrors(error, form.setError, ['title', 'estimatedMinutes', 'contentMarkdown']),
+      );
+    }
+  });
+
+  if (lesson && !open) {
+    return (
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line p-4">
+        <span className="min-w-0 flex-1">
+          <span className="block text-xs font-semibold tracking-wide text-muted">
+            COURS {lesson.position}
+            {lesson.estimatedMinutes ? ` · ${lesson.estimatedMinutes} min` : ''} · version{' '}
+            {lesson.version} · {exerciseCount} exercice{exerciseCount > 1 ? 's' : ''}
+          </span>
+          <span className="block font-semibold">{lesson.title}</span>
+        </span>
+        <span className="flex gap-1">
+          <Button
+            variant="secondary"
+            className="min-h-10 px-3 text-sm"
+            disabled={!moveUp || moving}
+            onClick={moveUp}
+            aria-label={`Monter le cours ${lesson.position}`}
+          >
+            ↑
+          </Button>
+          <Button
+            variant="secondary"
+            className="min-h-10 px-3 text-sm"
+            disabled={!moveDown || moving}
+            onClick={moveDown}
+            aria-label={`Descendre le cours ${lesson.position}`}
+          >
+            ↓
+          </Button>
+          <Button
+            variant="secondary"
+            className="min-h-10 px-3 text-sm"
+            onClick={() => setOpen(true)}
+            aria-label={`Modifier le cours ${lesson.position}`}
+          >
+            Modifier
+          </Button>
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="flex flex-col gap-3 rounded-xl border border-line p-4"
+    >
+      <h3 className="font-semibold">
+        {lesson ? `Cours ${lesson.position} (version ${lesson.version})` : 'Nouveau cours'}
+      </h3>
+      {serverError ? <Alert tone="error">{serverError}</Alert> : null}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_10rem]">
+        <TextField
+          label="Titre du cours"
+          error={errors.title?.message}
+          {...form.register('title')}
+        />
+        <TextField
+          label="Durée (minutes)"
+          type="number"
+          error={errors.estimatedMinutes?.message}
+          {...form.register('estimatedMinutes', {
+            setValueAs: (v) => (v === '' || v === null ? null : Number(v)),
+          })}
+        />
+      </div>
+      <MarkdownField
+        label="Contenu (Markdown, formules entre $…$)"
+        showPreview={preview}
+        onTogglePreview={() => setPreview(!preview)}
+        value={content}
+        field={
+          <TextArea
+            label="Contenu (Markdown, formules entre $…$)"
+            rows={16}
+            error={errors.contentMarkdown?.message}
+            {...form.register('contentMarkdown')}
+          />
+        }
+      />
+      <div className="flex flex-wrap gap-3">
+        <Button type="submit" variant="secondary" loading={form.formState.isSubmitting}>
+          {lesson ? 'Enregistrer le cours' : 'Ajouter le cours'}
+        </Button>
+        {lesson ? (
+          <>
+            <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
+              Fermer
+            </Button>
+            <button
+              type="button"
+              onClick={() => remove.mutate()}
+              className="min-h-12 px-3 text-sm font-semibold text-danger"
+            >
+              Supprimer le cours
+            </button>
+          </>
+        ) : null}
+      </div>
+      {lesson && exerciseCount > 0 ? (
+        <p className="text-sm text-muted">
+          Supprimer ce cours garde ses exercices, qui deviennent des exercices de la semaine.
+        </p>
+      ) : null}
+      {remove.error ? <Alert tone="error">{remove.error.message}</Alert> : null}
+    </form>
+  );
+}
+
 function ExercisesEditor({ week }: { week: WeekDetail }) {
   return (
     <section
       aria-labelledby="exercices"
       className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5"
     >
-      <h2 id="exercices" className="font-display text-xl font-semibold">
-        Exercices corrigés
-      </h2>
+      <div>
+        <h2 id="exercices" className="font-display text-xl font-semibold">
+          Exercices corrigés
+        </h2>
+        <p className="mt-1 text-sm text-muted">
+          Un exercice rattaché à un cours s’affiche à la fin de ce cours ; sans cours, il reste dans
+          l’onglet « Exercices corrigés » de la semaine.
+        </p>
+      </div>
       {week.exercises.map((exercise, index) => (
         <ExerciseForm
           key={`${exercise.id}-${exercise.version}`}
-          weekId={week.id}
+          week={week}
           index={index}
           exercise={exercise}
         />
       ))}
-      <ExerciseForm weekId={week.id} index={week.exercises.length} />
+      <ExerciseForm
+        key={`nouveau-${week.exercises.length}`}
+        week={week}
+        index={week.exercises.length}
+      />
     </section>
   );
 }
 
 function ExerciseForm({
-  weekId,
+  week,
   index,
   exercise,
 }: {
-  weekId: string;
+  week: WeekDetail;
   index: number;
   exercise?: ExerciseDto;
 }) {
+  const weekId = week.id;
   const invalidate = useInvalidateCurriculum();
   const [serverError, setServerError] = useState<string | null>(null);
-  const form = useForm<ExerciseInput>({
+  const form = useForm<ExerciseFormInput, unknown, ExerciseInput>({
     resolver: zodResolver(exerciseInputSchema),
-    defaultValues: exercise ?? { statementMarkdown: '', solutionMarkdown: '' },
+    defaultValues: exercise
+      ? {
+          statementMarkdown: exercise.statementMarkdown,
+          solutionMarkdown: exercise.solutionMarkdown,
+          lessonId: exercise.lessonId,
+        }
+      : { statementMarkdown: '', solutionMarkdown: '', lessonId: week.lessons.at(-1)?.id ?? null },
   });
   const remove = useMutation({
     mutationFn: () => contentAdminApi.deleteExercise(exercise!.id),
@@ -390,12 +600,16 @@ function ExerciseForm({
       if (exercise) await contentAdminApi.updateExercise(exercise.id, values);
       else {
         await contentAdminApi.addExercise(weekId, values);
-        form.reset({ statementMarkdown: '', solutionMarkdown: '' });
+        form.reset({ statementMarkdown: '', solutionMarkdown: '', lessonId: values.lessonId });
       }
       await invalidate();
     } catch (error) {
       setServerError(
-        applyServerErrors(error, form.setError, ['statementMarkdown', 'solutionMarkdown']),
+        applyServerErrors(error, form.setError, [
+          'statementMarkdown',
+          'solutionMarkdown',
+          'lessonId',
+        ]),
       );
     }
   });
@@ -410,6 +624,29 @@ function ExerciseForm({
         {exercise ? `Exercice ${index + 1} (version ${exercise.version})` : 'Nouvel exercice'}
       </h3>
       {serverError ? <Alert tone="error">{serverError}</Alert> : null}
+      <div className="flex flex-col gap-1.5">
+        <label
+          htmlFor={`exercice-cours-${exercise?.id ?? 'nouveau'}`}
+          className="text-sm font-semibold"
+        >
+          S’affiche après
+        </label>
+        <select
+          id={`exercice-cours-${exercise?.id ?? 'nouveau'}`}
+          {...form.register('lessonId', { setValueAs: (v) => (v === '' ? null : v) })}
+          className="h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3"
+        >
+          {week.lessons.map((l) => (
+            <option key={l.id} value={l.id}>
+              Cours {l.position} · {l.title}
+            </option>
+          ))}
+          <option value="">Aucun cours (exercice de la semaine)</option>
+        </select>
+        {form.formState.errors.lessonId ? (
+          <p className="text-sm text-danger">{form.formState.errors.lessonId.message}</p>
+        ) : null}
+      </div>
       <TextArea
         label="Énoncé"
         rows={4}
@@ -461,7 +698,7 @@ function DeleteWeek({ week }: { week: WeekDetail }) {
         Supprimer la semaine
       </h2>
       <p className="text-sm text-muted">
-        La leçon, le TP, les ressources, les exercices et le quiz seront définitivement supprimés,
+        Les cours, le TP, les ressources, les exercices et le quiz seront définitivement supprimés,
         avec les tentatives et l’avancement des apprenants sur cette semaine.
       </p>
       {remove.error ? <Alert tone="error">{remove.error.message}</Alert> : null}

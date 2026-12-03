@@ -61,7 +61,16 @@ function detail(number: number): WeekDetailRecord | null {
       return {
         ...w,
         objective: '',
-        lessonMarkdown: '# Leçon',
+        lessons: [
+          {
+            id: `${w.id}-l1`,
+            position: 1,
+            title: 'Cours 1',
+            estimatedMinutes: 30,
+            contentMarkdown: '# Leçon',
+            version: 1,
+          },
+        ],
         labMarkdown: '',
         version: 1,
         updatedAt: new Date(),
@@ -114,6 +123,8 @@ function service(unlocked: string[] = [], completed: string[] = [], passedExams:
       completed.includes(weekId)
         ? { labDone: true, quizPassed: true, bestQuizScore: 90, completedAt: new Date() }
         : null,
+    completedLessonIds: async (_u, weekId) =>
+      new Set(completed.includes(weekId) ? [`${weekId}-l1`] : []),
     evaluationState: async () => ({
       diagnosticDone: passedExams.length > 0,
       passedExamBlockIds: new Set(passedExams),
@@ -176,7 +187,12 @@ describe('CurriculumService.getWeek', () => {
       nextWeekNumber: 3,
       hasQuiz: true,
     });
+    expect(result.lessons).toEqual([
+      expect.objectContaining({ title: 'Cours 1', completed: false }),
+    ]);
     expect(result.progress).toEqual({
+      lessonsCompleted: 0,
+      lessonsTotal: 1,
       labDone: false,
       quizPassed: false,
       bestQuizScore: null,

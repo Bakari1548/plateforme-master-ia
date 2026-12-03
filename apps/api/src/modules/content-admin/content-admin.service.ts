@@ -6,6 +6,7 @@ import type {
   ExerciseInput,
   ImportAction,
   ImportReport,
+  LessonInput,
   ResourceDto,
   ResourceInput,
   WeekCreateInput,
@@ -16,6 +17,7 @@ import { DIAGNOSTIC_TITLE, examTitle } from '../assessments/evaluation-admin.ser
 import { canonicalQuestion } from '../assessments/question-mapping.js';
 import type { AuditLog } from '../audit/audit.js';
 import type {
+  AdminLesson,
   AssessmentImportItem,
   ContentAdminRepository,
   ImportableAssessment,
@@ -57,9 +59,7 @@ export class ContentAdminService {
       await this.assertNumberFree(week.courseId, input.number, week.id);
     }
     const patch: WeekPatch = { ...input };
-    if (input.lessonMarkdown !== undefined || input.labMarkdown !== undefined) {
-      patch.version = week.version + 1;
-    }
+    if (input.labMarkdown !== undefined) patch.version = week.version + 1;
     await this.repo.updateWeek(weekId, patch);
     await this.log(actor, 'WEEK_UPDATED', 'week', weekId, { fields: Object.keys(input) });
   }
@@ -96,12 +96,53 @@ export class ContentAdminService {
     await this.log(actor, 'RESOURCE_DELETED', 'resource', id);
   }
 
+  async addLesson(actor: CurrentUser, weekId: string, input: LessonInput): Promise<AdminLesson> {
+    const week = await this.requireWeek(weekId);
+    const lesson = await this.repo.createLesson(weekId, input);
+    await this.repo.updateWeek(weekId, { version: week.version + 1 });
+    await this.log(actor, 'LESSON_CREATED', 'lesson', lesson.id, {
+      weekId,
+      position: lesson.position,
+    });
+    return lesson;
+  }
+
+  async updateLesson(actor: CurrentUser, id: string, input: LessonInput): Promise<AdminLesson> {
+    const current = await this.requireLesson(id);
+    const week = await this.requireWeek(current.weekId);
+    const lesson = await this.repo.updateLesson(id, input, current.version + 1);
+    await this.repo.updateWeek(week.id, { version: week.version + 1 });
+    await this.log(actor, 'LESSON_UPDATED', 'lesson', id, { version: lesson.version });
+    return lesson;
+  }
+
+  /** Les exercices du cours supprimé restent, comme exercices de la semaine. */
+  async deleteLesson(actor: CurrentUser, id: string): Promise<void> {
+    const current = await this.requireLesson(id);
+    const week = await this.requireWeek(current.weekId);
+    await this.repo.deleteLesson(id);
+    await this.repo.updateWeek(week.id, { version: week.version + 1 });
+    await this.log(actor, 'LESSON_DELETED', 'lesson', id, { weekId: week.id });
+  }
+
+  async reorderLessons(actor: CurrentUser, weekId: string, lessonIds: string[]): Promise<void> {
+    const week = await this.requireWeek(weekId);
+    const current = await this.repo.lessonIds(weekId);
+    if (current.length !== lessonIds.length || current.some((id) => !lessonIds.includes(id))) {
+      throw new ValidationError('L’ordre doit citer chaque cours de la semaine, une fois.');
+    }
+    await this.repo.reorderLessons(weekId, lessonIds);
+    await this.repo.updateWeek(weekId, { version: week.version + 1 });
+    await this.log(actor, 'LESSONS_REORDERED', 'week', weekId);
+  }
+
   async addExercise(
     actor: CurrentUser,
     weekId: string,
     input: ExerciseInput,
   ): Promise<ExerciseDto> {
     await this.requireWeek(weekId);
+    await this.assertLessonOfWeek(input.lessonId, weekId);
     const exercise = await this.repo.createExercise(weekId, input);
     await this.log(actor, 'EXERCISE_CREATED', 'exercise', exercise.id, { weekId });
     return exercise;
@@ -110,6 +151,7 @@ export class ContentAdminService {
   async updateExercise(actor: CurrentUser, id: string, input: ExerciseInput): Promise<ExerciseDto> {
     const current = await this.repo.findExercise(id);
     if (!current) throw new NotFoundError('Exercice introuvable.');
+    await this.assertLessonOfWeek(input.lessonId, current.weekId);
     const exercise = await this.repo.updateExercise(id, input, current.version + 1);
     await this.log(actor, 'EXERCISE_UPDATED', 'exercise', id, { version: exercise.version });
     return exercise;
@@ -169,19 +211,24 @@ export class ContentAdminService {
         title: week.title,
         objective: week.objective,
         estimatedHours: week.estimatedHours,
-        lessonMarkdown: week.lessonMarkdown,
         labMarkdown: week.labMarkdown,
         status: 'DRAFT' as const,
       };
 
       const quiz = week.quiz ?? null;
-      const children = { resources: week.resources, exercises: week.exercises, quiz };
+      const children = {
+        resources: week.resources,
+        lessons: week.lessons,
+        exercises: week.exercises,
+        quiz,
+      };
       const quizQuestions = quiz?.questions.length ?? 0;
       const line = (action: ImportAction, newWeekVersion: number | null) => ({
         number: week.number,
         title: week.title,
         action,
         newWeekVersion,
+        lessons: week.lessons.length,
         quizQuestions,
       });
 
@@ -301,6 +348,23 @@ export class ContentAdminService {
     return items;
   }
 
+  private async requireLesson(id: string) {
+    const lesson = await this.repo.findLesson(id);
+    if (!lesson) throw new NotFoundError('Cours introuvable.');
+    return lesson;
+  }
+
+  /** Un exercice ne peut suivre qu'un cours de sa propre semaine. */
+  private async assertLessonOfWeek(lessonId: string | null, weekId: string): Promise<void> {
+    if (!lessonId) return;
+    const lesson = await this.repo.findLesson(lessonId);
+    if (!lesson || lesson.weekId !== weekId) {
+      throw new ValidationError('Cours introuvable dans cette semaine.', {
+        fields: { lessonId: 'Choisissez un cours de cette semaine.' },
+      });
+    }
+  }
+
   private async requireWeek(id: string) {
     const week = await this.repo.findWeek(id);
     if (!week) throw new NotFoundError('Semaine introuvable.');
@@ -344,9 +408,9 @@ function hasChanged(
     current.title !== next.title ||
     current.objective !== next.objective ||
     current.estimatedHours !== next.estimatedHours ||
-    current.lessonMarkdown !== next.lessonMarkdown ||
     current.labMarkdown !== next.labMarkdown ||
     JSON.stringify(current.resources) !== JSON.stringify(next.resources) ||
+    JSON.stringify(current.lessons) !== JSON.stringify(next.lessons) ||
     JSON.stringify(current.exercises) !== JSON.stringify(next.exercises)
   );
 }

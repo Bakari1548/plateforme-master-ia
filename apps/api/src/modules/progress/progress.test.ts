@@ -17,6 +17,24 @@ const learner: CurrentUser = {
 
 class FakeProgress implements ProgressRepository {
   readonly rows = new Map<string, WeekProgressRecord>();
+  /** Cours par semaine, et cours terminés (« utilisateur:cours »). */
+  readonly lessons = new Map<string, string[]>([['w1', ['l1', 'l2']]]);
+  readonly done = new Set<string>();
+  async lessonWeekId(lessonId: string) {
+    for (const [weekId, ids] of this.lessons) if (ids.includes(lessonId)) return weekId;
+    return null;
+  }
+  async setLessonDone(userId: string, lessonId: string, done: boolean) {
+    if (done) this.done.add(`${userId}:${lessonId}`);
+    else this.done.delete(`${userId}:${lessonId}`);
+  }
+  async lessonCounts(userId: string, weekId: string) {
+    const ids = this.lessons.get(weekId) ?? [];
+    return {
+      completed: ids.filter((id) => this.done.has(`${userId}:${id}`)).length,
+      total: ids.length,
+    };
+  }
   async find(userId: string, weekId: string) {
     const row = this.rows.get(`${userId}:${weekId}`);
     return row ? { ...row } : null;
@@ -47,8 +65,12 @@ describe('ProgressService', () => {
     service = new ProgressService(repo, access, { hasPublishedQuiz: async () => hasQuiz }, clock);
   });
 
-  it('une semaine avec quiz demande le TP et la réussite au quiz (RG-02)', async () => {
+  it('une semaine avec quiz demande les cours, le TP et la réussite au quiz (RG-02)', async () => {
+    await service.setLessonDone(learner, 'l1', true);
+    await service.setLessonDone(learner, 'l2', true);
     expect(await service.setLabDone(learner, 'w1', true)).toEqual({
+      lessonsCompleted: 2,
+      lessonsTotal: 2,
       labDone: true,
       quizPassed: false,
       bestQuizScore: null,
@@ -60,9 +82,23 @@ describe('ProgressService', () => {
     expect(row!.completedAt).toEqual(clock.now());
   });
 
-  it('sans quiz publié, le TP suffit', async () => {
+  it('sans quiz publié, les cours et le TP suffisent', async () => {
     hasQuiz = false;
-    expect((await service.setLabDone(learner, 'w1', true)).completed).toBe(true);
+    expect((await service.setLabDone(learner, 'w1', true)).completed).toBe(false);
+    await service.setLessonDone(learner, 'l1', true);
+    const progress = await service.setLessonDone(learner, 'l2', true);
+    expect(progress).toMatchObject({ lessonsCompleted: 2, lessonsTotal: 2, completed: true });
+    // Décocher un cours rouvre la semaine.
+    expect((await service.setLessonDone(learner, 'l2', false)).completed).toBe(false);
+  });
+
+  it('refuse un cours inconnu ou d’une semaine fermée', async () => {
+    await expect(service.setLessonDone(learner, 'inconnu', true)).rejects.toThrow(
+      'Cours introuvable.',
+    );
+    locked = true;
+    await expect(service.setLessonDone(learner, 'l1', true)).rejects.toBeInstanceOf(ForbiddenError);
+    expect(repo.done.size).toBe(0);
   });
 
   it('garde le meilleur score et une réussite acquise', async () => {
@@ -72,6 +108,8 @@ describe('ProgressService', () => {
   });
 
   it("conserve la date d'achèvement, et l'efface si le TP est décoché", async () => {
+    await service.setLessonDone(learner, 'l1', true);
+    await service.setLessonDone(learner, 'l2', true);
     await service.recordQuizResult('u1', 'w1', 100, true);
     await service.setLabDone(learner, 'w1', true);
     const first = (await repo.find('u1', 'w1'))!.completedAt;

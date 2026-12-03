@@ -10,6 +10,8 @@ import {
   courses,
   enrollments,
   exercises,
+  lessonProgress,
+  lessons,
   resources,
   weekProgress,
   weeks,
@@ -114,7 +116,7 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
       .limit(1);
     if (!row) return null;
 
-    const [resourceRows, exerciseRows] = await Promise.all([
+    const [resourceRows, exerciseRows, lessonRows] = await Promise.all([
       this.db
         .select({
           id: resources.id,
@@ -130,6 +132,7 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
       this.db
         .select({
           id: exercises.id,
+          lessonId: exercises.lessonId,
           position: exercises.position,
           statementMarkdown: exercises.statementMarkdown,
           solutionMarkdown: exercises.solutionMarkdown,
@@ -138,6 +141,18 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
         .from(exercises)
         .where(eq(exercises.weekId, row.week.id))
         .orderBy(asc(exercises.position)),
+      this.db
+        .select({
+          id: lessons.id,
+          position: lessons.position,
+          title: lessons.title,
+          estimatedMinutes: lessons.estimatedMinutes,
+          contentMarkdown: lessons.contentMarkdown,
+          version: lessons.version,
+        })
+        .from(lessons)
+        .where(eq(lessons.weekId, row.week.id))
+        .orderBy(asc(lessons.position)),
     ]);
 
     const { week } = row;
@@ -147,7 +162,7 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
       title: week.title,
       objective: week.objective,
       estimatedHours: week.estimatedHours,
-      lessonMarkdown: week.lessonMarkdown,
+      lessons: lessonRows,
       labMarkdown: week.labMarkdown,
       version: week.version,
       status: week.status,
@@ -256,6 +271,15 @@ export class DrizzleLearnerProgressReader implements LearnerProgressReader {
       .where(and(eq(weekProgress.userId, userId), eq(weekProgress.weekId, weekId)))
       .limit(1);
     return row ?? null;
+  }
+
+  async completedLessonIds(userId: string, weekId: string): Promise<Set<string>> {
+    const rows = await this.db
+      .select({ lessonId: lessonProgress.lessonId })
+      .from(lessonProgress)
+      .innerJoin(lessons, eq(lessons.id, lessonProgress.lessonId))
+      .where(and(eq(lessonProgress.userId, userId), eq(lessons.weekId, weekId)));
+    return new Set(rows.map((r) => r.lessonId));
   }
 
   async evaluationState(userId: string, courseId: string): Promise<EvaluationState> {

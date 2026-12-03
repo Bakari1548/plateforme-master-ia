@@ -14,6 +14,11 @@ import type { AuditLog } from '../audit/audit.js';
 import type { ContentReportRepository } from './revision.repositories.js';
 
 const NOT_FOUND = 'Signalement introuvable.';
+const TARGET_NOT_FOUND = {
+  LESSON: 'Cours introuvable.',
+  QUESTION: 'Question introuvable.',
+  EXERCISE: 'Exercice introuvable.',
+} as const;
 
 /**
  * Signalements d'erreurs dans le contenu (PAR-06) : un apprenant signale une erreur dans une
@@ -40,6 +45,7 @@ export class ContentReportService {
     const id = await this.reports.create({
       userId: viewer.id,
       weekId,
+      lessonId: input.lessonId ?? null,
       questionId: input.questionId ?? null,
       exerciseId: input.exerciseId ?? null,
       message: input.message,
@@ -88,18 +94,18 @@ export class ContentReportService {
    */
   private async resolveWeek(input: ContentReportInput): Promise<string | null> {
     let targetWeek: string | null = null;
+    if (input.lessonId) targetWeek = await this.targetWeek('LESSON', input.lessonId);
     if (input.questionId) targetWeek = await this.targetWeek('QUESTION', input.questionId);
     if (input.exerciseId) targetWeek = await this.targetWeek('EXERCISE', input.exerciseId);
     return input.weekId ?? targetWeek;
   }
 
-  private async targetWeek(kind: 'QUESTION' | 'EXERCISE', id: string): Promise<string | null> {
+  private async targetWeek(
+    kind: 'LESSON' | 'QUESTION' | 'EXERCISE',
+    id: string,
+  ): Promise<string | null> {
     const weekId = await this.reports.findTargetWeek(kind, id);
-    if (weekId === undefined) {
-      throw new NotFoundError(
-        kind === 'QUESTION' ? 'Question introuvable.' : 'Exercice introuvable.',
-      );
-    }
+    if (weekId === undefined) throw new NotFoundError(TARGET_NOT_FOUND[kind]);
     return weekId;
   }
 }

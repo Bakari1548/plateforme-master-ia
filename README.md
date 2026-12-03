@@ -1,6 +1,6 @@
 # Plateforme Master IA
 
-Plateforme d'apprentissage en ligne dédiée au « Parcours Master IA en autodidacte » : 50 semaines en 7 blocs, avec leçons, quiz, examens de bilan et projets de fin de bloc.
+Plateforme d'apprentissage en ligne dédiée au « Parcours Master IA en autodidacte » : 50 semaines en 7 blocs, avec cours, exercices corrigés, TP, quiz, examens de bilan et projets de fin de bloc.
 
 - **Interface** : React + Vite + TypeScript (`apps/web`)
 - **API** : Node.js + Express + TypeScript (`apps/api`), organisée en couches selon les principes SOLID
@@ -75,13 +75,38 @@ Le contenu pédagogique est versionné dans `content/`, une semaine par dossier 
 ```text
 content/bloc-0/semaine-01/
   semaine.json   { bloc, numero, titre, objectif, heures, ressources: [{ titre, url, type, langue }] }
-  lecon.md       la leçon (Markdown ; formules entre $…$ ou $$…$$)
+  cours/
+    01-parcours-et-outils.md             un cours (Markdown ; formules entre $…$ ou $$…$$)
+    03-deriver-une-fonction.md
+    03-deriver-une-fonction.exercices.md les exercices affichés à la fin de ce cours
+    …
   tp.md          le TP guidé
-  exercices.md   « ## Exercice … », puis « ### Correction »
   quiz.md        le quiz de la semaine (format ci-dessous)
 content/bloc-0/diagnostic.md   le test de diagnostic (le thème de chaque question est son domaine)
 content/bloc-<n>/examen.md     l'examen de bilan du bloc : réglages, répartition et banque de questions
 ```
+
+### Les cours d'une semaine
+
+Une semaine se découpe en **cours** (3 à 6 en général), chacun centré sur une notion. L'ordre des fichiers donne l'ordre conseillé : préfixez-les par `01-`, `02-`… Chaque cours commence par son titre et, en option, sa durée :
+
+```markdown
+# Rappel : dériver une fonction
+
+Durée : 60 min
+
+## Objectifs du cours
+
+…
+
+## À retenir
+
+…
+```
+
+Les exercices d'un cours vont dans le fichier du même nom suivi de `.exercices.md` : « ## Exercice N — Titre », l'énoncé, puis « ### Correction ». Un fichier d'exercices sans cours du même nom est refusé. L'ancien format (un seul `lecon.md` et un `exercices.md`) est encore accepté : il devient un cours unique.
+
+Côté apprenant, tous les cours d'une semaine ouverte sont accessibles, dans l'ordre qu'il veut ; il marque chacun comme terminé. **Une semaine est terminée** quand tous ses cours sont marqués, que le TP est fait et que le quiz est réussi. À la réimportation, un cours garde son identifiant (et donc la progression des apprenants) tant qu'il garde sa position . Ajouter un cours à une semaine qu'un apprenant a déjà terminée ne la lui retire pas tout de suite : le nouveau cours apparaît à faire, et la semaine est réévaluée à sa prochaine action sur celle-ci.
 
 ### Format de `quiz.md`
 
@@ -155,7 +180,7 @@ Les rapports PDF sont gardés dans la base (le disque des services gratuits Rend
 
 Chaque semaine a un onglet **Ma fiche** : l'apprenant y écrit sa fiche de révision en Markdown (formules entre `$…$`), enregistrée toute seule. **Parcours › Mes fiches de révision** rassemble les fiches d'un bloc ; le bouton « Imprimer ou enregistrer en PDF » passe par la fenêtre d'impression du navigateur.
 
-Sous la leçon, chaque exercice et chaque question corrigée, un lien **Signaler une erreur** envoie un signalement. Les administrateurs le reçoivent par e-mail et le traitent dans **Administration › Signalements** (corrigé ou rejeté, avec une note facultative). Un apprenant peut avoir au plus 20 signalements en attente.
+Sous chaque cours, chaque exercice et chaque question corrigée, un lien **Signaler une erreur** envoie un signalement. Les administrateurs le reçoivent par e-mail et le traitent dans **Administration › Signalements** (corrigé ou rejeté, avec une note facultative). Un apprenant peut avoir au plus 20 signalements en attente.
 
 ### Comptes et vue d'ensemble
 

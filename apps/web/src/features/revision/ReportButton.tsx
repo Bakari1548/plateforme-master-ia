@@ -4,7 +4,7 @@ import { useId, useState } from 'react';
 import { Alert, Button } from '../../components/ui';
 import { reportsApi } from '../../services/revision-api';
 
-type Target = Pick<ContentReportInput, 'weekId' | 'questionId' | 'exerciseId'>;
+type Target = Pick<ContentReportInput, 'weekId' | 'lessonId' | 'questionId' | 'exerciseId'>;
 
 /** « Signaler une erreur » (PAR-06) : un petit formulaire qui s'ouvre sur place. */
 export function ReportButton({

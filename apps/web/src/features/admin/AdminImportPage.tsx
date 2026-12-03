@@ -125,6 +125,9 @@ export function AdminImportPage() {
                     TITRE
                   </th>
                   <th scope="col" className="border-b border-line py-2">
+                    COURS
+                  </th>
+                  <th scope="col" className="border-b border-line py-2">
                     ACTION
                   </th>
                   <th scope="col" className="border-b border-line py-2">
@@ -137,6 +140,7 @@ export function AdminImportPage() {
                   <tr key={w.number}>
                     <td className="border-b border-[#efefea] py-2 font-semibold">{w.number}</td>
                     <td className="border-b border-[#efefea] py-2">{w.title}</td>
+                    <td className="border-b border-[#efefea] py-2">{w.lessons}</td>
                     <td className="border-b border-[#efefea] py-2">{ACTION_LABELS[w.action]}</td>
                     <td className="border-b border-[#efefea] py-2">{w.newWeekVersion ?? '—'}</td>
                   </tr>

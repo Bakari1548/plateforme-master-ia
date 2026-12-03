@@ -143,14 +143,21 @@ describe('Import du contenu (ADM-05)', () => {
 
     const changed = structuredClone(bundle);
     changed.weeks[0]!.lessonMarkdown = '# Diagnostic (corrigé)';
+    const lessonId = (
+      (await admin.get(`${COURSE}/weeks/1?preview=true`).expect(200)).body as WeekDetail
+    ).lessons[0]!.id;
     const report = (await importBundle(admin, false, changed).expect(200)).body as ImportReport;
     expect(report.weeks[0]).toMatchObject({ action: 'UPDATE', newWeekVersion: 2 });
     const week = (await admin.get(`${COURSE}/weeks/1?preview=true`).expect(200)).body as WeekDetail;
-    expect(week).toMatchObject({
-      version: 2,
-      status: 'PUBLISHED',
-      lessonMarkdown: '# Diagnostic (corrigé)',
-    });
+    expect(week).toMatchObject({ version: 2, status: 'PUBLISHED' });
+    // Le cours est mis à jour sur place : même identifiant, nouvelle version.
+    expect(week.lessons).toEqual([
+      expect.objectContaining({
+        id: lessonId,
+        version: 2,
+        contentMarkdown: '# Diagnostic (corrigé)',
+      }),
+    ]);
   });
 
   it('refuse un bloc inconnu ou une semaine en double (400), sans rien écrire', async () => {
@@ -180,7 +187,11 @@ describe('Accès d’un apprenant aux semaines (PAR-02, RG-13)', () => {
       .expect(204);
 
     const week = (await learner.get(`${COURSE}/weeks/1`).expect(200)).body as WeekDetail;
-    expect(week.lessonMarkdown).toContain('e^{i\\pi}');
+    // Un fichier à l'ancien format (leçon unique) donne un seul cours, titré comme la semaine.
+    expect(week.lessons).toHaveLength(1);
+    expect(week.lessons[0]).toMatchObject({ position: 1, title: week.title, completed: false });
+    expect(week.lessons[0]!.contentMarkdown).toContain('e^{i\\pi}');
+    expect(week.progress).toMatchObject({ lessonsCompleted: 0, lessonsTotal: 1 });
     expect(week.nextWeekNumber).toBe(3);
 
     const locked = await learner.get(`${COURSE}/weeks/3`).expect(403);
@@ -220,7 +231,7 @@ describe('Administration du contenu (ADM-01, NF-03)', () => {
       .send({ blockId: block0, number: 2, title: 'Doublon', objective: 'Même numéro.' })
       .expect(409);
 
-    await admin.patch(`/api/v1/admin/weeks/${id}`).send({ lessonMarkdown: '# NumPy' }).expect(204);
+    await admin.patch(`/api/v1/admin/weeks/${id}`).send({ labMarkdown: '# TP NumPy' }).expect(204);
     let week = (await admin.get(`${COURSE}/weeks/2?preview=true`).expect(200)).body as WeekDetail;
     expect(week.version).toBe(2);
 

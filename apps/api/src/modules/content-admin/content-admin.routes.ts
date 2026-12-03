@@ -5,6 +5,8 @@ import {
   projectInputSchema,
   blockUpdateSchema,
   exerciseInputSchema,
+  lessonInputSchema,
+  lessonOrderSchema,
   importRequestSchema,
   manualUnlockSchema,
   questionInputSchema,
@@ -53,6 +55,14 @@ export function contentAdminRoutes(
   router.patch('/resources/:id', validateBody(resourceInputSchema), controller.updateResource);
   router.delete('/resources/:id', controller.deleteResource);
 
+  router.post('/weeks/:id/lessons', validateBody(lessonInputSchema), controller.addLesson);
+  router.put(
+    '/weeks/:id/lessons/order',
+    validateBody(lessonOrderSchema),
+    controller.reorderLessons,
+  );
+  router.patch('/lessons/:id', validateBody(lessonInputSchema), controller.updateLesson);
+  router.delete('/lessons/:id', controller.deleteLesson);
   router.post('/weeks/:id/exercises', validateBody(exerciseInputSchema), controller.addExercise);
   router.patch('/exercises/:id', validateBody(exerciseInputSchema), controller.updateExercise);
   router.delete('/exercises/:id', controller.deleteExercise);

@@ -19,6 +19,7 @@ export function learningRoutes(learning: LearningController, progress: ProgressC
 
   router.get('/weeks/:id/quiz', requireAuth, learning.weekQuiz);
   router.put('/weeks/:id/lab', requireAuth, validateBody(labSchema), progress.setLab);
+  router.put('/lessons/:id/progress', requireAuth, validateBody(labSchema), progress.setLesson);
   router.get('/courses/:slug/diagnostic', requireAuth, learning.diagnostic);
   router.get('/courses/:slug/blocks/:number/exam', requireAuth, learning.exam);
 

@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
+import { CoursPage } from './CoursPage';
 import { SemainePage } from './SemainePage';
 
 const week: WeekDetail = {
@@ -12,7 +13,26 @@ const week: WeekDetail = {
   title: 'Bien démarrer',
   objective: 'Faire le point.',
   estimatedHours: 10,
-  lessonMarkdown: "## Objectifs de la semaine\n\nRègle du produit : $(uv)' = u'v + uv'$.",
+  lessons: [
+    {
+      id: 'l1',
+      position: 1,
+      title: 'Organiser son parcours',
+      estimatedMinutes: 45,
+      contentMarkdown: "## Objectifs de la semaine\n\nRègle du produit : $(uv)' = u'v + uv'$.",
+      version: 1,
+      completed: true,
+    },
+    {
+      id: 'l2',
+      position: 2,
+      title: 'Dériver une fonction',
+      estimatedMinutes: 90,
+      contentMarkdown: '## La dérivée',
+      version: 1,
+      completed: false,
+    },
+  ],
   labMarkdown: 'Créer un dépôt GitHub.',
   version: 1,
   status: 'PUBLISHED',
@@ -30,6 +50,7 @@ const week: WeekDetail = {
   exercises: [
     {
       id: 'e1',
+      lessonId: 'l2',
       position: 1,
       statementMarkdown: 'Dériver $x^3$.',
       solutionMarkdown: 'La dérivée vaut 3x².',
@@ -39,7 +60,14 @@ const week: WeekDetail = {
   previousWeekNumber: null,
   nextWeekNumber: 2,
   hasQuiz: true,
-  progress: { labDone: false, quizPassed: false, bestQuizScore: 40, completed: false },
+  progress: {
+    lessonsCompleted: 1,
+    lessonsTotal: 2,
+    labDone: false,
+    quizPassed: false,
+    bestQuizScore: 40,
+    completed: false,
+  },
 };
 
 const course: CourseOverview = {
@@ -80,6 +108,10 @@ function mockApi(weekResponse: Response) {
       const { done } = JSON.parse(String(init?.body)) as { done: boolean };
       return json(200, { ...week.progress, labDone: done });
     }
+    if (url.includes('/lessons/')) {
+      const { done } = JSON.parse(String(init?.body)) as { done: boolean };
+      return json(200, { ...week.progress, lessonsCompleted: done ? 2 : 1 });
+    }
     if (url.endsWith('/weeks/w1/quiz')) {
       return json(200, {
         assessmentId: 'a1',
@@ -101,9 +133,13 @@ function mockApi(weekResponse: Response) {
 }
 
 function renderAt(path: string) {
-  const router = createMemoryRouter([{ path: '/semaines/:numero', element: <SemainePage /> }], {
-    initialEntries: [path],
-  });
+  const router = createMemoryRouter(
+    [
+      { path: '/semaines/:numero', element: <SemainePage /> },
+      { path: '/semaines/:numero/cours/:position', element: <CoursPage /> },
+    ],
+    { initialEntries: [path] },
+  );
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
@@ -116,15 +152,26 @@ const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
 describe('SemainePage', () => {
-  it('affiche la leçon, puis les exercices avec la correction repliée', async () => {
+  it('présente le sommaire des cours, puis les exercices regroupés par cours', async () => {
     mockApi(json(200, week));
     renderAt('/semaines/1');
     expect(
       await screen.findByRole('heading', { name: 'Bien démarrer', level: 1 }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Objectifs de la semaine' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Organiser son parcours/ })).toHaveAttribute(
+      'href',
+      '/semaines/1/cours/1',
+    );
+    expect(screen.getByRole('link', { name: /COURS 2 · 1 h 30/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Reprendre au cours 2' })).toHaveAttribute(
+      'href',
+      '/semaines/1/cours/2',
+    );
 
     await userEvent.click(screen.getByRole('tab', { name: 'Exercices corrigés' }));
+    expect(
+      screen.getByRole('heading', { name: 'Cours 2 · Dériver une fonction' }),
+    ).toBeInTheDocument();
     const summary = screen.getByText('Voir la correction');
     const details = summary.closest('details')!;
     expect(details.open).toBe(false);
@@ -148,6 +195,7 @@ describe('SemainePage', () => {
     const fetchMock = mockApi(json(200, week));
     renderAt('/semaines/1');
     const strip = await screen.findByRole('list', { name: 'Avancement de la semaine' });
+    expect(strip).toHaveTextContent('Cours 1/2');
     expect(strip).toHaveTextContent('TP à faire');
     expect(strip).toHaveTextContent('Quiz : meilleur score 40 %');
 
@@ -174,5 +222,42 @@ describe('SemainePage', () => {
     );
     renderAt('/semaines/3');
     expect(await screen.findByRole('alert')).toHaveTextContent('Ce bloc n’est pas encore ouvert.');
+  });
+});
+
+describe('CoursPage', () => {
+  it('affiche le cours, ses exercices et la suite', async () => {
+    mockApi(json(200, week));
+    renderAt('/semaines/1/cours/2');
+    expect(
+      await screen.findByRole('heading', { name: 'Dériver une fonction', level: 1 }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Cours 2 sur 2 · 1 h 30')).toBeInTheDocument();
+    const practice = screen.getByRole('region', { name: 'Pour s’entraîner' });
+    expect(practice).toHaveTextContent('Exercice 1');
+    // Dernier cours : la suite est le TP de la semaine.
+    expect(screen.getByRole('link', { name: /Passer au TP de la semaine/ })).toHaveAttribute(
+      'href',
+      '/semaines/1',
+    );
+    expect(screen.getByRole('link', { name: /Cours 1/ })).toHaveAttribute(
+      'href',
+      '/semaines/1/cours/1',
+    );
+  });
+
+  it('marque le cours comme terminé', async () => {
+    const fetchMock = mockApi(json(200, week));
+    renderAt('/semaines/1/cours/2');
+    await userEvent.click(await screen.findByRole('button', { name: 'J’ai terminé ce cours' }));
+    const call = fetchMock.mock.calls.find(([url]) => String(url).endsWith('/lessons/l2/progress'));
+    expect(call?.[1]).toMatchObject({ method: 'PUT', body: JSON.stringify({ done: true }) });
+  });
+
+  it('signale un cours introuvable', async () => {
+    mockApi(json(200, week));
+    renderAt('/semaines/1/cours/9');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Cours introuvable.');
+    expect(screen.getByRole('link', { name: 'Retour à la semaine 1' })).toBeInTheDocument();
   });
 });

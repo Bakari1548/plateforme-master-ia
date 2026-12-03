@@ -82,18 +82,20 @@ export class CurriculumService {
     if (!week) throw new NotFoundError(WEEK_NOT_FOUND);
     await this.assertAccess({ ...week, courseId: course.id }, viewer, isAdmin);
 
-    const [neighbours, progress, hasQuiz] = await Promise.all([
+    const [neighbours, progress, hasQuiz, doneLessons] = await Promise.all([
       this.neighbourWeekNumbers(course, number, isAdmin),
       this.progress.weekProgress(viewer.id, week.id),
       this.courses.hasPublishedQuiz(week.id),
+      this.progress.completedLessonIds(viewer.id, week.id),
     ]);
+    const lessons = week.lessons.map((l) => ({ ...l, completed: doneLessons.has(l.id) }));
     return {
       id: week.id,
       number: week.number,
       title: week.title,
       objective: week.objective,
       estimatedHours: week.estimatedHours,
-      lessonMarkdown: week.lessonMarkdown,
+      lessons,
       labMarkdown: week.labMarkdown,
       version: week.version,
       status: week.status,
@@ -104,6 +106,8 @@ export class CurriculumService {
       nextWeekNumber: neighbours.next,
       hasQuiz,
       progress: {
+        lessonsCompleted: lessons.filter((l) => l.completed).length,
+        lessonsTotal: lessons.length,
         labDone: progress?.labDone ?? false,
         quizPassed: progress?.quizPassed ?? false,
         bestQuizScore: progress?.bestQuizScore ?? null,

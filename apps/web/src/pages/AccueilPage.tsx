@@ -45,8 +45,9 @@ export function AccueilPage() {
             Le contenu d’un master en IA, à votre rythme.
           </h1>
           <p className="text-base leading-relaxed text-[#3d4048] md:text-lg">
-            Des leçons complètes, des quiz chaque semaine, un examen et un projet à la fin de chaque
-            bloc. Tout le parcours au même endroit, en commençant par les mathématiques.
+            Des cours découpés notion par notion, des quiz chaque semaine, un examen et un projet à
+            la fin de chaque bloc. Tout le parcours au même endroit, en commençant par les
+            mathématiques.
           </p>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <Link

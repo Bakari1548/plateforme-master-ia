@@ -196,8 +196,7 @@ export const weeks = pgTable(
     number: integer().notNull(),
     title: varchar({ length: 200 }).notNull(),
     objective: text().notNull(),
-    lessonMarkdown: text().notNull().default(''),
-    /** Énoncé du TP guidé. */
+    /** Énoncé du TP guidé. La leçon est découpée en cours (table lessons). */
     labMarkdown: text().notNull().default(''),
     estimatedHours: integer(),
     version: integer().notNull().default(1),
@@ -224,6 +223,42 @@ export const resources = pgTable(
   (t) => [index('resources_week_id_idx').on(t.weekId)],
 );
 
+/**
+ * Cours d'une semaine (Cours 1, Cours 2…) : chacun traite une notion, dans l'ordre conseillé
+ * donné par `position`. Toute modification incrémente sa version et celle de la semaine.
+ */
+export const lessons = pgTable(
+  'lessons',
+  {
+    id: id(),
+    weekId: uuid()
+      .notNull()
+      .references(() => weeks.id, { onDelete: 'cascade' }),
+    position: integer().notNull(),
+    title: varchar({ length: 200 }).notNull(),
+    estimatedMinutes: integer(),
+    contentMarkdown: text().notNull().default(''),
+    version: integer().notNull().default(1),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index('lessons_week_id_idx').on(t.weekId)],
+);
+
+/** Cours marqués comme terminés par un apprenant (une semaine se termine quand tous le sont). */
+export const lessonProgress = pgTable(
+  'lesson_progress',
+  {
+    userId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    lessonId: uuid()
+      .notNull()
+      .references(() => lessons.id, { onDelete: 'cascade' }),
+    completedAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.lessonId] })],
+);
+
 export const exercises = pgTable(
   'exercises',
   {
@@ -231,6 +266,8 @@ export const exercises = pgTable(
     weekId: uuid()
       .notNull()
       .references(() => weeks.id, { onDelete: 'cascade' }),
+    /** Cours après lequel l'exercice s'affiche ; nul : exercice de la semaine, sans cours. */
+    lessonId: uuid().references(() => lessons.id, { onDelete: 'set null' }),
     position: integer().notNull(),
     statementMarkdown: text().notNull(),
     solutionMarkdown: text().notNull(),
@@ -510,6 +547,7 @@ export const reports = pgTable(
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
     weekId: uuid().references(() => weeks.id, { onDelete: 'set null' }),
+    lessonId: uuid().references(() => lessons.id, { onDelete: 'set null' }),
     questionId: uuid().references(() => questions.id, { onDelete: 'set null' }),
     exerciseId: uuid().references(() => exercises.id, { onDelete: 'set null' }),
     message: text().notNull(),
@@ -566,6 +604,7 @@ export const ALL_TABLES_SQL = sql.raw(
     'rubric_criteria',
     'projects',
     'block_unlocks',
+    'lesson_progress',
     'week_progress',
     'attempt_answers',
     'attempts',
@@ -573,6 +612,7 @@ export const ALL_TABLES_SQL = sql.raw(
     'assessments',
     'questions',
     'exercises',
+    'lessons',
     'resources',
     'weeks',
     'blocks',

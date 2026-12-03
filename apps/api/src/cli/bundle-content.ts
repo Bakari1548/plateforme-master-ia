@@ -4,9 +4,13 @@
  * Structure attendue, une semaine par dossier :
  *   content/bloc-<n>/semaine-<nn>/
  *     semaine.json   { bloc, numero, titre, objectif, heures?, ressources?: [{ titre, url, type, langue }] }
- *     lecon.md       la leçon complète (Markdown, formules entre $…$ ou $$…$$)
+ *     cours/01-<nom>.md            un cours : « # Titre », puis « Durée : 45 min » (facultatif),
+ *                                  puis le contenu (Markdown, formules entre $…$ ou $$…$$)
+ *     cours/01-<nom>.exercices.md  les exercices corrigés de ce cours (facultatif)
+ *     lecon.md       ancien format : une leçon unique, sans dossier cours/ (un seul cours)
  *     tp.md          l'énoncé du TP guidé (facultatif)
- *     exercices.md   « ## Exercice … » puis « ### Correction » (facultatif)
+ *     exercices.md   exercices de la semaine sans cours (facultatif)
+ *   Exercices : « ## Exercice 1 — Titre », l'énoncé, puis « ### Correction » et la correction.
  *     quiz.md        les questions du quiz hebdomadaire (facultatif, format : parseQuestionFile)
  *   content/bloc-0/diagnostic.md   le test de diagnostic (facultatif)
  *   content/bloc-<n>/examen.md     l'examen de bilan du bloc (facultatif)
@@ -44,17 +48,69 @@ const weekMetaSchema = z.object({
     .default([]),
 });
 
-/** Découpe exercices.md en exercices : chaque « ## » ouvre un exercice, « ### Correction » sépare la correction. */
+/**
+ * Découpe un fichier d'exercices : chaque « ## » ouvre un exercice, « ### Correction » sépare la
+ * correction. Le titre (« ## Exercice 1 — Formes et axes ») est gardé en gras en tête de l'énoncé ;
+ * l'interface numérote elle-même les exercices.
+ */
 export function parseExercises(markdown: string, source: string) {
-  const sections = markdown.split(/^## .*$/m).slice(1);
-  return sections.map((section, index) => {
-    const [statement, solution] = section.split(/^### Correction\s*$/m);
+  const parts = markdown.split(/^## (.*)$/m).slice(1);
+  const exercises = [];
+  for (let i = 0; i < parts.length; i += 2) {
+    const heading = parts[i]!.trim();
+    const [statement, solution] = parts[i + 1]!.split(/^### Correction\s*$/m);
     if (!statement?.trim() || !solution?.trim()) {
       throw new Error(
-        `${source} : l'exercice ${index + 1} doit avoir un énoncé et une section « ### Correction ».`,
+        `${source} : l'exercice ${i / 2 + 1} doit avoir un énoncé et une section « ### Correction ».`,
       );
     }
-    return { statementMarkdown: statement.trim(), solutionMarkdown: solution.trim() };
+    const title = heading.replace(/^Exercice\s*\d*\s*[—–:-]?\s*/i, '').trim();
+    exercises.push({
+      statementMarkdown: `${title ? `**${title}**\n\n` : ''}${statement.trim()}`,
+      solutionMarkdown: solution.trim(),
+    });
+  }
+  return exercises;
+}
+
+/**
+ * Lit les cours d'une semaine (dossier cours/, triés par nom de fichier). Chaque fichier commence
+ * par « # Titre », éventuellement suivi de « Durée : 45 min » ; ses exercices sont dans le
+ * fichier de même nom terminé par « .exercices.md ».
+ */
+export function parseLessons(dir: string, where: string) {
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.md') && !f.endsWith('.exercices.md'))
+    .sort();
+  const orphan = readdirSync(dir).find(
+    (f) => f.endsWith('.exercices.md') && !files.includes(f.replace(/\.exercices\.md$/, '.md')),
+  );
+  if (orphan) {
+    throw new Error(
+      `${where}/${orphan} : aucun cours ne porte ce nom (attendu : ${orphan.replace(/\.exercices\.md$/, '.md')}).`,
+    );
+  }
+  if (files.length === 0) throw new Error(`${where} : le dossier ne contient aucun cours.`);
+  return files.map((file) => {
+    const source = `${where}/${file}`;
+    const text = readFileSync(join(dir, file), 'utf8').replace(/\r\n/g, '\n').trim();
+    const title = /^# (.+)$/m.exec(text.split('\n')[0] ?? '')?.[1]?.trim();
+    if (!title) throw new Error(`${source} : la première ligne doit être « # Titre du cours ».`);
+    let rest = text.split('\n').slice(1).join('\n').trim();
+    let estimatedMinutes: number | null = null;
+    const duration = /^Durée\s*:\s*(\d+)\s*min\s*$/im.exec(rest.split('\n')[0] ?? '');
+    if (duration) {
+      estimatedMinutes = Number(duration[1]);
+      rest = rest.split('\n').slice(1).join('\n').trim();
+    }
+    if (!rest) throw new Error(`${source} : le cours est vide.`);
+    const exercisesFile = join(dir, file.replace(/\.md$/, '.exercices.md'));
+    return {
+      title,
+      estimatedMinutes,
+      contentMarkdown: rest,
+      exercises: parseExercises(readOptional(exercisesFile), relative(dir, exercisesFile)),
+    };
   });
 }
 
@@ -246,15 +302,24 @@ export function bundleContent(sourceDir: string): ContentBundle {
   const weeks: ContentBundleInput['weeks'] = weekDirs.map((dir) => {
     const where = relative(sourceDir, dir);
     const meta = weekMetaSchema.parse(JSON.parse(readFileSync(join(dir, 'semaine.json'), 'utf8')));
+    const lessonsDir = join(dir, 'cours');
+    const hasLessons = existsSync(lessonsDir) && statSync(lessonsDir).isDirectory();
     const lesson = readOptional(join(dir, 'lecon.md'));
-    if (!lesson) throw new Error(`${where} : lecon.md est obligatoire.`);
+    if (hasLessons && lesson) {
+      throw new Error(`${where} : choisissez entre le dossier cours/ et lecon.md, pas les deux.`);
+    }
+    if (!hasLessons && !lesson) {
+      throw new Error(`${where} : il faut un dossier cours/ (ou, à l'ancien format, lecon.md).`);
+    }
     return {
       blockNumber: meta.bloc,
       number: meta.numero,
       title: meta.titre,
       objective: meta.objectif,
       estimatedHours: meta.heures ?? null,
-      lessonMarkdown: lesson,
+      ...(hasLessons
+        ? { lessons: parseLessons(lessonsDir, `${where}/cours`) }
+        : { lessonMarkdown: lesson }),
       labMarkdown: readOptional(join(dir, 'tp.md')),
       resources: meta.ressources.map((r) => ({
         title: r.titre,
@@ -310,8 +375,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       );
     }
     for (const week of bundle.weeks) {
+      const exercises =
+        week.exercises.length +
+        week.lessons.reduce((total, lesson) => total + lesson.exercises.length, 0);
       console.info(
-        `  - semaine ${week.number} (bloc ${week.blockNumber}) : ${week.title} · ${week.exercises.length} exercice(s), ${week.resources.length} ressource(s), ${week.quiz?.questions.length ?? 0} question(s) de quiz`,
+        `  - semaine ${week.number} (bloc ${week.blockNumber}) : ${week.title} · ${week.lessons.length} cours, ${exercises} exercice(s), ${week.resources.length} ressource(s), ${week.quiz?.questions.length ?? 0} question(s) de quiz`,
       );
     }
   } catch (error) {

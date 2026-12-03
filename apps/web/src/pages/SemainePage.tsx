@@ -6,11 +6,13 @@ import { LessonRenderer } from '../components/LessonRenderer';
 import { Alert } from '../components/ui';
 import { useCourse, useWeek } from '../features/curriculum/use-curriculum';
 import { formatScore, useSetLabDone, useWeekQuiz } from '../features/quiz/use-quiz';
+import { ExerciseList, groupExercises } from '../features/curriculum/ExerciseList';
+import { formatMinutes } from '../features/curriculum/use-lessons';
 import { NoteEditor } from '../features/revision/NoteEditor';
-import { ReportButton } from '../features/revision/ReportButton';
+import { LessonBadge } from './CoursPage';
 
 const TABS = [
-  { id: 'lecon', label: 'Leçon' },
+  { id: 'cours', label: 'Cours' },
   { id: 'exercices', label: 'Exercices corrigés' },
   { id: 'tp', label: 'TP guidé' },
   { id: 'ressources', label: 'Ressources' },
@@ -28,7 +30,7 @@ export function SemainePage() {
   const { data: course } = useCourse({ preview });
   // Les liens « Modifier » des fiches du bloc ouvrent directement l'onglet « Ma fiche ».
   const requestedTab = (useLocation().state as { tab?: string } | null)?.tab;
-  const [tab, setTab] = useState<TabId>(TABS.find((t) => t.id === requestedTab)?.id ?? 'lecon');
+  const [tab, setTab] = useState<TabId>(TABS.find((t) => t.id === requestedTab)?.id ?? 'cours');
 
   if (isPending)
     return <p className="mx-auto max-w-6xl px-5 py-8 text-muted md:px-8">Chargement…</p>;
@@ -136,46 +138,31 @@ export function SemainePage() {
 
 function TabContent({ tab, week, preview }: { tab: TabId; week: WeekDetail; preview: boolean }) {
   switch (tab) {
-    case 'lecon':
-      return week.lessonMarkdown ? (
-        <>
-          <LessonRenderer markdown={week.lessonMarkdown} />
-          {preview ? null : (
-            <div className="mt-6 border-t border-line pt-2">
-              <ReportButton
-                target={{ weekId: week.id }}
-                label="Signaler une erreur dans la leçon"
-              />
-            </div>
-          )}
-        </>
-      ) : (
-        <Empty>Leçon en préparation.</Empty>
-      );
-    case 'exercices':
-      return week.exercises.length === 0 ? (
+    case 'cours':
+      return <LessonList week={week} preview={preview} />;
+    case 'exercices': {
+      const groups = groupExercises(week);
+      return groups.length === 0 ? (
         <Empty>Pas d’exercice pour cette semaine.</Empty>
       ) : (
-        <ol className="flex flex-col gap-5">
-          {week.exercises.map((exercise, index) => (
-            <li key={exercise.id} className="rounded-2xl border border-line bg-surface p-5">
-              <h2 className="font-display text-lg font-semibold">Exercice {index + 1}</h2>
-              <LessonRenderer markdown={exercise.statementMarkdown} className="mt-2" />
-              <details className="mt-4 rounded-xl bg-paper p-4">
-                <summary className="min-h-8 cursor-pointer font-semibold text-accent">
-                  Voir la correction
-                </summary>
-                <LessonRenderer markdown={exercise.solutionMarkdown} className="mt-3" />
-              </details>
-              {preview ? null : (
-                <div className="mt-2">
-                  <ReportButton target={{ exerciseId: exercise.id }} />
-                </div>
-              )}
-            </li>
+        <div className="flex flex-col gap-8">
+          {groups.map((group) => (
+            <section key={group.lesson?.id ?? 'semaine'} className="flex flex-col gap-4">
+              <h2 className="font-display text-lg font-semibold">
+                {group.lesson
+                  ? `Cours ${group.lesson.position} · ${group.lesson.title}`
+                  : 'Exercices de la semaine'}
+              </h2>
+              <ExerciseList
+                exercises={group.exercises}
+                firstNumber={group.firstNumber}
+                preview={preview}
+              />
+            </section>
           ))}
-        </ol>
+        </div>
       );
+    }
     case 'tp':
       return (
         <>
@@ -233,15 +220,72 @@ function TabContent({ tab, week, preview }: { tab: TabId; week: WeekDetail; prev
       return week.hasQuiz ? (
         <QuizTab week={week} />
       ) : (
-        <Empty>Pas de quiz cette semaine : la semaine est terminée quand le TP est fait.</Empty>
+        <Empty>
+          Pas de quiz cette semaine : la semaine est terminée quand les cours sont lus et le TP
+          fait.
+        </Empty>
       );
   }
 }
 
-/** Où en est la semaine (PAR-04, RG-02) : TP, quiz, semaine terminée. */
+/** Sommaire des cours de la semaine, dans l'ordre conseillé. */
+function LessonList({ week, preview }: { week: WeekDetail; preview: boolean }) {
+  if (week.lessons.length === 0) return <Empty>Cours en préparation.</Empty>;
+  const suffix = preview ? '?apercu=1' : '';
+  const firstOpen = week.lessons.find((l) => !l.completed);
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-[15px] text-muted">
+        Suivez les cours dans l’ordre conseillé : chacun se termine par quelques exercices. Viennent
+        ensuite le TP et le quiz de la semaine.
+      </p>
+      <ol className="flex flex-col gap-3">
+        {week.lessons.map((lesson) => (
+          <li key={lesson.id}>
+            <Link
+              to={`/semaines/${week.number}/cours/${lesson.position}${suffix}`}
+              className="flex min-h-16 items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 hover:border-accent"
+            >
+              <LessonBadge lesson={lesson} />
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-semibold tracking-wide text-muted">
+                  COURS {lesson.position}
+                  {lesson.estimatedMinutes ? ` · ${formatMinutes(lesson.estimatedMinutes)}` : ''}
+                </span>
+                <span className="block font-semibold text-ink">{lesson.title}</span>
+              </span>
+              <ChevronRightIcon />
+            </Link>
+          </li>
+        ))}
+      </ol>
+      {!preview && firstOpen ? (
+        <Link
+          to={`/semaines/${week.number}/cours/${firstOpen.position}`}
+          className="inline-flex min-h-12 items-center self-start rounded-xl bg-accent px-5 font-semibold text-white hover:bg-accent-hover"
+        >
+          {week.progress.lessonsCompleted === 0
+            ? 'Commencer le cours 1'
+            : `Reprendre au cours ${firstOpen.position}`}
+        </Link>
+      ) : null}
+    </div>
+  );
+}
+
+/** Où en est la semaine (PAR-04, RG-02) : cours, TP, quiz, semaine terminée. */
 function ProgressStrip({ week }: { week: WeekDetail }) {
-  const { labDone, quizPassed, bestQuizScore, completed } = week.progress;
+  const { lessonsCompleted, lessonsTotal, labDone, quizPassed, bestQuizScore, completed } =
+    week.progress;
   const items = [
+    ...(lessonsTotal > 0
+      ? [
+          {
+            done: lessonsCompleted >= lessonsTotal,
+            label: `Cours ${lessonsCompleted}/${lessonsTotal}`,
+          },
+        ]
+      : []),
     { done: labDone, label: labDone ? 'TP fait' : 'TP à faire' },
     ...(week.hasQuiz
       ? [
@@ -284,8 +328,8 @@ function LabToggle({ week }: { week: WeekDetail }) {
       <p className="font-semibold">{done ? 'TP terminé' : 'Vous avez terminé ce TP ?'}</p>
       <p className="text-sm text-muted">
         {week.hasQuiz
-          ? 'La semaine sera terminée quand le TP sera fait et le quiz réussi.'
-          : 'Cocher le TP termine la semaine.'}
+          ? 'La semaine sera terminée quand les cours seront lus, le TP fait et le quiz réussi.'
+          : 'La semaine sera terminée quand les cours seront lus et le TP fait.'}
       </p>
       <button
         type="button"
