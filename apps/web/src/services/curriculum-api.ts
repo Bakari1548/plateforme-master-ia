@@ -5,6 +5,8 @@ import {
   type CourseOverview,
   type ExerciseDto,
   type ExerciseInput,
+  type LessonDto,
+  type LessonInput,
   type ImportReport,
   type ResourceDto,
   type ResourceInput,
@@ -48,6 +50,13 @@ export const contentAdminApi = {
   addResource: (weekId: string, input: ResourceInput) =>
     apiRequest<ResourceDto>('POST', `/admin/weeks/${weekId}/resources`, input),
   deleteResource: (id: string) => apiRequest<void>('DELETE', `/admin/resources/${id}`),
+  addLesson: (weekId: string, input: LessonInput) =>
+    apiRequest<Omit<LessonDto, 'completed'>>('POST', `/admin/weeks/${weekId}/lessons`, input),
+  updateLesson: (id: string, input: LessonInput) =>
+    apiRequest<Omit<LessonDto, 'completed'>>('PATCH', `/admin/lessons/${id}`, input),
+  deleteLesson: (id: string) => apiRequest<void>('DELETE', `/admin/lessons/${id}`),
+  reorderLessons: (weekId: string, lessonIds: string[]) =>
+    apiRequest<void>('PUT', `/admin/weeks/${weekId}/lessons/order`, { lessonIds }),
   addExercise: (weekId: string, input: ExerciseInput) =>
     apiRequest<ExerciseDto>('POST', `/admin/weeks/${weekId}/exercises`, input),
   updateExercise: (id: string, input: ExerciseInput) =>

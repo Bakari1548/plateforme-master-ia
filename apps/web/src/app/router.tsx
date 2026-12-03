@@ -63,6 +63,10 @@ export const router = createBrowserRouter([
         ...lazyPage(() => import('../pages/QuizPage')),
       },
       {
+        path: '/semaines/:numero/cours/:position',
+        ...lazyPage(() => import('../pages/CoursPage')),
+      },
+      {
         path: '/resultats/:attemptId',
         ...lazyPage(() => import('../pages/ResultatPage')),
       },

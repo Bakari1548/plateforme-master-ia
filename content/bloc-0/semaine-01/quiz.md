@@ -131,7 +131,7 @@ Avec $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ et $B = \begin{pmatrix} 
 
 ### Explication
 
-Le coefficient $(AB)_{21}$ est le produit de la ligne 2 de $A$ par la colonne 1 de $B$ : $3 \times 0 + 4 \times 1 = 4$. Le produit complet vaut $AB = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix}$, comme l'affiche `A @ B` dans la leçon.
+Le coefficient $(AB)_{21}$ est le produit de la ligne 2 de $A$ par la colonne 1 de $B$ : $3 \times 0 + 4 \times 1 = 4$. Le produit complet vaut $AB = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix}$, comme l'affiche `A @ B` dans le cours 1.
 
 ## Question 10
 

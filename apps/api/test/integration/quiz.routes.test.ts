@@ -101,6 +101,8 @@ describe('Quiz hebdomadaire (QUIZ-01 à QUIZ-04)', () => {
     const week = (await learner.get(`${COURSE}/weeks/1`).expect(200)).body as WeekDetail;
     expect(week.hasQuiz).toBe(true);
     expect(week.progress).toEqual({
+      lessonsCompleted: 0,
+      lessonsTotal: 1,
       labDone: false,
       quizPassed: false,
       bestQuizScore: null,
@@ -144,9 +146,11 @@ describe('Quiz hebdomadaire (QUIZ-01 à QUIZ-04)', () => {
     ).body as AttemptResult;
     expect(passed).toMatchObject({ scorePercent: 100, passed: true, weekNumber: 1 });
 
-    let progress = ((await learner.get(`${COURSE}/weeks/1`).expect(200)).body as WeekDetail)
-      .progress;
+    const detail = (await learner.get(`${COURSE}/weeks/1`).expect(200)).body as WeekDetail;
+    let progress = detail.progress;
     expect(progress).toEqual({
+      lessonsCompleted: 0,
+      lessonsTotal: 1,
       labDone: false,
       quizPassed: true,
       bestQuizScore: 100,
@@ -154,7 +158,13 @@ describe('Quiz hebdomadaire (QUIZ-01 à QUIZ-04)', () => {
     });
 
     const lab = await learner.put(`${API}/weeks/${weekId}/lab`).send({ done: true }).expect(200);
-    expect(lab.body).toMatchObject({ labDone: true, completed: true });
+    expect(lab.body).toMatchObject({ labDone: true, completed: false });
+    // Dernière étape : le cours marqué comme terminé.
+    const lesson = await learner
+      .put(`${API}/lessons/${detail.lessons[0]!.id}/progress`)
+      .send({ done: true })
+      .expect(200);
+    expect(lesson.body).toMatchObject({ lessonsCompleted: 1, completed: true });
     progress = ((await learner.get(`${COURSE}/weeks/1`).expect(200)).body as WeekDetail).progress;
     expect(progress.completed).toBe(true);
 
@@ -200,7 +210,7 @@ describe('Quiz hebdomadaire (QUIZ-01 à QUIZ-04)', () => {
     await anonymous.get(`${API}/route-inconnue`).expect(404);
   });
 
-  it('sans quiz publié, cocher le TP suffit à terminer la semaine (RG-02)', async () => {
+  it('sans quiz publié, les cours et le TP suffisent à terminer la semaine (RG-02)', async () => {
     const admin = await signedInAgent(ctx, 'admin@example.sn', { admin: true });
     const learner = await signedInAgent(ctx, 'awa@example.sn');
     const data = bundle();
@@ -209,7 +219,13 @@ describe('Quiz hebdomadaire (QUIZ-01 à QUIZ-04)', () => {
 
     expect((await learner.get(`${API}/weeks/${weekId}/quiz`).expect(200)).body).toBeNull();
     const lab = await learner.put(`${API}/weeks/${weekId}/lab`).send({ done: true }).expect(200);
-    expect(lab.body).toMatchObject({ completed: true });
+    expect(lab.body).toMatchObject({ lessonsCompleted: 0, lessonsTotal: 1, completed: false });
+    const week = (await learner.get(`${COURSE}/weeks/1`).expect(200)).body as WeekDetail;
+    const done = await learner
+      .put(`${API}/lessons/${week.lessons[0]!.id}/progress`)
+      .send({ done: true })
+      .expect(200);
+    expect(done.body).toMatchObject({ lessonsCompleted: 1, completed: true });
   });
 });
 

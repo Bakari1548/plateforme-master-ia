@@ -22,6 +22,7 @@ export interface NoteRepository {
 export interface NewContentReport {
   userId: string;
   weekId: string | null;
+  lessonId: string | null;
   questionId: string | null;
   exerciseId: string | null;
   message: string;
@@ -42,7 +43,7 @@ export interface ContentReportRepository {
   list(status: ContentReportStatus | null, limit: number): Promise<ContentReportDto[]>;
   /** Clôt un signalement encore ouvert ; faux s'il a déjà été traité entre-temps. */
   resolve(id: string, resolution: ContentReportResolutionRecord): Promise<boolean>;
-  /** Semaine de rattachement d'une question ou d'un exercice, ou undefined s'il n'existe pas. */
+  /** Semaine de rattachement d'un cours, d'une question ou d'un exercice, ou undefined s'il n'existe pas. */
   findTargetWeek(
     kind: Exclude<ContentReportTargetKind, 'WEEK'>,
     id: string,

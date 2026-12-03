@@ -2,11 +2,12 @@ import type {
   BlockUpdateInput,
   ExerciseDto,
   ExerciseInput,
+  LessonInput,
   QuizBundle,
   ResourceDto,
   ResourceInput,
 } from '@mia/shared';
-import { and, asc, eq, inArray, max, ne } from 'drizzle-orm';
+import { and, asc, eq, gt, inArray, max, ne, sql } from 'drizzle-orm';
 import type { Database } from '../../infrastructure/database/client.js';
 import {
   assessmentQuestions,
@@ -14,6 +15,7 @@ import {
   blocks,
   courses,
   exercises,
+  lessons,
   questions,
   resources,
   weeks,
@@ -22,6 +24,7 @@ import { syncQuestions, type Tx } from '../assessments/drizzle-question-sync.js'
 import { toQuestionInput } from '../assessments/question-mapping.js';
 import { quizTitle } from '../assessments/evaluation-admin.service.js';
 import type {
+  AdminLesson,
   AssessmentImportItem,
   ImportableAssessment,
   AdminBlock,
@@ -44,14 +47,88 @@ const resourceColumns = {
 
 const exerciseColumns = {
   id: exercises.id,
+  lessonId: exercises.lessonId,
   position: exercises.position,
   statementMarkdown: exercises.statementMarkdown,
   solutionMarkdown: exercises.solutionMarkdown,
   version: exercises.version,
 };
 
+const lessonColumns = {
+  id: lessons.id,
+  position: lessons.position,
+  title: lessons.title,
+  estimatedMinutes: lessons.estimatedMinutes,
+  contentMarkdown: lessons.contentMarkdown,
+  version: lessons.version,
+};
+
 export class DrizzleContentAdminRepository implements ContentAdminRepository {
   constructor(private readonly db: Database) {}
+
+  async findLesson(id: string): Promise<{ weekId: string; version: number } | null> {
+    const [row] = await this.db
+      .select({ weekId: lessons.weekId, version: lessons.version })
+      .from(lessons)
+      .where(eq(lessons.id, id))
+      .limit(1);
+    return row ?? null;
+  }
+
+  async lessonIds(weekId: string): Promise<string[]> {
+    const rows = await this.db
+      .select({ id: lessons.id })
+      .from(lessons)
+      .where(eq(lessons.weekId, weekId))
+      .orderBy(asc(lessons.position));
+    return rows.map((r) => r.id);
+  }
+
+  async createLesson(weekId: string, input: LessonInput): Promise<AdminLesson> {
+    const [last] = await this.db
+      .select({ value: max(lessons.position) })
+      .from(lessons)
+      .where(eq(lessons.weekId, weekId));
+    const [row] = await this.db
+      .insert(lessons)
+      .values({ ...input, weekId, position: (last?.value ?? 0) + 1 })
+      .returning(lessonColumns);
+    return row!;
+  }
+
+  async updateLesson(id: string, input: LessonInput, version: number): Promise<AdminLesson> {
+    const [row] = await this.db
+      .update(lessons)
+      .set({ ...input, version })
+      .where(eq(lessons.id, id))
+      .returning(lessonColumns);
+    return row!;
+  }
+
+  async deleteLesson(id: string): Promise<void> {
+    await this.db.transaction(async (tx) => {
+      const [removed] = await tx
+        .delete(lessons)
+        .where(eq(lessons.id, id))
+        .returning({ weekId: lessons.weekId, position: lessons.position });
+      if (!removed) return;
+      await tx
+        .update(lessons)
+        .set({ position: sql`${lessons.position} - 1` })
+        .where(and(eq(lessons.weekId, removed.weekId), gt(lessons.position, removed.position)));
+    });
+  }
+
+  async reorderLessons(weekId: string, lessonIds: string[]): Promise<void> {
+    await this.db.transaction(async (tx) => {
+      for (const [index, id] of lessonIds.entries()) {
+        await tx
+          .update(lessons)
+          .set({ position: index + 1 })
+          .where(and(eq(lessons.id, id), eq(lessons.weekId, weekId)));
+      }
+    });
+  }
 
   async findCourseId(slug: string): Promise<string | null> {
     const [row] = await this.db
@@ -210,7 +287,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         title: weeks.title,
         objective: weeks.objective,
         estimatedHours: weeks.estimatedHours,
-        lessonMarkdown: weeks.lessonMarkdown,
         labMarkdown: weeks.labMarkdown,
         version: weeks.version,
       })
@@ -220,7 +296,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     if (weekRows.length === 0) return new Map();
 
     const ids = weekRows.map((w) => w.id);
-    const [resourceRows, exerciseRows] = await Promise.all([
+    const [resourceRows, exerciseRows, lessonRows] = await Promise.all([
       this.db
         .select()
         .from(resources)
@@ -231,6 +307,11 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         .from(exercises)
         .where(inArray(exercises.weekId, ids))
         .orderBy(asc(exercises.position)),
+      this.db
+        .select()
+        .from(lessons)
+        .where(inArray(lessons.weekId, ids))
+        .orderBy(asc(lessons.position)),
     ]);
 
     const quizzes = await this.loadQuizzes(ids);
@@ -243,12 +324,17 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         resources: resourceRows
           .filter((r) => r.weekId === week.id)
           .map((r) => ({ title: r.title, url: r.url, type: r.type, language: r.language })),
-        exercises: exerciseRows
-          .filter((e) => e.weekId === week.id)
-          .map((e) => ({
-            statementMarkdown: e.statementMarkdown,
-            solutionMarkdown: e.solutionMarkdown,
+        lessons: lessonRows
+          .filter((l) => l.weekId === week.id)
+          .map((l) => ({
+            title: l.title,
+            estimatedMinutes: l.estimatedMinutes,
+            contentMarkdown: l.contentMarkdown,
+            exercises: exerciseRows.filter((e) => e.lessonId === l.id).map(toBundleExercise),
           })),
+        exercises: exerciseRows
+          .filter((e) => e.weekId === week.id && e.lessonId === null)
+          .map(toBundleExercise),
       });
     }
     return result;
@@ -325,10 +411,18 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
             .insert(resources)
             .values(item.resources.map((r, i) => ({ ...r, weekId, position: i + 1 })));
         }
-        if (item.exercises.length > 0) {
+        const lessonIds = await syncLessons(tx, weekId, item.lessons);
+        // Exercices dans l'ordre des cours, puis ceux de la semaine sans cours.
+        const exerciseRows = [
+          ...item.lessons.flatMap((lesson, i) =>
+            lesson.exercises.map((e) => ({ ...e, lessonId: lessonIds[i]! })),
+          ),
+          ...item.exercises.map((e) => ({ ...e, lessonId: null })),
+        ];
+        if (exerciseRows.length > 0) {
           await tx
             .insert(exercises)
-            .values(item.exercises.map((e, i) => ({ ...e, weekId, position: i + 1 })));
+            .values(exerciseRows.map((e, i) => ({ ...e, weekId, position: i + 1 })));
         }
         if (item.quiz) await syncQuiz(tx, weekId, item.data.number, item.quiz);
       }
@@ -375,6 +469,58 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       .where(eq(target.weekId, weekId));
     return (row?.value ?? 0) + 1;
   }
+}
+
+/** Même ordre de clés que le schéma d'import, pour une comparaison fiable. */
+const toBundleExercise = (e: { statementMarkdown: string; solutionMarkdown: string }) => ({
+  statementMarkdown: e.statementMarkdown,
+  solutionMarkdown: e.solutionMarkdown,
+});
+
+/**
+ * Aligne les cours d'une semaine sur le fichier, position par position : un cours existant est
+ * mis à jour sur place (il garde son identifiant, donc l'avancement des apprenants), les cours en
+ * trop sont supprimés. Renvoie les identifiants dans l'ordre du fichier.
+ */
+async function syncLessons(
+  tx: Tx,
+  weekId: string,
+  next: ImportPlanItem['lessons'],
+): Promise<string[]> {
+  const current = await tx
+    .select()
+    .from(lessons)
+    .where(eq(lessons.weekId, weekId))
+    .orderBy(asc(lessons.position));
+  const ids: string[] = [];
+  for (const [i, lesson] of next.entries()) {
+    const values = {
+      title: lesson.title,
+      estimatedMinutes: lesson.estimatedMinutes,
+      contentMarkdown: lesson.contentMarkdown,
+    };
+    const existing = current[i];
+    if (existing) {
+      const changed =
+        existing.title !== values.title ||
+        existing.estimatedMinutes !== values.estimatedMinutes ||
+        existing.contentMarkdown !== values.contentMarkdown;
+      await tx
+        .update(lessons)
+        .set({ ...values, position: i + 1, version: existing.version + (changed ? 1 : 0) })
+        .where(eq(lessons.id, existing.id));
+      ids.push(existing.id);
+    } else {
+      const [row] = await tx
+        .insert(lessons)
+        .values({ ...values, weekId, position: i + 1 })
+        .returning({ id: lessons.id });
+      ids.push(row!.id);
+    }
+  }
+  const extra = current.slice(next.length).map((l) => l.id);
+  if (extra.length > 0) await tx.delete(lessons).where(inArray(lessons.id, extra));
+  return ids;
 }
 
 /** Synchronise le quiz d'une semaine avec le fichier (créé publié : sa semaine décide de la visibilité). */

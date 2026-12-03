@@ -15,7 +15,12 @@ const FILTERS: { value: ContentReportStatus | null; label: string }[] = [
   { value: null, label: 'Tous' },
 ];
 
-const KIND_LABELS = { WEEK: 'Semaine', QUESTION: 'Question', EXERCISE: 'Exercice' } as const;
+const KIND_LABELS = {
+  WEEK: 'Semaine',
+  LESSON: 'Cours',
+  QUESTION: 'Question',
+  EXERCISE: 'Exercice',
+} as const;
 
 const STATUS_STYLES: Record<ContentReportStatus, string> = {
   OPEN: 'bg-amber-soft text-amber-ink',

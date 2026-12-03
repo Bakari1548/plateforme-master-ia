@@ -5,6 +5,7 @@ import type { Database } from '../../infrastructure/database/client.js';
 import {
   blocks,
   exercises,
+  lessons,
   notes,
   questions,
   reports,
@@ -135,9 +136,17 @@ export class DrizzleContentReportRepository
   }
 
   async findTargetWeek(
-    kind: 'QUESTION' | 'EXERCISE',
+    kind: 'LESSON' | 'QUESTION' | 'EXERCISE',
     id: string,
   ): Promise<string | null | undefined> {
+    if (kind === 'LESSON') {
+      const [lesson] = await this.db
+        .select({ weekId: lessons.weekId })
+        .from(lessons)
+        .where(eq(lessons.id, id))
+        .limit(1);
+      return lesson ? lesson.weekId : undefined;
+    }
     const table = kind === 'QUESTION' ? questions : exercises;
     const [row] = await this.db
       .select({ weekId: table.weekId })
@@ -178,6 +187,9 @@ export class DrizzleContentReportRepository
         resolvedByName: resolver.name,
         weekNumber: weeks.number,
         weekTitle: weeks.title,
+        lessonId: reports.lessonId,
+        lessonPosition: lessons.position,
+        lessonTitle: lessons.title,
         questionId: reports.questionId,
         questionPrompt: questions.prompt,
         questionWeekNumber: questionWeek.number,
@@ -189,6 +201,7 @@ export class DrizzleContentReportRepository
       .innerJoin(users, eq(users.id, reports.userId))
       .leftJoin(resolver, eq(resolver.id, reports.resolvedById))
       .leftJoin(weeks, eq(weeks.id, reports.weekId))
+      .leftJoin(lessons, eq(lessons.id, reports.lessonId))
       .leftJoin(questions, eq(questions.id, reports.questionId))
       .leftJoin(questionWeek, eq(questionWeek.id, questions.weekId))
       .leftJoin(exercises, eq(exercises.id, reports.exerciseId))
@@ -203,20 +216,29 @@ export class DrizzleContentReportRepository
             label: r.questionPrompt ? excerpt(r.questionPrompt) : 'Question supprimée',
             weekNumber: r.questionWeekNumber ?? r.weekNumber,
           }
-        : r.exerciseId
+        : r.lessonId
           ? {
-              kind: 'EXERCISE',
+              kind: 'LESSON',
               label:
-                r.exercisePosition === null
-                  ? 'Exercice supprimé'
-                  : `Exercice ${r.exercisePosition}`,
-              weekNumber: r.exerciseWeekNumber ?? r.weekNumber,
-            }
-          : {
-              kind: 'WEEK',
-              label: r.weekTitle ?? 'Semaine supprimée',
+                r.lessonPosition === null
+                  ? 'Cours supprimé'
+                  : `Cours ${r.lessonPosition} · ${r.lessonTitle}`,
               weekNumber: r.weekNumber,
-            };
+            }
+          : r.exerciseId
+            ? {
+                kind: 'EXERCISE',
+                label:
+                  r.exercisePosition === null
+                    ? 'Exercice supprimé'
+                    : `Exercice ${r.exercisePosition}`,
+                weekNumber: r.exerciseWeekNumber ?? r.weekNumber,
+              }
+            : {
+                kind: 'WEEK',
+                label: r.weekTitle ?? 'Semaine supprimée',
+                weekNumber: r.weekNumber,
+              };
       return {
         id: r.id,
         status: r.status,

@@ -5,6 +5,7 @@ import { compose } from './templates.js';
 
 const KIND_LABELS = {
   WEEK: 'la semaine',
+  LESSON: 'le cours',
   QUESTION: 'la question',
   EXERCISE: 'l’exercice',
 } as const;

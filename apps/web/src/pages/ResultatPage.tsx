@@ -92,7 +92,7 @@ export function ResultatPage() {
             ) : null}
             {!result.passed && result.kind === 'QUIZ' ? (
               <p className="text-muted">
-                Relisez les explications ci-dessous, revoyez la leçon, puis retentez : seul le
+                Relisez les explications ci-dessous, revoyez les cours, puis retentez : seul le
                 meilleur score compte.
               </p>
             ) : null}

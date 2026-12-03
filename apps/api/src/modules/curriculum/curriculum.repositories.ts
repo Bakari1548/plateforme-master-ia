@@ -29,6 +29,8 @@ export interface LearnerProgressReader {
   unlockedBlockIds(userId: string, courseId: string): Promise<Set<string>>;
   completedWeekIds(userId: string, courseId: string): Promise<Set<string>>;
   weekProgress(userId: string, weekId: string): Promise<WeekProgressRecord | null>;
+  /** Cours de la semaine que l'apprenant a marqués comme terminés. */
+  completedLessonIds(userId: string, weekId: string): Promise<Set<string>>;
   evaluationState(userId: string, courseId: string): Promise<EvaluationState>;
 }
 

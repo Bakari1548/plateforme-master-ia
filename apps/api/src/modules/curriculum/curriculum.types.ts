@@ -1,4 +1,10 @@
-import type { ContentStatus, ExerciseDto, ResourceDto, SubmissionStatus } from '@mia/shared';
+import type {
+  ContentStatus,
+  ExerciseDto,
+  LessonDto,
+  ResourceDto,
+  SubmissionStatus,
+} from '@mia/shared';
 
 export interface CourseRecord {
   id: string;
@@ -32,7 +38,8 @@ export interface BlockRecord {
 
 export interface WeekDetailRecord extends WeekRecord {
   objective: string;
-  lessonMarkdown: string;
+  /** Cours dans l'ordre ; `completed` est propre à chaque apprenant et ajouté par le service. */
+  lessons: Omit<LessonDto, 'completed'>[];
   labMarkdown: string;
   version: number;
   updatedAt: Date;

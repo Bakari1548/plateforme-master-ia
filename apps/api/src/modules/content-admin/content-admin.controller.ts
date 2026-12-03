@@ -3,6 +3,7 @@ import type {
   CurrentUser,
   ExerciseInput,
   ImportRequest,
+  LessonInput,
   ResourceInput,
   WeekCreateInput,
   WeekUpdateInput,
@@ -55,6 +56,29 @@ export class ContentAdminController {
 
   deleteResource = async (req: Request, res: Response): Promise<void> => {
     await this.content.deleteResource(actor(res), param(req, 'id'));
+    res.status(204).end();
+  };
+
+  addLesson = async (req: Request, res: Response): Promise<void> => {
+    res
+      .status(201)
+      .json(await this.content.addLesson(actor(res), param(req, 'id'), req.body as LessonInput));
+  };
+
+  updateLesson = async (req: Request, res: Response): Promise<void> => {
+    res.json(
+      await this.content.updateLesson(actor(res), param(req, 'id'), req.body as LessonInput),
+    );
+  };
+
+  deleteLesson = async (req: Request, res: Response): Promise<void> => {
+    await this.content.deleteLesson(actor(res), param(req, 'id'));
+    res.status(204).end();
+  };
+
+  reorderLessons = async (req: Request, res: Response): Promise<void> => {
+    const { lessonIds } = req.body as { lessonIds: string[] };
+    await this.content.reorderLessons(actor(res), param(req, 'id'), lessonIds);
     res.status(204).end();
   };
 

@@ -1,6 +1,10 @@
 import type {
   BlockUpdateInput,
+  BundleExercise,
+  BundleLesson,
   ContentStatus,
+  LessonDto,
+  LessonInput,
   ExerciseDto,
   ExerciseInput,
   DrawRule,
@@ -30,10 +34,12 @@ export interface NewWeek {
   title: string;
   objective: string;
   estimatedHours: number | null;
-  lessonMarkdown: string;
   labMarkdown: string;
   status: ContentStatus;
 }
+
+/** Cours tel que l'administration le voit (sans l'avancement d'un apprenant). */
+export type AdminLesson = Omit<LessonDto, 'completed'>;
 
 export type WeekPatch = Partial<Omit<NewWeek, 'blockId'>> & { version?: number };
 
@@ -45,11 +51,13 @@ export interface ImportableWeek {
   title: string;
   objective: string;
   estimatedHours: number | null;
-  lessonMarkdown: string;
   labMarkdown: string;
   version: number;
   resources: ResourceInput[];
-  exercises: ExerciseInput[];
+  /** Cours dans l'ordre, chacun avec ses exercices. */
+  lessons: BundleLesson[];
+  /** Exercices de la semaine sans cours. */
+  exercises: BundleExercise[];
   /** Quiz actuel (questions actives dans l'ordre), ou null s'il n'y en a pas. */
   quiz: QuizBundle | null;
 }
@@ -59,7 +67,8 @@ export interface ImportPlanItem {
   weekId: string | null;
   data: NewWeek & { version: number };
   resources: ResourceInput[];
-  exercises: ExerciseInput[];
+  lessons: BundleLesson[];
+  exercises: BundleExercise[];
   /** Quiz à synchroniser ; null : le fichier n'en contient pas, le quiz existant n'est pas touché. */
   quiz: QuizBundle | null;
 }
@@ -100,6 +109,17 @@ export interface ContentAdminRepository {
   createResource(weekId: string, input: ResourceInput): Promise<ResourceDto>;
   updateResource(id: string, input: ResourceInput): Promise<ResourceDto>;
   deleteResource(id: string): Promise<void>;
+
+  findLesson(id: string): Promise<{ weekId: string; version: number } | null>;
+  /** Identifiants des cours d'une semaine, dans l'ordre. */
+  lessonIds(weekId: string): Promise<string[]>;
+  /** Ajoute un cours à la fin de la semaine. */
+  createLesson(weekId: string, input: LessonInput): Promise<AdminLesson>;
+  updateLesson(id: string, input: LessonInput, version: number): Promise<AdminLesson>;
+  /** Supprime un cours et renumérote les suivants ; ses exercices deviennent des exercices de la semaine. */
+  deleteLesson(id: string): Promise<void>;
+  /** Range les cours dans l'ordre donné (tous les cours de la semaine). */
+  reorderLessons(weekId: string, lessonIds: string[]): Promise<void>;
 
   findExercise(id: string): Promise<{ weekId: string; version: number } | null>;
   createExercise(weekId: string, input: ExerciseInput): Promise<ExerciseDto>;
