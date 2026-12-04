@@ -221,7 +221,7 @@ describe('bundleContent', () => {
     expect(week1).toMatchObject({ blockNumber: 0, estimatedHours: 10 });
     expect(week1.lessons[0]!.title).toBe('Le parcours et vos outils');
     expect(week1.lessons.flatMap((l) => l.exercises).length).toBeGreaterThanOrEqual(3);
-    expect(week1.quiz?.questions).toHaveLength(10);
+    expect(week1.quiz?.questions).toHaveLength(13);
     expect(week1.quiz?.passThreshold).toBe(70);
     expect(bundle.diagnostic?.questions.length).toBeGreaterThanOrEqual(20);
   });

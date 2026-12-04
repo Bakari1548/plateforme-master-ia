@@ -18,7 +18,7 @@ x * 2 + 1       # [ 3.  9. 19.]
 x * x           # [ 1. 16. 81.] : produit élément par élément, PAS un produit matriciel
 ```
 
-Les agrégations résument un tableau : `sum`, `mean`, `std` (écart-type, une mesure de dispersion), `min`, `max`, `argmax` (la **position** du maximum).
+Les agrégations résument un tableau : `sum`, `mean`, `std` (écart-type, une mesure de dispersion vue au cours 8 de la semaine 1), `min`, `max`, `argmax` (la **position** du maximum).
 
 ```python
 ventes = np.array([120, 340, 95, 410])

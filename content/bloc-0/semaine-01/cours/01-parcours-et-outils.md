@@ -23,7 +23,7 @@ Une semaine est terminée quand tous ses cours sont marqués comme terminés, qu
 
 À la fin de chaque bloc, un **examen de bilan** (et, pour certains blocs, un projet) ouvre le bloc suivant. Ce n'est pas une sanction : c'est la garantie que les bases sont solides avant d'aller plus loin. Seule exception : le bloc 1 s'ouvre dès que vous avez passé le test de diagnostic, quel que soit votre score.
 
-> **Conseil de rythme.** Avec 10 à 12 heures par semaine, répartissez votre travail : un cours par soir en semaine (1 h à 1 h 30, exercices compris), et 4 à 5 heures le week-end pour le TP et le quiz.
+> **Conseil de rythme.** Avec 10 à 12 heures par semaine, répartissez votre travail : les cours et leurs exercices en semaine (environ 1 h 30 par soir), et 3 à 4 heures le week-end pour le TP et le quiz.
 
 Deux outils vous accompagnent tout au long du parcours :
 

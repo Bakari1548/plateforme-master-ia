@@ -29,7 +29,7 @@ Pour chaque domaine, la plateforme vous classe :
 
 1. Notez vos trois classements dans l'onglet **Ma fiche** de cette semaine : domaines « maîtrisés », « à revoir », « à apprendre ».
 2. Pour chaque domaine « à apprendre », prévoyez environ 30 % de temps en plus sur les semaines correspondantes du bloc 1, et faites tous les exercices.
-3. Faites ensuite les trois cours de rappel de cette semaine (dérivées, intégrales, matrices) : ils préparent le bloc 1 en douceur, même si votre score est bas.
+3. Faites ensuite les six cours de rappel de cette semaine (cours 3 à 8) : ils reprennent les bases des cinq domaines du test (dérivées, intégrales, matrices, fonctions de plusieurs variables, probabilités, statistiques) et préparent le bloc 1 en douceur, même si votre score est bas. Insistez sur ceux de vos domaines « à apprendre ».
 
 ## À retenir
 

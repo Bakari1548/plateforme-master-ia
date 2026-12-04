@@ -8,6 +8,7 @@ Difficulté : facile
 
 Quelles conditions faut-il réunir pour qu'une semaine soit **terminée** ?
 
+- [x] Tous les cours de la semaine sont marqués comme terminés
 - [x] Le quiz de la semaine est réussi à 70 % au moins
 - [x] Le TP guidé est fait
 - [ ] Tous les exercices corrigés ont été envoyés à la plateforme
@@ -15,7 +16,7 @@ Quelles conditions faut-il réunir pour qu'une semaine soit **terminée** ?
 
 ### Explication
 
-Une semaine est terminée quand le quiz est réussi (70 % par défaut) **et** que le TP est fait. Les exercices corrigés servent à vous entraîner : ils ne sont pas notés. L'examen de bilan arrive seulement à la fin du bloc et ouvre le bloc suivant.
+Une semaine est terminée quand tous ses cours sont marqués comme terminés, que le TP est fait **et** que le quiz est réussi (70 % par défaut). Les exercices corrigés servent à vous entraîner : ils ne sont pas notés. L'examen de bilan arrive seulement à la fin du bloc et ouvre le bloc suivant.
 
 ## Question 2
 
@@ -145,3 +146,46 @@ Pour deux matrices carrées de même taille, on a toujours $AB = BA$.
 ### Explication
 
 Faux : le produit matriciel n'est pas commutatif. Avec $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ et $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, on obtient $AB = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix}$ mais $BA = \begin{pmatrix} 3 & 4 \\ 1 & 2 \end{pmatrix}$ : multiplier par $B$ à droite échange les colonnes, à gauche il échange les lignes.
+
+## Question 11
+
+Type : numérique
+Thème : Fonctions de plusieurs variables
+Difficulté : moyen
+Réponse : 11
+
+Soit $f(x, y) = x^3 + 2xy$. Calculez la dérivée partielle $\dfrac{\partial f}{\partial x}$ au point $(1, 4)$.
+
+### Explication
+
+On dérive par rapport à $x$ en traitant $y$ comme une constante : $\dfrac{\partial f}{\partial x} = 3x^2 + 2y$. Au point $(1, 4)$ : $3 \times 1 + 2 \times 4 = 11$.
+
+## Question 12
+
+Type : choix unique
+Thème : Probabilités
+Difficulté : facile
+
+On lance deux fois un dé équilibré. Quelle est la probabilité d'obtenir deux 6 ?
+
+- [x] $\dfrac{1}{36}$
+- [ ] $\dfrac{1}{12}$
+- [ ] $\dfrac{1}{6}$
+- [ ] $\dfrac{1}{3}$
+
+### Explication
+
+Les deux lancers sont indépendants, donc on multiplie les probabilités : $\dfrac{1}{6} \times \dfrac{1}{6} = \dfrac{1}{36}$. Additionner ($\dfrac{1}{6} + \dfrac{1}{6} = \dfrac{1}{3}$) est l'erreur classique : l'addition sert pour « l'un ou l'autre », pas pour « l'un et l'autre ».
+
+## Question 13
+
+Type : vrai ou faux
+Thème : Statistiques
+Difficulté : facile
+Réponse : faux
+
+La médiane d'une série est plus sensible aux valeurs extrêmes que sa moyenne.
+
+### Explication
+
+Faux, c'est l'inverse. Pour les salaires 150, 180, 200, 220, 250 et 2 000 (en milliers de F CFA), la moyenne vaut 500 à cause du seul salaire très élevé, alors que la médiane vaut 210. En présence de valeurs aberrantes, la médiane décrit mieux la valeur typique.
