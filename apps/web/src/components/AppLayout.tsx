@@ -29,7 +29,7 @@ export function AppLayout() {
   return (
     <div className="flex min-h-dvh flex-col pb-20 md:pb-0">
       <header className="border-b border-line bg-surface print:hidden">
-        <div className="mx-auto flex max-w-6xl items-center gap-7 px-5 py-2.5 md:px-8">
+        <div className="mx-auto flex max-w-6xl items-center gap-3 px-5 py-2.5 md:gap-7 md:px-8">
           <Logo compact />
           <nav aria-label="Navigation principale" className="hidden flex-1 gap-1 md:flex">
             {links.map((link) => (
@@ -44,13 +44,13 @@ export function AppLayout() {
               </NavLink>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-1 sm:gap-3">
+          <div className="ml-auto flex items-center gap-0.5 sm:gap-3">
             <ThemeToggle />
             {isReviewer ? (
               <NavLink
                 to="/correction"
                 className={({ isActive }) =>
-                  `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${isActive ? 'bg-accent-soft text-accent-hover' : 'text-ink-soft hover:bg-paper'}`
+                  `flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold sm:px-3 ${isActive ? 'bg-accent-soft text-accent-hover' : 'text-ink-soft hover:bg-paper'}`
                 }
               >
                 Correction
@@ -59,18 +59,20 @@ export function AppLayout() {
             {isAdmin ? (
               <NavLink
                 to="/admin"
+                aria-label="Administration"
                 className={({ isActive }) =>
-                  `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${isActive ? 'bg-accent-soft text-accent-hover' : 'text-ink-soft hover:bg-paper'}`
+                  `flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold sm:px-3 ${isActive ? 'bg-accent-soft text-accent-hover' : 'text-ink-soft hover:bg-paper'}`
                 }
               >
-                Administration
+                <span className="hidden sm:inline">Administration</span>
+                <span className="sm:hidden">Admin</span>
               </NavLink>
             ) : null}
             <NavLink
               to="/profil"
               aria-label={`Mon compte (${user?.name ?? ''})`}
               className={({ isActive }) =>
-                `flex min-h-11 items-center rounded-lg px-3 text-sm ${isActive ? 'bg-accent-soft font-semibold text-accent-hover' : 'text-muted hover:bg-paper'}`
+                `flex min-h-11 items-center rounded-lg px-2 text-sm sm:px-3 ${isActive ? 'bg-accent-soft font-semibold text-accent-hover' : 'text-muted hover:bg-paper'}`
               }
             >
               <span className="hidden sm:inline">{user?.name}</span>

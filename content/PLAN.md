@@ -12,16 +12,20 @@ Pour changer le plan (ajouter un cours, renommer une semaine), on modifie d'abor
 
 ## Rédiger un cours
 
-Chaque cours traite une seule notion, pour un apprenant débutant en maths et à l'aise en Python :
+Chaque cours traite une seule notion, pour un apprenant débutant en maths et à l'aise en Python. Le but premier est de **faire comprendre** : un cours peut être long si la notion le demande (formules détaillées étape par étape, plusieurs exemples).
 
 1. `# Titre` (celui du plan), puis `Durée : N min`.
-2. **Objectifs du cours** (2 ou 3), puis **Pourquoi c'est utile en IA** quand le lien n'est pas évident.
-3. L'intuition, la définition, au moins **un exemple résolu** pas à pas.
-4. Au moins **une illustration** quand la notion a une forme : une courbe, une aire, un schéma, des vecteurs.
-5. Un court extrait de code Python qui vérifie ou applique la notion (tous les extraits sont exécutés avant publication).
-6. **À retenir** : 3 à 5 points.
+2. **Pour commencer : trois questions de rappel** sur les cours ou semaines précédents (réponses en fin de cours).
+3. **Objectifs du cours** (3 ou 4), puis **Pourquoi c'est utile en IA**.
+4. L'intuition, la définition, puis au moins **un exemple résolu** dont chaque étape de calcul est écrite.
+5. **Une illustration** chaque fois que la notion a une forme : courbe, aire, transformation, schéma, vecteurs.
+6. Une ou deux questions **« À vous »** dans le fil du cours (réponses en fin de cours).
+7. Un extrait de code Python qui vérifie ou applique la notion (tous les extraits sont exécutés avant publication).
+8. **À retenir** (3 à 5 points), puis **Réponses** (questions de rappel et « À vous »).
 
-Exercices : 2 ou 3 par cours dans `NN-nom.exercices.md`, du plus guidé au plus libre, chacun avec sa correction détaillée. Tous les résultats numériques sont recalculés en Python.
+Exercices : 3 par cours dans `NN-nom.exercices.md`, gradués **(guidé)**, **(à compléter)**, **(libre)**, chacun avec une correction détaillée. Tous les résultats numériques sont recalculés en Python.
+
+Fin de semaine : `exercices.md` (au niveau de la semaine) contient une **série mélangée** de 4 à 6 exercices qui mêlent les cours de la semaine et 1 ou 2 rappels des semaines précédentes. Le TP suit la démarche « prédire, exécuter, examiner, modifier, créer » : chaque étape commence par une prédiction écrite.
 
 ## Illustrations
 
@@ -31,7 +35,7 @@ Les figures sont générées par [`illustrations/generer.py`](illustrations/gene
 python3 content/illustrations/generer.py
 ```
 
-Dans le cours, une illustration s'écrit avec un texte alternatif (obligatoire) et une légende :
+Dans le cours, une illustration s'écrit avec un texte alternatif (obligatoire, **sans crochets**) et une légende :
 
 ```markdown
 ![Description de l'image pour les lecteurs d'écran](images/tangente.svg 'Légende affichée sous la figure')

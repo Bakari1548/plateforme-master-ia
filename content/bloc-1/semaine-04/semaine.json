@@ -1,0 +1,27 @@
+{
+  "bloc": 1,
+  "numero": 4,
+  "titre": "Matrices et systèmes linéaires",
+  "objectif": "Lire une matrice comme une transformation de l'espace, composer des transformations, résoudre un système par le pivot de Gauss, et savoir quand une matrice est inversible grâce au déterminant, au rang et au noyau.",
+  "heures": 12,
+  "ressources": [
+    {
+      "titre": "3Blue1Brown — L'essence de l'algèbre linéaire (chapitres 3 à 7 : transformations, composition, déterminant, inverse, noyau)",
+      "url": "https://www.3blue1brown.com/topics/linear-algebra",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "Khan Academy — Algèbre linéaire : transformations et matrices",
+      "url": "https://fr.khanacademy.org/math/linear-algebra",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Mathematics for Machine Learning, chapitre 2 (systèmes, pivot de Gauss, rang)",
+      "url": "https://mml-book.github.io/",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

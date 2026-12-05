@@ -89,12 +89,12 @@ const MAX_IMAGE_BYTES = 300_000;
 
 /**
  * Intègre les illustrations d'un cours : chaque « ![texte](images/nom.svg "Légende") » qui pointe
- * vers un fichier local devient une image intégrée (data URI), pour que le cours tienne dans le
+ * vers un fichier local (légende entre guillemets droits ou apostrophes) devient une image intégrée (data URI), pour que le cours tienne dans le
  * fichier d'import. Les adresses http(s) restent telles quelles.
  */
 export function inlineImages(markdown: string, dir: string, source: string) {
-  return markdown.replace(
-    /!\[([^\]]*)\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g,
+  const result = markdown.replace(
+    /!\[([^\]]*)\]\(([^)\s]+)((?:\s+(?:"[^"]*"|'[^']*'))?)\)/g,
     (whole, alt: string, target: string, title: string) => {
       if (/^(https?:|data:)/.test(target)) return whole;
       if (!alt.trim())
@@ -110,6 +110,14 @@ export function inlineImages(markdown: string, dir: string, source: string) {
       return `![${alt}](data:${type};base64,${bytes.toString('base64')}${title})`;
     },
   );
+  // Une image restée en chemin local n'a pas été reconnue (crochets dans le texte alternatif, par exemple).
+  const missed = /!\[[^\n]*?\]\((?!https?:|data:)[^)\s]+/.exec(result);
+  if (missed) {
+    throw new Error(
+      `${source} : image non intégrée (« ${missed[0].slice(0, 60)}… ») ; évitez les crochets dans le texte alternatif.`,
+    );
+  }
+  return result;
 }
 
 export function parseLessons(dir: string, where: string) {
