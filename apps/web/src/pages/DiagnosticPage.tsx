@@ -18,7 +18,7 @@ export function DiagnosticPage() {
   const back = (
     <Link
       to="/tableau-de-bord"
-      className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#3d4048]"
+      className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink-soft"
     >
       <ChevronLeftIcon /> {attempt ? 'Reprendre plus tard' : 'Tableau de bord'}
     </Link>

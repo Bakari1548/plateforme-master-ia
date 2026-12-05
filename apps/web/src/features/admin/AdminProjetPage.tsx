@@ -61,7 +61,7 @@ export function AdminProjetPage() {
       {project.data ? (
         <CriteriaEditor key={project.data.id} block={block} project={project.data} />
       ) : (
-        <p className="rounded-2xl border border-dashed border-[#c9cad6] p-5 text-sm text-muted">
+        <p className="rounded-2xl border border-dashed border-field p-5 text-sm text-muted">
           Enregistrez d’abord le projet en brouillon, puis ajoutez sa grille d’évaluation.
         </p>
       )}
@@ -154,7 +154,7 @@ function ProjectForm({ block, project }: { block: BlockSummary; project: AdminPr
           <select
             id="projet-statut"
             {...form.register('status')}
-            className="h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3"
+            className="h-12 rounded-xl border-[1.5px] border-field bg-surface px-3"
           >
             <option value="DRAFT">Brouillon</option>
             <option value="PUBLISHED">Publié</option>

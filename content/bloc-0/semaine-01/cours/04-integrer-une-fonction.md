@@ -13,6 +13,8 @@ L'**intégrale** de $f$ entre $a$ et $b$, notée $\displaystyle \int_a^b f(x)\,d
 
 Pourquoi en parler en IA ? Parce qu'en **probabilités**, l'aire sous une courbe de densité donne une probabilité : la probabilité qu'une valeur tombe entre $a$ et $b$ est l'intégrale de la densité entre $a$ et $b$. Vous le verrez au bloc 1.
 
+![Aire colorée sous la courbe y = x² entre 0 et 2, approchée par 8 rectangles.](images/aire.svg "L'intégrale de x² entre 0 et 2 vaut l'aire colorée, 8/3 ; les rectangles en donnent une valeur approchée.")
+
 ## Calculer avec une primitive
 
 Une **primitive** de $f$ est une fonction $F$ dont la dérivée est $f$ : c'est le chemin inverse de la dérivation. Par exemple, $F(x) = \dfrac{x^3}{3}$ est une primitive de $f(x) = x^2$, car $F'(x) = x^2$.

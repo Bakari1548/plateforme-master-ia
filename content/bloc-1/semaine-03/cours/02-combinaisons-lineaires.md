@@ -75,6 +75,8 @@ Le troisième cas est le plus instructif. Comme $(2, 4) = 2 \cdot (1, 2)$, le de
 
 Dans l'espace $\mathbb{R}^3$, deux vecteurs non alignés engendrent un **plan** passant par l'origine, et il en faut trois, bien choisis, pour atteindre tout l'espace.
 
+![À gauche, les combinaisons de (1, 1) et (1, −1) remplissent une zone du plan ; à droite, celles de (1, 2) et (2, 4) restent sur une droite.](images/espace-engendre.svg 'Deux vecteurs non alignés engendrent tout le plan ; deux vecteurs alignés, une seule droite.')
+
 ## Voir un espace engendré
 
 On peut tirer des coefficients au hasard et dessiner les combinaisons obtenues :

@@ -25,7 +25,7 @@ const KIND_LABELS = {
 const STATUS_STYLES: Record<ContentReportStatus, string> = {
   OPEN: 'bg-amber-soft text-amber-ink',
   FIXED: 'bg-success-soft text-success',
-  REJECTED: 'bg-[#ececE6] text-muted',
+  REJECTED: 'bg-neutral-soft text-muted',
 };
 
 /** Signalements d'erreurs envoyés par les apprenants (PAR-06). */
@@ -52,7 +52,7 @@ export function AdminSignalementsPage() {
             type="button"
             aria-pressed={status === f.value}
             onClick={() => setStatus(f.value)}
-            className={`min-h-10 rounded-full px-4 text-sm font-semibold ${status === f.value ? 'bg-ink text-white' : 'border border-line bg-surface text-[#3d4048]'}`}
+            className={`min-h-10 rounded-full px-4 text-sm font-semibold ${status === f.value ? 'bg-ink text-paper' : 'border border-line bg-surface text-ink-soft'}`}
           >
             {f.label}
           </button>
@@ -61,7 +61,7 @@ export function AdminSignalementsPage() {
       {reports.isPending ? <p className="text-muted">Chargement…</p> : null}
       {reports.error ? <Alert tone="error">{reports.error.message}</Alert> : null}
       {reports.data && reports.data.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[#c9cad6] p-6 text-center text-muted">
+        <p className="rounded-2xl border border-dashed border-field p-6 text-center text-muted">
           {status === 'OPEN' ? 'Aucun signalement à traiter.' : 'Aucun signalement.'}
         </p>
       ) : null}
@@ -133,7 +133,7 @@ function ReportCard({ report }: { report: ContentReportDto }) {
             value={note}
             onChange={(event) => setNote(event.target.value)}
             placeholder="Ce qui a été corrigé, ou pourquoi ce n’est pas une erreur"
-            className="h-11 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px] focus:border-accent focus:outline-none"
+            className="h-11 rounded-xl border-[1.5px] border-field bg-surface px-3 text-[15px] focus:border-accent focus:outline-none"
           />
           {resolve.error ? <Alert tone="error">{resolve.error.message}</Alert> : null}
           <div className="flex flex-wrap gap-2">

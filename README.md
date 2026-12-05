@@ -88,6 +88,8 @@ content/bloc-<n>/examen.md     l'examen de bilan du bloc : réglages, répartiti
 
 ### Les cours d'une semaine
 
+Le plan de référence (titres des semaines et des cours) est dans `packages/shared/src/programme.ts` ; les règles de rédaction et la génération des illustrations sont décrites dans [`content/PLAN.md`](content/PLAN.md).
+
 Une semaine se découpe en **cours** (3 à 6 en général), chacun centré sur une notion. L'ordre des fichiers donne l'ordre conseillé : préfixez-les par `01-`, `02-`… Chaque cours commence par son titre et, en option, sa durée :
 
 ```markdown

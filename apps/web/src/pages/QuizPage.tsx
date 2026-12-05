@@ -22,7 +22,7 @@ export function QuizPage() {
   const backLink = (
     <Link
       to={`/semaines/${number}`}
-      className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#3d4048]"
+      className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink-soft"
     >
       <ChevronLeftIcon /> {attempt ? 'Quitter le quiz' : `Semaine ${number}`}
     </Link>

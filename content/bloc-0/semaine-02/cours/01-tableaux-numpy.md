@@ -79,6 +79,8 @@ notes.mean(axis=0)    # [13. 13. 12.5] : moyenne par matière (on écrase les li
 notes.mean(axis=1)    # [12. 13.67] : moyenne par élève (on écrase les colonnes)
 ```
 
+![Tableau des notes de 2 élèves dans 3 matières. Une flèche vers le bas donne les moyennes par matière (13, 13, 12,5) ; une flèche vers la droite donne les moyennes par élève (12 et 13,67).](images/axes.svg 'axis=0 : on descend les lignes, une valeur par colonne. axis=1 : on parcourt les colonnes, une valeur par ligne.')
+
 **Astuce mnémotechnique.** `axis=0` répond à la question « pour chaque colonne ? », `axis=1` à « pour chaque ligne ? ». En IA, les lignes sont les exemples : `X.mean(axis=0)` donne la moyenne de chaque caractéristique.
 
 ## Indices et tranches

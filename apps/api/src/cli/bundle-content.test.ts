@@ -2,9 +2,11 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PROGRAMME } from '@mia/shared';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
   bundleContent,
+  inlineImages,
   parseExam,
   parseExercises,
   parseLessons,
@@ -203,6 +205,24 @@ describe('parseLessons', () => {
   });
 });
 
+describe('inlineImages', () => {
+  it('intègre une image locale avec sa légende et laisse les adresses web', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'img-'));
+    writeFileSync(join(dir, 'a.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+    const out = inlineImages(
+      'Voir ![Une pente](a.svg "La tangente") et ![Logo](https://exemple.sn/l.png).',
+      dir,
+      'cours',
+    );
+    expect(out).toContain('![Une pente](data:image/svg+xml;base64,');
+    expect(out).toContain(' "La tangente")');
+    expect(out).toContain('![Logo](https://exemple.sn/l.png)');
+    expect(() => inlineImages('![](a.svg)', dir, 'cours')).toThrow(/texte alternatif/);
+    expect(() => inlineImages('![x](b.svg)', dir, 'cours')).toThrow(/introuvable/);
+    rmSync(dir, { recursive: true, force: true });
+  });
+});
+
 describe('bundleContent', () => {
   it('regroupe le contenu du dépôt en un fichier valide', () => {
     const contentDir = fileURLToPath(new URL('../../../../content', import.meta.url));
@@ -224,5 +244,26 @@ describe('bundleContent', () => {
     expect(week1.quiz?.questions).toHaveLength(13);
     expect(week1.quiz?.passThreshold).toBe(70);
     expect(bundle.diagnostic?.questions.length).toBeGreaterThanOrEqual(20);
+  });
+});
+
+describe('contenu et plan de référence', () => {
+  // Apostrophes droites ou typographiques : même titre.
+  const normalize = (text: string) => text.replace(/’/g, "'");
+
+  it('chaque semaine rédigée suit le titre, le bloc et les cours du plan', () => {
+    const contentDir = fileURLToPath(new URL('../../../../content', import.meta.url));
+    const plan = new Map(
+      PROGRAMME.flatMap((block) => block.weeks.map((week) => [week.number, { block, week }])),
+    );
+    for (const week of bundleContent(contentDir).weeks) {
+      const planned = plan.get(week.number);
+      expect(planned, `semaine ${week.number} absente du plan`).toBeDefined();
+      expect(week.blockNumber).toBe(planned!.block.number);
+      expect(normalize(week.title)).toBe(normalize(planned!.week.title));
+      expect(week.lessons.map((l) => normalize(l.title))).toEqual(
+        planned!.week.lessons.map(normalize),
+      );
+    }
   });
 });

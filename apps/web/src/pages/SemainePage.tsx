@@ -64,7 +64,7 @@ export function SemainePage() {
             key={w.id}
             to={`/semaines/${w.number}${preview ? '?apercu=1' : ''}`}
             aria-current={w.number === week.number ? 'page' : undefined}
-            className={`flex min-h-10 items-center rounded-lg px-2.5 text-sm ${w.number === week.number ? 'bg-accent-soft font-semibold text-accent-hover' : 'text-[#3d4048] hover:bg-paper'}`}
+            className={`flex min-h-10 items-center rounded-lg px-2.5 text-sm ${w.number === week.number ? 'bg-accent-soft font-semibold text-accent-hover' : 'text-ink-soft hover:bg-paper'}`}
           >
             {w.number} · {w.title}
           </Link>
@@ -305,7 +305,7 @@ function ProgressStrip({ week }: { week: WeekDetail }) {
       {items.map((item) => (
         <li
           key={item.label}
-          className={`flex min-h-8 items-center gap-1.5 rounded-full px-3 ${item.done ? 'bg-success-soft font-semibold text-success' : 'bg-[#ececE6] text-muted'}`}
+          className={`flex min-h-8 items-center gap-1.5 rounded-full px-3 ${item.done ? 'bg-success-soft font-semibold text-success' : 'bg-neutral-soft text-muted'}`}
         >
           {item.done ? <CheckIcon /> : null}
           {item.label}
@@ -392,7 +392,7 @@ function QuizTab({ week }: { week: WeekDetail }) {
 
 function Empty({ children }: { children: string }) {
   return (
-    <p className="rounded-2xl border border-dashed border-[#c9cad6] p-6 text-center text-muted">
+    <p className="rounded-2xl border border-dashed border-field p-6 text-center text-muted">
       {children}
     </p>
   );

@@ -66,7 +66,7 @@ export function AdminImportPage() {
           type="file"
           accept="application/json,.json"
           onChange={onFile}
-          className="min-h-12 rounded-xl border-[1.5px] border-dashed border-[#9aa2e6] bg-[#f4f5fe] p-3 text-sm"
+          className="min-h-12 rounded-xl border-[1.5px] border-dashed border-accent/50 bg-accent-soft/40 p-3 text-sm"
         />
       </div>
 
@@ -138,11 +138,11 @@ export function AdminImportPage() {
               <tbody>
                 {report.weeks.map((w) => (
                   <tr key={w.number}>
-                    <td className="border-b border-[#efefea] py-2 font-semibold">{w.number}</td>
-                    <td className="border-b border-[#efefea] py-2">{w.title}</td>
-                    <td className="border-b border-[#efefea] py-2">{w.lessons}</td>
-                    <td className="border-b border-[#efefea] py-2">{ACTION_LABELS[w.action]}</td>
-                    <td className="border-b border-[#efefea] py-2">{w.newWeekVersion ?? '—'}</td>
+                    <td className="border-b border-line-soft py-2 font-semibold">{w.number}</td>
+                    <td className="border-b border-line-soft py-2">{w.title}</td>
+                    <td className="border-b border-line-soft py-2">{w.lessons}</td>
+                    <td className="border-b border-line-soft py-2">{ACTION_LABELS[w.action]}</td>
+                    <td className="border-b border-line-soft py-2">{w.newWeekVersion ?? '—'}</td>
                   </tr>
                 ))}
               </tbody>

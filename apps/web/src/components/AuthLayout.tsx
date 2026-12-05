@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { ThemeToggle } from './ThemeToggle';
 import { Logo } from './ui';
 
 /** Mise en page des écrans de compte : pleine largeur sur téléphone, carte centrée sur ordinateur. */
@@ -16,10 +17,11 @@ export function AuthLayout({
 }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="mx-auto w-full max-w-6xl px-5 py-4 sm:px-8">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <Link to="/" className="inline-flex min-h-11 items-center text-ink no-underline">
           <Logo />
         </Link>
+        <ThemeToggle />
       </header>
       <main className="flex flex-1 items-start justify-center px-5 pb-10 sm:items-center sm:px-8">
         <div className="w-full max-w-md sm:rounded-2xl sm:border sm:border-line sm:bg-surface sm:p-8">

@@ -27,6 +27,8 @@ La **médiane** est la valeur du milieu quand on range les valeurs dans l'ordre 
 - Moyenne : $\dfrac{150 + 180 + 200 + 220 + 250 + 2000}{6} = \dfrac{3000}{6} = 500$.
 - Médiane : les deux valeurs du milieu sont 200 et 220, donc la médiane vaut $\dfrac{200 + 220}{2} = 210$.
 
+![Six salaires placés sur un axe : cinq groupés entre 150 et 250, un isolé à 2 000. La médiane est à 210, la moyenne à 500.](images/moyenne-mediane.svg 'Un seul salaire de 2 000 tire la moyenne à 500, loin des cinq autres ; la médiane reste à 210.')
+
 Un seul salaire très élevé tire la moyenne vers le haut : 500, alors que cinq personnes sur six gagnent 250 ou moins. La médiane, elle, n'est presque pas touchée. **La moyenne est sensible aux valeurs extrêmes, la médiane beaucoup moins.** En présence de valeurs aberrantes, la médiane décrit mieux la valeur typique.
 
 ## La dispersion : variance et écart-type

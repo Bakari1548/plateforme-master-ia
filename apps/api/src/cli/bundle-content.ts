@@ -78,6 +78,40 @@ export function parseExercises(markdown: string, source: string) {
  * par « # Titre », éventuellement suivi de « Durée : 45 min » ; ses exercices sont dans le
  * fichier de même nom terminé par « .exercices.md ».
  */
+const IMAGE_TYPES: Record<string, string> = {
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+};
+const MAX_IMAGE_BYTES = 300_000;
+
+/**
+ * Intègre les illustrations d'un cours : chaque « ![texte](images/nom.svg "Légende") » qui pointe
+ * vers un fichier local devient une image intégrée (data URI), pour que le cours tienne dans le
+ * fichier d'import. Les adresses http(s) restent telles quelles.
+ */
+export function inlineImages(markdown: string, dir: string, source: string) {
+  return markdown.replace(
+    /!\[([^\]]*)\]\(([^)\s]+)((?:\s+"[^"]*")?)\)/g,
+    (whole, alt: string, target: string, title: string) => {
+      if (/^(https?:|data:)/.test(target)) return whole;
+      if (!alt.trim())
+        throw new Error(`${source} : l'image ${target} n'a pas de texte alternatif.`);
+      const type = IMAGE_TYPES[target.slice(target.lastIndexOf('.')).toLowerCase()];
+      if (!type) throw new Error(`${source} : format d'image non pris en charge (${target}).`);
+      const file = join(dir, target);
+      if (!existsSync(file)) throw new Error(`${source} : image introuvable (${target}).`);
+      const bytes = readFileSync(file);
+      if (bytes.length > MAX_IMAGE_BYTES) {
+        throw new Error(`${source} : image trop lourde (${target}, 300 Ko au plus).`);
+      }
+      return `![${alt}](data:${type};base64,${bytes.toString('base64')}${title})`;
+    },
+  );
+}
+
 export function parseLessons(dir: string, where: string) {
   const files = readdirSync(dir)
     .filter((f) => f.endsWith('.md') && !f.endsWith('.exercices.md'))
@@ -108,8 +142,11 @@ export function parseLessons(dir: string, where: string) {
     return {
       title,
       estimatedMinutes,
-      contentMarkdown: rest,
-      exercises: parseExercises(readOptional(exercisesFile), relative(dir, exercisesFile)),
+      contentMarkdown: inlineImages(rest, dir, source),
+      exercises: parseExercises(
+        inlineImages(readOptional(exercisesFile), dir, `${where}/${relative(dir, exercisesFile)}`),
+        relative(dir, exercisesFile),
+      ),
     };
   });
 }

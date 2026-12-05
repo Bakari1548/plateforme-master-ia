@@ -32,7 +32,7 @@ export function TableauDeBordPage() {
             <h2 id="diagnostic" className="font-display text-xl font-semibold">
               Première étape : le test de diagnostic
             </h2>
-            <p className="mt-1 text-[15px] text-[#3d4048]">
+            <p className="mt-1 text-[15px] text-ink-soft">
               25 questions, sans limite de temps, une seule fois. Il vous dit où concentrer vos
               efforts et ouvre le bloc 1.
             </p>
@@ -50,7 +50,7 @@ export function TableauDeBordPage() {
         <section className="flex flex-[2_1_480px] flex-col gap-3 rounded-2xl bg-ink p-6 text-paper md:p-7">
           {next && nextBlock ? (
             <>
-              <p className="text-xs tracking-wide text-[#b9bcc6]">
+              <p className="text-xs tracking-wide text-paper/70">
                 BLOC {nextBlock.number} · {nextBlock.title.toUpperCase()} · SEMAINE EN COURS
               </p>
               <h2 className="font-display text-2xl font-semibold md:text-3xl">
@@ -66,7 +66,7 @@ export function TableauDeBordPage() {
           ) : (
             <>
               <h2 className="font-display text-2xl font-semibold">Le contenu arrive bientôt</h2>
-              <p className="text-[15px] text-[#d6d8de]">
+              <p className="text-[15px] text-paper/85">
                 Aucune semaine n’est encore publiée dans vos blocs ouverts.
               </p>
             </>
@@ -91,7 +91,7 @@ export function TableauDeBordPage() {
             aria-valuemin={0}
             aria-valuemax={totalWeeks || 1}
             aria-valuenow={doneWeeks}
-            className="h-2 overflow-hidden rounded bg-[#ececE6]"
+            className="h-2 overflow-hidden rounded bg-neutral-soft"
           >
             <div
               className="h-full bg-amber"

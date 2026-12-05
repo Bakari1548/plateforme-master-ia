@@ -17,7 +17,7 @@ export function CorrectionPage() {
       {isPending ? <p className="text-muted">Chargement…</p> : null}
       {error ? <Alert tone="error">{error.message}</Alert> : null}
       {queue && queue.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[#c9cad6] p-6 text-center text-muted">
+        <p className="rounded-2xl border border-dashed border-field p-6 text-center text-muted">
           Rien à corriger pour le moment.
         </p>
       ) : null}

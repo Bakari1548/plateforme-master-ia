@@ -34,7 +34,7 @@ export function FichesBlocPage() {
       <div className="flex flex-col gap-1">
         <Link
           to="/parcours"
-          className="flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-[#3d4048] print:hidden"
+          className="flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-ink-soft print:hidden"
         >
           <ChevronLeftIcon /> Parcours
         </Link>
@@ -54,7 +54,7 @@ export function FichesBlocPage() {
           </p>
         </div>
       ) : (
-        <p className="rounded-2xl border border-dashed border-[#c9cad6] p-6 text-center text-muted">
+        <p className="rounded-2xl border border-dashed border-field p-6 text-center text-muted">
           Aucune fiche pour ce bloc. Écrivez-les dans l’onglet « Ma fiche » de chaque semaine.
         </p>
       )}

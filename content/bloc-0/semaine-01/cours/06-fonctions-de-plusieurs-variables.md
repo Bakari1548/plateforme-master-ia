@@ -56,6 +56,8 @@ Pour trouver le fond d'une vallée, on part d'un point quelconque et on fait de 
 
 Prenons $f(x, y) = (x - 1)^2 + (y + 2)^2$, une cuvette dont le fond est en $(1, -2)$. Son gradient vaut $\nabla f = \big(2(x - 1),\ 2(y + 2)\big)$.
 
+![Lignes de niveau circulaires autour du point (1, −2), une flèche de gradient qui pointe vers l'extérieur, et le chemin de la descente de gradient depuis (0, 0) jusqu'au centre.](images/lignes-de-niveau.svg "Vu d'en haut : chaque cercle relie les points de même altitude. Le gradient pointe vers la montée ; la descente va dans l'autre sens, jusqu'au fond.")
+
 ```python
 import numpy as np
 

@@ -195,7 +195,7 @@ export function AttemptRunner({
                     onClick={() => setIndex(i)}
                     aria-current={i === index ? 'step' : undefined}
                     aria-label={`Question ${i + 1}${answered ? ', répondue' : ''}`}
-                    className={`size-10 rounded-lg text-sm font-semibold ${i === index ? 'ring-2 ring-accent ring-offset-1' : ''} ${answered ? 'bg-accent text-white' : 'border border-[#c9cad6] bg-surface text-ink'}`}
+                    className={`size-10 rounded-lg text-sm font-semibold ${i === index ? 'ring-2 ring-accent ring-offset-1' : ''} ${answered ? 'bg-accent text-white' : 'border border-field bg-surface text-ink'}`}
                   >
                     {i + 1}
                   </button>

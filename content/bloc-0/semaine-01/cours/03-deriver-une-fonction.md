@@ -17,6 +17,8 @@ Imaginez que vous roulez sur une route qui monte et descend. À chaque instant, 
 
 Ce dernier point est la clé de l'IA : **entraîner un modèle**, c'est chercher le fond d'un creux, le point où l'erreur est la plus petite. Et pour trouver un creux, on suit la pente vers le bas : c'est l'algorithme de **descente de gradient**, que vous coderez au bloc 1.
 
+![La parabole y = x² avec deux tangentes : en x = 1,5 la tangente monte avec une pente de 3 ; en x = 0 elle est horizontale, au fond du creux.](images/tangente.svg 'La dérivée est la pente de la tangente : 3 en x = 1,5, et 0 au fond du creux.')
+
 ## La définition
 
 La pente entre deux points proches $x$ et $x + h$ de la courbe vaut $\dfrac{f(x + h) - f(x)}{h}$. La dérivée est la valeur vers laquelle tend cette pente quand $h$ devient très petit :

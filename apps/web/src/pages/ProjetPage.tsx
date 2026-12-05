@@ -42,7 +42,7 @@ export function ProjetPage() {
       <div>
         <Link
           to="/projets"
-          className="flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-[#3d4048]"
+          className="flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-ink-soft"
         >
           <ChevronLeftIcon /> Projets
         </Link>
@@ -338,7 +338,7 @@ function DraftSteps({ project, draft }: { project: ProjectDto; draft: Submission
           accept="application/pdf,.pdf"
           disabled={upload.isPending}
           onChange={(event) => onFile(event.target.files?.[0])}
-          className="min-h-12 rounded-xl border-[1.5px] border-dashed border-[#9aa2e6] bg-[#f4f5fe] p-3 text-sm"
+          className="min-h-12 rounded-xl border-[1.5px] border-dashed border-accent/50 bg-accent-soft/40 p-3 text-sm"
         />
         {upload.isPending ? <p className="text-sm text-muted">Envoi du rapport…</p> : null}
         {fileError || upload.error ? (

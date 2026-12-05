@@ -1,0 +1,372 @@
+"""Génère les illustrations des cours (SVG) dans le dossier images/ de chaque semaine.
+
+Lancer depuis la racine du dépôt :  python3 content/illustrations/generer.py
+Chaque figure reprend exactement l'exemple du cours qu'elle illustre ; les valeurs sont
+calculées ici, pas recopiées à la main. Les SVG sont ensuite intégrés au fichier d'import
+par « pnpm content:bundle ».
+"""
+
+from pathlib import Path
+import re
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.patches import FancyArrowPatch, Rectangle  # noqa: E402
+
+RACINE = Path(__file__).resolve().parents[1]
+ENCRE, DOUX, GRILLE = "#16181d", "#5b5f68", "#e3e3dd"
+BLEU, AMBRE, VERT, ROUGE = "#3d4edb", "#c26a12", "#1f7a4d", "#a33a2a"
+BLEU_CLAIR, AMBRE_CLAIR = "#e4e5f9", "#fbebd6"
+BOITE = dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.9)  # fond sous les étiquettes
+
+plt.rcParams.update(
+    {
+        "svg.fonttype": "none",  # texte gardé comme texte : fichiers légers et nets
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Inter", "Helvetica", "Arial", "DejaVu Sans"],
+        "font.size": 11,
+        "axes.edgecolor": DOUX,
+        "axes.labelcolor": ENCRE,
+        "xtick.color": DOUX,
+        "ytick.color": DOUX,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "svg.hashsalt": "mia",  # identifiants stables d'une génération à l'autre
+    }
+)
+
+
+def enregistrer(fig, semaine: str, nom: str):
+    dossier = RACINE / semaine / "cours" / "images"
+    dossier.mkdir(parents=True, exist_ok=True)
+    chemin = dossier / nom
+    fig.savefig(chemin, format="svg", bbox_inches="tight", pad_inches=0.15, metadata={"Date": None})
+    plt.close(fig)
+    # Allège le fichier : 2 décimales suffisent à l'écran.
+    texte = re.sub(r"(\d+\.\d{2})\d+", r"\1", chemin.read_text())
+    chemin.write_text(texte)
+    print(f"{chemin.relative_to(RACINE)} · {len(texte) // 1024} Ko")
+
+
+def fleche(ax, debut, fin, couleur, largeur=2.0, **kw):
+    ax.add_patch(
+        FancyArrowPatch(debut, fin, arrowstyle="-|>", mutation_scale=14, color=couleur, lw=largeur, **kw)
+    )
+
+
+def repere(ax, xmin, xmax, ymin, ymax):
+    ax.set_xlim(xmin, xmax)
+    ax.set_ylim(ymin, ymax)
+    ax.set_aspect("equal")
+    ax.grid(True, color=GRILLE, lw=0.8)
+    ax.axhline(0, color=DOUX, lw=1)
+    ax.axvline(0, color=DOUX, lw=1)
+    ax.spines[:].set_visible(False)
+
+
+# ---------------------------------------------------------------- semaine 1
+
+
+def tangente():
+    """Cours 3 : la dérivée est la pente de la tangente ; elle s'annule au fond du creux."""
+    x = np.linspace(-2.2, 2.6, 200)
+    fig, ax = plt.subplots(figsize=(6.4, 4))
+    ax.plot(x, x**2, color=ENCRE, lw=2.2, label="f(x) = x²")
+    a = 1.5
+    ax.plot(x, a**2 + 2 * a * (x - a), color=BLEU, lw=1.8, ls="--")
+    ax.plot([a], [a**2], "o", color=BLEU, ms=7)
+    ax.annotate(
+        f"en x = 1,5 : pente f′(1,5) = {2 * a:g}\nla courbe monte",
+        (a, a**2), (-1.9, 4.6), color=BLEU, fontsize=11,
+        arrowprops=dict(arrowstyle="-", color=BLEU, lw=0.8),
+    )
+    ax.plot(x, 0 * x, color=AMBRE, lw=1.8, ls="--")
+    ax.plot([0], [0], "o", color=AMBRE, ms=7)
+    ax.annotate("en x = 0 : pente f′(0) = 0\nfond du creux", (0, 0), (-2.1, -1.35), color=AMBRE, fontsize=11)
+    ax.set_xlim(-2.2, 2.6)
+    ax.set_ylim(-1.6, 6.5)
+    ax.set_xlabel("x")
+    ax.grid(True, color=GRILLE, lw=0.8)
+    ax.legend(loc="upper left", frameon=False)
+    enregistrer(fig, "bloc-0/semaine-01", "tangente.svg")
+
+
+def aire():
+    """Cours 4 : l'intégrale de x² entre 0 et 2 est l'aire sous la courbe, 8/3."""
+    x = np.linspace(-0.3, 2.4, 200)
+    fig, ax = plt.subplots(figsize=(6.4, 4))
+    zone = np.linspace(0, 2, 100)
+    ax.fill_between(zone, zone**2, color=BLEU_CLAIR)
+    bords = np.linspace(0, 2, 9)
+    for g in bords[:-1]:
+        ax.add_patch(Rectangle((g, 0), 0.25, g**2, fill=False, ec=BLEU, lw=0.8, alpha=0.7))
+    ax.plot(x, x**2, color=ENCRE, lw=2.2, label="f(x) = x²")
+    somme = sum(g**2 * 0.25 for g in bords[:-1])
+    ax.text(1.0, 0.45, "aire = 8/3 ≈ 2,67", bbox=BOITE, color=BLEU, fontsize=12, fontweight="bold")
+    ax.text(0.05, 3.6, f"8 rectangles : {somme:.2f}\nplus ils sont fins, plus on approche 2,67".replace(".", ","),
+            color=DOUX, fontsize=10)
+    ax.set_xlim(-0.3, 2.4)
+    ax.set_ylim(-0.3, 5)
+    ax.set_xlabel("x")
+    ax.grid(True, color=GRILLE, lw=0.8)
+    ax.legend(loc="upper left", frameon=False)
+    enregistrer(fig, "bloc-0/semaine-01", "aire.svg")
+
+
+def grille(ax, x0, y0, valeurs, surligne=None, mode=None, couleur=BLEU, fond=BLEU_CLAIR, taille=0.8, police=14):
+    """Dessine une matrice ; surligne une ligne ou une colonne (mode 'ligne' / 'colonne' / 'case')."""
+    n, m = valeurs.shape
+    for i in range(n):
+        for j in range(m):
+            actif = (mode == "ligne" and i == surligne) or (mode == "colonne" and j == surligne) or (
+                mode == "case" and (i, j) == surligne
+            )
+            ax.add_patch(
+                Rectangle((x0 + j * taille, y0 - (i + 1) * taille), taille, taille,
+                          fc=fond if actif else "white", ec=couleur if actif else DOUX, lw=1.6 if actif else 1)
+            )
+            ax.text(x0 + (j + 0.5) * taille, y0 - (i + 0.5) * taille, str(valeurs[i, j]), ha="center",
+                    va="center", fontsize=police, color=ENCRE, fontweight="bold" if actif else "normal")
+
+
+def produit_matriciel():
+    """Cours 5 : coefficient (1, 1) de AB = ligne 1 de A × colonne 1 de B."""
+    A, B = np.array([[1, 2], [3, 4]]), np.array([[5, 6], [7, 8]])
+    fig, ax = plt.subplots(figsize=(7, 2.9))
+    ax.set_xlim(0, 8.6)
+    ax.set_ylim(-0.6, 2.4)
+    ax.axis("off")
+    grille(ax, 0.2, 2, A, 0, "ligne")
+    ax.text(0.2 + 0.8, 0.15, "A", ha="center", fontsize=13, color=DOUX)
+    ax.text(2.15, 1.2, "×", fontsize=20, ha="center", va="center", color=DOUX)
+    grille(ax, 2.6, 2, B, 0, "colonne", AMBRE, AMBRE_CLAIR)
+    ax.text(2.6 + 0.8, 0.15, "B", ha="center", fontsize=13, color=DOUX)
+    ax.text(4.55, 1.2, "=", fontsize=20, ha="center", va="center", color=DOUX)
+    grille(ax, 5.0, 2, A @ B, (0, 0), "case", VERT, "#e6f4ec")
+    ax.text(5.0 + 0.8, 0.15, "AB", ha="center", fontsize=13, color=DOUX)
+    ax.text(6.9, 1.55, "1 × 5 + 2 × 7", fontsize=12, color=ENCRE)
+    ax.text(6.9, 1.05, f"= {A[0] @ B[:, 0]}", fontsize=12, color=VERT, fontweight="bold")
+    ax.text(0.2, -0.45, "ligne 1 de A  ×  colonne 1 de B  →  case (1, 1) de AB", fontsize=11, color=DOUX)
+    enregistrer(fig, "bloc-0/semaine-01", "produit-matriciel.svg")
+
+
+def lignes_de_niveau():
+    """Cours 6 : lignes de niveau de f(x, y) = (x − 1)² + (y + 2)², gradient et descente."""
+    f = lambda x, y: (x - 1) ** 2 + (y + 2) ** 2  # noqa: E731
+    X, Y = np.meshgrid(np.linspace(-2, 4, 200), np.linspace(-5, 1.5, 200))
+    fig, ax = plt.subplots(figsize=(6, 5.2))
+    niveaux = [0.25, 1, 2, 4, 6, 9, 13]
+    cs = ax.contour(X, Y, f(X, Y), levels=niveaux, colors=[DOUX], linewidths=0.9)
+    ax.clabel(cs, levels=niveaux[1:], fontsize=8, fmt="%g")
+    # descente de gradient du cours : départ (0, 0), pas 0,1
+    p, chemin = np.array([0.0, 0.0]), [np.array([0.0, 0.0])]
+    for _ in range(12):
+        p = p - 0.1 * np.array([2 * (p[0] - 1), 2 * (p[1] + 2)])
+        chemin.append(p.copy())
+    chemin = np.array(chemin)
+    ax.plot(chemin[:, 0], chemin[:, 1], "o-", color=BLEU, ms=4, lw=1.6, label="descente de gradient (pas 0,1)")
+    # gradient en un point : il pointe vers la montée
+    q = np.array([2.6, 0.4])
+    g = np.array([2 * (q[0] - 1), 2 * (q[1] + 2)]) / 6
+    fleche(ax, tuple(q), tuple(q + g), AMBRE)
+    ax.text(q[0] + g[0] - 0.2, q[1] + g[1] + 0.15, "gradient : vers la montée", color=AMBRE, fontsize=10, ha="right", bbox=BOITE)
+    ax.plot([0], [0], "s", color=BLEU, ms=7)
+    ax.text(0.15, 0.15, "départ (0, 0)", color=BLEU, fontsize=10, bbox=BOITE)
+    ax.plot([1], [-2], "*", color=VERT, ms=14)
+    ax.text(1.3, -2.55, "fond de la vallée (1, −2)", color=VERT, fontsize=10, bbox=BOITE)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.legend(loc="lower left", frameon=False, fontsize=10)
+    enregistrer(fig, "bloc-0/semaine-01", "lignes-de-niveau.svg")
+
+
+def conditionnelle():
+    """Cours 7 : les 100 e-mails ; P(spam | gratuit) = 24 / 31."""
+    fig, ax = plt.subplots(figsize=(6.6, 4.6))
+    ax.set_xlim(-0.2, 13.6)
+    ax.set_ylim(-1.6, 10.2)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    # 100 cases : rang k = 0..99, rempli colonne par colonne ; spams d'abord
+    cases = [("spam", True)] * 24 + [("spam", False)] * 6 + [("normal", True)] * 7 + [("normal", False)] * 63
+    for k, (sorte, gratuit) in enumerate(cases):
+        i, j = k % 10, k // 10
+        ax.add_patch(
+            Rectangle((j, 9 - i), 0.86, 0.86, fc=AMBRE_CLAIR if sorte == "spam" else "white",
+                      ec=BLEU if gratuit else GRILLE, lw=2 if gratuit else 1)
+        )
+    ax.add_patch(Rectangle((10.5, 8.2), 0.6, 0.6, fc=AMBRE_CLAIR, ec=GRILLE))
+    ax.text(11.3, 8.5, "spam (30)", va="center", fontsize=10, color=ENCRE)
+    ax.add_patch(Rectangle((10.5, 7.2), 0.6, 0.6, fc="white", ec=GRILLE))
+    ax.text(11.3, 7.5, "normal (70)", va="center", fontsize=10, color=ENCRE)
+    ax.add_patch(Rectangle((10.5, 6.2), 0.6, 0.6, fc="white", ec=BLEU, lw=2))
+    ax.text(11.3, 6.5, "contient\n« gratuit » (31)", va="center", fontsize=10, color=BLEU)
+    ax.text(0, -0.75, "Parmi les 31 e-mails qui contiennent « gratuit », 24 sont des spams :", fontsize=10.5,
+            color=ENCRE)
+    ax.text(0, -1.45, f"P(spam | gratuit) = 24 / 31 ≈ {24 / 31:.2f}".replace(".", ","), fontsize=11.5,
+            color=BLEU, fontweight="bold")
+    enregistrer(fig, "bloc-0/semaine-01", "spam-gratuit.svg")
+
+
+def moyenne_mediane():
+    """Cours 8 : un seul salaire élevé tire la moyenne, pas la médiane."""
+    salaires = np.array([150, 180, 200, 220, 250, 2000])
+    fig, ax = plt.subplots(figsize=(6.8, 2.6))
+    ax.plot(salaires, np.zeros_like(salaires), "o", color=ENCRE, ms=9)
+    ax.axvline(np.median(salaires), color=VERT, lw=2)
+    ax.axvline(salaires.mean(), color=ROUGE, lw=2, ls="--")
+    ax.text(np.median(salaires) + 25, 0.62, f"médiane = {np.median(salaires):g}", color=VERT, fontsize=11)
+    ax.text(salaires.mean() + 25, 0.32, f"moyenne = {salaires.mean():g}", color=ROUGE, fontsize=11)
+    ax.text(2000, -0.45, "2 000", ha="center", fontsize=10, color=DOUX)
+    ax.set_ylim(-0.7, 0.9)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("salaire mensuel (milliers de F CFA)")
+    ax.set_xlim(0, 2150)
+    enregistrer(fig, "bloc-0/semaine-01", "moyenne-mediane.svg")
+
+
+# ---------------------------------------------------------------- semaine 2
+
+
+def axes_numpy():
+    """Cours 1 : axis=0 écrase les lignes (une valeur par colonne), axis=1 écrase les colonnes."""
+    notes = np.array([[12, 15, 9], [14, 11, 16]])
+    fig, ax = plt.subplots(figsize=(7, 3.4))
+    ax.set_xlim(-1.6, 7.4)
+    ax.set_ylim(-1.9, 2.4)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    grille(ax, 0, 2, notes)
+    for j, m in enumerate(notes.mean(axis=0)):
+        ax.text(j * 0.8 + 0.4, -0.75, f"{m:g}".replace(".", ","), ha="center", fontsize=13, color=BLEU, fontweight="bold")
+    fleche(ax, (2.75, 1.9), (2.75, 0.1), BLEU)
+    ax.text(-0.05, -1.45, "mean(axis=0) : on descend les lignes,\nune moyenne par matière", fontsize=10, color=BLEU,
+            va="center")
+    for i, m in enumerate(notes.mean(axis=1)):
+        ax.text(3.3, 2 - (i + 0.5) * 0.8, f"{m:.2f}".rstrip("0").rstrip(".").replace(".", ","), va="center",
+                fontsize=13, color=AMBRE, fontweight="bold")
+    fleche(ax, (0.05, 2.25), (2.35, 2.25), AMBRE)
+    ax.text(4.35, 1.2, "mean(axis=1) : on parcourt\nles colonnes, une moyenne\npar élève", fontsize=10, color=AMBRE,
+            va="center")
+    ax.text(-1.5, 1.6, "élève 1", fontsize=10, color=DOUX)
+    ax.text(-1.5, 0.8, "élève 2", fontsize=10, color=DOUX)
+    enregistrer(fig, "bloc-0/semaine-02", "axes.svg")
+
+
+def broadcasting():
+    """Cours 2 : (2, 3) + (3,) — la ligne est répétée sur chaque ligne."""
+    x = np.array([[1, 2, 3], [4, 5, 6]])
+    b = np.array([[100, 200, 300]])
+    fig, ax = plt.subplots(figsize=(8, 2.4))
+    ax.set_xlim(-0.2, 11)
+    ax.set_ylim(-0.6, 1.9)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    t = 0.75
+    grille(ax, 0, 1.6, x, taille=t, police=11)
+    ax.text(2.6, 0.85, "+", fontsize=20, ha="center", va="center", color=DOUX)
+    grille(ax, 3.0, 1.6, b, 0, "ligne", AMBRE, AMBRE_CLAIR, taille=t, police=11)
+    # la ligne étirée (virtuelle)
+    for j in range(3):
+        ax.add_patch(Rectangle((3.0 + j * t, 1.6 - 2 * t), t, t, fc="white", ec=AMBRE, lw=1, ls="--"))
+        ax.text(3.0 + (j + 0.5) * t, 1.6 - 1.5 * t, str(b[0, j]), ha="center", va="center", fontsize=11, color=AMBRE,
+                alpha=0.75)
+    ax.text(5.65, 0.85, "=", fontsize=20, ha="center", va="center", color=DOUX)
+    grille(ax, 6.1, 1.6, x + b, taille=t, police=11)
+    ax.text(0, -0.45, "forme (2, 3)", fontsize=10, color=DOUX)
+    ax.text(3.0, -0.45, "(3,) étirée en (2, 3)", fontsize=10, color=AMBRE)
+    ax.text(6.1, -0.45, "résultat (2, 3)", fontsize=10, color=DOUX)
+    enregistrer(fig, "bloc-0/semaine-02", "broadcasting.svg")
+
+
+# ---------------------------------------------------------------- semaine 3
+
+
+def operations_vecteurs():
+    """Cours 1 : addition (bout à bout, parallélogramme) et multiplication par un scalaire."""
+    u, v = np.array([2, 1]), np.array([1, 3])
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 4.6))
+    repere(a1, -0.5, 4.5, -0.5, 4.5)
+    for debut, fin, c, n, pos in [((0, 0), u, BLEU, "u = (2, 1)", (1.4, 0.2)),
+                                  ((0, 0), v, AMBRE, "v = (1, 3)", (-0.45, 2.2)),
+                                  ((0, 0), u + v, VERT, "u + v = (3, 4)", (1.85, 1.9))]:
+        fleche(a1, debut, tuple(fin), c)
+        a1.text(*pos, n, color=c, fontsize=12, bbox=BOITE)
+    fleche(a1, tuple(u), tuple(u + v), AMBRE, largeur=1.2, ls="--")
+    fleche(a1, tuple(v), tuple(u + v), BLEU, largeur=1.2, ls="--")
+    a1.set_title("Additionner : mettre bout à bout", fontsize=11, color=ENCRE)
+    repere(a2, -2.8, 5.2, -1.8, 2.8)
+    for k, c, decal in [(2, VERT, (0.1, 0.35)), (0.5, AMBRE, (0.05, -0.45)), (-1, ROUGE, (-0.2, -0.55))]:
+        fleche(a2, (0, 0), tuple(k * u), c)
+        a2.text(k * u[0] + decal[0], k * u[1] + decal[1], f"{k:g} u".replace(".", ","), color=c, fontsize=12, bbox=BOITE)
+    a2.set_title("Multiplier par un scalaire : même direction", fontsize=11, color=ENCRE)
+    enregistrer(fig, "bloc-1/semaine-03", "operations.svg")
+
+
+def espace_engendre():
+    """Cours 2 : combinaisons a·u + b·v pour une famille non alignée puis alignée."""
+    rng = np.random.default_rng(0)
+    a, b = rng.uniform(-2, 2, size=(2, 300))
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4.4))
+    for ax, titre, u, v in [(axes[0], "u = (1, 1), v = (1, −1) : tout un plan", (1, 1), (1, -1)),
+                            (axes[1], "u = (1, 2), v = (2, 4) : une seule droite", (1, 2), (2, 4))]:
+        pts = np.outer(a, u) + np.outer(b, v)
+        repere(ax, -6.5, 6.5, -6.5, 6.5)
+        coins = np.array([[-2, -2], [2, -2], [2, 2], [-2, 2]])  # a et b entre −2 et 2
+        ax.fill(*(np.outer(coins[:, 0], u) + np.outer(coins[:, 1], v)).T, color=BLEU_CLAIR, alpha=0.7, lw=0)
+        ax.scatter(pts[:, 0], pts[:, 1], s=6, color=BLEU, alpha=0.5, lw=0)
+        fleche(ax, (0, 0), u, AMBRE, largeur=2.4)
+        fleche(ax, (0, 0), v, ROUGE, largeur=2.4)
+        ax.set_title(titre, fontsize=11, color=ENCRE)
+    enregistrer(fig, "bloc-1/semaine-03", "espace-engendre.svg")
+
+
+def changement_de_base():
+    """Cours 4 : (5, 4) = 4,5 u + 0,5 v dans la base u = (1, 1), v = (1, −1)."""
+    u, v, w = np.array([1, 1]), np.array([1, -1]), np.array([5, 4])
+    c = np.linalg.solve(np.column_stack([u, v]), w)
+    fig, ax = plt.subplots(figsize=(6, 5))
+    repere(ax, -1, 6.5, -2.5, 5.5)
+    for k in range(-3, 9):  # grille de la base (u, v)
+        ax.plot(*(np.outer([-6, 6], v) + k * u).T, color=BLEU_CLAIR, lw=1)
+        ax.plot(*(np.outer([-6, 6], u) + k * v).T, color=BLEU_CLAIR, lw=1)
+    fleche(ax, (0, 0), tuple(c[0] * u), BLEU, largeur=1.6, ls="--")
+    fleche(ax, tuple(c[0] * u), tuple(w), ROUGE, largeur=1.6, ls="--")
+    fleche(ax, (0, 0), tuple(u), BLEU, largeur=2.6)
+    fleche(ax, (0, 0), tuple(v), ROUGE, largeur=2.6)
+    ax.text(0.2, 1.05, "u", color=BLEU, fontsize=12, fontweight="bold")
+    ax.text(0.95, -1.4, "v", color=ROUGE, fontsize=12, fontweight="bold")
+    ax.plot(*w, "o", color=VERT, ms=8)
+    ax.text(0.6, 4.95, "w = (5, 4) = 4,5 u + 0,5 v", color=VERT, fontsize=11, bbox=BOITE)
+    ax.text(1.6, 3.0, "4,5 u", color=BLEU, fontsize=10)
+    ax.set_title("Même vecteur, autres coordonnées : (4,5 ; 0,5) dans la base (u, v)", fontsize=10.5, color=ENCRE)
+    enregistrer(fig, "bloc-1/semaine-03", "changement-de-base.svg")
+
+
+def sous_espaces():
+    """Cours 5 : la droite y = 2x est un sous-espace, la droite y = 2x + 1 non."""
+    x = np.linspace(-3, 3, 50)
+    fig, ax = plt.subplots(figsize=(6, 5))
+    repere(ax, -3, 3, -4, 4)
+    ax.plot(x, 2 * x, color=VERT, lw=2.4, label="y = 2x : sous-espace")
+    ax.plot(x, 2 * x + 1, color=ROUGE, lw=2.4, ls="--", label="y = 2x + 1 : pas un sous-espace")
+    ax.plot([0], [0], "o", color=ENCRE, ms=8)
+    ax.annotate("(0, 0) est sur la première droite,\npas sur la seconde", (0, 0), (0.35, -2.6), fontsize=10,
+                color=ENCRE, arrowprops=dict(arrowstyle="-", color=DOUX, lw=0.8))
+    fleche(ax, (0, 0), (1, 2), VERT, largeur=1.6)
+    fleche(ax, (0, 0), (-1.5, -3), VERT, largeur=1.6)
+    ax.text(1.05, 1.6, "(1, 2)", color=VERT, fontsize=10)
+    ax.text(-2.55, -3.3, "−1,5 · (1, 2)", color=VERT, fontsize=10)
+    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor=GRILLE, framealpha=1, fontsize=10)
+    enregistrer(fig, "bloc-1/semaine-03", "sous-espaces.svg")
+
+
+if __name__ == "__main__":
+    for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
+                   axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces]:
+        figure()

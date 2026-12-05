@@ -54,6 +54,8 @@ $$
 | normal | 7                    | 63                 | 70    |
 | total  | 31                   | 69                 | 100   |
 
+![Grille de 100 cases : 30 spams en beige, 70 e-mails normaux en blanc ; 31 cases encadrées en bleu contiennent « gratuit », dont 24 spams.](images/spam-gratuit.svg "Savoir que l'e-mail contient « gratuit », c'est se restreindre aux 31 cases encadrées.")
+
 Un nouvel e-mail contient « gratuit ». Quelle est la probabilité que ce soit un spam ? On se restreint à la colonne « contient gratuit » : 31 e-mails, dont 24 spams.
 
 $$
