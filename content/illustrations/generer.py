@@ -366,7 +366,190 @@ def sous_espaces():
     enregistrer(fig, "bloc-1/semaine-03", "sous-espaces.svg")
 
 
+# ---------------------------------------------------------------- semaine 4
+
+S4 = "bloc-1/semaine-04"
+
+
+def quadrillage(ax, A, etendue=3, couleur=GRILLE, lw=0.9):
+    """Image du quadrillage entier par la matrice A (droites x = k et y = k)."""
+    t = np.array([-etendue, etendue])
+    for k in range(-etendue, etendue + 1):
+        for p in (np.array([[k, k], t]), np.array([t, [k, k]])):
+            q = A @ p
+            ax.plot(q[0], q[1], color=couleur, lw=lw, zorder=0)
+
+
+def carre(ax, A, couleur, alpha=0.25):
+    coins = A @ np.array([[0, 1, 1, 0], [0, 0, 1, 1]])
+    ax.fill(coins[0], coins[1], color=couleur, alpha=alpha, lw=0)
+    ax.plot(np.append(coins[0], coins[0][0]), np.append(coins[1], coins[1][0]), color=couleur, lw=1.4)
+
+
+def panneau(ax, A, titre, lim=2.6):
+    ax.set_xlim(-lim, lim)
+    ax.set_ylim(-lim, lim)
+    ax.set_aspect("equal")
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.spines[:].set_visible(False)
+    quadrillage(ax, np.eye(2), couleur="#f0f0ec")
+    quadrillage(ax, A, couleur="#c9cad6")
+    ax.axhline(0, color=DOUX, lw=0.8)
+    ax.axvline(0, color=DOUX, lw=0.8)
+    carre(ax, A, BLEU)
+    fleche(ax, (0, 0), tuple(A[:, 0]), AMBRE, largeur=2.2)
+    fleche(ax, (0, 0), tuple(A[:, 1]), ROUGE, largeur=2.2)
+    ax.set_title(titre, fontsize=10.5, color=ENCRE)
+
+
+def matrice_colonnes():
+    """Cours 1 : les colonnes de A sont les images de e1 et e2 ; le carré devient un parallélogramme."""
+    A = np.array([[2, 1], [1, 1]])
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.4, 4.4))
+    for ax, M, titre in [(a1, np.eye(2), "Avant : e₁ = (1, 0), e₂ = (0, 1)"),
+                         (a2, A, "Après A : Ae₁ = (2, 1), Ae₂ = (1, 1)")]:
+        ax.set_xlim(-1.2, 3.6)
+        ax.set_ylim(-1.2, 3.2)
+        ax.set_aspect("equal")
+        ax.spines[:].set_visible(False)
+        ax.tick_params(labelsize=9)
+        quadrillage(ax, M, couleur="#c9cad6")
+        ax.axhline(0, color=DOUX, lw=0.8)
+        ax.axvline(0, color=DOUX, lw=0.8)
+        carre(ax, M, BLEU)
+        fleche(ax, (0, 0), tuple(M[:, 0]), AMBRE, largeur=2.4)
+        fleche(ax, (0, 0), tuple(M[:, 1]), ROUGE, largeur=2.4)
+        ax.set_title(titre, fontsize=10.5, color=ENCRE)
+    a2.text(3.05, 2.0, "(3, 2)", fontsize=10, color=BLEU, bbox=BOITE)
+    a1.text(1.05, 1.05, "(1, 1)", fontsize=10, color=BLEU, bbox=BOITE)
+    enregistrer(fig, S4, "colonnes-images.svg")
+
+
+def transformations():
+    """Cours 1 : quatre transformations usuelles du plan."""
+    c, s = np.cos(np.pi / 2), np.sin(np.pi / 2)
+    cas = [
+        (np.array([[2, 0], [0, 0.5]]), "Étirement\n[[2, 0], [0, 0,5]]"),
+        (np.array([[c, -s], [s, c]]).round(10), "Rotation de 90°\n[[0, −1], [1, 0]]"),
+        (np.array([[1, 1], [0, 1]]), "Cisaillement\n[[1, 1], [0, 1]]"),
+        (np.array([[1, 0], [0, 0]]), "Projection sur l’axe x\n[[1, 0], [0, 0]]"),
+    ]
+    fig, axes = plt.subplots(1, 4, figsize=(11, 3.3))
+    for ax, (A, titre) in zip(axes, cas):
+        panneau(ax, A, titre)
+    enregistrer(fig, S4, "transformations.svg")
+
+
+def drapeau():
+    """Petite forme asymétrique (un « F ») pour voir les rotations et symétries."""
+    return np.array([[0, 0, 0, 0.9, 0.9, 0, 0, 0.6, 0.6, 0], [0, 1.6, 1.6, 1.6, 1.6, 1.6, 0.8, 0.8, 0.8, 0.8]])
+
+
+def composition():
+    """Cours 2 : SR (rotation puis symétrie) et RS (symétrie puis rotation) ne donnent pas la même chose."""
+    R, S = np.array([[0, -1], [1, 0]]), np.array([[1, 0], [0, -1]])
+    F = drapeau()
+    fig, axes = plt.subplots(1, 3, figsize=(10, 3.6))
+    for ax, M, titre, c in [(axes[0], np.eye(2), "Forme de départ", ENCRE),
+                            (axes[1], S @ R, "SR : rotation, puis symétrie", BLEU),
+                            (axes[2], R @ S, "RS : symétrie, puis rotation", AMBRE)]:
+        repere(ax, -2, 2, -2, 2)
+        ax.set_xticks([-2, -1, 0, 1, 2])
+        ax.tick_params(labelsize=8)
+        G = M @ F
+        for k in range(0, F.shape[1], 2):
+            ax.plot(G[0, k:k + 2], G[1, k:k + 2], color=c, lw=3.5, solid_capstyle="round")
+        ax.set_title(titre, fontsize=10.5, color=ENCRE)
+    enregistrer(fig, S4, "composition.svg")
+
+
+def trois_cas():
+    """Cours 3 : deux équations à deux inconnues = deux droites."""
+    x = np.linspace(-1, 4, 50)
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.6))
+    cas = [
+        ("Une solution", [(lambda x: 2 - x + 0 * x, "x + y = 2"), (lambda x: x, "x − y = 0")], (1, 1)),
+        ("Aucune solution", [(lambda x: 2 - x, "x + y = 2"), (lambda x: 2.5 - x, "2x + 2y = 5")], None),
+        ("Une infinité", [(lambda x: 2 - x, "x + y = 2"), (lambda x: 2 - x, "3x + 3y = 6")], None),
+    ]
+    for ax, (titre, droites, sol) in zip(axes, cas):
+        ax.set_xlim(-1, 4)
+        ax.set_ylim(-1.5, 3.5)
+        ax.set_aspect("equal")
+        ax.grid(True, color=GRILLE, lw=0.8)
+        ax.axhline(0, color=DOUX, lw=0.8)
+        ax.axvline(0, color=DOUX, lw=0.8)
+        ax.spines[:].set_visible(False)
+        ax.tick_params(labelsize=8)
+        styles = [dict(color=BLEU, lw=2.4), dict(color=AMBRE, lw=2.4, ls="--")]
+        if titre == "Une infinité":
+            styles = [dict(color=BLEU, lw=5, alpha=0.45), dict(color=AMBRE, lw=2, ls="--")]
+        for (f, nom), st in zip(droites, styles):
+            ax.plot(x, f(x), label=nom, **st)
+        if sol:
+            ax.plot(*sol, "o", color=VERT, ms=8, zorder=5)
+            ax.text(sol[0] + 0.15, sol[1] + 0.3, "(1, 1)", color=VERT, fontsize=10, bbox=BOITE)
+        ax.set_title(titre, fontsize=11, color=ENCRE)
+        ax.legend(loc="lower left", fontsize=9, frameon=True, facecolor="white", edgecolor=GRILLE, framealpha=1)
+    enregistrer(fig, S4, "trois-cas.svg")
+
+
+def determinant():
+    """Cours 4 : |det| = facteur d'aire ; det = 0 écrase le plan sur une droite."""
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.9))
+    cas = [
+        (np.eye(2), "Carré unité : aire 1", "det = 1"),
+        (np.array([[3, 1], [1, 2]]), "A = [[3, 1], [1, 2]]", "det = 3 × 2 − 1 × 1 = 5 : aire 5"),
+        (np.array([[1, 2], [2, 4]]), "B = [[1, 2], [2, 4]]", "det = 1 × 4 − 2 × 2 = 0 : aire 0"),
+    ]
+    for ax, (A, titre, legende) in zip(axes, cas):
+        ax.set_xlim(-0.6, 4.4)
+        ax.set_ylim(-0.6, 6.4)
+        ax.set_aspect("equal")
+        ax.grid(True, color=GRILLE, lw=0.8)
+        ax.axhline(0, color=DOUX, lw=0.8)
+        ax.axvline(0, color=DOUX, lw=0.8)
+        ax.spines[:].set_visible(False)
+        ax.tick_params(labelsize=8)
+        carre(ax, A, BLEU, alpha=0.3)
+        fleche(ax, (0, 0), tuple(A[:, 0]), AMBRE, largeur=2.2)
+        fleche(ax, (0, 0), tuple(A[:, 1]), ROUGE, largeur=2.2)
+        ax.set_title(titre, fontsize=10.5, color=ENCRE)
+        ax.text(-0.4, 5.8, legende, fontsize=9.5, color=BLEU, bbox=BOITE)
+    enregistrer(fig, S4, "determinant.svg")
+
+
+def noyau_image():
+    """Cours 5 : A = [[1, 2], [2, 4]] écrase le noyau sur 0 et envoie tout le plan sur une droite."""
+    A = np.array([[1, 2], [2, 4]])
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 4.4))
+    t = np.linspace(-3, 3, 2)
+    repere(a1, -3, 3, -3, 3)
+    a1.plot(-2 * t, t, color=ROUGE, lw=3, label="noyau : x + 2y = 0")
+    pts = {"u = (1, 0)": (np.array([1, 0]), BLEU), "v = (0, 1)": (np.array([0, 1]), AMBRE),
+           "w = (−2, 1)": (np.array([-2, 1]), ROUGE)}
+    for nom, (p, c) in pts.items():
+        fleche(a1, (0, 0), tuple(p), c, largeur=2.2)
+        a1.text(p[0] + 0.1, p[1] + 0.2, nom, color=c, fontsize=10, bbox=BOITE)
+    a1.set_title("Départ : le plan", fontsize=11, color=ENCRE)
+    a1.legend(loc="lower right", fontsize=9, frameon=True, facecolor="white", edgecolor=GRILLE, framealpha=1)
+    repere(a2, -3, 5, -3, 5)
+    a2.plot(1.25 * t + 1, 2.5 * t + 2, color=VERT, lw=3, label="image : la droite y = 2x")
+    for nom, (p, c) in pts.items():
+        q = A @ p
+        if q.any():
+            fleche(a2, (0, 0), tuple(q), c, largeur=2.2)
+            a2.text(q[0] + 0.15, q[1] - 0.1, f"A{nom[0]} = ({q[0]}, {q[1]})", color=c, fontsize=10, bbox=BOITE)
+    a2.plot([0], [0], "o", color=ROUGE, ms=8)
+    a2.text(0.25, -0.7, "Aw = (0, 0)", color=ROUGE, fontsize=10, bbox=BOITE)
+    a2.set_title("Arrivée : tout tombe sur une droite", fontsize=11, color=ENCRE)
+    a2.legend(loc="lower right", fontsize=9, frameon=True, facecolor="white", edgecolor=GRILLE, framealpha=1)
+    enregistrer(fig, S4, "noyau-image.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
-                   axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces]:
+                   axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
+                   matrice_colonnes, transformations, composition, trois_cas, determinant, noyau_image]:
         figure()

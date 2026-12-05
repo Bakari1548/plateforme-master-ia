@@ -219,6 +219,11 @@ describe('inlineImages', () => {
     expect(out).toContain('![Logo](https://exemple.sn/l.png)');
     expect(() => inlineImages('![](a.svg)', dir, 'cours')).toThrow(/texte alternatif/);
     expect(() => inlineImages('![x](b.svg)', dir, 'cours')).toThrow(/introuvable/);
+    expect(() => inlineImages('![A = [[1, 2]]](a.svg)', dir, 'cours')).toThrow(/crochets/);
+    // Prettier réécrit les légendes entre apostrophes : elles doivent aussi être reconnues.
+    expect(inlineImages("![Une pente](a.svg 'La tangente')", dir, 'cours')).toMatch(
+      /^!\[Une pente\]\(data:image\/svg\+xml;base64,[^ ]+ 'La tangente'\)$/,
+    );
     rmSync(dir, { recursive: true, force: true });
   });
 });
