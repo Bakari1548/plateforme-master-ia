@@ -21,7 +21,7 @@ export function ProjetsPage() {
       {isPending ? <p className="text-muted">Chargement…</p> : null}
       {error ? <Alert tone="error">{error.message}</Alert> : null}
       {course && blocks.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[#c9cad6] p-6 text-center text-muted">
+        <p className="rounded-2xl border border-dashed border-field p-6 text-center text-muted">
           Aucun projet publié pour l’instant.
         </p>
       ) : null}
@@ -40,7 +40,7 @@ export function ProjetsPage() {
                 </span>
               </span>
               {locked ? (
-                <span className="flex items-center gap-1.5 rounded-full bg-[#ececE6] px-3 py-1 text-xs font-semibold text-muted">
+                <span className="flex items-center gap-1.5 rounded-full bg-neutral-soft px-3 py-1 text-xs font-semibold text-muted">
                   <LockIcon /> Verrouillé
                 </span>
               ) : project.status ? (

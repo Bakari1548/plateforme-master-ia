@@ -136,7 +136,7 @@ function Editor({ note, blockNumber }: { note: NoteDto; blockNumber: number }) {
               '## À retenir\n- Une définition, en une phrase\n- Une formule : $\\det(A) \\neq 0$\n\n## Mes pièges\n- …'
             }
             aria-describedby={`${textId}-aide`}
-            className="min-h-80 w-full rounded-xl border-[1.5px] border-[#c9cad6] bg-surface p-4 font-mono text-[15px] leading-relaxed focus:border-accent focus:outline-none"
+            className="min-h-80 w-full rounded-xl border-[1.5px] border-field bg-surface p-4 font-mono text-[15px] leading-relaxed focus:border-accent focus:outline-none"
           />
           <p id={`${textId}-aide`} className="text-sm text-muted">
             Markdown accepté : titres avec <code>##</code>, listes avec <code>-</code>, formules
@@ -151,7 +151,7 @@ function Editor({ note, blockNumber }: { note: NoteDto; blockNumber: number }) {
           <LessonRenderer markdown={text} />
         </div>
       ) : (
-        <p className="rounded-xl border border-dashed border-[#c9cad6] p-6 text-center text-muted">
+        <p className="rounded-xl border border-dashed border-field p-6 text-center text-muted">
           La fiche est vide.
         </p>
       )}

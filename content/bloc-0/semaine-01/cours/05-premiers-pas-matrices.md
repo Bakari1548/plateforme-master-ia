@@ -32,6 +32,8 @@ $$
 \begin{pmatrix} 19 & 22 \\ 43 & 50 \end{pmatrix}
 $$
 
+![La ligne 1 de A et la colonne 1 de B sont surlignées ; leur produit donne la case (1, 1) de AB, égale à 1 × 5 + 2 × 7 = 19.](images/produit-matriciel.svg 'Chaque case de AB : une ligne de A fois une colonne de B.')
+
 **Quand est-ce possible ?** Il faut qu'une ligne de $A$ ait autant de nombres qu'une colonne de $B$ : le nombre de **colonnes de $A$** doit égaler le nombre de **lignes de $B$**. Un produit $(m \times n)$ par $(n \times p)$ donne une matrice $m \times p$.
 
 | Taille de $A$ | Taille de $B$ | Produit $AB$                      |

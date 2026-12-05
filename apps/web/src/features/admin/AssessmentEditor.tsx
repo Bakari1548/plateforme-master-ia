@@ -128,7 +128,7 @@ export function AssessmentEditor({
   );
 }
 
-const selectClass = 'h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px]';
+const selectClass = 'h-12 rounded-xl border-[1.5px] border-field bg-surface px-3 text-[15px]';
 
 const intIn = (raw: string, min: number, max: number) => {
   const value = Number(raw);
@@ -255,7 +255,7 @@ function AssessmentSettings({
                 onChange={(event) =>
                   setRules(rules.map((r, j) => (j === i ? { ...r, theme: event.target.value } : r)))
                 }
-                className="h-11 min-w-48 flex-1 rounded-lg border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px]"
+                className="h-11 min-w-48 flex-1 rounded-lg border-[1.5px] border-field bg-surface px-3 text-[15px]"
               />
               <input
                 aria-label={`Nombre de questions « ${rule.theme || `thème ${i + 1}`} »`}
@@ -264,7 +264,7 @@ function AssessmentSettings({
                 onChange={(event) =>
                   setRules(rules.map((r, j) => (j === i ? { ...r, count: event.target.value } : r)))
                 }
-                className="h-11 w-20 rounded-lg border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px]"
+                className="h-11 w-20 rounded-lg border-[1.5px] border-field bg-surface px-3 text-[15px]"
               />
               <button
                 type="button"
@@ -656,7 +656,7 @@ function QuestionForm({
                 aria-label={`Texte du choix ${choice.id.toUpperCase()}`}
                 value={choice.text}
                 onChange={(event) => setChoice(choice.id, { text: event.target.value })}
-                className="h-11 min-w-0 flex-1 rounded-lg border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px]"
+                className="h-11 min-w-0 flex-1 rounded-lg border-[1.5px] border-field bg-surface px-3 text-[15px]"
               />
               <button
                 type="button"

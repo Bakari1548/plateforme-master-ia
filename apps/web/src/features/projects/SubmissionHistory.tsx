@@ -9,7 +9,7 @@ import { RubricScores } from './RubricForm';
 import { formatSize } from './use-projects';
 
 const STATUS_STYLES: Record<SubmissionStatus, string> = {
-  DRAFT: 'bg-[#ececE6] text-muted',
+  DRAFT: 'bg-neutral-soft text-muted',
   SUBMITTED: 'bg-accent-soft text-accent-hover',
   IN_REVIEW: 'bg-accent-soft text-accent-hover',
   CHANGES_REQUESTED: 'bg-amber-soft text-amber-ink',

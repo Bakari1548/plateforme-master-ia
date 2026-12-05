@@ -26,6 +26,7 @@ const lazyPage = (load: () => Promise<{ default: React.ComponentType }>) => ({
 /** Routes de l'interface (dossier de conception, « Interface React »). */
 export const router = createBrowserRouter([
   { path: '/', element: <AccueilPage /> },
+  { path: '/programme', ...lazyPage(() => import('../pages/ProgrammePage')) },
   { path: '/inscription', element: <InscriptionPage /> },
   { path: '/connexion', element: <ConnexionPage /> },
   { path: '/verifier-email', element: <VerifierEmailPage /> },

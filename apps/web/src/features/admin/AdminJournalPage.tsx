@@ -46,17 +46,17 @@ export function AdminJournalPage() {
             <tbody>
               {logs.map((log) => (
                 <tr key={log.id}>
-                  <td className="border-b border-[#efefea] px-4 py-2.5 whitespace-nowrap">
+                  <td className="border-b border-line-soft px-4 py-2.5 whitespace-nowrap">
                     {dateFormat.format(new Date(log.createdAt))}
                   </td>
-                  <td className="border-b border-[#efefea] px-4 py-2.5 whitespace-nowrap">
+                  <td className="border-b border-line-soft px-4 py-2.5 whitespace-nowrap">
                     {log.actorName ?? <span className="text-muted">Compte supprimé</span>}
                   </td>
-                  <td className="border-b border-[#efefea] px-4 py-2.5 font-semibold">
+                  <td className="border-b border-line-soft px-4 py-2.5 font-semibold">
                     {log.action}
                   </td>
-                  <td className="border-b border-[#efefea] px-4 py-2.5">{log.entityType}</td>
-                  <td className="border-b border-[#efefea] px-4 py-2.5 font-mono text-xs text-muted">
+                  <td className="border-b border-line-soft px-4 py-2.5">{log.entityType}</td>
+                  <td className="border-b border-line-soft px-4 py-2.5 font-mono text-xs text-muted">
                     {log.details ? JSON.stringify(log.details) : ''}
                   </td>
                 </tr>

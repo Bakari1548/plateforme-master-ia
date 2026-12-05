@@ -56,9 +56,9 @@ export function QuestionView({ question, answer, onChange, review }: Props) {
       {choices.map((choice, index) => {
         const isPicked = picked.includes(choice.id);
         const isRight = correct.includes(choice.id);
-        let tone = 'border-[#d6d7de] bg-surface';
+        let tone = 'border-field bg-surface';
         let mark = '';
-        if (!review && isPicked) tone = 'border-accent bg-[#eef0fd]';
+        if (!review && isPicked) tone = 'border-accent bg-accent-soft/60';
         if (review && isRight) {
           tone = 'border-success bg-success-soft';
           mark = isPicked ? 'Votre choix · bonne réponse' : 'Bonne réponse';
@@ -151,7 +151,7 @@ function NumericAnswer({ answer, onChange, review }: Omit<Props, 'question'>) {
           setRaw(event.target.value);
           onChange?.(parseDecimal(event.target.value));
         }}
-        className={`h-14 rounded-xl border-[1.5px] bg-surface px-4 text-lg ${invalid ? 'border-danger' : 'border-[#c9cad6] focus:border-accent'}`}
+        className={`h-14 rounded-xl border-[1.5px] bg-surface px-4 text-lg ${invalid ? 'border-danger' : 'border-field focus:border-accent'}`}
       />
       {invalid ? (
         <p id={`${id}-erreur`} className="text-sm text-danger">

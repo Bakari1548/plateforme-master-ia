@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router';
 import { useCurrentUser, useLogout } from '../features/auth/use-auth';
+import { ThemeToggle } from './ThemeToggle';
 import { Logo } from './ui';
 
 const links = [
@@ -36,7 +37,7 @@ export function AppLayout() {
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  `flex min-h-11 items-center border-b-2 px-3 text-sm ${isActive ? 'border-accent font-semibold text-accent' : 'border-transparent text-[#3d4048]'}`
+                  `flex min-h-11 items-center border-b-2 px-3 text-sm ${isActive ? 'border-accent font-semibold text-accent' : 'border-transparent text-ink-soft'}`
                 }
               >
                 {link.label}
@@ -44,11 +45,12 @@ export function AppLayout() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1 sm:gap-3">
+            <ThemeToggle />
             {isReviewer ? (
               <NavLink
                 to="/correction"
                 className={({ isActive }) =>
-                  `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${isActive ? 'bg-accent-soft text-accent-hover' : 'text-[#3d4048] hover:bg-paper'}`
+                  `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${isActive ? 'bg-accent-soft text-accent-hover' : 'text-ink-soft hover:bg-paper'}`
                 }
               >
                 Correction
@@ -58,7 +60,7 @@ export function AppLayout() {
               <NavLink
                 to="/admin"
                 className={({ isActive }) =>
-                  `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${isActive ? 'bg-accent-soft text-accent-hover' : 'text-[#3d4048] hover:bg-paper'}`
+                  `flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${isActive ? 'bg-accent-soft text-accent-hover' : 'text-ink-soft hover:bg-paper'}`
                 }
               >
                 Administration

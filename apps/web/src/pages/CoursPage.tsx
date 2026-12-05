@@ -57,7 +57,7 @@ export function CoursPage() {
       <main className="min-w-0 flex-[999_1_560px]">
         <Link
           to={`/semaines/${week.number}${suffix}`}
-          className="flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-[#3d4048]"
+          className="flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-ink-soft"
         >
           <ChevronLeftIcon /> Semaine {week.number} · {week.title}
         </Link>
@@ -147,7 +147,7 @@ export function LessonLinks({
           <Link
             to={`/semaines/${week.number}/cours/${l.position}${suffix}`}
             aria-current={l.id === current ? 'page' : undefined}
-            className={`flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-sm ${l.id === current ? 'bg-accent-soft font-semibold text-accent-hover' : 'text-[#3d4048] hover:bg-paper'}`}
+            className={`flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-sm ${l.id === current ? 'bg-accent-soft font-semibold text-accent-hover' : 'text-ink-soft hover:bg-paper'}`}
           >
             <LessonBadge lesson={l} />
             <span className="min-w-0">{l.title}</span>
@@ -162,7 +162,7 @@ export function LessonLinks({
 export function LessonBadge({ lesson }: { lesson: LessonDto }) {
   return (
     <span
-      className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${lesson.completed ? 'bg-success text-white' : 'bg-[#ececE6] text-muted'}`}
+      className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${lesson.completed ? 'bg-success text-white' : 'bg-neutral-soft text-muted'}`}
     >
       {lesson.completed ? <CheckIcon /> : lesson.position}
       <span className="sr-only">{lesson.completed ? ' (terminé)' : ''}</span>

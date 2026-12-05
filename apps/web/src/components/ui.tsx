@@ -41,7 +41,7 @@ export function Button({
 }: ButtonProps) {
   const styles = {
     primary: 'bg-accent text-white hover:bg-accent-hover disabled:bg-accent/50',
-    secondary: 'border-[1.5px] border-[#c9cad6] bg-surface text-ink hover:bg-paper',
+    secondary: 'border-[1.5px] border-field bg-surface text-ink hover:bg-paper',
     danger: 'bg-danger text-white hover:bg-danger/90 disabled:bg-danger/50',
   }[variant];
   return (
@@ -86,7 +86,7 @@ export function TextField({
         id={inputId}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`h-12 rounded-xl border-[1.5px] bg-surface px-3.5 text-[15px] ${error ? 'border-danger' : 'border-[#c9cad6] focus:border-accent'} ${className}`}
+        className={`h-12 rounded-xl border-[1.5px] bg-surface px-3.5 text-[15px] ${error ? 'border-danger' : 'border-field focus:border-accent'} ${className}`}
       />
       {error ? (
         <p id={`${inputId}-error`} className="text-sm text-danger">
@@ -123,7 +123,7 @@ export function TextArea({ label, error, hint, id, className = '', ref, ...props
         id={inputId}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={`rounded-xl border-[1.5px] bg-surface p-3.5 font-mono text-sm leading-relaxed ${error ? 'border-danger' : 'border-[#c9cad6] focus:border-accent'} ${className}`}
+        className={`rounded-xl border-[1.5px] bg-surface p-3.5 font-mono text-sm leading-relaxed ${error ? 'border-danger' : 'border-field focus:border-accent'} ${className}`}
       />
       {error ? (
         <p id={`${inputId}-error`} className="text-sm text-danger">

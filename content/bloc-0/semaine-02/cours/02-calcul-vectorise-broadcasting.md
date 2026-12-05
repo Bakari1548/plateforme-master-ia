@@ -38,6 +38,8 @@ x + np.array([100, 200, 300]) # la ligne (3,) est répétée sur chaque ligne
 #  [104 205 306]]
 ```
 
+![Un tableau 2 × 3 plus la ligne (100, 200, 300), recopiée en pointillés sur la deuxième ligne, donne le tableau (101, 202, 303 ; 104, 205, 306).](images/broadcasting.svg 'La ligne de forme (3,) est étirée sur les deux lignes, sans copie réelle des données.')
+
 **La règle.** On compare les formes **en partant de la droite**. Deux dimensions sont compatibles si elles sont **égales** ou si l'une des deux vaut **1** (ou est absente). Sinon, NumPy lève une erreur.
 
 | Forme A  | Forme B  | Résultat   | Pourquoi                             |

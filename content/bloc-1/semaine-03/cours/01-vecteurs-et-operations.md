@@ -34,6 +34,8 @@ $$
 
 **Sur un dessin**, on place la flèche de $\vec{v}$ au bout de celle de $\vec{u}$ : la somme $\vec{u} + \vec{v}$ va de l'origine jusqu'au bout de cette deuxième flèche. C'est aussi la diagonale du parallélogramme construit sur $\vec{u}$ et $\vec{v}$. Si $\vec{u}$ représente un déplacement de 2 pas vers l'est et 1 vers le nord, et $\vec{v}$ un déplacement de 1 vers l'est et 3 vers le nord, faire l'un puis l'autre revient au déplacement $(3, 4)$.
 
+![À gauche, u = (2, 1) et v = (1, 3) mis bout à bout donnent u + v = (3, 4), diagonale du parallélogramme. À droite, 2u, 0,5u et −u restent sur la même droite que u.](images/operations.svg "Additionner, c'est mettre les flèches bout à bout ; multiplier par un nombre allonge, raccourcit ou retourne la flèche.")
+
 ## La multiplication par un scalaire
 
 On multiplie un vecteur par un nombre $\lambda$ en multipliant **chaque composante** :

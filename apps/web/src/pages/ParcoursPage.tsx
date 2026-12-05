@@ -40,7 +40,7 @@ export function ParcoursPage() {
                   </h2>
                 </div>
                 {locked ? (
-                  <span className="flex items-center gap-1.5 rounded-full bg-[#ececE6] px-3 py-1 text-xs font-semibold text-muted">
+                  <span className="flex items-center gap-1.5 rounded-full bg-neutral-soft px-3 py-1 text-xs font-semibold text-muted">
                     <LockIcon /> Verrouillé
                   </span>
                 ) : (
@@ -56,7 +56,7 @@ export function ParcoursPage() {
               ) : (
                 <ul className="mt-3 flex flex-col">
                   {block.weeks.map((week) => (
-                    <li key={week.id} className="border-t border-[#efefea] first:border-t-0">
+                    <li key={week.id} className="border-t border-line-soft first:border-t-0">
                       {locked ? (
                         <span className="flex min-h-11 items-center gap-2 text-sm text-muted">
                           <span className="w-8 shrink-0 font-semibold">S{week.number}</span>
@@ -144,13 +144,13 @@ function BlockEvaluation({
     </>
   );
   return locked ? (
-    <p className="mt-2 flex min-h-11 items-center gap-2 rounded-xl bg-[#ececE6] px-3 text-sm text-muted">
+    <p className="mt-2 flex min-h-11 items-center gap-2 rounded-xl bg-neutral-soft px-3 text-sm text-muted">
       {content}
     </p>
   ) : (
     <Link
       to={to}
-      className="mt-2 flex min-h-11 items-center gap-2 rounded-xl bg-accent-soft px-3 text-sm text-accent-hover hover:bg-[#d9dbf6]"
+      className="mt-2 flex min-h-11 items-center gap-2 rounded-xl bg-accent-soft px-3 text-sm text-accent-hover hover:bg-accent/15"
     >
       {content}
     </Link>

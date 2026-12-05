@@ -31,6 +31,8 @@ Autrement dit, les combinaisons linéaires ne font jamais sortir de $F$ : c'est 
 | le disque $x^2 + y^2 \le 1$     | non           | $(1, 0)$ y est, mais pas $3 \cdot (1, 0) = (3, 0)$         |
 | $\{\vec{0}\}$ et le plan entier | oui           | les deux cas extrêmes                                      |
 
+![La droite y = 2x passe par l'origine et contient les multiples de (1, 2) ; la droite parallèle y = 2x + 1 ne passe pas par l'origine.](images/sous-espaces.svg "Seule la droite qui passe par l'origine est un sous-espace.")
+
 **Pour montrer qu'un ensemble n'est pas un sous-espace**, un seul contre-exemple suffit, et le premier réflexe est de vérifier s'il contient $\vec{0}$.
 
 Dans $\mathbb{R}^2$, les sous-espaces sont exactement : $\{\vec{0}\}$, les droites passant par l'origine, et le plan entier. Dans $\mathbb{R}^3$, il faut ajouter les plans passant par l'origine.

@@ -67,7 +67,7 @@ function LearnerCard({ learner }: { learner: LearnerSummary }) {
           <p className="font-semibold">
             {learner.name}
             {learner.status === 'DISABLED' ? (
-              <span className="ml-2 rounded-full bg-[#ececE6] px-2 py-0.5 text-xs font-semibold text-muted">
+              <span className="ml-2 rounded-full bg-neutral-soft px-2 py-0.5 text-xs font-semibold text-muted">
                 désactivé
               </span>
             ) : null}
@@ -117,7 +117,7 @@ function LearnerCard({ learner }: { learner: LearnerSummary }) {
               id={selectId}
               value={blockNumber}
               onChange={(event) => setBlockNumber(event.target.value)}
-              className="h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3 text-[15px]"
+              className="h-12 rounded-xl border-[1.5px] border-field bg-surface px-3 text-[15px]"
             >
               <option value="">Choisir…</option>
               {closed.map((b) => (

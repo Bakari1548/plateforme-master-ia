@@ -156,7 +156,7 @@ function WeekForm({ week }: { week: WeekDetail }) {
           <select
             id="week-status"
             {...form.register('status')}
-            className="h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3"
+            className="h-12 rounded-xl border-[1.5px] border-field bg-surface px-3"
           >
             <option value="DRAFT">Brouillon</option>
             <option value="PUBLISHED">Publié</option>
@@ -262,7 +262,7 @@ function ResourcesEditor({ week }: { week: WeekDetail }) {
         {week.resources.map((r) => (
           <li
             key={r.id}
-            className="flex flex-wrap items-center justify-between gap-2 border-b border-[#efefea] py-2 text-sm"
+            className="flex flex-wrap items-center justify-between gap-2 border-b border-line-soft py-2 text-sm"
           >
             <a
               href={r.url}
@@ -308,7 +308,7 @@ function ResourcesEditor({ week }: { week: WeekDetail }) {
             <select
               id="resource-type"
               {...form.register('type')}
-              className="h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3"
+              className="h-12 rounded-xl border-[1.5px] border-field bg-surface px-3"
             >
               {RESOURCE_TYPES.map((t) => (
                 <option key={t} value={t}>
@@ -634,7 +634,7 @@ function ExerciseForm({
         <select
           id={`exercice-cours-${exercise?.id ?? 'nouveau'}`}
           {...form.register('lessonId', { setValueAs: (v) => (v === '' ? null : v) })}
-          className="h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3"
+          className="h-12 rounded-xl border-[1.5px] border-field bg-surface px-3"
         >
           {week.lessons.map((l) => (
             <option key={l.id} value={l.id}>

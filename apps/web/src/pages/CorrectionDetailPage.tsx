@@ -41,7 +41,7 @@ export function CorrectionDetailPage() {
       <div>
         <Link
           to="/correction"
-          className="flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-[#3d4048]"
+          className="flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-ink-soft"
         >
           <ChevronLeftIcon /> File de correction
         </Link>

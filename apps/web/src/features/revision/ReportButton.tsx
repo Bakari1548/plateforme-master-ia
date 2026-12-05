@@ -63,7 +63,7 @@ export function ReportButton({
         placeholder="Par exemple : la correction donne 5, mais le bon résultat est 4."
         aria-invalid={fieldError ? true : undefined}
         aria-describedby={fieldError ? `${id}-erreur` : undefined}
-        className="w-full rounded-xl border-[1.5px] border-[#c9cad6] bg-surface p-3 text-[15px] focus:border-accent focus:outline-none"
+        className="w-full rounded-xl border-[1.5px] border-field bg-surface p-3 text-[15px] focus:border-accent focus:outline-none"
       />
       {fieldError ? (
         <p id={`${id}-erreur`} className="text-sm text-danger">

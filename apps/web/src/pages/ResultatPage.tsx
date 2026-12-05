@@ -40,7 +40,7 @@ export function ResultatPage() {
     <main className="mx-auto flex max-w-[880px] flex-col gap-6 px-5 py-6 md:px-8 md:py-8">
       <Link
         to={back.to}
-        className="flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-[#3d4048]"
+        className="flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-ink-soft"
       >
         <ChevronLeftIcon /> {back.label}
       </Link>
@@ -105,7 +105,7 @@ export function ResultatPage() {
           {result.kind === 'QUIZ' && result.weekNumber ? (
             <Link
               to={`/semaines/${result.weekNumber}/quiz`}
-              className="inline-flex min-h-12 items-center rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-5 font-semibold text-ink hover:bg-paper"
+              className="inline-flex min-h-12 items-center rounded-xl border-[1.5px] border-field bg-surface px-5 font-semibold text-ink hover:bg-paper"
             >
               Recommencer le quiz
             </Link>
@@ -123,7 +123,7 @@ export function ResultatPage() {
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[13px] font-semibold">Question {index + 1}</span>
-              <span className="rounded-full bg-[#ececE6] px-2.5 py-1 text-xs text-muted">
+              <span className="rounded-full bg-neutral-soft px-2.5 py-1 text-xs text-muted">
                 {QUESTION_TYPE_LABELS[q.type]}
               </span>
               <span
@@ -216,7 +216,7 @@ function ExamReport({ result }: { result: AttemptResult }) {
               <li key={week.number}>
                 <Link
                   to={`/semaines/${week.number}`}
-                  className="inline-flex min-h-10 items-center rounded-full border border-[#c9cad6] bg-surface px-3.5 text-sm font-semibold text-accent hover:border-accent"
+                  className="inline-flex min-h-10 items-center rounded-full border border-field bg-surface px-3.5 text-sm font-semibold text-accent hover:border-accent"
                 >
                   S{week.number} · {week.title}
                 </Link>

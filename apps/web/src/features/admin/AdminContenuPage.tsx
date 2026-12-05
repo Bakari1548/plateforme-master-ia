@@ -25,7 +25,7 @@ export function AdminContenuPage() {
         <h1 className="font-display text-3xl font-semibold">Contenu du parcours</h1>
         <Link
           to="/admin/import"
-          className="flex min-h-11 items-center rounded-xl border-[1.5px] border-[#c9cad6] px-4 text-sm font-semibold text-ink"
+          className="flex min-h-11 items-center rounded-xl border-[1.5px] border-field px-4 text-sm font-semibold text-ink"
         >
           Importer un fichier
         </Link>
@@ -94,12 +94,12 @@ function BlockCard({ block }: { block: BlockSummary }) {
             <tbody>
               {block.weeks.map((week) => (
                 <tr key={week.id}>
-                  <td className="border-b border-[#efefea] py-2.5 font-semibold">{week.number}</td>
-                  <td className="border-b border-[#efefea] py-2.5">{week.title}</td>
-                  <td className="border-b border-[#efefea] py-2.5">
+                  <td className="border-b border-line-soft py-2.5 font-semibold">{week.number}</td>
+                  <td className="border-b border-line-soft py-2.5">{week.title}</td>
+                  <td className="border-b border-line-soft py-2.5">
                     <StatusBadge status={week.status} />
                   </td>
-                  <td className="border-b border-[#efefea] py-2.5 text-right">
+                  <td className="border-b border-line-soft py-2.5 text-right">
                     <span className="inline-flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
                       <WeekPublishButton week={week} />
                       <Link
@@ -209,7 +209,7 @@ function NewWeekForm({ blocks }: { blocks: BlockSummary[] }) {
           <select
             id="new-week-block"
             {...form.register('blockId')}
-            className="h-12 rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-3"
+            className="h-12 rounded-xl border-[1.5px] border-field bg-surface px-3"
           >
             {blocks.map((b) => (
               <option key={b.id} value={b.id}>

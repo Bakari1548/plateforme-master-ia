@@ -29,7 +29,7 @@ export function ExamPage() {
   const back = (
     <Link
       to="/parcours"
-      className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#3d4048]"
+      className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-ink-soft"
     >
       <ChevronLeftIcon /> Parcours
     </Link>
@@ -40,7 +40,7 @@ export function ExamPage() {
       <AttemptRunner
         attempt={attempt}
         heading={`Examen · Bloc ${blockNumber}`}
-        back={<span className="text-sm font-semibold text-[#3d4048]">Examen en cours</span>}
+        back={<span className="text-sm font-semibold text-ink-soft">Examen en cours</span>}
         persist
       />
     );

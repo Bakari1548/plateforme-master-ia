@@ -8,3 +8,4 @@ export * from './admin.js';
 export * from './projects.js';
 export * from './revision.js';
 export * from './account.js';
+export * from './programme.js';

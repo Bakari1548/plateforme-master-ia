@@ -226,7 +226,7 @@ function ExportSection() {
       <a
         href={accountApi.exportUrl()}
         download
-        className="inline-flex min-h-12 items-center self-start rounded-xl border-[1.5px] border-[#c9cad6] bg-surface px-5 font-semibold hover:bg-paper"
+        className="inline-flex min-h-12 items-center self-start rounded-xl border-[1.5px] border-field bg-surface px-5 font-semibold hover:bg-paper"
       >
         Télécharger mes données
       </a>

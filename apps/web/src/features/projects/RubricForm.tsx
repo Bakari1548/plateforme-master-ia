@@ -99,7 +99,7 @@ export function RubricForm({
                   }
                   aria-invalid={bad || undefined}
                   aria-describedby={bad ? `${inputId}-erreur` : undefined}
-                  className={`h-11 w-20 rounded-lg border-[1.5px] bg-surface px-3 text-right text-[15px] ${bad ? 'border-danger' : 'border-[#c9cad6]'}`}
+                  className={`h-11 w-20 rounded-lg border-[1.5px] bg-surface px-3 text-right text-[15px] ${bad ? 'border-danger' : 'border-field'}`}
                 />
                 <span className="text-sm text-muted">/ {criterion.maxPoints}</span>
               </span>

@@ -37,6 +37,8 @@ Les nombres $c_1, \dots, c_n$ sont les **coordonnées** de $\vec{w}$ dans cette 
 
 **Exemple résolu.** Au cours 2, nous avons trouvé $(5, 4) = 4{,}5\,\vec{u} + 0{,}5\,\vec{v}$. Dans la base $(\vec{u}, \vec{v})$, le vecteur $(5, 4)$ a donc pour coordonnées $(4{,}5 ;\ 0{,}5)$. C'est le **même** vecteur, la même flèche ; seule la façon de la décrire change, un peu comme une distance qui vaut 5 km ou 5 000 m selon l'unité choisie.
 
+![Grille inclinée formée par u = (1, 1) et v = (1, −1). Le point w = (5, 4) est atteint par 4,5 fois u puis 0,5 fois v.](images/changement-de-base.svg 'Dans la grille de la base (u, v), le même point w a pour coordonnées (4,5 ; 0,5).')
+
 **Pourquoi une seule façon ?** Supposons deux écritures : $\vec{w} = c_1\vec{b}_1 + \dots + c_n\vec{b}_n = d_1\vec{b}_1 + \dots + d_n\vec{b}_n$. En soustrayant, $(c_1 - d_1)\vec{b}_1 + \dots + (c_n - d_n)\vec{b}_n = \vec{0}$. Comme la famille est libre, tous les coefficients sont nuls : $c_i = d_i$ pour tout $i$. L'indépendance garantit l'unicité, et le caractère générateur garantit l'existence.
 
 ## La dimension

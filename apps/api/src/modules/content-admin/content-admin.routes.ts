@@ -42,7 +42,7 @@ export function contentAdminRoutes(
   const router = Router();
   router.use(requireRole('ADMIN'));
   // Leçons complètes et fichiers d'import : limite plus haute que le reste de l'API, administrateurs seulement.
-  router.use(express.json({ limit: '5mb' }));
+  router.use(express.json({ limit: '15mb' }));
   router.param('id', (req, res, next) => validateIdParam(req, res, next));
 
   router.patch('/blocks/:id', validateBody(blockUpdateSchema), controller.updateBlock);

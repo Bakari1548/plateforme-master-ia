@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+/* Thème sombre : classe « dark » posée sur <html> (voir src/lib/theme.ts). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Jetons de design repris des maquettes. */
 @theme {
   --color-ink: #16181d;
@@ -18,8 +21,38 @@
   --color-success-soft: #e6f4ec;
   --color-danger: #a33a2a;
   --color-danger-soft: #fbece9;
+  --color-field: #c9cad6;
+  --color-line-soft: #efefea;
+  --color-neutral-soft: #ecece6;
+  --color-ink-soft: #3d4048;
+  --color-code: #16181d;
   --font-sans: Inter, system-ui, sans-serif;
   --font-display: 'Space Grotesk', Inter, sans-serif;
+}
+
+/* Mêmes jetons en thème sombre : les utilitaires (bg-surface, text-ink…) suivent sans autre changement. */
+:root.dark {
+  color-scheme: dark;
+  --color-ink: #e8e9ec;
+  --color-paper: #121418;
+  --color-surface: #1b1e24;
+  --color-line: #2c3038;
+  --color-muted: #a0a6b0;
+  --color-accent: #6070f2;
+  --color-accent-hover: #7a88f7;
+  --color-accent-soft: #252a4d;
+  --color-amber: #e3964a;
+  --color-amber-soft: #3a2a17;
+  --color-amber-ink: #f3c48d;
+  --color-success: #2f9a65;
+  --color-success-soft: #16301f;
+  --color-danger: #d9604f;
+  --color-danger-soft: #3a1f1b;
+  --color-field: #3d424d;
+  --color-line-soft: #24272e;
+  --color-neutral-soft: #2a2e36;
+  --color-ink-soft: #c5c8cf;
+  --color-code: #0d0f12;
 }
 
 @layer base {

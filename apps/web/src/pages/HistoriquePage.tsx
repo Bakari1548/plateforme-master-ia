@@ -21,7 +21,7 @@ export function HistoriquePage() {
       {isPending ? <p className="text-muted">Chargement…</p> : null}
       {error ? <Alert tone="error">{error.message}</Alert> : null}
       {history && history.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[#c9cad6] p-6 text-center text-muted">
+        <p className="rounded-2xl border border-dashed border-field p-6 text-center text-muted">
           Aucune évaluation passée pour l’instant. Commencez par le test de diagnostic.
         </p>
       ) : null}
