@@ -29,6 +29,13 @@
       "when": 1796259202132,
       "tag": "0003_cours",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796516640073,
+      "tag": "0004_audio_cours",
+      "breakpoints": true
     }
   ]
 }

@@ -37,7 +37,8 @@ import { originCheck } from './shared/http/origin-check.js';
 import { loadSession, type SessionReader } from './shared/http/session.js';
 
 export interface AppDeps {
-  env: Pick<Env, 'WEB_URL' | 'RATE_LIMIT_ENABLED' | 'NODE_ENV' | 'WEB_DIST_DIR'>;
+  env: Pick<Env, 'WEB_URL' | 'RATE_LIMIT_ENABLED' | 'NODE_ENV' | 'WEB_DIST_DIR'> &
+    Partial<Pick<Env, 'MEDIA_ORIGINS'>>;
   sessionReader: SessionReader;
   authController: AuthController;
   curriculumController: CurriculumController;
@@ -81,7 +82,14 @@ export function createApp({
   app.disable('x-powered-by');
   if (env.NODE_ENV === 'production') app.set('trust proxy', 1);
 
-  app.use(helmet());
+  // Politique par défaut de Helmet, plus les audios des cours hébergés sur R2.
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: { mediaSrc: ["'self'", ...(env.MEDIA_ORIGINS ?? ['https://*.r2.dev'])] },
+      },
+    }),
+  );
   app.use(cors({ origin: env.WEB_URL, credentials: true }));
   // 100 Ko suffisent partout, sauf à l'administration (leçons, import) qui lit elle-même ses corps.
   const smallJson = express.json({ limit: '100kb' });

@@ -26,7 +26,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]  # dossier content/
 MANIFESTE = RACINE / "audio" / "manifeste.json"
 VOIX = "ff_siwis"  # seule voix française de Kokoro (données SIWIS, CC BY 4.0)
-VITESSE = 1.0
+VITESSE = 0.9
 DEBIT_MP3 = "64k"  # voix seule : 64 kb/s en mono suffisent (≈ 0,5 Mo par minute)
 
 
@@ -36,8 +36,13 @@ def identifiant(fichier: Path) -> str:
     return f"{relatif.parts[0]}/{relatif.parts[1]}/{fichier.name.removesuffix('.audio.txt')}"
 
 
+def vitesse_txt() -> str:
+    """Vitesse telle qu'elle entre dans l'empreinte (et dans le manifeste, relu par content:bundle)."""
+    return str(VITESSE)
+
+
 def empreinte(texte: str) -> str:
-    return hashlib.sha256(f"{VOIX}|{VITESSE}|{texte}".encode()).hexdigest()
+    return hashlib.sha256(f"{VOIX}|{vitesse_txt()}|{texte}".encode()).hexdigest()
 
 
 def charger_manifeste() -> dict:
@@ -115,6 +120,7 @@ def main():
         print(f"  {ident} · {duree:.0f} s · {mp3.stat().st_size // 1024} Ko")
 
     manifeste["voix"] = VOIX
+    manifeste["vitesse"] = vitesse_txt()
     manifeste["items"] = dict(sorted(manifeste["items"].items()))
     MANIFESTE.write_text(json.dumps(manifeste, ensure_ascii=False, indent=2) + "\n")
 

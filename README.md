@@ -199,7 +199,11 @@ La plateforme tourne sur Render en formule gratuite, région Francfort :
 - **un service web** (Docker, `Dockerfile` à la racine) : l'API sert aussi l'interface construite, sous une seule adresse. Au démarrage, il applique les migrations, met en place les données initiales (formation, blocs, administrateur `ADMIN_*` s'il n'existe pas), puis démarre. Le service gratuit se met en veille après 15 min sans visite ; la première page suivante met environ une minute à s'afficher ;
 - **une base PostgreSQL 17** gratuite. ⚠️ Elle **expire 30 jours après sa création**, et ses données sont supprimées 14 jours plus tard. D'où la sauvegarde quotidienne ci-dessous.
 
-Variables du service web : `DATABASE_URL` (adresse interne de la base), `WEB_URL` (adresse publique du service), `ADMIN_EMAIL`, `ADMIN_NAME` et `ADMIN_PASSWORD`. Ce dernier se saisit uniquement dans le tableau de bord Render, jamais dans le dépôt. `NODE_ENV=production` et `WEB_DIST_DIR` sont fixés par l'image.
+Variables du service web : `DATABASE_URL` (adresse interne de la base), `WEB_URL` (adresse publique du service), `ADMIN_EMAIL`, `ADMIN_NAME` et `ADMIN_PASSWORD`. Ce dernier se saisit uniquement dans le tableau de bord Render, jamais dans le dépôt. `NODE_ENV=production` et `WEB_DIST_DIR` sont fixés par l'image. `MEDIA_ORIGINS` (facultatif) liste, séparées par des virgules, les origines autorisées à servir les audios des cours ; par défaut `https://*.r2.dev`, l'adresse publique de Cloudflare R2.
+
+### Audios des cours (Cloudflare R2)
+
+Les résumés audio sont générés par une action GitHub (voir [`content/PLAN.md`](content/PLAN.md#résumé-audio)) et stockés sur Cloudflare R2 (10 Go et sorties gratuits). Secrets du dépôt, saisis dans **Settings › Secrets and variables › Actions** : `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` et `R2_PUBLIC_URL` (l'adresse publique `https://pub-….r2.dev` du compartiment). Les clés ne doivent jamais apparaître dans le dépôt.
 
 ### E-mails avec Brevo
 

@@ -22,6 +22,19 @@ const envSchema = z.object({
    */
   WEB_DIST_DIR: z.string().min(1).optional(),
   /**
+   * Origines autorisées pour les audios et vidéos des cours (politique de sécurité du contenu),
+   * séparées par des virgules. Par défaut : les URL publiques de Cloudflare R2.
+   */
+  MEDIA_ORIGINS: z
+    .string()
+    .default('https://*.r2.dev')
+    .transform((value) =>
+      value
+        .split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean),
+    ),
+  /**
    * E-mails par l'API HTTP de Brevo (les ports SMTP sont bloqués sur Render gratuit).
    * Sans clé, les e-mails s'affichent dans les journaux.
    */

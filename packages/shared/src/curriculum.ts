@@ -69,6 +69,13 @@ export interface ExerciseDto {
 }
 
 /** Un cours de la semaine (Cours 1, Cours 2…), avec son contenu. */
+/** Résumé audio d'un cours : fichier MP3 hébergé (Cloudflare R2), durée et transcription. */
+export interface LessonAudio {
+  url: string;
+  durationSeconds: number;
+  transcript: string;
+}
+
 export interface LessonDto {
   id: string;
   position: number;
@@ -76,6 +83,8 @@ export interface LessonDto {
   estimatedMinutes: number | null;
   contentMarkdown: string;
   version: number;
+  /** Résumé audio, quand il a été généré. */
+  audio: LessonAudio | null;
   /** Marqué comme terminé par l'apprenant. */
   completed: boolean;
 }
@@ -186,9 +195,16 @@ export const lessonOrderSchema = z.object({
 /** Exercice tel qu'à l'import : rattaché au cours qui le contient dans le fichier. */
 const bundleExerciseSchema = exerciseInputSchema.omit({ lessonId: true });
 
+export const lessonAudioSchema = z.object({
+  url: z.url({ protocol: /^https$/, message: 'Adresse audio en https.' }).max(500),
+  durationSeconds: z.number().positive().max(3600),
+  transcript: z.string().trim().min(1).max(20_000),
+});
+
 const bundleLessonSchema = z.object({
   ...lessonFields,
   exercises: z.array(bundleExerciseSchema).max(30).default([]),
+  audio: lessonAudioSchema.nullable().default(null),
 });
 
 /** Fichier d'import produit par `pnpm content:bundle` à partir du dossier content/. */
@@ -226,6 +242,7 @@ export const contentBundleSchema = z.object({
                     contentMarkdown: lessonMarkdown,
                     // Les exercices d'un fichier à l'ancien format suivent l'unique cours.
                     exercises: week.exercises,
+                    audio: null,
                   },
                 ],
           exercises: week.lessons.length > 0 || !lessonMarkdown?.trim() ? week.exercises : [],

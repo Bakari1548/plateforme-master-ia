@@ -1,6 +1,6 @@
 import type { CourseOverview, WeekDetail } from '@mia/shared';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
@@ -20,6 +20,11 @@ const week: WeekDetail = {
       title: 'Organiser son parcours',
       estimatedMinutes: 45,
       contentMarkdown: "## Objectifs de la semaine\n\nRègle du produit : $(uv)' = u'v + uv'$.",
+      audio: {
+        url: 'https://pub-test.r2.dev/audio/l1.mp3',
+        durationSeconds: 113,
+        transcript: 'Bienvenue dans ce cours.\n\nVoici la vue d’ensemble.',
+      },
       version: 1,
       completed: true,
     },
@@ -29,6 +34,7 @@ const week: WeekDetail = {
       title: 'Dériver une fonction',
       estimatedMinutes: 90,
       contentMarkdown: '## La dérivée',
+      audio: null,
       version: 1,
       completed: false,
     },
@@ -141,7 +147,7 @@ function renderAt(path: string) {
     { initialEntries: [path] },
   );
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  render(
+  return render(
     <QueryClientProvider client={client}>
       <RouterProvider router={router} />
     </QueryClientProvider>,
@@ -244,6 +250,26 @@ describe('CoursPage', () => {
       'href',
       '/semaines/1/cours/1',
     );
+  });
+
+  it('propose le résumé audio et sa transcription quand il existe', async () => {
+    mockApi(json(200, week));
+    const { container } = renderAt('/semaines/1/cours/1');
+    const audio = await screen.findByRole('region', { name: /Le cours en 1 min 53 s/ });
+    const player = container.querySelector('audio');
+    expect(player).toHaveAttribute('src', 'https://pub-test.r2.dev/audio/l1.mp3');
+    expect(player).toHaveAttribute('preload', 'none');
+    await userEvent.click(within(audio).getByText('Lire la transcription'));
+    expect(within(audio).getAllByRole('paragraph').length).toBeGreaterThanOrEqual(2);
+    expect(audio).toHaveTextContent('SIWIS');
+  });
+
+  it('n’affiche pas de lecteur audio sans résumé', async () => {
+    mockApi(json(200, week));
+    const { container } = renderAt('/semaines/1/cours/2');
+    await screen.findByRole('heading', { name: 'Dériver une fonction', level: 1 });
+    expect(container.querySelector('audio')).toBeNull();
+    expect(screen.queryByRole('region', { name: /Le cours en/ })).toBeNull();
   });
 
   it('marque le cours comme terminé', async () => {

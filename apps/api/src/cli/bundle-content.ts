@@ -17,6 +17,7 @@
  *
  * Usage : pnpm content:bundle [dossier-source] [fichier-de-sortie]
  */
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -120,7 +121,47 @@ export function inlineImages(markdown: string, dir: string, source: string) {
   return result;
 }
 
-export function parseLessons(dir: string, where: string) {
+/**
+ * Manifeste des audios (content/audio/manifeste.json), tenu à jour par generer_audio.py.
+ * Un cours reçoit son audio seulement si le texte « NN-nom.audio.txt » n'a pas changé depuis
+ * la génération : sinon, l'audio en ligne ne correspondrait plus au texte.
+ */
+interface AudioManifest {
+  baseUrl: string;
+  voix: string;
+  vitesse?: string;
+  items: Record<string, { cle: string; sha256: string; duree: number }>;
+}
+
+export type AudioResolver = (
+  lessonFile: string,
+) => { url: string; durationSeconds: number; transcript: string } | null;
+
+export function audioResolver(contentDir: string): (lessonsDir: string) => AudioResolver {
+  const file = join(contentDir, 'audio', 'manifeste.json');
+  const manifest: AudioManifest | null = existsSync(file)
+    ? (JSON.parse(readFileSync(file, 'utf8')) as AudioManifest)
+    : null;
+  return (lessonsDir) => (lessonFile) => {
+    const textFile = join(lessonsDir, lessonFile.replace(/\.md$/, '.audio.txt'));
+    if (!existsSync(textFile)) return null;
+    const transcript = readFileSync(textFile, 'utf8').replace(/\r\n/g, '\n').trim();
+    // bloc-1/semaine-04/01-matrice-transformation
+    const id = `${relative(contentDir, dirname(lessonsDir)).split(/[\\/]/).join('/')}/${lessonFile.replace(/\.md$/, '')}`;
+    const item = manifest?.items[id];
+    // Même empreinte que generer_audio.py : voix | vitesse | texte.
+    const sha = createHash('sha256')
+      .update(`${manifest?.voix}|${manifest?.vitesse ?? '1.0'}|${transcript}`)
+      .digest('hex');
+    if (!manifest?.baseUrl || !item || item.sha256 !== sha) {
+      console.warn(`  (audio à générer : ${id})`);
+      return null;
+    }
+    return { url: `${manifest.baseUrl}/${item.cle}`, durationSeconds: item.duree, transcript };
+  };
+}
+
+export function parseLessons(dir: string, where: string, audioFor: AudioResolver = () => null) {
   const files = readdirSync(dir)
     .filter((f) => f.endsWith('.md') && !f.endsWith('.exercices.md'))
     .sort();
@@ -155,6 +196,7 @@ export function parseLessons(dir: string, where: string) {
         inlineImages(readOptional(exercisesFile), dir, `${where}/${relative(dir, exercisesFile)}`),
         relative(dir, exercisesFile),
       ),
+      audio: audioFor(file),
     };
   });
 }
@@ -344,6 +386,7 @@ export function bundleContent(sourceDir: string): ContentBundle {
     )
     .sort();
 
+  const audioFor = audioResolver(sourceDir);
   const weeks: ContentBundleInput['weeks'] = weekDirs.map((dir) => {
     const where = relative(sourceDir, dir);
     const meta = weekMetaSchema.parse(JSON.parse(readFileSync(join(dir, 'semaine.json'), 'utf8')));
@@ -363,7 +406,7 @@ export function bundleContent(sourceDir: string): ContentBundle {
       objective: meta.objectif,
       estimatedHours: meta.heures ?? null,
       ...(hasLessons
-        ? { lessons: parseLessons(lessonsDir, `${where}/cours`) }
+        ? { lessons: parseLessons(lessonsDir, `${where}/cours`, audioFor(lessonsDir)) }
         : { lessonMarkdown: lesson }),
       labMarkdown: readOptional(join(dir, 'tp.md')),
       resources: meta.ressources.map((r) => ({

@@ -1,10 +1,12 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROGRAMME } from '@mia/shared';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  audioResolver,
   bundleContent,
   inlineImages,
   parseExam,
@@ -185,8 +187,15 @@ describe('parseLessons', () => {
         estimatedMinutes: 45,
         contentMarkdown: 'Contenu A',
         exercises: [{ statementMarkdown: 'Énoncé', solutionMarkdown: 'Solution' }],
+        audio: null,
       },
-      { title: 'Intégrales', estimatedMinutes: null, contentMarkdown: 'Contenu B', exercises: [] },
+      {
+        title: 'Intégrales',
+        estimatedMinutes: null,
+        contentMarkdown: 'Contenu B',
+        exercises: [],
+        audio: null,
+      },
     ]);
   });
 
@@ -202,6 +211,49 @@ describe('parseLessons', () => {
       '01-b.exercices.md': '## Exercice 1\nÉ\n### Correction\nC',
     });
     expect(() => parseLessons(dir, 'cours')).toThrow(/aucun cours ne porte ce nom/);
+  });
+});
+
+describe('audioResolver', () => {
+  const texte = 'Premier paragraphe.\n\nSecond paragraphe.';
+  const empreinte = (t: string) => createHash('sha256').update(`ff_siwis|1.0|${t}`).digest('hex');
+  let root = '';
+  const setup = (sha256: string) => {
+    root = mkdtempSync(join(tmpdir(), 'audio-'));
+    const cours = join(root, 'bloc-1', 'semaine-04', 'cours');
+    mkdirSync(cours, { recursive: true });
+    mkdirSync(join(root, 'audio'));
+    writeFileSync(join(cours, '01-a.audio.txt'), `${texte}\n`);
+    writeFileSync(
+      join(root, 'audio', 'manifeste.json'),
+      JSON.stringify({
+        baseUrl: 'https://pub-x.r2.dev',
+        voix: 'ff_siwis',
+        vitesse: '1.0',
+        items: { 'bloc-1/semaine-04/01-a': { cle: 'audio/a-1234.mp3', sha256, duree: 112.9 } },
+      }),
+    );
+    return audioResolver(root)(cours);
+  };
+  afterEach(() => {
+    if (root) rmSync(root, { recursive: true, force: true });
+  });
+
+  it('associe le MP3 généré au cours, avec sa durée et sa transcription', () => {
+    const audioFor = setup(empreinte(texte));
+    expect(audioFor('01-a.md')).toEqual({
+      url: 'https://pub-x.r2.dev/audio/a-1234.mp3',
+      durationSeconds: 112.9,
+      transcript: texte,
+    });
+    expect(audioFor('02-sans-audio.md')).toBeNull();
+  });
+
+  it('ignore un audio dont le texte a changé depuis la génération', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(setup(empreinte('ancien texte'))('01-a.md')).toBeNull();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('bloc-1/semaine-04/01-a'));
+    warn.mockRestore();
   });
 });
 
