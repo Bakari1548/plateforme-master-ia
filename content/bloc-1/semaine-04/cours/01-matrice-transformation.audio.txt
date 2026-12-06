@@ -1,0 +1,13 @@
+Bienvenue dans ce cours sur la matrice comme transformation. En quelques minutes, voici ce que vous allez découvrir, et pourquoi c'est important pour l'intelligence artificielle.
+
+Jusqu'ici, une matrice était pour vous un tableau de nombres. Dans ce cours, on change de regard : une matrice devient une machine. On lui donne un vecteur, elle renvoie un autre vecteur. Et si on l'applique à tous les points du plan en même temps, elle déforme l'espace tout entier : elle peut l'étirer, le faire tourner, le pencher, ou même l'écraser sur une droite.
+
+L'idée clé du cours tient en une phrase. Les colonnes d'une matrice sont les images des deux vecteurs de base. La première colonne indique où va le vecteur un, zéro. La deuxième colonne indique où va le vecteur zéro, un. Et cela suffit pour connaître l'image de n'importe quel vecteur, car tout vecteur se fabrique à partir de ces deux-là. Sur la figure du cours, vous verrez le quadrillage du plan se déformer, et le petit carré de départ devenir un parallélogramme.
+
+Vous apprendrez ensuite à reconnaître une transformation linéaire. Elle laisse l'origine à sa place, elle envoie les droites sur des droites, et elle garde le quadrillage régulier. À l'inverse, une translation, qui décale tout le plan, n'est pas linéaire.
+
+Puis vous construirez vous-même des matrices : un étirement, une rotation d'un quart de tour, une symétrie, un cisaillement, et une projection. La méthode est toujours la même : on se demande où vont les deux vecteurs de base, et on range les réponses en colonnes.
+
+Pourquoi tout cela compte en intelligence artificielle ? Parce qu'une couche de réseau de neurones multiplie ses données par une matrice de poids. Comprendre ce que fait une matrice, c'est comprendre ce que fait une couche : elle déforme l'espace des données pour rendre les choses plus faciles à séparer.
+
+Pendant votre lecture, prenez le temps de répondre aux questions de rappel du début, puis aux deux questions « À vous ». Et terminez par les trois exercices, du plus guidé au plus libre. Bonne découverte !

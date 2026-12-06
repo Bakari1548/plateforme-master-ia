@@ -1,0 +1,66 @@
+name: Audios des cours
+
+# Génère avec Kokoro l'audio de résumé des cours dont le texte (*.audio.txt) a changé,
+# le dépose dans Cloudflare R2, puis enregistre le manifeste mis à jour sur la branche.
+on:
+  push:
+    paths:
+      - 'content/**/*.audio.txt'
+      - 'content/audio/generer_audio.py'
+      - '.github/workflows/audios.yml'
+  workflow_dispatch: # lancement à la main : onglet Actions › Run workflow
+
+permissions:
+  contents: write # pour enregistrer content/audio/manifeste.json
+
+concurrency:
+  group: audios-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Installer espeak-ng et ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+
+      - name: Installer Kokoro (PyTorch version processeur)
+        run: |
+          pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet "kokoro>=0.9" soundfile
+
+      - name: Générer et envoyer les audios
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+        run: python content/audio/generer_audio.py
+
+      - name: Garder une copie des MP3 (7 jours)
+        uses: actions/upload-artifact@v4
+        with:
+          name: audios
+          path: /tmp/audios/*.mp3
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Enregistrer le manifeste
+        run: |
+          if git diff --quiet -- content/audio/manifeste.json 2>/dev/null && git ls-files --error-unmatch content/audio/manifeste.json >/dev/null 2>&1; then
+            echo "Manifeste inchangé."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/audio/manifeste.json
+          git commit -m "audio : manifeste mis à jour"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
