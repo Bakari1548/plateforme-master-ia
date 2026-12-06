@@ -1,0 +1,9 @@
+Ce dernier cours de la semaine porte sur les statistiques descriptives : comment résumer une série de nombres en quelques indicateurs. Avant d'entraîner un modèle, on regarde toujours ses données de cette manière.
+
+Première question : quelle est la valeur typique ? Deux réponses possibles. La moyenne, qu'on obtient en additionnant tout et en divisant par le nombre de valeurs. Et la médiane, la valeur du milieu une fois les nombres rangés. Elles ne racontent pas toujours la même histoire. Sur la figure du cours, cinq salaires sont groupés entre cent cinquante et deux cent cinquante, et un seul est à deux mille. Ce salaire isolé tire la moyenne jusqu'à cinq cents, alors que la médiane reste à deux cent dix. Retenez-le : la moyenne est sensible aux valeurs extrêmes, la médiane beaucoup moins.
+
+Deuxième question : les valeurs sont-elles groupées ou étalées ? C'est la dispersion. On la mesure par la variance, la moyenne des carrés des écarts à la moyenne, puis par l'écart-type, sa racine carrée. L'avantage de l'écart-type, c'est qu'il s'exprime dans la même unité que les données.
+
+Enfin, le cours vous fait calculer tout cela avec NumPy et pandas, et vous signale un piège classique. Pour la variance, NumPy divise par le nombre de valeurs, alors que pandas divise par ce nombre moins un. Les deux résultats diffèrent donc légèrement, et il faut savoir lequel on calcule.
+
+À la fin du cours, vous saurez choisir entre moyenne et médiane, mesurer la dispersion, et éviter ce piège. Bonne découverte !

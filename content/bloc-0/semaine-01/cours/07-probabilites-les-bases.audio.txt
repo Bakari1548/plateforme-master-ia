@@ -1,0 +1,9 @@
+Bienvenue dans ce rappel sur les probabilités. Un modèle d'IA ne donne presque jamais une certitude : un filtre anti-spam annonce qu'un message est un spam à quatre-vingt-dix-sept pour cent, un modèle de langage choisit le mot suivant parmi plusieurs possibilités. Les probabilités sont la langue de cette incertitude.
+
+On part du cas le plus simple : quand tous les résultats ont la même chance, une probabilité, c'est le nombre de cas favorables divisé par le nombre de cas possibles. Avec un dé, la probabilité d'obtenir un six est donc un sur six.
+
+Le cours vous redonne ensuite deux règles très utiles. Le complémentaire : la probabilité qu'un événement n'arrive pas, c'est un moins la probabilité qu'il arrive. Et la réunion : pour la probabilité de A ou B, on additionne les deux, puis on retire ce qu'on a compté deux fois.
+
+L'idée la plus importante du cours, c'est la probabilité conditionnelle. Elle répond à la question : sachant que je sais quelque chose, comment ma probabilité change-t-elle ? On se restreint simplement aux cas où l'information est vraie. Sur la figure du cours, vous verrez cent e-mails, dont trente spams. Parmi ceux qui contiennent le mot « gratuit », la proportion de spams devient beaucoup plus forte. Savoir que le mot est présent change tout. C'est exactement ainsi que fonctionne un filtre anti-spam.
+
+Enfin, vous verrez ce que veut dire l'indépendance : deux événements qui ne s'influencent pas. À la fin du cours, vous saurez calculer ces probabilités et raisonner avec une information en plus. Bonne découverte !

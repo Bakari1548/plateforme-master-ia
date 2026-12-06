@@ -1,0 +1,11 @@
+Bienvenue dans ce cours sur les vecteurs, les matrices et les systèmes, vus avec NumPy. Ce cours suppose que vous partez de zéro : le bloc un reprendra tout en détail. L'objectif ici est de mettre des images sur des mots que vous croiserez partout.
+
+Un vecteur peut se voir de deux façons. Comme une flèche, avec une direction et une longueur. Ou comme une fiche de données : par exemple la taille, le poids et l'âge d'une personne, rangés dans une liste de trois nombres. En IA, on passe sans cesse de l'une à l'autre.
+
+Le cours vous présente deux calculs essentiels. La norme, d'abord : c'est la longueur de la flèche. Et la norme d'une différence entre deux vecteurs, c'est la distance entre eux, ce qui permet de dire si deux exemples se ressemblent. Ensuite, le produit scalaire : on multiplie les composantes deux à deux et on additionne. Il est nul quand deux vecteurs sont perpendiculaires.
+
+Vous verrez aussi un piège classique de NumPy. Le signe étoile multiplie case par case, alors que le signe arobase fait le vrai produit matriciel. Les confondre donne un résultat faux, souvent sans message d'erreur.
+
+Enfin, vous résoudrez un système de deux équations à deux inconnues, d'abord à la main, puis avec la fonction solve de NumPy. Le cours vous explique pourquoi elle est préférable au calcul de l'inverse.
+
+À la fin, vous saurez calculer une norme, un produit scalaire, un produit matrice-vecteur, et résoudre un petit système. Bonne découverte !

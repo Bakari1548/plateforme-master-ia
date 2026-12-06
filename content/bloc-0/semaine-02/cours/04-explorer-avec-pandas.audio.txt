@@ -1,0 +1,11 @@
+Ce cours vous présente pandas, la bibliothèque pour explorer des données réelles. NumPy manipule des nombres ; pandas manipule des tables, avec des colonnes nommées, de types différents, et parfois des valeurs manquantes. C'est exactement la forme des données que vous rencontrerez.
+
+On commence par faire le tour d'une table en trois commandes : les premières lignes pour voir à quoi elle ressemble, un résumé des colonnes et de leurs types, puis les statistiques principales de chaque colonne numérique. En une minute, vous savez à quoi vous avez affaire.
+
+Ensuite, vous apprendrez à sélectionner. Par nom, avec loc, ou par position, avec iloc. Puis à créer de nouvelles colonnes à partir des autres.
+
+Deux opérations vont devenir vos outils de tous les jours. La première, groupby, regroupe les lignes : par exemple, la moyenne des ventes pour chaque ville. On découpe la table en groupes, on calcule sur chaque groupe, puis on rassemble les résultats. La seconde, merge, joint deux tables grâce à une colonne commune, comme une table de clients et une table de commandes.
+
+Le dernier point est souvent négligé : les valeurs manquantes. On peut les remplir ou supprimer les lignes concernées, mais attention, chaque choix peut fausser l'analyse. Le conseil du cours : avant d'agir, regardez combien il en manque, et demandez-vous pourquoi elles manquent.
+
+À la fin du cours, vous saurez charger une table, la comprendre, la transformer et la nettoyer avec prudence. Bonne découverte !

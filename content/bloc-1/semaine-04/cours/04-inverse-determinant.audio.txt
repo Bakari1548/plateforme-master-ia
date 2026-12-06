@@ -1,0 +1,9 @@
+Bienvenue dans ce cours sur l'inverse et le déterminant d'une matrice. Deux notions liées par une même question : peut-on revenir en arrière ?
+
+Une matrice transforme le plan. Son inverse, c'est la transformation qui défait ce qu'elle a fait. Si une matrice fait tourner le plan d'un quart de tour, son inverse le fait tourner d'un quart de tour dans l'autre sens. Mais certaines matrices écrasent le plan sur une droite. Une fois écrasé, impossible de retrouver le point de départ : plusieurs points différents sont arrivés au même endroit. Ces matrices n'ont pas d'inverse.
+
+Comment le savoir sans dessin ? Grâce au déterminant. C'est un nombre qui mesure de combien la transformation multiplie les aires. Sur la figure du cours, trois panneaux : le carré de départ, d'aire un ; son image par une première matrice, un parallélogramme d'aire cinq ; et son image par une seconde matrice, écrasée sur une droite, d'aire zéro. Un déterminant nul signifie que l'espace est écrasé. Et son signe indique si le plan a été retourné, comme dans un miroir. D'où la règle centrale du cours : une matrice est inversible exactement quand son déterminant n'est pas nul.
+
+Vous apprendrez à calculer le déterminant d'une matrice deux par deux, puis trois par trois, et l'inverse d'une matrice deux par deux avec une formule. Le cours vous explique aussi pourquoi, sur ordinateur, on préfère résoudre un système avec solve plutôt que de calculer l'inverse.
+
+En IA, cette idée de perte d'information revient partout : des caractéristiques redondantes, les lois de probabilité à plusieurs variables, ou certains modèles génératifs. Bonne découverte !

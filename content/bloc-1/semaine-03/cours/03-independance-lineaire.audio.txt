@@ -1,0 +1,11 @@
+Bienvenue dans ce cours sur l'indépendance linéaire. Derrière ce nom un peu technique se cache une question simple : une information est-elle en double ?
+
+Imaginez un jeu de données immobilier qui donne le prix de chaque bien en euros, et aussi en francs CFA. La deuxième colonne vaut toujours la première multipliée par le même nombre. Elle n'apporte aucune information nouvelle. On dit que ces colonnes sont linéairement dépendantes. Et cette redondance rend une régression linéaire instable.
+
+Le cours vous donne d'abord l'intuition. Une famille de vecteurs est liée quand l'un d'eux peut s'écrire avec les autres. Elle est libre quand chaque vecteur apporte une direction vraiment nouvelle. Puis il vous donne la définition précise : la seule façon de combiner des vecteurs libres pour obtenir le vecteur nul, c'est de prendre tous les coefficients égaux à zéro.
+
+Vous apprendrez quelques repères rapides. Deux vecteurs sont liés exactement quand ils sont alignés. Une famille qui contient le vecteur nul est toujours liée. Et dans le plan, trois vecteurs sont forcément liés : il n'y a pas assez de place pour trois directions vraiment différentes.
+
+Pour deux ou trois vecteurs, vous vérifierez l'indépendance à la main. Pour une famille plus grande, vous utiliserez NumPy : on calcule le rang de la matrice formée par les vecteurs, et la famille est libre si ce rang est égal au nombre de vecteurs.
+
+À la fin du cours, vous saurez reconnaître une famille libre ou liée, et repérer une information en double dans des données. Bonne découverte !

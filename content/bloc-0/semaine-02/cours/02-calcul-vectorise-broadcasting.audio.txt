@@ -1,0 +1,9 @@
+Ce cours poursuit avec NumPy : comment calculer sur des tableaux entiers, et ce qui se passe quand deux tableaux de formes différentes se rencontrent.
+
+Première idée : les opérations s'appliquent case par case. Si vous additionnez deux tableaux de même forme, chaque case s'additionne avec sa voisine. Et les fonctions mathématiques, comme la racine carrée ou l'exponentielle, s'appliquent à chaque élément d'un seul coup. Le cours vous montre aussi les fonctions qui résument un tableau : la somme, la moyenne, l'écart-type, le minimum, le maximum, et la position du maximum.
+
+Deuxième idée, la plus importante : le broadcasting. Que se passe-t-il si on ajoute une simple ligne de trois nombres à un tableau de deux lignes et trois colonnes ? NumPy recopie la ligne sur chaque ligne du tableau, sans que vous ayez à le faire. Sur la figure du cours, la ligne cent, deux cents, trois cents est ajoutée à chaque ligne du tableau, et la copie apparaît en pointillés. Pour savoir si deux formes sont compatibles, il y a une règle simple : on compare les dimensions en partant de la droite, et deux dimensions vont ensemble si elles sont égales, ou si l'une d'elles vaut un.
+
+Pourquoi est-ce utile en IA ? Avant d'entraîner un modèle, on standardise souvent les données : on retire la moyenne de chaque colonne, et on divise par son écart-type. Grâce au broadcasting, cela tient en une seule ligne de code.
+
+À la fin du cours, vous saurez prévoir la forme d'un résultat, et vous écrirez des calculs courts, rapides et sans boucle. Bonne découverte !

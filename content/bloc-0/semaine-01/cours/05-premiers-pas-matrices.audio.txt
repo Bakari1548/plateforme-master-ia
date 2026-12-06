@@ -1,0 +1,9 @@
+Bienvenue dans vos premiers pas avec les matrices. En intelligence artificielle, elles sont partout, alors commençons par les bases.
+
+Une matrice est un tableau de nombres rangés en lignes et en colonnes. Pensez à un tableau de notes : une ligne par élève, une colonne par matière. On décrit sa taille par deux nombres : le nombre de lignes, puis le nombre de colonnes. Une matrice deux par trois a donc deux lignes et trois colonnes. Et pour désigner une case, on donne sa ligne, puis sa colonne.
+
+Le cœur du cours, c'est le produit de deux matrices. La règle peut surprendre au début, mais elle est toujours la même. Pour remplir une case du résultat, on prend une ligne de la première matrice et une colonne de la seconde. On multiplie leurs nombres deux à deux, puis on additionne. Sur la figure du cours, vous verrez la première ligne et la première colonne surlignées : un fois cinq, plus deux fois sept, donne dix-neuf.
+
+Deux points d'attention. D'abord, le produit n'est possible que si la première matrice a autant de colonnes que la seconde a de lignes. Ensuite, l'ordre compte : en général, A fois B ne donne pas la même chose que B fois A. C'est une vraie différence avec les nombres ordinaires.
+
+Pourquoi est-ce si important ? Parce qu'une couche de réseau de neurones, c'est justement un produit de matrices. À la fin du cours, vous saurez lire la taille d'une matrice, calculer un produit à la main et avec NumPy, et savoir quand il est possible. Bonne découverte !
