@@ -1,0 +1,11 @@
+{
+  "baseUrl": "https://pub-9d82b23d00184577978a296622bbd404.r2.dev",
+  "voix": "ff_siwis",
+  "items": {
+    "bloc-1/semaine-04/01-matrice-transformation": {
+      "cle": "audio/bloc-1/semaine-04/01-matrice-transformation-96773d05.mp3",
+      "sha256": "96773d0583a65c018d6963cd80a62f8886a6d7319d52452e6e5886330623e414",
+      "duree": 112.9
+    }
+  }
+}
