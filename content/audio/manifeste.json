@@ -3,9 +3,10 @@
   "voix": "ff_siwis",
   "items": {
     "bloc-1/semaine-04/01-matrice-transformation": {
-      "cle": "audio/bloc-1/semaine-04/01-matrice-transformation-96773d05.mp3",
-      "sha256": "96773d0583a65c018d6963cd80a62f8886a6d7319d52452e6e5886330623e414",
-      "duree": 112.9
+      "cle": "audio/bloc-1/semaine-04/01-matrice-transformation-fe7ce68b.mp3",
+      "sha256": "fe7ce68bf06f3f70f5a0aeaa951bd09eec7830d03e0ab1c5c5aaaf488ddb5880",
+      "duree": 120.8
     }
-  }
+  },
+  "vitesse": "0.9"
 }
