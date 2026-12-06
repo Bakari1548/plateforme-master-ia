@@ -1,0 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+kokoro>=0.9
+manim>=0.19
+manim-voiceover>=0.3
