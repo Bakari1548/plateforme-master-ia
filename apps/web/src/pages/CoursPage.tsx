@@ -5,6 +5,7 @@ import { LessonRenderer } from '../components/LessonRenderer';
 import { Alert } from '../components/ui';
 import { ExerciseList, groupExercises } from '../features/curriculum/ExerciseList';
 import { useWeek } from '../features/curriculum/use-curriculum';
+import { LessonAudio } from '../features/curriculum/LessonAudio';
 import { formatMinutes, useSetLessonDone } from '../features/curriculum/use-lessons';
 import { ReportButton } from '../features/revision/ReportButton';
 
@@ -66,6 +67,7 @@ export function CoursPage() {
           {lesson.estimatedMinutes ? ` · ${formatMinutes(lesson.estimatedMinutes)}` : ''}
         </p>
         <h1 className="mt-1 font-display text-3xl font-semibold">{lesson.title}</h1>
+        {lesson.audio ? <LessonAudio audio={lesson.audio} /> : null}
 
         <article className="max-w-3xl py-6">
           <LessonRenderer markdown={lesson.contentMarkdown} />

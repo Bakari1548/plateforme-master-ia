@@ -148,6 +148,7 @@ export class DrizzleCourseReadRepository implements CourseReadRepository {
           title: lessons.title,
           estimatedMinutes: lessons.estimatedMinutes,
           contentMarkdown: lessons.contentMarkdown,
+          audio: lessons.audio,
           version: lessons.version,
         })
         .from(lessons)

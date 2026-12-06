@@ -238,6 +238,8 @@ export const lessons = pgTable(
     title: varchar({ length: 200 }).notNull(),
     estimatedMinutes: integer(),
     contentMarkdown: text().notNull().default(''),
+    /** Résumé audio (adresse R2, durée, transcription), posé par l'import. */
+    audio: jsonb().$type<{ url: string; durationSeconds: number; transcript: string }>(),
     version: integer().notNull().default(1),
     updatedAt: updatedAt(),
   },

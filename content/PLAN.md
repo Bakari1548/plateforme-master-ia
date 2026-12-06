@@ -42,3 +42,11 @@ Dans le cours, une illustration s'écrit avec un texte alternatif (obligatoire, 
 ```
 
 `pnpm content:bundle` intègre l'image au fichier d'import (300 Ko au plus par image). Les figures s'affichent sur fond blanc, aussi en thème sombre.
+
+## Résumé audio
+
+Chaque cours peut avoir un résumé audio de 1 à 3 minutes, à écouter avant la lecture. Son texte s'écrit à côté du cours, dans `cours/NN-nom.audio.txt` : un texte parlé (pas de formules, pas de code, des phrases courtes), en paragraphes séparés par une ligne vide. Il dit à quoi sert le cours, l'idée centrale avec une image concrète, et ce qu'on saura faire à la fin. Environ 300 mots font 2 minutes.
+
+À chaque envoi d'un `.audio.txt` sur GitHub, l'action **Audios des cours** (`.github/workflows/audios.yml`) synthétise la voix avec [Kokoro](https://github.com/hexgrad/kokoro) (voix `ff_siwis`), dépose le MP3 sur Cloudflare R2 et met à jour `content/audio/manifeste.json`. Seuls les textes nouveaux ou modifiés sont traités. `pnpm content:bundle` ajoute ensuite l'adresse, la durée et la transcription au cours ; un texte modifié dont l'audio n'est pas encore généré est signalé « audio à générer » et le cours est importé sans audio.
+
+Pour écouter un texte sans rien envoyer : `python3 content/audio/generer_audio.py --sans-envoi` (MP3 écrits dans `/tmp/audios`).

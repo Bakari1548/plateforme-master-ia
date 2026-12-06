@@ -1,0 +1,5 @@
+# Dépendances de generer_audio.py (PyTorch en version processeur, plus légère).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+kokoro>=0.9
+soundfile

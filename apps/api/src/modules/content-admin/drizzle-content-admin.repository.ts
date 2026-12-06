@@ -60,6 +60,7 @@ const lessonColumns = {
   title: lessons.title,
   estimatedMinutes: lessons.estimatedMinutes,
   contentMarkdown: lessons.contentMarkdown,
+  audio: lessons.audio,
   version: lessons.version,
 };
 
@@ -331,6 +332,14 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
             estimatedMinutes: l.estimatedMinutes,
             contentMarkdown: l.contentMarkdown,
             exercises: exerciseRows.filter((e) => e.lessonId === l.id).map(toBundleExercise),
+            // jsonb réordonne les clés : on reconstruit l'objet dans l'ordre du schéma d'import.
+            audio: l.audio
+              ? {
+                  url: l.audio.url,
+                  durationSeconds: l.audio.durationSeconds,
+                  transcript: l.audio.transcript,
+                }
+              : null,
           })),
         exercises: exerciseRows
           .filter((e) => e.weekId === week.id && e.lessonId === null)
@@ -498,9 +507,11 @@ async function syncLessons(
       title: lesson.title,
       estimatedMinutes: lesson.estimatedMinutes,
       contentMarkdown: lesson.contentMarkdown,
+      audio: lesson.audio,
     };
     const existing = current[i];
     if (existing) {
+      // L'audio ne compte pas comme une nouvelle version du cours : le texte reste le même.
       const changed =
         existing.title !== values.title ||
         existing.estimatedMinutes !== values.estimatedMinutes ||
