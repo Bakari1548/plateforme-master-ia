@@ -1,0 +1,11 @@
+Bienvenue dans ce cours sur le produit de matrices. Vous savez déjà le calculer. Ici, on répond enfin à la question : pourquoi le calcule-t-on de cette façon ?
+
+Au cours précédent, une matrice est devenue une transformation du plan. Que se passe-t-il si on applique une transformation, puis une autre ? On obtient une nouvelle transformation, et sa matrice, c'est justement le produit des deux. Le produit A fois B veut dire : faire B d'abord, puis A. Il se lit donc de droite à gauche, comme une composition de fonctions.
+
+Cela explique aussi pourquoi l'ordre compte. Tourner puis appliquer une symétrie, ce n'est pas la même chose qu'appliquer la symétrie puis tourner. Sur la figure du cours, une lettre F subit les deux enchaînements : dans un cas elle finit couchée vers la gauche, sous l'axe, dans l'autre couchée vers la droite, au-dessus. Les deux résultats sont différents, et c'est pour cela qu'en général, A fois B n'est pas égal à B fois A.
+
+Le cours vous présente ensuite les règles de calcul : l'associativité, la matrice identité qui ne change rien, la transposée, et les puissances d'une matrice.
+
+Enfin, le lien avec l'IA. Un réseau de neurones enchaîne des couches, et vous apprendrez à suivre les tailles des matrices d'une couche à l'autre. Surtout, vous découvrirez un fait fondamental : deux couches linéaires à la suite ne valent qu'une seule couche linéaire, puisque le produit de deux matrices est encore une matrice. C'est la raison d'être des fonctions d'activation non linéaires, que vous verrez au bloc trois.
+
+À la fin du cours, vous saurez lire un produit comme un enchaînement de transformations. Bonne découverte !

@@ -1,0 +1,11 @@
+Ce dernier cours de la semaine réunit tout ce que vous avez appris avec trois notions : l'image, le noyau et le rang d'une matrice.
+
+L'image d'une matrice, c'est l'ensemble de tout ce qu'elle peut produire : tous les vecteurs d'arrivée possibles. C'est l'espace engendré par ses colonnes. Le rang, c'est la dimension de cette image, autrement dit le nombre de colonnes vraiment indépendantes. Il dit combien de directions réellement différentes la matrice contient.
+
+Le noyau, c'est l'inverse : l'ensemble des vecteurs que la matrice écrase sur le vecteur nul. Sur la figure du cours, à gauche, le plan de départ avec une droite, le noyau. Un vecteur posé sur cette droite disparaît à l'arrivée. À droite, tous les autres vecteurs tombent sur une même droite : l'image. Le plan entier s'est réduit à une droite.
+
+Ces deux notions sont reliées par le théorème du rang : le rang plus la dimension du noyau donnent le nombre de colonnes. Ce qui n'est pas conservé dans l'image a été écrasé dans le noyau. Ce théorème vous servira à vérifier vos calculs, faits avec le pivot de Gauss.
+
+Le cours fait ensuite le lien avec les systèmes : un système a une solution quand le second membre est dans l'image, et le noyau dit combien il y en a.
+
+En IA, le rang est partout. Une matrice de données de rang faible contient de l'information redondante, ce qu'exploite la réduction de dimension. Et une technique très utilisée pour adapter les grands modèles de langage, appelée LoRA, ajoute aux poids une correction de rang très faible, peu coûteuse à apprendre. Bonne découverte !

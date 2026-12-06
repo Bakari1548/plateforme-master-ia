@@ -1,0 +1,9 @@
+Ce cours présente le test de diagnostic. Il ne s'agit pas d'un examen : c'est une photographie de ce que vous savez déjà, pour adapter la suite à votre niveau.
+
+Le test couvre les domaines de mathématiques dont le parcours a besoin : les dérivées, les intégrales, les matrices, les fonctions de plusieurs variables, les probabilités et les statistiques. Il se passe une seule fois, avant de lire les cours de rappel, et sans aide. Ce point est important : si vous cherchez les réponses, le résultat ne dira plus rien de vous, et vous perdrez l'intérêt du test. Si vous êtes interrompu, pas d'inquiétude : vous pouvez le reprendre là où vous l'avez laissé.
+
+À la fin, chaque domaine reçoit une étiquette. Maîtrisé : toutes vos réponses sont justes, et vous pourrez survoler les semaines correspondantes du bloc un. À revoir : vous avez au moins la moitié des réponses, et vous suivrez ces semaines normalement. À apprendre : la notion est encore nouvelle pour vous, et c'est normal ; prévoyez simplement plus de temps, et faites tous les exercices.
+
+Le cours vous aide ensuite à transformer ce résultat en plan de révision. Vous notez les domaines à travailler dans votre fiche, et vous savez où mettre votre énergie pendant la suite de la semaine, puis au bloc un.
+
+Un dernier mot : un résultat faible n'est pas un échec. Il vous évite de passer des heures sur ce que vous savez déjà, et de buter plus tard sur ce qui vous manque. Répondez honnêtement, et le parcours fera le reste. Bon test !

@@ -1,0 +1,9 @@
+Ce cours est un rappel sur l'intégrale. Si la dérivée mesure une pente, l'intégrale, elle, mesure une aire.
+
+Prenez une courbe au-dessus d'un axe, et choisissez deux points sur cet axe. L'intégrale entre ces deux points, c'est la surface comprise entre la courbe et l'axe. Pour l'estimer, on peut découper cette surface en fines bandes rectangulaires et additionner leurs aires. Plus les bandes sont fines, plus le résultat est précis. Sur la figure du cours, vous verrez l'aire sous la parabole y égale x au carré, entre zéro et deux, approchée par huit rectangles. Sa valeur exacte est huit tiers.
+
+Heureusement, on n'a pas besoin de compter des rectangles à chaque fois. Le cours vous montre la méthode rapide : on cherche une primitive, c'est-à-dire une fonction dont la dérivée est la fonction de départ. Il suffit alors de calculer cette primitive aux deux bornes, et de faire la différence. Dérivée et intégrale sont ainsi les deux faces d'une même idée.
+
+Pourquoi en a-t-on besoin en IA ? Surtout pour les probabilités. Quand une grandeur peut prendre n'importe quelle valeur, comme une taille ou une température, on la décrit par une courbe de densité. Et la probabilité de tomber dans un intervalle, c'est l'aire sous cette courbe. Vous retrouverez cette idée très souvent.
+
+À la fin du cours, vous saurez interpréter une intégrale comme une aire, et en calculer une simple avec une primitive. Bonne découverte !

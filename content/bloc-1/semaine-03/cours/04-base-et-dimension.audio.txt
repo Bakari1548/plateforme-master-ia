@@ -1,0 +1,11 @@
+Ce cours réunit deux idées des cours précédents pour en construire une nouvelle : la base. Et avec elle, la dimension.
+
+Une base, c'est une famille de vecteurs qui a deux qualités. Elle est libre : aucun vecteur n'est en double. Et elle est génératrice : on peut atteindre tous les vecteurs de l'espace en les combinant. Avec une base, chaque vecteur s'écrit d'une seule façon, et les coefficients de cette écriture s'appellent ses coordonnées. Le cours vous explique pourquoi ces coordonnées sont uniques.
+
+Point important : changer de base ne change pas le vecteur, seulement la façon de le décrire. C'est comme donner une adresse avec un autre plan de ville. Sur la figure du cours, une grille inclinée est formée par deux nouveaux vecteurs. Le point cinq, quatre y est atteint avec quatre virgule cinq fois le premier vecteur, puis zéro virgule cinq fois le second. En code, une seule ligne avec la fonction solve de NumPy suffit pour calculer ces nouvelles coordonnées.
+
+Vient ensuite la dimension. Toutes les bases d'un même espace ont le même nombre de vecteurs, et ce nombre, c'est la dimension. Le plan est de dimension deux, l'espace de dimension trois.
+
+En IA, la dimension d'un jeu de données, c'est son nombre de caractéristiques : sept cent quatre-vingt-quatre pour une petite image. Quand elle est trop grande, beaucoup d'algorithmes deviennent lents ou peu fiables. Une des idées les plus puissantes est alors de changer de base, pour que quelques coordonnées suffisent à décrire l'essentiel. C'est ce que fera l'analyse en composantes principales.
+
+À la fin du cours, vous saurez reconnaître une base, calculer des coordonnées, et dire ce que mesure la dimension. Bonne découverte !

@@ -1,0 +1,9 @@
+Ce cours présente une idée qui revient partout en IA : la combinaison linéaire.
+
+Une combinaison linéaire, c'est un mélange de vecteurs. On multiplie chacun par un nombre, qu'on appelle un coefficient, puis on additionne. Pensez à une recette : tant de farine, tant de sucre, tant d'œufs. Un modèle linéaire, comme la régression linéaire, fait exactement cela : son prix prédit est un poids fois la surface, plus un autre poids fois le nombre de pièces, et ainsi de suite. Apprendre, c'est trouver les bons coefficients.
+
+Le cours vous montre comment trouver ces coefficients quand on veut atteindre un vecteur précis : cela revient à résoudre un petit système d'équations. Puis il fait un lien très utile : multiplier une matrice par un vecteur, c'est faire une combinaison linéaire des colonnes de la matrice. Cette façon de voir le produit vous resservira souvent.
+
+Dernière question : avec une famille de vecteurs donnée, que peut-on atteindre ? L'ensemble de toutes les combinaisons possibles s'appelle l'espace engendré. Sur la figure du cours, à gauche, deux vecteurs qui ne sont pas alignés remplissent tout le plan. À droite, deux vecteurs alignés ne permettent d'atteindre qu'une droite. Un vecteur aligné sur les autres n'apporte donc rien de nouveau. Et l'espace engendré passe toujours par l'origine.
+
+À la fin du cours, vous saurez écrire un vecteur comme combinaison d'autres vecteurs, lire un produit matrice-vecteur comme un mélange de colonnes, et décrire l'espace qu'une famille permet d'atteindre. Bonne découverte !

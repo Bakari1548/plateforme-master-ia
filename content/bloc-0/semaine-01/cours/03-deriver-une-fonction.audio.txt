@@ -1,0 +1,9 @@
+Bienvenue dans ce rappel sur la dérivée. C'est l'outil mathématique le plus utilisé pour entraîner un modèle d'intelligence artificielle, alors prenons le temps de bien le comprendre.
+
+Une dérivée mesure une pente. Imaginez que vous marchez le long d'une courbe. À chaque endroit, la pente vous dit si le chemin monte, descend, et à quelle vitesse. Une grande pente positive, ça monte fort. Une pente négative, ça descend. Et une pente nulle, c'est un endroit plat : le haut d'une bosse ou le fond d'un creux. Sur la figure du cours, vous verrez la parabole y égale x au carré avec deux tangentes : l'une qui monte, et l'autre parfaitement horizontale, au fond du creux.
+
+C'est exactement ce dont l'IA a besoin. Un modèle commet une erreur, et on veut la rendre la plus petite possible. Autrement dit, on cherche le fond d'un creux. La dérivée indique dans quel sens descendre.
+
+Côté calcul, le cours vous redonne le petit tableau des dérivées usuelles : celle des puissances, de l'exponentielle, du logarithme, du sinus et du cosinus. Puis la règle du produit, pour dériver deux fonctions multipliées entre elles. Vous la verrez appliquée pas à pas sur des exemples, et vous vérifierez vos résultats en Python.
+
+À la fin de ce cours, vous saurez lire une dérivée comme une pente, trouver où une fonction atteint son minimum, et dériver les fonctions les plus courantes. Pensez à répondre aux questions de rappel avant de lire, puis aux questions « À vous » au fil du cours. Bonne découverte !

@@ -1,0 +1,9 @@
+Ce cours vous fait passer des fonctions d'une seule variable aux fonctions de plusieurs variables. C'est une étape clé, car c'est là que se trouve le vrai mécanisme d'apprentissage des modèles.
+
+Un modèle d'IA a des milliers, parfois des milliards de paramètres, et son erreur dépend de tous à la fois. Pour se le représenter, prenons seulement deux variables. Imaginez un paysage de collines et de vallées : pour chaque position sur la carte, la fonction donne une altitude. Notre objectif sera de trouver le fond d'une vallée.
+
+Pour cela, on a besoin des dérivées partielles. L'idée est simple : on regarde comment l'altitude change quand on bouge dans une seule direction, en gardant l'autre fixe. Concrètement, on dérive par rapport à une variable en traitant l'autre comme une constante. Avec deux variables, on obtient deux dérivées partielles, et on les range dans un vecteur : le gradient.
+
+Le gradient est une boussole. Il pointe toujours vers la montée la plus raide. Donc, pour descendre, il suffit d'aller dans le sens opposé. C'est la descente de gradient : on fait un petit pas à l'opposé du gradient, on recalcule, on refait un pas, et ainsi de suite jusqu'au fond de la vallée. Sur la figure du cours, vous verrez des lignes de niveau en cercles, une flèche de gradient, et le chemin de la descente jusqu'au centre.
+
+À la fin du cours, vous saurez calculer des dérivées partielles et un gradient, et vous comprendrez comment un modèle apprend, pas à pas. Bonne découverte !

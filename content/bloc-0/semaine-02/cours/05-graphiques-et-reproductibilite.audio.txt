@@ -1,0 +1,9 @@
+Ce dernier cours de la semaine porte sur deux habitudes de professionnel : représenter les données avec le bon graphique, et travailler de façon reproductible.
+
+Un graphique répond à une question. Le cours vous apprend à choisir selon cette question. Pour suivre une évolution dans le temps, on trace une courbe. Pour voir comment des valeurs se répartissent, un histogramme. Et pour savoir si deux grandeurs sont liées, par exemple la surface d'un logement et son prix, un nuage de points. Choisir le mauvais graphique, c'est cacher la réponse.
+
+Un graphique doit aussi se lire seul. Chacun a un titre, et des axes nommés avec leur unité. Vous tracerez ces trois types de graphiques avec matplotlib, en soignant ces détails.
+
+La deuxième partie parle de reproductibilité. Un résultat qu'on ne peut pas refaire ne vaut pas grand-chose. Trois règles simples vous protègent. D'abord, fixez la graine du hasard, pour que les tirages aléatoires donnent les mêmes résultats à chaque exécution. Ensuite, avant de partager un notebook, relancez-le entièrement, du début à la fin, pour vérifier qu'il fonctionne dans l'ordre. Enfin, tenez à jour la liste des bibliothèques utilisées, dans un fichier requirements point txt.
+
+Ces habitudes vous serviront dans tous les travaux pratiques et les projets du parcours. À la fin du cours, vous saurez choisir et tracer un graphique lisible, et rendre un notebook que n'importe qui pourra relancer. Bonne découverte !

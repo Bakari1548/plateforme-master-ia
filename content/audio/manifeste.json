@@ -2,10 +2,120 @@
   "baseUrl": "https://pub-9d82b23d00184577978a296622bbd404.r2.dev",
   "voix": "ff_siwis",
   "items": {
+    "bloc-0/semaine-01/01-parcours-et-outils": {
+      "cle": "audio/bloc-0/semaine-01/01-parcours-et-outils-cb6bb688.mp3",
+      "sha256": "cb6bb6882d96228163db0ed9ad728cc89be839d83f259b9943db608990139e0c",
+      "duree": 97.0
+    },
+    "bloc-0/semaine-01/02-test-de-diagnostic": {
+      "cle": "audio/bloc-0/semaine-01/02-test-de-diagnostic-6b223f0f.mp3",
+      "sha256": "6b223f0f58b14b8366571328f243130713179d046bfd28a9ca362e6fff091d91",
+      "duree": 87.4
+    },
+    "bloc-0/semaine-01/03-deriver-une-fonction": {
+      "cle": "audio/bloc-0/semaine-01/03-deriver-une-fonction-9aa210cc.mp3",
+      "sha256": "9aa210cc723c5ed7b39d4105b26afcbdf338cf0b8294a6f367465c125951d5d4",
+      "duree": 89.8
+    },
+    "bloc-0/semaine-01/04-integrer-une-fonction": {
+      "cle": "audio/bloc-0/semaine-01/04-integrer-une-fonction-71701320.mp3",
+      "sha256": "7170132062c5e566c3fc19f3885e737fde64414791383616a8b8562507fa7c2a",
+      "duree": 85.2
+    },
+    "bloc-0/semaine-01/05-premiers-pas-matrices": {
+      "cle": "audio/bloc-0/semaine-01/05-premiers-pas-matrices-de16b722.mp3",
+      "sha256": "de16b722ae0fe8e1760247f3873d25b14fa86bb88d07dc2cac3b0e1791585d7e",
+      "duree": 87.0
+    },
+    "bloc-0/semaine-01/06-fonctions-de-plusieurs-variables": {
+      "cle": "audio/bloc-0/semaine-01/06-fonctions-de-plusieurs-variables-1f4e00d5.mp3",
+      "sha256": "1f4e00d5be0a3c3ee2cba96db8c1dfe005ab031f6649852f34ef392959f52fb0",
+      "duree": 87.0
+    },
+    "bloc-0/semaine-01/07-probabilites-les-bases": {
+      "cle": "audio/bloc-0/semaine-01/07-probabilites-les-bases-94b37177.mp3",
+      "sha256": "94b3717705f0ffdafe6a79470f6efb9d735e674aa224718094cf9ed6361c9dce",
+      "duree": 95.0
+    },
+    "bloc-0/semaine-01/08-statistiques-descriptives": {
+      "cle": "audio/bloc-0/semaine-01/08-statistiques-descriptives-a77f88b4.mp3",
+      "sha256": "a77f88b43c14fb1e871968e219280204d1d732a0deb8a1fe78ee1eea96c2210b",
+      "duree": 91.8
+    },
+    "bloc-0/semaine-02/01-tableaux-numpy": {
+      "cle": "audio/bloc-0/semaine-02/01-tableaux-numpy-63c532a1.mp3",
+      "sha256": "63c532a1a07fff9115f4e90acd2a6a9e6f18b3dc1fef78610e0b59990c4477d9",
+      "duree": 96.8
+    },
+    "bloc-0/semaine-02/02-calcul-vectorise-broadcasting": {
+      "cle": "audio/bloc-0/semaine-02/02-calcul-vectorise-broadcasting-26c804d0.mp3",
+      "sha256": "26c804d0dc2637eda49b874f764c65df7f9f444b019778d810c9d0634717cef3",
+      "duree": 92.8
+    },
+    "bloc-0/semaine-02/03-vecteurs-et-systemes": {
+      "cle": "audio/bloc-0/semaine-02/03-vecteurs-et-systemes-c7d01e4f.mp3",
+      "sha256": "c7d01e4f6892623d1abb947d7c9a52b52ad1892d4eb8c67eabfe0e26418c6967",
+      "duree": 90.1
+    },
+    "bloc-0/semaine-02/04-explorer-avec-pandas": {
+      "cle": "audio/bloc-0/semaine-02/04-explorer-avec-pandas-7a20c2b6.mp3",
+      "sha256": "7a20c2b68824ca30b38e544f3c85dd5f69d53179cdc343d5cf6262cd85b82801",
+      "duree": 89.1
+    },
+    "bloc-0/semaine-02/05-graphiques-et-reproductibilite": {
+      "cle": "audio/bloc-0/semaine-02/05-graphiques-et-reproductibilite-19739519.mp3",
+      "sha256": "19739519a4827d68e25c1d93f4c87b8e38cea62b82464c66ec0b554d59af2026",
+      "duree": 86.1
+    },
+    "bloc-1/semaine-03/01-vecteurs-et-operations": {
+      "cle": "audio/bloc-1/semaine-03/01-vecteurs-et-operations-6318e03f.mp3",
+      "sha256": "6318e03f419d4ad94410858cdc0fd861a4841524735b38351fdaec9c4735c0f8",
+      "duree": 90.9
+    },
+    "bloc-1/semaine-03/02-combinaisons-lineaires": {
+      "cle": "audio/bloc-1/semaine-03/02-combinaisons-lineaires-14b8944d.mp3",
+      "sha256": "14b8944dcdb12c98fe26b8178cab68619ce8c4d263270f02880a261dec8c739b",
+      "duree": 88.0
+    },
+    "bloc-1/semaine-03/03-independance-lineaire": {
+      "cle": "audio/bloc-1/semaine-03/03-independance-lineaire-938dae37.mp3",
+      "sha256": "938dae37aa905d3cad106b6ac53f15313a08278129ae3c73d20256cdc3847172",
+      "duree": 90.5
+    },
+    "bloc-1/semaine-03/04-base-et-dimension": {
+      "cle": "audio/bloc-1/semaine-03/04-base-et-dimension-622f17fa.mp3",
+      "sha256": "622f17fad8a25196ad285d36e2b22680a36ff0d081d4e7876c5784fcfe50a5b1",
+      "duree": 98.1
+    },
+    "bloc-1/semaine-03/05-sous-espaces-vectoriels": {
+      "cle": "audio/bloc-1/semaine-03/05-sous-espaces-vectoriels-7cd9d455.mp3",
+      "sha256": "7cd9d455bef76f72aac45273dc5b15ee69a8dd6a54585119e73f6b7ade372a4c",
+      "duree": 95.2
+    },
     "bloc-1/semaine-04/01-matrice-transformation": {
       "cle": "audio/bloc-1/semaine-04/01-matrice-transformation-fe7ce68b.mp3",
       "sha256": "fe7ce68bf06f3f70f5a0aeaa951bd09eec7830d03e0ab1c5c5aaaf488ddb5880",
       "duree": 120.8
+    },
+    "bloc-1/semaine-04/02-produit-composition": {
+      "cle": "audio/bloc-1/semaine-04/02-produit-composition-790d85b1.mp3",
+      "sha256": "790d85b1711ad848420290c279665d93775d179abd8899ed763c55451d4ffe6e",
+      "duree": 97.3
+    },
+    "bloc-1/semaine-04/03-systemes-pivot-gauss": {
+      "cle": "audio/bloc-1/semaine-04/03-systemes-pivot-gauss-e5564f5c.mp3",
+      "sha256": "e5564f5c0d65402a9b0b17ae8bf3bfb31d3df340b2327621b499050efe1166b2",
+      "duree": 91.1
+    },
+    "bloc-1/semaine-04/04-inverse-determinant": {
+      "cle": "audio/bloc-1/semaine-04/04-inverse-determinant-e11fac45.mp3",
+      "sha256": "e11fac452349e4078f926d03b19504c19862afc4eaaad2decd504758777ba2d4",
+      "duree": 96.2
+    },
+    "bloc-1/semaine-04/05-rang-noyau-image": {
+      "cle": "audio/bloc-1/semaine-04/05-rang-noyau-image-8eb46b6f.mp3",
+      "sha256": "8eb46b6ff61f261d43da8b512517f79186da42761c485a68e66d15256c955933",
+      "duree": 93.5
     }
   },
   "vitesse": "0.9"

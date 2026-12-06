@@ -1,0 +1,9 @@
+Bienvenue dans la semaine Python scientifique. Vous savez déjà programmer : cette semaine ne vous apprend pas le langage, elle vous apprend une autre façon de calculer. Et tout commence par le tableau NumPy.
+
+Toutes les bibliothèques d'IA, comme scikit-learn ou PyTorch, parlent le langage de NumPy. Pour elles, un jeu de données est un tableau de nombres : une ligne par exemple, une colonne par caractéristique. Pourquoi pas une simple liste Python ? Parce qu'une liste peut contenir n'importe quoi, ce qui la rend souple mais lente. Un tableau NumPy, lui, ne contient que des valeurs du même type, rangées côte à côte en mémoire. Résultat : une opération sur un million de nombres est cinquante à cent fois plus rapide. Retenez la règle d'or de la semaine : si vous écrivez une boucle sur les éléments d'un tableau, il existe presque toujours une façon de s'en passer.
+
+Le cours vous apprend ensuite à lire la forme d'un tableau, c'est-à-dire ses dimensions, et à calculer un résumé selon un axe. C'est le point qui piège le plus souvent. L'axe zéro donne un résultat pour chaque colonne, l'axe un, un résultat pour chaque ligne. Sur la figure du cours, un tableau de notes de deux élèves dans trois matières : une flèche vers le bas donne la moyenne de chaque matière, une flèche vers la droite, la moyenne de chaque élève.
+
+Enfin, vous verrez comment sélectionner des éléments : par position, par tranche, ou avec un masque, c'est-à-dire une condition, comme « les notes supérieures à dix ».
+
+À la fin du cours, vous saurez créer un tableau, le résumer et le filtrer, sans écrire une seule boucle. Bonne découverte !

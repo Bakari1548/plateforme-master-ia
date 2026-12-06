@@ -1,0 +1,11 @@
+Bienvenue dans le Parcours Master IA. Ce premier cours est court : il vous montre comment le parcours est construit, et comment préparer vos outils pour coder.
+
+Commençons par le but. Un modèle d'intelligence artificielle, c'est d'abord des mathématiques mises en code. Des vecteurs et des matrices pour représenter les données. Des dérivées pour apprendre. Des probabilités pour gérer l'incertitude. C'est pour cela que le parcours commence par les mathématiques et Python, avant d'arriver aux modèles eux-mêmes. Chaque notion arrive au moment où vous en aurez besoin.
+
+Le parcours est découpé en blocs, et chaque bloc en semaines. Une semaine, c'est quelques cours avec leurs exercices, un travail pratique, et un quiz. Elle est terminée quand vous avez marqué les cours comme terminés, fait le travail pratique, et réussi le quiz avec au moins soixante-dix pour cent. À la fin d'un bloc, un examen de bilan, et parfois un projet, ouvrent le bloc suivant.
+
+Un conseil de méthode : ne lisez pas les cours comme un roman. Chaque cours commence par quelques questions de rappel. Prenez le temps d'y répondre de mémoire avant de lire la suite. C'est un petit effort, mais c'est ce qui fait tenir les connaissances dans le temps.
+
+Côté outils, vous n'avez besoin que d'un navigateur pour commencer : Google Colab vous permet d'écrire et d'exécuter du Python en ligne, gratuitement. Si vous préférez travailler sur votre ordinateur, le cours vous donne les quatre commandes pour installer un environnement local.
+
+À la fin de ce cours, vous saurez comment avancer d'une semaine à l'autre, et vous aurez un endroit où exécuter votre premier code. Bonne découverte !

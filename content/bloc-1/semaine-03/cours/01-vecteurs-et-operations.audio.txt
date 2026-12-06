@@ -1,0 +1,9 @@
+Bienvenue dans le bloc un, consacré à l'algèbre linéaire. On commence par l'objet de base de toute l'intelligence artificielle : le vecteur.
+
+Pour un modèle d'IA, tout est vecteur. Un client, décrit par son âge, son revenu et son nombre d'achats : c'est un vecteur de trois nombres. Une petite image de vingt-huit pixels sur vingt-huit : un vecteur de sept cent quatre-vingt-quatre nombres. Et même un mot, qu'on représente par quelques centaines de nombres appelés un plongement. Le cours vous apprend à lire ces vecteurs, et à nommer l'espace où ils vivent selon leur nombre de composantes.
+
+Ensuite viennent les deux opérations fondamentales. Additionner deux vecteurs, et multiplier un vecteur par un nombre. Par le calcul, c'est très simple : tout se fait composante par composante. Mais le cours vous les fait aussi voir. Pour additionner, on met les flèches bout à bout. Pour multiplier par un nombre, on allonge la flèche, on la raccourcit, ou on la retourne si le nombre est négatif. Sur la figure du cours, à gauche, deux vecteurs mis bout à bout forment la diagonale d'un parallélogramme. À droite, deux fois u, la moitié de u et moins u restent tous sur la même droite.
+
+Ces deux opérations, avec leurs règles de calcul habituelles, définissent ce qu'on appelle un espace vectoriel. C'est le cadre de tout le bloc.
+
+Vous apprendrez aussi à tracer des vecteurs avec Matplotlib, pour vérifier vos dessins. À la fin du cours, vous saurez calculer avec des vecteurs et les représenter. Bonne découverte !

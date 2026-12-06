@@ -1,0 +1,11 @@
+Ce cours porte sur les systèmes linéaires et sur la méthode pour les résoudre : le pivot de Gauss.
+
+Pourquoi est-ce important ? La régression linéaire, la première méthode d'apprentissage que vous coderez, revient à résoudre un système linéaire. Et plus largement, c'est l'opération de base de tout le calcul scientifique.
+
+Le cours vous fait voir un système de trois façons. Comme une liste d'équations. Comme des droites qui se croisent : chaque équation à deux inconnues est une droite, et la solution est leur point commun. Et comme une combinaison de colonnes, en lien avec la semaine précédente.
+
+Le regard géométrique montre tout de suite les cas possibles. Sur la figure du cours, trois panneaux. Deux droites qui se coupent en un point : une seule solution. Deux droites parallèles qui ne se rencontrent jamais : aucune solution. Et deux équations qui décrivent la même droite : une infinité de solutions. Il n'y a jamais exactement deux solutions.
+
+Vient ensuite le pivot de Gauss, étape par étape. On s'autorise trois gestes : échanger deux lignes, multiplier une ligne par un nombre non nul, et ajouter à une ligne un multiple d'une autre. On les répète jusqu'à obtenir une forme en escalier, puis on remonte pour trouver les inconnues. L'escalier vous dira aussi s'il n'y a aucune solution, ou s'il reste une inconnue libre.
+
+Pour finir, vous coderez vous-même le pivot de Gauss, et vous le comparerez à la fonction solve de NumPy. Et retenez ce réflexe : vérifiez toujours votre solution dans le système de départ. Bonne découverte !
