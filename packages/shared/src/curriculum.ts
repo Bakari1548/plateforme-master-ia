@@ -68,7 +68,6 @@ export interface ExerciseDto {
   version: number;
 }
 
-/** Un cours de la semaine (Cours 1, Cours 2…), avec son contenu. */
 /** Résumé audio d'un cours : fichier MP3 hébergé (Cloudflare R2), durée et transcription. */
 export interface LessonAudio {
   url: string;
@@ -76,6 +75,15 @@ export interface LessonAudio {
   transcript: string;
 }
 
+/** Vidéo d'introduction d'un cours : MP4 hébergé (Cloudflare R2), durée, taille et sous-titres WebVTT. */
+export interface LessonVideo {
+  url: string;
+  durationSeconds: number;
+  sizeBytes: number;
+  subtitlesVtt: string;
+}
+
+/** Un cours de la semaine (Cours 1, Cours 2…), avec son contenu. */
 export interface LessonDto {
   id: string;
   position: number;
@@ -85,6 +93,8 @@ export interface LessonDto {
   version: number;
   /** Résumé audio, quand il a été généré. */
   audio: LessonAudio | null;
+  /** Vidéo d'introduction, quand elle a été générée. */
+  video: LessonVideo | null;
   /** Marqué comme terminé par l'apprenant. */
   completed: boolean;
 }
@@ -201,10 +211,18 @@ export const lessonAudioSchema = z.object({
   transcript: z.string().trim().min(1).max(20_000),
 });
 
+export const lessonVideoSchema = z.object({
+  url: z.url({ protocol: /^https$/, message: 'Adresse vidéo en https.' }).max(500),
+  durationSeconds: z.number().positive().max(3600),
+  sizeBytes: z.number().int().positive().max(500_000_000),
+  subtitlesVtt: z.string().trim().startsWith('WEBVTT').max(50_000),
+});
+
 const bundleLessonSchema = z.object({
   ...lessonFields,
   exercises: z.array(bundleExerciseSchema).max(30).default([]),
   audio: lessonAudioSchema.nullable().default(null),
+  video: lessonVideoSchema.nullable().default(null),
 });
 
 /** Fichier d'import produit par `pnpm content:bundle` à partir du dossier content/. */
@@ -243,6 +261,7 @@ export const contentBundleSchema = z.object({
                     // Les exercices d'un fichier à l'ancien format suivent l'unique cours.
                     exercises: week.exercises,
                     audio: null,
+                    video: null,
                   },
                 ],
           exercises: week.lessons.length > 0 || !lessonMarkdown?.trim() ? week.exercises : [],

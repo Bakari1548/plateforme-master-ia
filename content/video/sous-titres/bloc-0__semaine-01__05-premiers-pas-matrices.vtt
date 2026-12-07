@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.399
+Bienvenue dans vos premiers pas avec les matrices. En
+
+2
+00:00:03.499 --> 00:00:06.700
+IA, elles sont partout : commençons par les bases.
+
+3
+00:00:07.366 --> 00:00:10.804
+Une matrice est un tableau de nombres rangés en lignes
+
+4
+00:00:10.904 --> 00:00:13.818
+et en colonnes. Pensez à un tableau de notes :
+
+5
+00:00:13.918 --> 00:00:16.766
+une ligne par élève, une colonne par matière.
+
+6
+00:00:16.866 --> 00:00:19.708
+On décrit sa taille par le nombre de lignes,
+
+7
+00:00:19.808 --> 00:00:22.316
+puis de colonnes : ici, deux par trois.
+
+8
+00:00:22.400 --> 00:00:26.675
+Et pour désigner une case, on donne sa ligne, puis sa colonne.
+
+9
+00:00:27.366 --> 00:00:30.761
+Le cœur du cours, c'est le produit de deux matrices.
+
+10
+00:00:30.861 --> 00:00:34.591
+La règle peut surprendre, mais elle est toujours la même.
+
+11
+00:00:34.666 --> 00:00:37.961
+Pour remplir une case du résultat, on prend une ligne
+
+12
+00:00:38.061 --> 00:00:41.355
+de la première matrice, et une colonne de la seconde.
+
+13
+00:00:41.455 --> 00:00:45.070
+On multiplie leurs nombres deux à deux, puis on additionne
+
+14
+00:00:45.170 --> 00:00:48.016
+: un fois cinq, plus deux fois sept, dix-neuf.
+
+15
+00:00:48.100 --> 00:00:50.925
+Et ainsi de suite, pour chaque case.
+
+16
+00:00:51.600 --> 00:00:56.375
+Deux points d'attention. D'abord, le produit n'est possible que si la première
+
+17
+00:00:56.475 --> 00:00:59.875
+matrice a autant de colonnes que la seconde a de lignes.
+
+18
+00:00:59.966 --> 00:01:04.966
+Ensuite, l'ordre compte : en général, A fois B ne donne pas B fois A.
+
+19
+00:01:05.666 --> 00:01:08.749
+Pourquoi est-ce si important ? Parce qu'une couche de
+
+20
+00:01:08.849 --> 00:01:12.291
+réseau de neurones, c'est justement un produit de matrices.
+
+21
+00:01:12.966 --> 00:01:16.252
+À retenir : chaque case d'un produit, c'est une ligne
+
+22
+00:01:16.352 --> 00:01:19.766
+fois une colonne, et l'ordre compte. Place au cours, et
+
+23
+00:01:19.866 --> 00:01:22.641
+à ses questions de rappel. Bonne découverte !

@@ -1,0 +1,166 @@
+{
+  "baseUrl": "https://pub-9d82b23d00184577978a296622bbd404.r2.dev",
+  "items": {
+    "bloc-0/semaine-01/01-parcours-et-outils": {
+      "cle": "video/bloc-0/semaine-01/01-parcours-et-outils-05fb60d6.mp4",
+      "sha256": "05fb60d66d432f5160c18284a9b26d366c512fb59e8cf50ccb815aa79b11aeb7",
+      "duree": 81.4,
+      "taille": 1296523,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__01-parcours-et-outils.vtt"
+    },
+    "bloc-0/semaine-01/02-test-de-diagnostic": {
+      "cle": "video/bloc-0/semaine-01/02-test-de-diagnostic-59935b94.mp4",
+      "sha256": "59935b944d180f73137dce64e8336182e33fb7e3a23a8caff001d45a09525708",
+      "duree": 71.9,
+      "taille": 1017862,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__02-test-de-diagnostic.vtt"
+    },
+    "bloc-0/semaine-01/03-deriver-une-fonction": {
+      "cle": "video/bloc-0/semaine-01/03-deriver-une-fonction-e9c23351.mp4",
+      "sha256": "e9c233511f717978e31bc2535ab9ecadfecbe229b9326dcddbf218aebe3a6f71",
+      "duree": 72.7,
+      "taille": 945397,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__03-deriver-une-fonction.vtt"
+    },
+    "bloc-0/semaine-01/04-integrer-une-fonction": {
+      "cle": "video/bloc-0/semaine-01/04-integrer-une-fonction-0e162cfc.mp4",
+      "sha256": "0e162cfcae903e2db3089c20d8fcd6a9a9fe28b989b57d80d8e5a767e393f862",
+      "duree": 72.4,
+      "taille": 1016494,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__04-integrer-une-fonction.vtt"
+    },
+    "bloc-0/semaine-01/05-premiers-pas-matrices": {
+      "cle": "video/bloc-0/semaine-01/05-premiers-pas-matrices-6e9b7451.mp4",
+      "sha256": "6e9b7451832f2999e3d8b0d4d1551d3d5de68362b52ef28ea5d967c97f36cb88",
+      "duree": 83.5,
+      "taille": 1089057,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__05-premiers-pas-matrices.vtt"
+    },
+    "bloc-0/semaine-01/06-fonctions-de-plusieurs-variables": {
+      "cle": "video/bloc-0/semaine-01/06-fonctions-de-plusieurs-variables-5549f175.mp4",
+      "sha256": "5549f175b8cf49d16b4ca8a3a67b249176c28e254da5d38173461cb7f0ea7015",
+      "duree": 70.2,
+      "taille": 1076039,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__06-fonctions-de-plusieurs-variables.vtt"
+    },
+    "bloc-0/semaine-01/07-probabilites-les-bases": {
+      "cle": "video/bloc-0/semaine-01/07-probabilites-les-bases-9430010c.mp4",
+      "sha256": "9430010ceda34d5b17187648cd11640b356903ef9399d699e204649b76518c54",
+      "duree": 122.8,
+      "taille": 2070728,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__07-probabilites-les-bases.vtt"
+    },
+    "bloc-0/semaine-01/08-statistiques-descriptives": {
+      "cle": "video/bloc-0/semaine-01/08-statistiques-descriptives-d74b1e78.mp4",
+      "sha256": "d74b1e78ead1cc186137fe6185948daf851efe3ed6a9a3eeccb6c94dace119cc",
+      "duree": 78.4,
+      "taille": 1111029,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__08-statistiques-descriptives.vtt"
+    },
+    "bloc-0/semaine-02/01-tableaux-numpy": {
+      "cle": "video/bloc-0/semaine-02/01-tableaux-numpy-d0c4bcff.mp4",
+      "sha256": "d0c4bcffa9b1a625f901ed79757b95af06409678ec739d0fee5415469c0aeda1",
+      "duree": 78.1,
+      "taille": 1090006,
+      "sousTitres": "sous-titres/bloc-0__semaine-02__01-tableaux-numpy.vtt"
+    },
+    "bloc-0/semaine-02/02-calcul-vectorise-broadcasting": {
+      "cle": "video/bloc-0/semaine-02/02-calcul-vectorise-broadcasting-cce2fb4a.mp4",
+      "sha256": "cce2fb4a3b252e79dc2865915d581c8f8c4a03f5b72d7e630e9d4be37539bca0",
+      "duree": 71.9,
+      "taille": 1044964,
+      "sousTitres": "sous-titres/bloc-0__semaine-02__02-calcul-vectorise-broadcasting.vtt"
+    },
+    "bloc-0/semaine-02/03-vecteurs-et-systemes": {
+      "cle": "video/bloc-0/semaine-02/03-vecteurs-et-systemes-587a2b25.mp4",
+      "sha256": "587a2b25dcaa6f1e5e985bf771c7933f1e1efb4fcf01ff9498e0a9a6e3863cb1",
+      "duree": 81.5,
+      "taille": 1199020,
+      "sousTitres": "sous-titres/bloc-0__semaine-02__03-vecteurs-et-systemes.vtt"
+    },
+    "bloc-0/semaine-02/04-explorer-avec-pandas": {
+      "cle": "video/bloc-0/semaine-02/04-explorer-avec-pandas-2c917317.mp4",
+      "sha256": "2c9173171b55241096dbed9731453058d6426914494c5e7f74313e757ee5e390",
+      "duree": 71.8,
+      "taille": 1170835,
+      "sousTitres": "sous-titres/bloc-0__semaine-02__04-explorer-avec-pandas.vtt"
+    },
+    "bloc-0/semaine-02/05-graphiques-et-reproductibilite": {
+      "cle": "video/bloc-0/semaine-02/05-graphiques-et-reproductibilite-e59cbad0.mp4",
+      "sha256": "e59cbad09bb18e6315ae910e9d5b5e656c3b9f8a509bc910a44ec53ff08581b6",
+      "duree": 70.9,
+      "taille": 1017193,
+      "sousTitres": "sous-titres/bloc-0__semaine-02__05-graphiques-et-reproductibilite.vtt"
+    },
+    "bloc-1/semaine-03/01-vecteurs-et-operations": {
+      "cle": "video/bloc-1/semaine-03/01-vecteurs-et-operations-9fcc6bea.mp4",
+      "sha256": "9fcc6bea9a9c3e8fdf6cde18493576df66cb06cbbaccc8d6b21627807ee12e4a",
+      "duree": 74.6,
+      "taille": 1074516,
+      "sousTitres": "sous-titres/bloc-1__semaine-03__01-vecteurs-et-operations.vtt"
+    },
+    "bloc-1/semaine-03/02-combinaisons-lineaires": {
+      "cle": "video/bloc-1/semaine-03/02-combinaisons-lineaires-f3fa29c0.mp4",
+      "sha256": "f3fa29c01b026e482064076ef6882c664d8928c734becb1b38f809b66d49490e",
+      "duree": 73.2,
+      "taille": 1096256,
+      "sousTitres": "sous-titres/bloc-1__semaine-03__02-combinaisons-lineaires.vtt"
+    },
+    "bloc-1/semaine-03/03-independance-lineaire": {
+      "cle": "video/bloc-1/semaine-03/03-independance-lineaire-06b15bea.mp4",
+      "sha256": "06b15beae5bc03bb0a308be248c62a1b884441d6900c7d08c80604cd87ca37e8",
+      "duree": 84.7,
+      "taille": 1232754,
+      "sousTitres": "sous-titres/bloc-1__semaine-03__03-independance-lineaire.vtt"
+    },
+    "bloc-1/semaine-03/04-base-et-dimension": {
+      "cle": "video/bloc-1/semaine-03/04-base-et-dimension-807c3275.mp4",
+      "sha256": "807c3275bdfeb0ff0f6ac7eba7ffed932f4e08b76ae413505aad65076bac92d6",
+      "duree": 84.6,
+      "taille": 2035321,
+      "sousTitres": "sous-titres/bloc-1__semaine-03__04-base-et-dimension.vtt"
+    },
+    "bloc-1/semaine-03/05-sous-espaces-vectoriels": {
+      "cle": "video/bloc-1/semaine-03/05-sous-espaces-vectoriels-663661aa.mp4",
+      "sha256": "663661aaf5934483c1dc8c807c89617bf3403001a85489568c4f12eb05b28220",
+      "duree": 84.3,
+      "taille": 1241646,
+      "sousTitres": "sous-titres/bloc-1__semaine-03__05-sous-espaces-vectoriels.vtt"
+    },
+    "bloc-1/semaine-04/01-matrice-transformation": {
+      "cle": "video/bloc-1/semaine-04/01-matrice-transformation-cbc774ac.mp4",
+      "sha256": "cbc774acf21b8deb79f401cbece490c13c6f30370e31e104e5927d64a6f5c5d0",
+      "duree": 126.7,
+      "taille": 4282510,
+      "sousTitres": "sous-titres/bloc-1__semaine-04__01-matrice-transformation.vtt"
+    },
+    "bloc-1/semaine-04/02-produit-composition": {
+      "cle": "video/bloc-1/semaine-04/02-produit-composition-a46667f9.mp4",
+      "sha256": "a46667f9b534589d4003db40ddd18e7727b0e1863355336425ee65206d6cd301",
+      "duree": 95.6,
+      "taille": 1354742,
+      "sousTitres": "sous-titres/bloc-1__semaine-04__02-produit-composition.vtt"
+    },
+    "bloc-1/semaine-04/03-systemes-pivot-gauss": {
+      "cle": "video/bloc-1/semaine-04/03-systemes-pivot-gauss-a394eedf.mp4",
+      "sha256": "a394eedf3cf7d783d68bb79af4a00f13c03a4d38818d2ad20d3c4063e3d18c66",
+      "duree": 85.2,
+      "taille": 1216156,
+      "sousTitres": "sous-titres/bloc-1__semaine-04__03-systemes-pivot-gauss.vtt"
+    },
+    "bloc-1/semaine-04/04-inverse-determinant": {
+      "cle": "video/bloc-1/semaine-04/04-inverse-determinant-460ba438.mp4",
+      "sha256": "460ba438684f974d86555b0c3e9e1e001af51f5b2e628d233f17346b159fcba0",
+      "duree": 92.9,
+      "taille": 3368331,
+      "sousTitres": "sous-titres/bloc-1__semaine-04__04-inverse-determinant.vtt"
+    },
+    "bloc-1/semaine-04/05-rang-noyau-image": {
+      "cle": "video/bloc-1/semaine-04/05-rang-noyau-image-94e04b58.mp4",
+      "sha256": "94e04b58efa4eed6ba932287295226090efa6b5f4627925540a5ad274030b60e",
+      "duree": 79.3,
+      "taille": 1668669,
+      "sousTitres": "sous-titres/bloc-1__semaine-04__05-rang-noyau-image.vtt"
+    }
+  }
+}

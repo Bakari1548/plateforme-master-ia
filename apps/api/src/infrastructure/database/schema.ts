@@ -240,6 +240,13 @@ export const lessons = pgTable(
     contentMarkdown: text().notNull().default(''),
     /** Résumé audio (adresse R2, durée, transcription), posé par l'import. */
     audio: jsonb().$type<{ url: string; durationSeconds: number; transcript: string }>(),
+    /** Vidéo d'introduction (adresse R2, durée, taille, sous-titres WebVTT), posée par l'import. */
+    video: jsonb().$type<{
+      url: string;
+      durationSeconds: number;
+      sizeBytes: number;
+      subtitlesVtt: string;
+    }>(),
     version: integer().notNull().default(1),
     updatedAt: updatedAt(),
   },

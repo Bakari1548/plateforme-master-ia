@@ -1,0 +1,72 @@
+name: Vidéos des cours
+
+# Rend avec Manim (voix Kokoro) la vidéo d'introduction des cours dont la scène (*.video.py)
+# a changé, la dépose dans Cloudflare R2, puis enregistre le manifeste mis à jour sur la branche.
+on:
+  push:
+    paths:
+      - 'content/**/*.video.py'
+      - 'content/**/cours/medias/**'
+      - 'content/video/**'
+      - '!content/video/manifeste.json'
+      - '!content/video/sous-titres/**'
+      - '.github/workflows/videos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write # pour enregistrer content/video/manifeste.json
+
+concurrency:
+  group: videos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: content/video/requirements.txt
+
+      - name: Installer LaTeX, Cairo, Pango, espeak-ng, sox et ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            ffmpeg sox espeak-ng libcairo2-dev libpango1.0-dev pkg-config fonts-dejavu-core \
+            texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-science dvisvgm
+
+      - name: Installer Manim et Kokoro
+        run: pip install --quiet -r content/video/requirements.txt
+
+      - name: Rendre et envoyer les vidéos
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+        run: python content/video/generer_videos.py
+
+      - name: Garder une copie des MP4 (7 jours)
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: /tmp/videos/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Enregistrer le manifeste
+        run: |
+          git add content/video/manifeste.json content/video/sous-titres
+          if git diff --cached --quiet; then
+            echo "Manifeste inchangé."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "vidéo : manifeste mis à jour"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.947
+Ce cours vous fait passer aux fonctions de plusieurs variables
+
+2
+00:00:04.047 --> 00:00:07.800
+: c'est là que se trouve le vrai mécanisme d'apprentissage.
+
+3
+00:00:08.466 --> 00:00:12.038
+L'erreur d'un modèle dépend de tous ses paramètres à la
+
+4
+00:00:12.138 --> 00:00:16.244
+fois. Avec seulement deux variables, imaginez un paysage : pour
+
+5
+00:00:16.344 --> 00:00:20.316
+chaque position sur la carte, la fonction donne une altitude.
+
+6
+00:00:20.400 --> 00:00:24.345
+Chaque cercle relie les points de même altitude. Notre but
+
+7
+00:00:24.445 --> 00:00:27.275
+: trouver le fond de la vallée, au centre.
+
+8
+00:00:27.366 --> 00:00:31.156
+Pour savoir où aller, on bouge dans une seule direction
+
+9
+00:00:31.256 --> 00:00:34.904
+à la fois, l'autre restant fixe. Ce sont les dérivées
+
+10
+00:00:35.004 --> 00:00:37.591
+partielles : une selon x, une selon y.
+
+11
+00:00:37.666 --> 00:00:42.043
+Rangées dans un vecteur, elles forment le gradient. C'est une boussole
+
+12
+00:00:42.143 --> 00:00:45.241
+: il pointe toujours vers la montée la plus raide.
+
+13
+00:00:45.333 --> 00:00:49.268
+Pour descendre, il suffit d'aller dans le sens opposé. On
+
+14
+00:00:49.368 --> 00:00:52.808
+fait un petit pas, on recalcule, on refait un pas…
+
+15
+00:00:52.900 --> 00:00:56.041
+jusqu'au fond de la vallée. C'est la descente de
+
+16
+00:00:56.141 --> 00:00:59.350
+gradient : un modèle apprend exactement comme ça.
+
+17
+00:01:00.033 --> 00:01:02.853
+À retenir : le gradient montre la montée, et
+
+18
+00:01:02.953 --> 00:01:06.039
+un modèle apprend en faisant des petits pas dans
+
+19
+00:01:06.139 --> 00:01:09.358
+le sens opposé. Place au cours ! Bonne découverte.

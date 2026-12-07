@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.712
+Ce cours poursuit avec NumPy : calculer sur
+
+2
+00:00:02.812 --> 00:00:06.375
+des tableaux entiers, même quand leurs formes diffèrent.
+
+3
+00:00:07.066 --> 00:00:10.564
+Première idée : les opérations s'appliquent case par
+
+4
+00:00:10.664 --> 00:00:13.816
+case. Chaque case s'additionne avec sa voisine.
+
+5
+00:00:13.900 --> 00:00:17.425
+Et les fonctions, racine carrée, exponentielle, somme ou
+
+6
+00:00:17.525 --> 00:00:21.050
+moyenne, s'appliquent au tableau entier, d'un seul coup.
+
+7
+00:00:21.733 --> 00:00:25.321
+Deuxième idée, la plus importante : le broadcasting. Que
+
+8
+00:00:25.421 --> 00:00:28.351
+se passe-t-il si on ajoute une simple ligne de
+
+9
+00:00:28.451 --> 00:00:31.183
+trois nombres à un tableau de deux lignes ?
+
+10
+00:00:31.266 --> 00:00:34.031
+NumPy recopie la ligne sur chaque ligne du
+
+11
+00:00:34.131 --> 00:00:36.691
+tableau, sans que vous ayez à le faire.
+
+12
+00:00:37.366 --> 00:00:41.415
+Pour savoir si deux formes sont compatibles, une règle simple :
+
+13
+00:00:41.515 --> 00:00:45.432
+on compare les dimensions en partant de la droite. Elles vont
+
+14
+00:00:45.532 --> 00:00:48.791
+ensemble si elles sont égales, ou si l'une vaut un.
+
+15
+00:00:49.466 --> 00:00:53.925
+En IA, avant d'entraîner un modèle, on standardise souvent les données
+
+16
+00:00:54.025 --> 00:00:57.442
+: on retire la moyenne de chaque colonne, et on divise
+
+17
+00:00:57.542 --> 00:01:01.741
+par son écart-type. Grâce au broadcasting, une seule ligne suffit.
+
+18
+00:01:02.433 --> 00:01:06.552
+À retenir : prévoyez la forme du résultat, et laissez NumPy
+
+19
+00:01:06.652 --> 00:01:11.058
+faire le reste, sans boucle. Place au cours ! Bonne découverte.

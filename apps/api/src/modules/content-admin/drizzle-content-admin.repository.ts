@@ -61,6 +61,7 @@ const lessonColumns = {
   estimatedMinutes: lessons.estimatedMinutes,
   contentMarkdown: lessons.contentMarkdown,
   audio: lessons.audio,
+  video: lessons.video,
   version: lessons.version,
 };
 
@@ -340,6 +341,14 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
                   transcript: l.audio.transcript,
                 }
               : null,
+            video: l.video
+              ? {
+                  url: l.video.url,
+                  durationSeconds: l.video.durationSeconds,
+                  sizeBytes: l.video.sizeBytes,
+                  subtitlesVtt: l.video.subtitlesVtt,
+                }
+              : null,
           })),
         exercises: exerciseRows
           .filter((e) => e.weekId === week.id && e.lessonId === null)
@@ -508,10 +517,11 @@ async function syncLessons(
       estimatedMinutes: lesson.estimatedMinutes,
       contentMarkdown: lesson.contentMarkdown,
       audio: lesson.audio,
+      video: lesson.video,
     };
     const existing = current[i];
     if (existing) {
-      // L'audio ne compte pas comme une nouvelle version du cours : le texte reste le même.
+      // L'audio et la vidéo ne comptent pas comme une nouvelle version : le texte reste le même.
       const changed =
         existing.title !== values.title ||
         existing.estimatedMinutes !== values.estimatedMinutes ||

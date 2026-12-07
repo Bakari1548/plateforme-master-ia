@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.706
+Bienvenue dans le Parcours Master IA. En une minute : comment
+
+2
+00:00:03.806 --> 00:00:07.450
+le parcours est construit, et ce qu'il vous faut pour coder.
+
+3
+00:00:08.133 --> 00:00:12.667
+Un modèle d'intelligence artificielle, c'est d'abord des mathématiques
+
+4
+00:00:12.767 --> 00:00:15.513
+mises en code. Des vecteurs et des matrices
+
+5
+00:00:15.613 --> 00:00:19.353
+pour représenter les données. Des dérivées pour apprendre.
+
+6
+00:00:19.453 --> 00:00:22.133
+Des probabilités pour gérer l'incertitude.
+
+7
+00:00:22.233 --> 00:00:24.818
+C'est pour cela que le parcours commence par
+
+8
+00:00:24.918 --> 00:00:27.808
+les maths et Python, avant les modèles eux-mêmes.
+
+9
+00:00:28.500 --> 00:00:33.000
+Le parcours compte sept blocs, des bases jusqu'au projet final.
+
+10
+00:00:33.066 --> 00:00:36.686
+Chaque bloc est découpé en semaines. Une semaine, ce sont
+
+11
+00:00:36.786 --> 00:00:40.798
+quelques cours avec leurs exercices, un travail pratique, et un
+
+12
+00:00:40.898 --> 00:00:44.191
+quiz à réussir avec au moins soixante-dix pour cent.
+
+13
+00:00:44.866 --> 00:00:48.504
+Un conseil de méthode : chaque cours commence par quelques
+
+14
+00:00:48.604 --> 00:00:52.371
+questions de rappel. Répondez-y de mémoire, avant de lire la
+
+15
+00:00:52.471 --> 00:00:56.366
+suite. C'est ce petit effort qui fait tenir les connaissances.
+
+16
+00:00:57.066 --> 00:00:59.925
+Pour coder, un navigateur suffit : Google
+
+17
+00:01:00.025 --> 00:01:03.316
+Colab exécute du Python en ligne, gratuitement.
+
+18
+00:01:03.400 --> 00:01:06.432
+Si vous préférez votre ordinateur, le cours vous
+
+19
+00:01:06.532 --> 00:01:09.500
+donne les quatre commandes pour tout installer.
+
+20
+00:01:10.200 --> 00:01:13.714
+À retenir : avancez semaine par semaine, et testez-vous
+
+21
+00:01:13.814 --> 00:01:17.263
+avant de lire. Ouvrez maintenant Colab : votre premier
+
+22
+00:01:17.363 --> 00:01:20.550
+code vous attend dans le cours. Bonne découverte !

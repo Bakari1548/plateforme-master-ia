@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.715
+Dernier cours de la semaine : les sous-espaces vectoriels,
+
+2
+00:00:03.815 --> 00:00:07.400
+des espaces plus petits rangés à l'intérieur d'un grand.
+
+3
+00:00:08.066 --> 00:00:11.408
+Les données réelles occupent souvent une petite partie de
+
+4
+00:00:11.508 --> 00:00:14.367
+l'espace où elles vivent. Ces points sont dans le
+
+5
+00:00:14.467 --> 00:00:17.266
+plan, mais ils se concentrent près d'une droite.
+
+6
+00:00:17.366 --> 00:00:21.755
+Des photos de visages, avec des milliers de pixels, font pareil.
+
+7
+00:00:21.855 --> 00:00:27.016
+Trouver ce sous-espace, c'est réduire la dimension sans perdre l'essentiel.
+
+8
+00:00:27.700 --> 00:00:32.496
+Un sous-espace doit respecter trois règles. Il contient le vecteur nul. Si
+
+9
+00:00:32.596 --> 00:00:36.532
+on additionne deux de ses vecteurs, on reste dedans. Et si on
+
+10
+00:00:36.632 --> 00:00:40.900
+multiplie un de ses vecteurs par un nombre, on reste dedans aussi.
+
+11
+00:00:40.966 --> 00:00:43.943
+La droite y égale deux x passe par l'origine :
+
+12
+00:00:44.043 --> 00:00:48.223
+c'est un sous-espace. La droite parallèle, décalée d'un cran, ne
+
+13
+00:00:48.323 --> 00:00:51.366
+passe pas par l'origine : elle n'en est pas un.
+
+14
+00:00:51.466 --> 00:00:55.319
+D'où un réflexe précieux : pour montrer qu'un ensemble n'est
+
+15
+00:00:55.419 --> 00:00:59.666
+pas un sous-espace, vérifiez d'abord s'il contient le vecteur nul.
+
+16
+00:01:00.366 --> 00:01:04.948
+Le cours vous apprend ensuite à trouver une base d'un sous-espace défini
+
+17
+00:01:05.048 --> 00:01:09.240
+par une équation : on exprime une variable en fonction des autres,
+
+18
+00:01:09.340 --> 00:01:13.466
+et la base apparaît d'elle-même. Ici, un plan, de dimension deux.
+
+19
+00:01:14.166 --> 00:01:18.883
+À retenir : un sous-espace passe toujours par l'origine, et une équation
+
+20
+00:01:18.983 --> 00:01:23.366
+suffit pour en trouver une base. Place au cours ! Bonne découverte.

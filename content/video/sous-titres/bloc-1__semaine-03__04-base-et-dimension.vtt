@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.285
+Ce cours réunit deux idées des cours précédents pour en construire
+
+2
+00:00:04.385 --> 00:00:07.675
+une nouvelle : la base. Et avec elle, la dimension.
+
+3
+00:00:08.366 --> 00:00:11.621
+Une base, c'est une famille qui a deux qualités. Elle
+
+4
+00:00:11.721 --> 00:00:14.659
+est libre : aucun vecteur en double. Et elle est
+
+5
+00:00:14.759 --> 00:00:18.266
+génératrice : en les combinant, on atteint tout l'espace.
+
+6
+00:00:18.366 --> 00:00:21.055
+Avec une base, chaque vecteur s'écrit d'une
+
+7
+00:00:21.155 --> 00:00:24.816
+seule façon. Les coefficients s'appellent ses coordonnées.
+
+8
+00:00:25.500 --> 00:00:27.915
+Prenons le point w, de coordonnées
+
+9
+00:00:28.015 --> 00:00:30.800
+cinq, quatre dans la grille habituelle.
+
+10
+00:00:30.866 --> 00:00:34.678
+Changeons de base : deux nouveaux vecteurs, u égale un, un,
+
+11
+00:00:34.778 --> 00:00:38.191
+et v égale un, moins un, forment une grille inclinée.
+
+12
+00:00:38.266 --> 00:00:42.243
+Le point n'a pas bougé : seule sa description change. Dans
+
+13
+00:00:42.343 --> 00:00:46.461
+la nouvelle base, w s'écrit quatre virgule cinq fois u, plus
+
+14
+00:00:46.561 --> 00:00:50.116
+zéro virgule cinq fois v. En code, une ligne suffit.
+
+15
+00:00:50.800 --> 00:00:53.692
+Toutes les bases d'un même espace ont le même
+
+16
+00:00:53.792 --> 00:00:56.883
+nombre de vecteurs : c'est la dimension. Le plan
+
+17
+00:00:56.983 --> 00:01:00.275
+est de dimension deux, l'espace de dimension trois.
+
+18
+00:01:00.366 --> 00:01:03.247
+En IA, c'est le nombre de caractéristiques : sept
+
+19
+00:01:03.347 --> 00:01:07.019
+cent quatre-vingt-quatre pour une petite image. Quand elle est
+
+20
+00:01:07.119 --> 00:01:09.940
+trop grande, on change de base pour que quelques
+
+21
+00:01:10.040 --> 00:01:14.016
+coordonnées suffisent : c'est l'analyse en composantes principales.
+
+22
+00:01:14.700 --> 00:01:18.878
+À retenir : une base donne à chaque vecteur une adresse unique,
+
+23
+00:01:18.978 --> 00:01:23.700
+et la dimension compte ses vecteurs. Place au cours ! Bonne découverte.

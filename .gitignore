@@ -10,3 +10,6 @@ apps/api/uploads/
 playwright-report/
 test-results/
 content/dist/
+
+# Python
+__pycache__/
