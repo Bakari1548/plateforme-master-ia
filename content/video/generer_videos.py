@@ -35,9 +35,16 @@ def identifiant(fichier: Path) -> str:
     return f"{relatif.parts[0]}/{relatif.parts[1]}/{fichier.name.removesuffix('.video.py')}"
 
 
+def medias(fichier: Path) -> list[Path]:
+    dossier = fichier.parent / "medias" / fichier.name.removesuffix(".video.py")
+    return sorted(p for p in dossier.rglob("*") if p.is_file()) if dossier.is_dir() else []
+
+
 def empreinte(fichier: Path) -> str:
+    """Change dès que la scène, le style, la voix ou une image de la vidéo change."""
     h = hashlib.sha256()
-    for source in [*COMMUNS, fichier]:
+    for source in [*COMMUNS, fichier, *medias(fichier)]:
+        h.update(source.name.encode())
         h.update(source.read_bytes())
     return h.hexdigest()
 

@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'content/**/*.video.py'
+      - 'content/**/cours/medias/**'
       - 'content/video/**'
       - '!content/video/manifeste.json'
       - '.github/workflows/videos.yml'

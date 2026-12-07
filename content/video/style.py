@@ -2,16 +2,22 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from manim import (
     DOWN,
     LEFT,
     ORIGIN,
+    RIGHT,
     UL,
     UP,
     BackgroundRectangle,
     FadeIn,
     FadeOut,
+    ImageMobject,
     Line,
+    Rectangle,
+    SVGMobject,
     NumberPlane,
     RoundedRectangle,
     Text,
@@ -98,3 +104,42 @@ def a_retenir(lignes: list[str]) -> VGroup:
 def effacer_tout(scene, run_time: float = 0.6):
     if scene.mobjects:
         scene.play(*[FadeOut(m) for m in scene.mobjects], run_time=run_time)
+
+
+# --- Illustrations -----------------------------------------------------------------------
+# Les images d'une vidéo sont rangées dans cours/medias/NN-nom/ ; la fiche
+# cours/NN-nom.images.md décrit celles à fournir (nom, contenu, format).
+
+
+def dossier_medias(scene_fichier: str) -> Path:
+    fichier = Path(scene_fichier).resolve()
+    return fichier.parent / "medias" / fichier.name.removesuffix(".video.py")
+
+
+def illustration(chemin: Path, hauteur: float = 4.0, repli=None):
+    """Image fournie (PNG, JPG ou SVG) mise à la hauteur voulue.
+
+    Si le fichier n'est pas encore là, `repli` (une illustration dessinée avec Manim) est
+    utilisé, ou à défaut un cadre qui rappelle le nom du fichier attendu : la vidéo se rend
+    toujours, et sera rendue à nouveau quand l'image arrivera.
+    """
+    if chemin.exists():
+        image = SVGMobject(str(chemin)) if chemin.suffix == ".svg" else ImageMobject(str(chemin))
+        return image.set_height(hauteur)
+    if repli is not None:
+        return repli
+    cadre = Rectangle(width=hauteur * 16 / 9, height=hauteur, stroke_color=DISCRET, stroke_width=2)
+    nom = texte(f"image à fournir : {chemin.name}", 24, DISCRET).move_to(cadre)
+    return VGroup(cadre, nom)
+
+
+def enveloppe(couleur: str = ENCRE, largeur: float = 0.42) -> VGroup:
+    """Petite icône d'e-mail : un rectangle et son rabat."""
+    hauteur = largeur * 0.68
+    corps = Rectangle(width=largeur, height=hauteur, stroke_color=couleur, stroke_width=2,
+                      fill_color=couleur, fill_opacity=0.18)
+    haut_gauche, haut_droit = corps.get_corner(UP + LEFT), corps.get_corner(UP + RIGHT)
+    pointe = corps.get_center() + DOWN * hauteur * 0.08
+    rabat = VGroup(Line(haut_gauche, pointe, stroke_color=couleur, stroke_width=2),
+                   Line(pointe, haut_droit, stroke_color=couleur, stroke_width=2))
+    return VGroup(corps, rabat)
