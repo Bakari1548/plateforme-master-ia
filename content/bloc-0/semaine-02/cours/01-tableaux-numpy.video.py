@@ -77,7 +77,7 @@ class Video(VideoCours):
         droite = Arrow(grille.get_right() + RIGHT * 0.1, grille.get_right() + RIGHT * 1.0, color=ORANGE, buff=0)
         par_ligne = VGroup(*[texte(v, 26, ORANGE).move_to(grille[i][2]).shift(RIGHT * 2.0)
                              for i, v in enumerate(["12", "13,67"])])
-        axe1 = texte("axis=1 : pour chaque ligne", 24, ORANGE).next_to(par_ligne, RIGHT, buff=0.4)
+        axe1 = texte("axis=1 : pour chaque ligne", 24, ORANGE).next_to(par_ligne, DOWN, buff=0.3)
         with self.dire("Avec l'axe un, on parcourt les colonnes : un résultat pour chaque ligne, la moyenne de chaque élève."):
             self.play(GrowArrow(droite), run_time=0.8)
             self.play(FadeIn(par_ligne), FadeIn(axe1), run_time=1.2)

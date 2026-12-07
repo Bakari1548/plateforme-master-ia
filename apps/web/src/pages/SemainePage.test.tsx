@@ -25,6 +25,12 @@ const week: WeekDetail = {
         durationSeconds: 113,
         transcript: 'Bienvenue dans ce cours.\n\nVoici la vue d’ensemble.',
       },
+      video: {
+        url: 'https://pub-test.r2.dev/video/l1.mp4',
+        durationSeconds: 127,
+        sizeBytes: 3_600_000,
+        subtitlesVtt: 'WEBVTT\n\n1\n00:00:00.000 --> 00:00:02.000\nBienvenue.\n',
+      },
       version: 1,
       completed: true,
     },
@@ -35,6 +41,7 @@ const week: WeekDetail = {
       estimatedMinutes: 90,
       contentMarkdown: '## La dérivée',
       audio: null,
+      video: null,
       version: 1,
       completed: false,
     },
@@ -252,23 +259,47 @@ describe('CoursPage', () => {
     );
   });
 
-  it('propose le résumé audio et sa transcription quand il existe', async () => {
+  it('propose la vidéo d’introduction, avec ses sous-titres, ou l’audio seul', async () => {
     mockApi(json(200, week));
     const { container } = renderAt('/semaines/1/cours/1');
-    const audio = await screen.findByRole('region', { name: /Le cours en 1 min 53 s/ });
-    const player = container.querySelector('audio');
-    expect(player).toHaveAttribute('src', 'https://pub-test.r2.dev/audio/l1.mp3');
-    expect(player).toHaveAttribute('preload', 'none');
-    await userEvent.click(within(audio).getByText('Lire la transcription'));
-    expect(within(audio).getAllByRole('paragraph').length).toBeGreaterThanOrEqual(2);
-    expect(audio).toHaveTextContent('SIWIS');
+    const media = await screen.findByRole('region', { name: /Le cours en 2 min 07 s/ });
+    const video = container.querySelector('video');
+    expect(video).toHaveAttribute('src', 'https://pub-test.r2.dev/video/l1.mp4');
+    expect(video).toHaveAttribute('preload', 'none');
+    expect(container.querySelector('audio')).toBeNull();
+    const videoChoice = within(media).getByRole('button', { name: 'Vidéo · 3,6 Mo' });
+    expect(videoChoice).toHaveAttribute('aria-pressed', 'true');
+
+    await userEvent.click(within(media).getByRole('button', { name: 'Audio seul · 0,9 Mo' }));
+    expect(container.querySelector('video')).toBeNull();
+    expect(container.querySelector('audio')).toHaveAttribute(
+      'src',
+      'https://pub-test.r2.dev/audio/l1.mp3',
+    );
+    await userEvent.click(within(media).getByText('Lire la transcription'));
+    expect(within(media).getAllByRole('paragraph').length).toBeGreaterThanOrEqual(2);
+    expect(media).toHaveTextContent('SIWIS');
   });
 
-  it('n’affiche pas de lecteur audio sans résumé', async () => {
+  it('garde le résumé audio seul quand il n’y a pas de vidéo', async () => {
+    mockApi(
+      json(200, {
+        ...week,
+        lessons: week.lessons.map((l) => (l.id === 'l1' ? { ...l, video: null } : l)),
+      }),
+    );
+    const { container } = renderAt('/semaines/1/cours/1');
+    await screen.findByRole('region', { name: /Le cours en 1 min 53 s/ });
+    expect(container.querySelector('video')).toBeNull();
+    expect(container.querySelector('audio')).toHaveAttribute('preload', 'none');
+  });
+
+  it('n’affiche ni vidéo ni audio sans résumé', async () => {
     mockApi(json(200, week));
     const { container } = renderAt('/semaines/1/cours/2');
     await screen.findByRole('heading', { name: 'Dériver une fonction', level: 1 });
     expect(container.querySelector('audio')).toBeNull();
+    expect(container.querySelector('video')).toBeNull();
     expect(screen.queryByRole('region', { name: /Le cours en/ })).toBeNull();
   });
 

@@ -82,11 +82,14 @@ export function createApp({
   app.disable('x-powered-by');
   if (env.NODE_ENV === 'production') app.set('trust proxy', 1);
 
-  // Politique par défaut de Helmet, plus les audios des cours hébergés sur R2.
+  // Politique par défaut de Helmet, plus les audios et vidéos des cours hébergés sur R2
+  // (blob: pour les sous-titres, servis depuis la page).
   app.use(
     helmet({
       contentSecurityPolicy: {
-        directives: { mediaSrc: ["'self'", ...(env.MEDIA_ORIGINS ?? ['https://*.r2.dev'])] },
+        directives: {
+          mediaSrc: ["'self'", 'blob:', ...(env.MEDIA_ORIGINS ?? ['https://*.r2.dev'])],
+        },
       },
     }),
   );

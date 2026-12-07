@@ -7,6 +7,7 @@ import { PROGRAMME } from '@mia/shared';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   audioResolver,
+  videoResolver,
   bundleContent,
   inlineImages,
   parseExam,
@@ -188,6 +189,7 @@ describe('parseLessons', () => {
         contentMarkdown: 'Contenu A',
         exercises: [{ statementMarkdown: 'Énoncé', solutionMarkdown: 'Solution' }],
         audio: null,
+        video: null,
       },
       {
         title: 'Intégrales',
@@ -195,6 +197,7 @@ describe('parseLessons', () => {
         contentMarkdown: 'Contenu B',
         exercises: [],
         audio: null,
+        video: null,
       },
     ]);
   });
@@ -211,6 +214,80 @@ describe('parseLessons', () => {
       '01-b.exercices.md': '## Exercice 1\nÉ\n### Correction\nC',
     });
     expect(() => parseLessons(dir, 'cours')).toThrow(/aucun cours ne porte ce nom/);
+  });
+});
+
+describe('videoResolver', () => {
+  let root = '';
+  const sources = { style: 'COULEUR = 1\n', voix: 'VOIX = 1\n', scene: 'class Video: ...\n' };
+  const empreinte = (image?: Buffer) => {
+    const h = createHash('sha256');
+    for (const [nom, contenu] of [
+      ['style.py', sources.style],
+      ['voix.py', sources.voix],
+      ['01-a.video.py', sources.scene],
+      ...(image ? [['photo.jpg', image] as const] : []),
+    ] as const) {
+      h.update(nom);
+      h.update(contenu);
+    }
+    return h.digest('hex');
+  };
+  const setup = (sha256: string, image?: Buffer) => {
+    root = mkdtempSync(join(tmpdir(), 'video-'));
+    const cours = join(root, 'bloc-1', 'semaine-04', 'cours');
+    mkdirSync(join(cours, 'medias', '01-a'), { recursive: true });
+    mkdirSync(join(root, 'video', 'sous-titres'), { recursive: true });
+    writeFileSync(join(root, 'video', 'style.py'), sources.style);
+    writeFileSync(join(root, 'video', 'voix.py'), sources.voix);
+    writeFileSync(join(cours, '01-a.video.py'), sources.scene);
+    if (image) writeFileSync(join(cours, 'medias', '01-a', 'photo.jpg'), image);
+    writeFileSync(
+      join(root, 'video', 'sous-titres', 'a.vtt'),
+      'WEBVTT\n\n1\n00:00:00.000 --> 00:00:01.000\nBonjour\n',
+    );
+    writeFileSync(
+      join(root, 'video', 'manifeste.json'),
+      JSON.stringify({
+        baseUrl: 'https://pub-x.r2.dev',
+        items: {
+          'bloc-1/semaine-04/01-a': {
+            cle: 'video/a-1234.mp4',
+            sha256,
+            duree: 126.7,
+            taille: 3_400_000,
+            sousTitres: 'sous-titres/a.vtt',
+          },
+        },
+      }),
+    );
+    return videoResolver(root)(cours);
+  };
+  afterEach(() => {
+    if (root) rmSync(root, { recursive: true, force: true });
+  });
+
+  it('relie la vidéo rendue au cours, avec sa taille et ses sous-titres', () => {
+    const videoFor = setup(empreinte());
+    expect(videoFor('01-a.md')).toEqual({
+      url: 'https://pub-x.r2.dev/video/a-1234.mp4',
+      durationSeconds: 126.7,
+      sizeBytes: 3_400_000,
+      subtitlesVtt: 'WEBVTT\n\n1\n00:00:00.000 --> 00:00:01.000\nBonjour',
+    });
+    expect(videoFor('02-sans-video.md')).toBeNull();
+  });
+
+  it('compte les images de la vidéo dans son empreinte', () => {
+    const image = Buffer.from([1, 2, 3]);
+    expect(setup(empreinte(image), image)('01-a.md')).not.toBeNull();
+  });
+
+  it('ignore une vidéo dont la scène ou une image a changé depuis le rendu', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    expect(setup(empreinte(), Buffer.from([9]))('01-a.md')).toBeNull();
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('vidéo à générer'));
+    warn.mockRestore();
   });
 });
 
