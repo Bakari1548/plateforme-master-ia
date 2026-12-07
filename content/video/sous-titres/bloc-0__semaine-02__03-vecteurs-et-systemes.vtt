@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.669
+Ce cours met des images sur des mots que
+
+2
+00:00:02.769 --> 00:00:07.307
+vous croiserez partout : vecteur, norme, produit scalaire, système.
+
+3
+00:00:07.407 --> 00:00:09.800
+Le bloc un reprendra tout en détail.
+
+4
+00:00:10.466 --> 00:00:13.185
+Un vecteur se voit de deux façons : comme
+
+5
+00:00:13.285 --> 00:00:16.416
+une flèche, avec une direction et une longueur…
+
+6
+00:00:16.500 --> 00:00:18.620
+ou comme une fiche de données : par
+
+7
+00:00:18.720 --> 00:00:21.475
+exemple la taille et le poids d'une personne.
+
+8
+00:00:21.566 --> 00:00:25.473
+La norme, c'est la longueur de la flèche. Avec Pythagore :
+
+9
+00:00:25.573 --> 00:00:29.066
+racine de trois au carré plus quatre au carré, cinq.
+
+10
+00:00:29.133 --> 00:00:33.225
+Et la norme d'une différence de deux vecteurs, c'est la distance
+
+11
+00:00:33.325 --> 00:00:36.958
+entre eux : de quoi dire si deux exemples se ressemblent.
+
+12
+00:00:37.633 --> 00:00:41.611
+Le produit scalaire : on multiplie les composantes deux à deux,
+
+13
+00:00:41.711 --> 00:00:46.208
+et on additionne. Il est nul quand deux vecteurs sont perpendiculaires.
+
+14
+00:00:46.300 --> 00:00:50.384
+Attention au piège classique de NumPy : l'étoile multiplie
+
+15
+00:00:50.484 --> 00:00:54.425
+case par case, l'arobase fait le vrai produit matriciel.
+
+16
+00:00:55.100 --> 00:00:57.587
+Enfin, un système de deux équations à
+
+17
+00:00:57.687 --> 00:01:00.875
+deux inconnues. Chaque équation est une droite.
+
+18
+00:01:00.966 --> 00:01:04.422
+La solution est leur point commun : x égale deux, y
+
+19
+00:01:04.522 --> 00:01:07.978
+égale un. Vous la trouverez à la main, puis avec la
+
+20
+00:01:08.078 --> 00:01:12.091
+fonction solve de NumPy, préférable au calcul de l'inverse.
+
+21
+00:01:12.766 --> 00:01:16.641
+À retenir : une norme mesure une longueur, et un système
+
+22
+00:01:16.741 --> 00:01:20.616
+se résout avec solve. Place au cours ! Bonne découverte.

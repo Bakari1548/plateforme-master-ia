@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.679
+Bienvenue dans ce cours sur l'inverse et le
+
+2
+00:00:02.779 --> 00:00:06.105
+déterminant d'une matrice. Deux notions liées par une
+
+3
+00:00:06.205 --> 00:00:08.950
+même question : peut-on revenir en arrière ?
+
+4
+00:00:09.633 --> 00:00:12.961
+Une matrice transforme le plan. Son inverse, c'est
+
+5
+00:00:13.061 --> 00:00:16.183
+la transformation qui défait ce qu'elle a fait.
+
+6
+00:00:16.266 --> 00:00:19.453
+Si une matrice fait tourner le plan d'un quart de
+
+7
+00:00:19.553 --> 00:00:22.941
+tour, son inverse le fait tourner dans l'autre sens.
+
+8
+00:00:23.033 --> 00:00:26.559
+Mais certaines matrices écrasent le plan sur une droite.
+
+9
+00:00:26.659 --> 00:00:30.767
+Plusieurs points différents arrivent au même endroit : impossible
+
+10
+00:00:30.867 --> 00:00:34.458
+de retrouver le départ. Ces matrices n'ont pas d'inverse.
+
+11
+00:00:35.133 --> 00:00:38.791
+Comment le savoir sans dessin ? Grâce au déterminant : un
+
+12
+00:00:38.891 --> 00:00:43.208
+nombre qui mesure de combien la transformation multiplie les aires.
+
+13
+00:00:43.300 --> 00:00:46.121
+Le carré de départ a une aire de un. Avec
+
+14
+00:00:46.221 --> 00:00:50.967
+la première matrice, il devient un parallélogramme d'aire cinq. Avec
+
+15
+00:00:51.067 --> 00:00:53.675
+la seconde, il est écrasé : aire zéro.
+
+16
+00:00:53.766 --> 00:00:57.618
+Un déterminant nul signifie que l'espace est écrasé, et son
+
+17
+00:00:57.718 --> 00:01:00.766
+signe dit si le plan a été retourné, comme dans
+
+18
+00:01:00.866 --> 00:01:04.182
+un miroir. D'où la règle centrale : une matrice est
+
+19
+00:01:04.282 --> 00:01:08.066
+inversible exactement quand son déterminant n'est pas nul.
+
+20
+00:01:08.766 --> 00:01:12.577
+Vous apprendrez à calculer le déterminant d'une matrice deux
+
+21
+00:01:12.677 --> 00:01:15.772
+par deux, puis trois par trois, et l'inverse avec
+
+22
+00:01:15.872 --> 00:01:19.748
+une formule. Et pourquoi, sur ordinateur, on préfère résoudre
+
+23
+00:01:19.848 --> 00:01:22.616
+avec solve plutôt que de calculer l'inverse.
+
+24
+00:01:23.300 --> 00:01:27.750
+À retenir : une matrice qui écrase l'espace perd de l'information,
+
+25
+00:01:27.850 --> 00:01:32.025
+et son déterminant est nul. Place au cours ! Bonne découverte.

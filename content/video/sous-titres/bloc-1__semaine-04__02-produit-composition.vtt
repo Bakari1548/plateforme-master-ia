@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.223
+Vous savez calculer un produit de matrices. Ici, on répond enfin
+
+2
+00:00:04.323 --> 00:00:08.075
+à la question : pourquoi le calcule-t-on de cette façon ?
+
+3
+00:00:08.766 --> 00:00:12.465
+Une matrice est une transformation du plan. Si on applique
+
+4
+00:00:12.565 --> 00:00:17.376
+une transformation, puis une autre, on obtient une nouvelle transformation,
+
+5
+00:00:17.476 --> 00:00:20.716
+et sa matrice, c'est justement le produit des deux.
+
+6
+00:00:20.800 --> 00:00:23.994
+A fois B veut dire : faire B d'abord, puis A. Le
+
+7
+00:00:24.094 --> 00:00:28.800
+produit se lit de droite à gauche, comme une composition de fonctions.
+
+8
+00:00:29.466 --> 00:00:33.627
+L'ordre compte. Prenons une lettre F, et deux transformations :
+
+9
+00:00:33.727 --> 00:00:36.941
+une rotation d'un quart de tour, et une symétrie.
+
+10
+00:00:37.033 --> 00:00:38.973
+À gauche, on tourne, puis on
+
+11
+00:00:39.073 --> 00:00:42.033
+applique la symétrie. À droite, l'inverse.
+
+12
+00:00:42.133 --> 00:00:46.558
+Les deux résultats sont différents : voilà pourquoi, en général,
+
+13
+00:00:46.658 --> 00:00:49.033
+A fois B n'est pas égal à B fois A.
+
+14
+00:00:49.733 --> 00:00:54.437
+Le cours présente ensuite les règles de calcul : l'associativité, la
+
+15
+00:00:54.537 --> 00:00:59.383
+matrice identité qui ne change rien, la transposée, et les puissances.
+
+16
+00:01:00.066 --> 00:01:03.856
+Le lien avec l'IA : un réseau de neurones enchaîne des couches.
+
+17
+00:01:03.956 --> 00:01:08.426
+Un lot de trente-deux images traverse la première couche, puis la seconde,
+
+18
+00:01:08.526 --> 00:01:12.316
+et vous apprendrez à suivre les tailles d'une couche à l'autre.
+
+19
+00:01:12.400 --> 00:01:15.295
+Et un fait fondamental : deux couches linéaires à
+
+20
+00:01:15.395 --> 00:01:18.352
+la suite ne valent qu'une seule couche, puisque le
+
+21
+00:01:18.452 --> 00:01:21.654
+produit de deux matrices est encore une matrice. C'est
+
+22
+00:01:21.754 --> 00:01:25.200
+la raison d'être des fonctions d'activation non linéaires.
+
+23
+00:01:25.900 --> 00:01:30.827
+À retenir : un produit de matrices est un enchaînement de transformations,
+
+24
+00:01:30.927 --> 00:01:34.700
+lu de droite à gauche. Place au cours ! Bonne découverte.

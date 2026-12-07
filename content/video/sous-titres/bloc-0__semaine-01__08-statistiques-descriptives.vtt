@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.637
+Dernier cours de la semaine : résumer une
+
+2
+00:00:02.737 --> 00:00:06.577
+série de nombres en quelques indicateurs. Avant d'entraîner
+
+3
+00:00:06.677 --> 00:00:09.850
+un modèle, on regarde toujours ses données ainsi.
+
+4
+00:00:10.533 --> 00:00:13.701
+Voici cinq salaires mensuels, groupés entre cent
+
+5
+00:00:13.801 --> 00:00:16.833
+cinquante et deux cent cinquante mille francs.
+
+6
+00:00:16.933 --> 00:00:19.883
+Quelle est la valeur typique ? La moyenne : on
+
+7
+00:00:19.983 --> 00:00:23.132
+additionne tout, et on divise. Et la médiane : la
+
+8
+00:00:23.232 --> 00:00:26.183
+valeur du milieu, une fois les nombres rangés.
+
+9
+00:00:26.266 --> 00:00:31.141
+Ajoutons un sixième salaire, de deux millions. La moyenne bondit jusqu'à
+
+10
+00:00:31.241 --> 00:00:34.941
+cinq cents, alors que la médiane reste à deux cent dix.
+
+11
+00:00:35.033 --> 00:00:37.707
+Retenez-le : la moyenne est sensible aux
+
+12
+00:00:37.807 --> 00:00:40.758
+valeurs extrêmes, la médiane beaucoup moins.
+
+13
+00:00:41.433 --> 00:00:44.743
+Deuxième question : les valeurs sont-elles groupées,
+
+14
+00:00:44.843 --> 00:00:46.908
+ou étalées ? C'est la dispersion.
+
+15
+00:00:47.000 --> 00:00:49.816
+On la mesure par la variance, la moyenne des
+
+16
+00:00:49.916 --> 00:00:53.727
+carrés des écarts, puis par l'écart-type, sa racine carrée,
+
+17
+00:00:53.827 --> 00:00:56.975
+qui s'exprime dans la même unité que les données.
+
+18
+00:00:57.666 --> 00:01:01.338
+Enfin, un piège classique. Pour la variance, NumPy divise
+
+19
+00:01:01.438 --> 00:01:04.382
+par le nombre de valeurs, pandas par ce nombre
+
+20
+00:01:04.482 --> 00:01:07.691
+moins un. Les deux résultats diffèrent légèrement.
+
+21
+00:01:08.366 --> 00:01:12.801
+À retenir : choisissez entre moyenne et médiane selon vos données,
+
+22
+00:01:12.901 --> 00:01:17.541
+et mesurez toujours la dispersion. Place au cours ! Bonne découverte.

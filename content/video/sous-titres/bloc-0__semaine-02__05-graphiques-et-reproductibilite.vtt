@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.315
+Dernier cours de la semaine, sur deux habitudes de professionnel
+
+2
+00:00:04.415 --> 00:00:08.800
+: choisir le bon graphique, et travailler de façon reproductible.
+
+3
+00:00:09.466 --> 00:00:12.753
+Un graphique répond à une question. Pour suivre une
+
+4
+00:00:12.853 --> 00:00:15.741
+évolution dans le temps, on trace une courbe.
+
+5
+00:00:15.833 --> 00:00:20.083
+Pour voir comment des valeurs se répartissent, un histogramme.
+
+6
+00:00:20.166 --> 00:00:23.459
+Et pour savoir si deux grandeurs sont liées, comme la
+
+7
+00:00:23.559 --> 00:00:26.916
+surface d'un logement et son prix, un nuage de points.
+
+8
+00:00:27.000 --> 00:00:29.435
+Et un graphique doit se lire seul :
+
+9
+00:00:29.535 --> 00:00:32.550
+un titre, des axes nommés, avec leur unité.
+
+10
+00:00:33.233 --> 00:00:37.549
+La deuxième partie parle de reproductibilité. Un résultat qu'on
+
+11
+00:00:37.649 --> 00:00:40.633
+ne peut pas refaire ne vaut pas grand-chose.
+
+12
+00:00:40.733 --> 00:00:44.547
+Trois règles vous protègent. Fixez la graine du hasard, pour
+
+13
+00:00:44.647 --> 00:00:48.658
+que les tirages aléatoires soient les mêmes à chaque exécution.
+
+14
+00:00:48.733 --> 00:00:51.682
+Avant de partager un notebook, relancez-le
+
+15
+00:00:51.782 --> 00:00:53.933
+entièrement, du début à la fin.
+
+16
+00:00:54.033 --> 00:00:55.982
+Et tenez à jour la liste des
+
+17
+00:00:56.082 --> 00:00:59.933
+bibliothèques, dans un fichier requirements point txt.
+
+18
+00:01:00.633 --> 00:01:03.428
+À retenir : choisissez le graphique selon la
+
+19
+00:01:03.528 --> 00:01:06.784
+question, et rendez des notebooks que n'importe qui
+
+20
+00:01:06.884 --> 00:01:10.008
+peut relancer. Place au cours ! Bonne découverte.
