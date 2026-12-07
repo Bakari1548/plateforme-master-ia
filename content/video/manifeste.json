@@ -1,10 +1,16 @@
 {
   "baseUrl": "https://pub-9d82b23d00184577978a296622bbd404.r2.dev",
   "items": {
+    "bloc-0/semaine-01/07-probabilites-les-bases": {
+      "cle": "video/bloc-0/semaine-01/07-probabilites-les-bases-93669769.mp4",
+      "sousTitres": "video/bloc-0/semaine-01/07-probabilites-les-bases-93669769.srt",
+      "sha256": "936697695a54ddaa8f29d66b61e5922c11754c6ea3dd93210e8d6eb0c5e854d1",
+      "duree": 122.8
+    },
     "bloc-1/semaine-04/01-matrice-transformation": {
-      "cle": "video/bloc-1/semaine-04/01-matrice-transformation-8fbf99e5.mp4",
-      "sousTitres": "video/bloc-1/semaine-04/01-matrice-transformation-8fbf99e5.srt",
-      "sha256": "8fbf99e51e6feb284b1fab57c73a4b1390433007e87cf3a86237b3a1c82f31af",
+      "cle": "video/bloc-1/semaine-04/01-matrice-transformation-a721ab93.mp4",
+      "sousTitres": "video/bloc-1/semaine-04/01-matrice-transformation-a721ab93.srt",
+      "sha256": "a721ab9362991607202c901a2031ab5479ad13dbb14a7adafab5e5eabf9d97cc",
       "duree": 126.7
     }
   }
