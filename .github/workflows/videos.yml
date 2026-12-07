@@ -9,6 +9,7 @@ on:
       - 'content/**/cours/medias/**'
       - 'content/video/**'
       - '!content/video/manifeste.json'
+      - '!content/video/sous-titres/**'
       - '.github/workflows/videos.yml'
   workflow_dispatch:
 
@@ -61,11 +62,11 @@ jobs:
 
       - name: Enregistrer le manifeste
         run: |
-          if git diff --quiet -- content/video/manifeste.json 2>/dev/null && git ls-files --error-unmatch content/video/manifeste.json >/dev/null 2>&1; then
+          git add content/video/manifeste.json content/video/sous-titres
+          if git diff --cached --quiet; then
             echo "Manifeste inchangé."; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/video/manifeste.json
           git commit -m "vidéo : manifeste mis à jour"
           git push origin "HEAD:${GITHUB_REF_NAME}"
