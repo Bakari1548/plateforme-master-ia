@@ -116,6 +116,31 @@
       "cle": "audio/bloc-1/semaine-04/05-rang-noyau-image-8eb46b6f.mp3",
       "sha256": "8eb46b6ff61f261d43da8b512517f79186da42761c485a68e66d15256c955933",
       "duree": 93.5
+    },
+    "bloc-1/semaine-05/01-produit-scalaire-angle": {
+      "cle": "audio/bloc-1/semaine-05/01-produit-scalaire-angle-66115acd.mp3",
+      "sha256": "66115acddb309548aeb301850c124be9ee7d0e88136106bce24f1ff081999d36",
+      "duree": 89.3
+    },
+    "bloc-1/semaine-05/02-normes-distances": {
+      "cle": "audio/bloc-1/semaine-05/02-normes-distances-fdc3e565.mp3",
+      "sha256": "fdc3e565fe13f425ba517658efeace45277817891c1c00bddb5d348ebfaa92a3",
+      "duree": 81.9
+    },
+    "bloc-1/semaine-05/03-orthogonalite-bases-orthonormees": {
+      "cle": "audio/bloc-1/semaine-05/03-orthogonalite-bases-orthonormees-d3aad23e.mp3",
+      "sha256": "d3aad23e3304f8f309e084a2a6ba8b11e7065230c4bb27853c07a84f976fa5b3",
+      "duree": 85.4
+    },
+    "bloc-1/semaine-05/04-projection-orthogonale": {
+      "cle": "audio/bloc-1/semaine-05/04-projection-orthogonale-121675a7.mp3",
+      "sha256": "121675a7127d08b6fa43d70129927e0252dce5157e7df60e57f9a37abe814b45",
+      "duree": 79.2
+    },
+    "bloc-1/semaine-05/05-moindres-carres": {
+      "cle": "audio/bloc-1/semaine-05/05-moindres-carres-e1482401.mp3",
+      "sha256": "e1482401eda658ca5546777c090fc0340d166cf5a53f3035079a246266bce0d6",
+      "duree": 86.8
     }
   },
   "vitesse": "0.9"
