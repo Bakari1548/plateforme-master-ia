@@ -1,0 +1,9 @@
+Ce dernier cours de la semaine est un moment important : vous allez construire votre premier modèle d'apprentissage, la régression linéaire.
+
+Le point de départ : des données presque alignées. Dans l'exemple du cours, quatre employés, leurs années d'expérience et leur salaire. On cherche une droite qui résume cette relation. Mais aucune droite ne passe par les quatre points : le système d'équations n'a pas de solution. C'est presque toujours le cas avec des données réelles.
+
+Alors on cherche la droite qui s'en approche le mieux. Pour chaque point, le résidu est l'écart vertical entre la valeur observée et la valeur prédite. La méthode des moindres carrés choisit la droite qui rend la somme des carrés des résidus la plus petite possible. Sur la figure du cours, ces résidus sont les petits segments rouges, et leur somme des carrés ne vaut que zéro virgule deux.
+
+Et voici la belle surprise : cette droite, c'est une projection. On projette le vecteur des salaires observés sur l'ensemble des prédictions possibles, avec les équations normales du cours précédent. On trouve une droite où chaque année d'expérience ajoute en moyenne cent quarante mille francs.
+
+Avec plus de caractéristiques, la formule reste exactement la même : on ajoute des colonnes. Vous calculerez tout cela avec NumPy, et vous verrez aussi la limite de la méthode : une seule valeur aberrante peut tirer toute la droite. À la fin du cours, vous saurez entraîner et vérifier une régression linéaire. Bonne découverte !
