@@ -548,8 +548,162 @@ def noyau_image():
     enregistrer(fig, S4, "noyau-image.svg")
 
 
+# ---------------------------------------------------------------- semaine 5
+
+S5 = "bloc-1/semaine-05"
+
+
+def angle_arc(ax, u, v, rayon, couleur):
+    """Petit arc de cercle entre deux directions, pour marquer un angle."""
+    t1, t2 = np.arctan2(u[1], u[0]), np.arctan2(v[1], v[0])
+    if t2 < t1:
+        t1, t2 = t2, t1
+    t = np.linspace(t1, t2, 30)
+    ax.plot(rayon * np.cos(t), rayon * np.sin(t), color=couleur, lw=1.5)
+
+
+def produit_scalaire():
+    """Cours 1 : le signe du produit scalaire suit l'angle (aigu, droit, obtus)."""
+    cas = [
+        (np.array([3, 1]), np.array([1, 2]), "angle aigu"),
+        (np.array([3, 1]), np.array([-1, 3]), "angle droit"),
+        (np.array([3, 1]), np.array([-2, 1]), "angle obtus"),
+    ]
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.6))
+    for ax, (a, b, nom) in zip(axes, cas):
+        repere(ax, -2.6, 3.6, -0.8, 3.4)
+        ax.tick_params(labelsize=8)
+        fleche(ax, (0, 0), tuple(a), BLEU, largeur=2.4)
+        fleche(ax, (0, 0), tuple(b), AMBRE, largeur=2.4)
+        ax.text(a[0] - 0.15, a[1] - 0.75, "a", color=BLEU, fontsize=12, bbox=BOITE)
+        ax.text(b[0] + 0.1, b[1] + 0.1, "b", color=AMBRE, fontsize=12, bbox=BOITE)
+        ps = int(a @ b)
+        if ps == 0:
+            c = 0.35
+            u, v = a / np.linalg.norm(a), b / np.linalg.norm(b)
+            ax.plot([c * u[0], c * (u[0] + v[0]), c * v[0]], [c * u[1], c * (u[1] + v[1]), c * v[1]], color=VERT, lw=1.5)
+        else:
+            angle_arc(ax, a, b, 0.6, VERT)
+        signe = "positif" if ps > 0 else "nul" if ps == 0 else "négatif"
+        ax.set_title(f"{nom} : a · b = {ps} ({signe})", fontsize=10.5, color=ENCRE)
+    enregistrer(fig, S5, "produit-scalaire.svg")
+
+
+def normes():
+    """Cours 2 : boules unités L1, L2, L∞, et taxi contre vol d'oiseau pour (3, 4)."""
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.4))
+    repere(a1, -1.5, 1.5, -1.5, 1.5)
+    t = np.linspace(0, 2 * np.pi, 200)
+    a1.plot([1, 0, -1, 0, 1], [0, 1, 0, -1, 0], color=AMBRE, lw=2.5, label="L1 : |x| + |y| = 1")
+    a1.plot(np.cos(t), np.sin(t), color=BLEU, lw=2.5, label="L2 : x² + y² = 1")
+    a1.plot([1, -1, -1, 1, 1], [1, 1, -1, -1, 1], color=VERT, lw=2.5, label="L∞ : max(|x|, |y|) = 1")
+    a1.legend(loc="lower center", bbox_to_anchor=(0.5, -0.32), ncol=1, fontsize=9, frameon=False)
+    a1.set_title("Vecteurs de norme 1", fontsize=11, color=ENCRE)
+    a2.set_xlim(-0.5, 4.5)
+    a2.set_ylim(-0.5, 4.5)
+    a2.set_aspect("equal")
+    for k in range(5):
+        a2.plot([k, k], [-0.3, 4.3], color=GRILLE, lw=6)
+        a2.plot([-0.3, 4.3], [k, k], color=GRILLE, lw=6)
+    a2.spines[:].set_visible(False)
+    a2.set_xticks([])
+    a2.set_yticks([])
+    a2.plot([0, 3, 3], [0, 0, 4], color=AMBRE, lw=3, label="taxi (L1) : 3 + 4 = 7")
+    a2.plot([0, 3], [0, 4], color=BLEU, lw=2.5, ls="--", label="oiseau (L2) : √(9 + 16) = 5")
+    a2.plot([0, 3], [0, 4], "o", color=ENCRE, ms=7)
+    a2.text(-0.35, -0.45, "départ", fontsize=9.5, color=ENCRE)
+    a2.text(3.1, 4.05, "arrivée", fontsize=9.5, color=ENCRE)
+    a2.legend(loc="lower center", bbox_to_anchor=(0.5, -0.25), fontsize=9, frameon=False)
+    a2.set_title("Aller de 3 rues à l'est et 4 au nord", fontsize=11, color=ENCRE)
+    enregistrer(fig, S5, "normes.svg")
+
+
+def gram_schmidt():
+    """Cours 3 : a1 = (3, 1), a2 = (2, 2) → q1 = (3, 1)/√10, q2 = (−1, 3)/√10."""
+    a1, a2 = np.array([3.0, 1.0]), np.array([2.0, 2.0])
+    q1 = a1 / np.linalg.norm(a1)
+    partie = (a2 @ q1) * q1
+    reste = a2 - partie
+    q2 = reste / np.linalg.norm(reste)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 4.2))
+    repere(g, -1, 3.6, -0.6, 2.6)
+    fleche(g, (0, 0), tuple(a1), BLEU, largeur=2.4)
+    fleche(g, (0, 0), tuple(a2), AMBRE, largeur=2.4)
+    g.plot([0, partie[0]], [0, partie[1]], color=DOUX, lw=5, alpha=0.35, solid_capstyle="butt")
+    g.plot([partie[0], a2[0]], [partie[1], a2[1]], color=ROUGE, ls="--", lw=1.6)
+    fleche(g, (0, 0), tuple(reste), ROUGE, largeur=2.4)
+    g.text(3.05, 0.75, "a1 = (3, 1)", color=BLEU, fontsize=10, bbox=BOITE)
+    g.text(1.6, 2.15, "a2 = (2, 2)", color=AMBRE, fontsize=10, bbox=BOITE)
+    g.text(partie[0] - 0.2, partie[1] - 0.45, "partie de a2 selon a1", color=DOUX, fontsize=9, bbox=BOITE)
+    g.text(reste[0] + 0.12, reste[1] + 0.12, f"reste ({reste[0]:.1f} ; {reste[1]:.1f})".replace(".", ","),
+           color=ROUGE, fontsize=10, bbox=BOITE)
+    g.set_title("On retire à a2 sa partie selon a1", fontsize=11, color=ENCRE)
+    repere(d, -1.4, 1.4, -0.4, 1.4)
+    fleche(d, (0, 0), tuple(q1), BLEU, largeur=2.4)
+    fleche(d, (0, 0), tuple(q2), ROUGE, largeur=2.4)
+    c = 0.12
+    d.plot([c * q1[0], c * (q1[0] + q2[0]), c * q2[0]], [c * q1[1], c * (q1[1] + q2[1]), c * q2[1]], color=VERT, lw=1.5)
+    d.text(q1[0] + 0.03, q1[1] - 0.18, "q1 = (3, 1)/√10", color=BLEU, fontsize=10, bbox=BOITE)
+    d.text(q2[0] - 0.55, q2[1] + 0.07, "q2 = (−1, 3)/√10", color=ROUGE, fontsize=10, bbox=BOITE)
+    d.set_title("Base orthonormée obtenue", fontsize=11, color=ENCRE)
+    enregistrer(fig, S5, "gram-schmidt.svg")
+
+
+def projection():
+    """Cours 4 : b = (1, 3) projeté sur la droite de a = (2, 1) : p = (2, 1), r = (−1, 2)."""
+    a, b = np.array([2.0, 1.0]), np.array([1.0, 3.0])
+    p = (a @ b) / (a @ a) * a
+    fig, ax = plt.subplots(figsize=(6, 4.6))
+    repere(ax, -1, 4.2, -0.8, 3.6)
+    t = np.array([-0.6, 2.0])
+    ax.plot(t * a[0], t * a[1], color=DOUX, lw=1.5, ls=":", label="droite portée par a")
+    fleche(ax, (0, 0), tuple(a), BLEU, largeur=2.6)
+    fleche(ax, (0, 0), tuple(b), AMBRE, largeur=2.6)
+    fleche(ax, tuple(p), tuple(b), ROUGE, largeur=2.2)
+    u, v = a / np.linalg.norm(a), (b - p) / np.linalg.norm(b - p)
+    c = 0.22
+    coin = [p - c * u, p + c * (v - u), p + c * v]
+    ax.plot([q[0] for q in coin], [q[1] for q in coin], color=VERT, lw=1.6)
+    ax.plot([p[0]], [p[1]], "o", color=BLEU, ms=7)
+    ax.text(1.0, 3.12, "b = (1, 3)", color=AMBRE, fontsize=11, bbox=BOITE)
+    ax.text(2.15, 0.6, "p = a = (2, 1)", color=BLEU, fontsize=11, bbox=BOITE)
+    ax.text(1.6, 2.15, "r = b − p = (−1, 2)", color=ROUGE, fontsize=11, bbox=BOITE)
+    ax.legend(loc="lower right", fontsize=9, frameon=True, facecolor="white", edgecolor=GRILLE, framealpha=1)
+    ax.set_title("La projection : le pied de la perpendiculaire", fontsize=11, color=ENCRE)
+    enregistrer(fig, S5, "projection.svg")
+
+
+def moindres_carres():
+    """Cours 5 : points (1, 2), (2, 3), (3, 5), (4, 6) ; droite y = 0,5 + 1,4x ; résidus."""
+    x = np.array([1.0, 2.0, 3.0, 4.0])
+    y = np.array([2.0, 3.0, 5.0, 6.0])
+    A = np.column_stack([np.ones_like(x), x])
+    c, m = np.linalg.lstsq(A, y, rcond=None)[0]
+    fig, ax = plt.subplots(figsize=(6.6, 4.6))
+    ax.grid(True, color=GRILLE, lw=0.8)
+    xs = np.linspace(0, 5, 2)
+    ax.plot(xs, c + m * xs, color=BLEU, lw=2.5,
+            label=f"y = {c:.1f} + {m:.1f}x".replace(".", ","))
+    for xi, yi in zip(x, y):
+        pred = c + m * xi
+        ax.plot([xi, xi], [pred, yi], color=ROUGE, lw=2)
+        ax.text(xi + 0.08, (pred + yi) / 2 - 0.1, f"{yi - pred:+.1f}".replace(".", ",").replace("-", "−"),
+                color=ROUGE, fontsize=10, bbox=BOITE)
+    ax.plot(x, y, "o", color=AMBRE, ms=9, zorder=3, label="observations")
+    somme = ((y - (c + m * x)) ** 2).sum()
+    ax.text(0.2, 6.6, f"somme des carrés des résidus : {somme:.1f}".replace(".", ","), fontsize=10, color=ENCRE,
+            bbox=BOITE)
+    ax.set_xlim(0, 5)
+    ax.set_ylim(0, 7.4)
+    ax.set_xlabel("expérience (années)")
+    ax.set_ylabel("salaire (centaines de milliers de F)")
+    ax.legend(loc="lower right", fontsize=9.5, frameon=True, facecolor="white", edgecolor=GRILLE, framealpha=1)
+    enregistrer(fig, S5, "moindres-carres.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
-                   matrice_colonnes, transformations, composition, trois_cas, determinant, noyau_image]:
+                   matrice_colonnes, transformations, composition, trois_cas, determinant, noyau_image,
+                   produit_scalaire, normes, gram_schmidt, projection, moindres_carres]:
         figure()
