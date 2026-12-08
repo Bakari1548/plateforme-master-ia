@@ -1,0 +1,9 @@
+Ce dernier cours conclut le bloc d'algèbre linéaire avec deux applications majeures : la compression et la réduction de dimension.
+
+La SVD écrit une matrice comme une somme de couches, de la plus importante à la moins importante. L'idée est simple : on garde les premières couches, et on jette les autres. Un théorème garantit que c'est la meilleure approximation possible, et que l'erreur ne dépend que des couches jetées.
+
+Le cours l'applique à une image. Avec une seule couche, on ne voit qu'un dégradé de lumière. Avec cinq couches, le soleil et les collines apparaissent, pour moins d'un dixième de la place. Avec vingt couches, l'image est presque parfaite, pour un tiers de la place. La figure du cours montre ces étapes, et la courbe des valeurs singulières qui décroît très vite.
+
+La même idée appliquée à un tableau de données s'appelle l'analyse en composantes principales. On centre les données, on calcule la SVD, et les premières composantes donnent les directions où les données varient le plus. Dans l'exemple du cours, une seule direction résume quatre-vingt-dix-huit pour cent de l'information de deux variables.
+
+On choisit souvent assez de composantes pour garder quatre-vingt-dix ou quatre-vingt-quinze pour cent de la variance, ou deux pour dessiner les données sur un écran. Dans le TP, vous réduirez ainsi des images de chiffres manuscrits de soixante-quatre dimensions à deux. Bonne découverte !
