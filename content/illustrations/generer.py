@@ -701,9 +701,156 @@ def moindres_carres():
     enregistrer(fig, S5, "moindres-carres.svg")
 
 
+# ---------------------------------------------------------------- semaine 6
+
+S6 = "bloc-1/semaine-06"
+
+
+def vecteurs_propres():
+    """Cours 1 : des vecteurs en cercle et leurs images par A = [[2, 1], [1, 2]]."""
+    A = np.array([[2.0, 1.0], [1.0, 2.0]])
+    angles = np.linspace(0, 2 * np.pi, 16, endpoint=False)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.8))
+    for ax, titre, transforme in [(axes[0], "Avant : des vecteurs de longueur 1", False),
+                                  (axes[1], "Après A : la plupart ont tourné", True)]:
+        repere(ax, -3.4, 3.4, -3.4, 3.4)
+        for d, coul in [(np.array([1, 1]), VERT), (np.array([1, -1]), AMBRE)]:
+            ax.plot([-3.3 * d[0], 3.3 * d[0]], [-3.3 * d[1], 3.3 * d[1]], color=coul, lw=1.2, ls=":")
+        for t in angles:
+            v = np.array([np.cos(t), np.sin(t)])
+            propre = abs(abs(v[0]) - abs(v[1])) < 1e-9
+            w = A @ v if transforme else v
+            if propre:
+                coul = VERT if v[0] * v[1] > 0 else AMBRE
+            else:
+                coul = DOUX
+            fleche(ax, (0, 0), tuple(w), coul, largeur=2.4 if propre else 1.3)
+        ax.set_title(titre, fontsize=11, color=ENCRE)
+    axes[1].text(1.0, 2.75, "y = x : étiré 3 fois", color=VERT, fontsize=10, bbox=BOITE)
+    axes[1].text(0.55, -1.45, "y = −x : inchangé", color=AMBRE, fontsize=10, bbox=BOITE)
+    enregistrer(fig, S6, "vecteurs-propres.svg")
+
+
+def chaine_markov():
+    """Cours 2 : part de la population en ville, x_{k+1} = M x_k, depuis 20 %, 50 % et 90 %."""
+    M = np.array([[0.9, 0.2], [0.1, 0.8]])
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    ax.grid(True, color=GRILLE, lw=0.8)
+    for depart, coul in [(0.2, AMBRE), (0.5, VERT), (0.9, BLEU)]:
+        x = np.array([depart, 1 - depart])
+        parts = [x[0]]
+        for _ in range(20):
+            x = M @ x
+            parts.append(x[0])
+        ax.plot(range(21), np.array(parts) * 100, "o-", color=coul, ms=4, lw=2,
+                label=f"départ : {int(depart * 100)} % en ville")
+    ax.axhline(200 / 3, color=ROUGE, ls="--", lw=1.5)
+    ax.text(13.5, 69, "équilibre : 2/3 ≈ 66,7 %", color=ROUGE, fontsize=10, bbox=BOITE)
+    ax.set_xlabel("années")
+    ax.set_ylabel("part de la population en ville (%)")
+    ax.set_xlim(0, 20)
+    ax.set_ylim(0, 100)
+    ax.legend(loc="lower right", fontsize=9.5, frameon=True, facecolor="white", edgecolor=GRILLE, framealpha=1)
+    enregistrer(fig, S6, "chaine-markov.svg")
+
+
+def forme_quadratique():
+    """Cours 3 : lignes de niveau de 2x² + 2xy + 2y², axes propres (1, 1) et (1, −1)."""
+    xs = np.linspace(-2.2, 2.2, 300)
+    X, Y = np.meshgrid(xs, xs)
+    Q = 2 * X**2 + 2 * X * Y + 2 * Y**2
+    fig, ax = plt.subplots(figsize=(6, 5.2))
+    ax.contour(X, Y, Q, levels=[0.5, 1.5, 3, 5, 7.5], colors=[BLEU], linewidths=1.6)
+    ax.set_aspect("equal")
+    for spine in ax.spines.values():
+        spine.set_color(GRILLE)
+    ax.axhline(0, color=DOUX, lw=0.8)
+    ax.axvline(0, color=DOUX, lw=0.8)
+    fleche(ax, (0, 0), (0.75, 0.75), VERT, largeur=2.6)
+    fleche(ax, (0, 0), (1.3, -1.3), AMBRE, largeur=2.6)
+    ax.text(0.8, 0.95, "(1, 1) : λ = 3\nmonte vite", color=VERT, fontsize=10, bbox=BOITE)
+    ax.text(0.35, -1.85, "(1, −1) : λ = 1\nmonte lentement", color=AMBRE, fontsize=10, bbox=BOITE)
+    ax.set_title("q(x, y) = 2x² + 2xy + 2y²", fontsize=11, color=ENCRE)
+    ax.set_xlim(-2.2, 2.2)
+    ax.set_ylim(-2.2, 2.2)
+    enregistrer(fig, S6, "forme-quadratique.svg")
+
+
+def svd():
+    """Cours 4 : A = [[3, 0], [4, 5]] = U Σ Vᵀ appliqué au cercle unité, en trois étapes."""
+    A = np.array([[3.0, 0.0], [4.0, 5.0]])
+    U, s, Vt = np.linalg.svd(A)
+    if U[0, 0] < 0:
+        U[:, 0] *= -1
+        Vt[0] *= -1
+    if np.linalg.det(Vt) < 0:
+        Vt[1] *= -1
+        U[:, 1] *= -1
+    t = np.linspace(0, 2 * np.pi, 200)
+    cercle = np.vstack([np.cos(t), np.sin(t)])
+    etapes = [
+        ("cercle unité", np.eye(2), "v"),
+        ("après Vᵀ : rotation", Vt, "e"),
+        ("après Σ : étirement", np.diag(s) @ Vt, "s"),
+        ("après U : l'ellipse A(cercle)", A, "u"),
+    ]
+    fig, axes = plt.subplots(1, 4, figsize=(13, 3.6))
+    for ax, (titre, T, mode) in zip(axes, etapes):
+        limite = 1.6 if mode in ("v", "e") else 7
+        repere(ax, -limite, limite, -limite, limite)
+        ax.tick_params(labelsize=7)
+        c = T @ cercle
+        ax.fill(c[0], c[1], color=BLEU, alpha=0.12)
+        ax.plot(c[0], c[1], color=BLEU, lw=1.8)
+        for k, coul in [(0, VERT), (1, AMBRE)]:
+            v = T @ Vt[k]
+            fleche(ax, (0, 0), tuple(v), coul, largeur=2.4)
+        ax.set_title(titre, fontsize=10.5, color=ENCRE)
+    axes[0].text(-1.5, 1.25, "v1, v2 (zoom)", fontsize=9.5, color=ENCRE, bbox=BOITE)
+    axes[1].text(-1.5, 1.25, "(zoom)", fontsize=9.5, color=ENCRE, bbox=BOITE)
+    axes[2].text(-6.5, 4.6, f"σ1 = {s[0]:.2f}\nσ2 = {s[1]:.2f}".replace(".", ","), fontsize=9.5, color=ENCRE, bbox=BOITE)
+    axes[3].text(-6.5, 4.6, "σ1 u1, σ2 u2", fontsize=9.5, color=ENCRE, bbox=BOITE)
+    enregistrer(fig, S6, "svd.svg")
+
+
+def image_paysage(n=120):
+    """Image synthétique en niveaux de gris : ciel en dégradé, soleil, collines."""
+    y, x = np.mgrid[0:n, 0:n] / n
+    img = 0.25 + 0.5 * y
+    img[(x - 0.7) ** 2 + (y - 0.28) ** 2 < 0.012] = 0.95
+    colline = y > 0.62 + 0.08 * np.sin(6 * x)
+    img[colline] = 0.15 + 0.1 * x[colline]
+    return img
+
+
+def compression():
+    """Cours 5 : l'image et ses approximations de rang 1, 5 et 20 ; les valeurs singulières."""
+    img = image_paysage()
+    U, s, Vt = np.linalg.svd(img)
+    fig, axes = plt.subplots(1, 5, figsize=(14, 3.3), gridspec_kw={"width_ratios": [1, 1, 1, 1, 1.35]})
+    for ax, k in zip(axes[:4], [None, 1, 5, 20]):
+        if k is None:
+            rendu, titre = img, "originale (14 400 nombres)"
+        else:
+            rendu = U[:, :k] @ np.diag(s[:k]) @ Vt[:k]
+            titre = f"rang {k} ({k * 241} nombres)"
+        ax.imshow(np.clip(rendu, 0, 1), cmap="gray", vmin=0, vmax=1, interpolation="nearest")
+        ax.set_title(titre.replace("4820", "4 820").replace("1205", "1 205"), fontsize=10, color=ENCRE)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    ax = axes[4]
+    ax.semilogy(range(1, 26), s[:25], "o-", color=BLEU, ms=3.5, lw=1.5)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    ax.set_title("valeurs singulières (échelle log)", fontsize=10, color=ENCRE)
+    ax.set_xlabel("rang", fontsize=9)
+    ax.tick_params(labelsize=8)
+    enregistrer(fig, S6, "compression.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
                    matrice_colonnes, transformations, composition, trois_cas, determinant, noyau_image,
-                   produit_scalaire, normes, gram_schmidt, projection, moindres_carres]:
+                   produit_scalaire, normes, gram_schmidt, projection, moindres_carres,
+                   vecteurs_propres, chaine_markov, forme_quadratique, svd, compression]:
         figure()

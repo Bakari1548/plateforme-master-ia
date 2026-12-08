@@ -1,0 +1,9 @@
+Ce cours porte sur les matrices symétriques, celles qui sont égales à leur transposée. Ce sont les plus agréables de toutes, et elles sont partout en apprentissage automatique.
+
+Le théorème spectral dit qu'une matrice symétrique a toujours des valeurs propres réelles, et des vecteurs propres perpendiculaires. Elle se diagonalise donc dans une base orthonormée. Géométriquement, une matrice symétrique, c'est un étirement selon des axes perpendiculaires.
+
+À une matrice symétrique, on associe une forme quadratique : un polynôme avec des carrés et un terme croisé. Dans la base des vecteurs propres, le terme croisé disparaît, et ses lignes de niveau sont des ellipses. Sur la figure du cours, les ellipses sont étroites dans la direction de la grande valeur propre, où la fonction monte vite, et allongées dans celle de la petite, où elle monte lentement.
+
+Le signe des valeurs propres décide de la forme de la surface. Toutes positives : un bol, avec un minimum au fond. De signes différents : une selle, comme un col en montagne. C'est ce test qui, à la semaine sept, dira si une descente de gradient est vraiment arrivée au fond d'une vallée.
+
+Enfin, la matrice de covariance des données est symétrique. Ses vecteurs propres montrent les directions où les données s'étalent le plus : c'est le point de départ de l'analyse en composantes principales. Bonne découverte !

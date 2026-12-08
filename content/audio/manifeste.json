@@ -141,6 +141,31 @@
       "cle": "audio/bloc-1/semaine-05/05-moindres-carres-e1482401.mp3",
       "sha256": "e1482401eda658ca5546777c090fc0340d166cf5a53f3035079a246266bce0d6",
       "duree": 86.8
+    },
+    "bloc-1/semaine-06/01-valeurs-vecteurs-propres": {
+      "cle": "audio/bloc-1/semaine-06/01-valeurs-vecteurs-propres-9401f3e4.mp3",
+      "sha256": "9401f3e435533b3f8275b0833108f9b7c6a8282be95bd2e6dfedbdfd1aaa3599",
+      "duree": 86.9
+    },
+    "bloc-1/semaine-06/02-diagonalisation": {
+      "cle": "audio/bloc-1/semaine-06/02-diagonalisation-a2179c04.mp3",
+      "sha256": "a2179c04ad3e52735190d2d2d3b3f50dd86659f134d423b71a560f42df73878d",
+      "duree": 78.0
+    },
+    "bloc-1/semaine-06/03-matrices-symetriques-formes-quadratiques": {
+      "cle": "audio/bloc-1/semaine-06/03-matrices-symetriques-formes-quadratiques-a480fd54.mp3",
+      "sha256": "a480fd54caca6a5e88d5c69f2275fd34013e828511ffbb03e117b5b121e71985",
+      "duree": 80.4
+    },
+    "bloc-1/semaine-06/04-decomposition-valeurs-singulieres": {
+      "cle": "audio/bloc-1/semaine-06/04-decomposition-valeurs-singulieres-6cfa6ebf.mp3",
+      "sha256": "6cfa6ebfc974ab7ca9b5e12cc98bf7bbe70982ae2b05560380459951d4ab3b74",
+      "duree": 74.9
+    },
+    "bloc-1/semaine-06/05-approximation-rang-faible": {
+      "cle": "audio/bloc-1/semaine-06/05-approximation-rang-faible-b17665ee.mp3",
+      "sha256": "b17665ee5e1cf148d818628bd76d278bf9891ad9870d6dd35fdeb2a316f17c98",
+      "duree": 83.0
     }
   },
   "vitesse": "0.9"
