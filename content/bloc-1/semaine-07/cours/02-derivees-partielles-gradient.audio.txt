@@ -1,0 +1,9 @@
+L'erreur d'un modèle ne dépend pas d'un seul nombre, mais de tous ses paramètres à la fois : deux pour une droite, des milliards pour un grand modèle de langage. Ce cours montre comment mesurer l'effet de chacun.
+
+Imaginez une colline. Vous êtes à un endroit précis, et vous vous demandez quelle est la pente. La question est incomplète : la pente dépend de la direction dans laquelle vous marchez. On commence par les deux directions les plus simples : vers l'est, puis vers le nord. Sur la figure du cours, la colline est coupée par deux plans, et chaque coupe dessine une courbe. La pente de chacune de ces courbes est une dérivée partielle. Pour la calculer, c'est facile : on dérive par rapport à une variable, en traitant toutes les autres comme des constantes.
+
+Le gradient rassemble toutes ces dérivées partielles dans un vecteur, avec une composante par variable. Il permet de prédire comment la fonction change quand on fait un petit pas dans n'importe quelle direction : c'est un simple produit scalaire, comme en semaine cinq.
+
+Ensuite, on passe à un vrai cas d'IA. On reprend les salaires de la semaine cinq, et l'erreur quadratique d'une droite. Ses variables ne sont plus les données, mais les deux paramètres de la droite. On calcule son gradient, on fait un pas dans la bonne direction, et l'erreur chute. Et au meilleur point, le gradient est nul : on retrouve exactement la solution des moindres carrés.
+
+À la fin du cours, vous saurez calculer un gradient, le lire, et l'appliquer à une fonction d'erreur. Bonne découverte !

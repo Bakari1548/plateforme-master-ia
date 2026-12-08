@@ -1,0 +1,9 @@
+Bienvenue dans la semaine sept. Son objectif tient en une phrase : savoir dans quelle direction une erreur diminue. Pour y arriver, on commence par revenir à la dérivée, avec deux outils nouveaux.
+
+Le premier, c'est la règle de la chaîne. Beaucoup de fonctions sont des compositions : on applique une fonction, puis une autre. Pour les dériver, on dérive la fonction extérieure, puis on multiplie par la dérivée de l'intérieur. Cette règle, toute simple, est le cœur de l'algorithme qui entraîne les réseaux de neurones. Elle donne par exemple la dérivée de la sigmoïde, une fonction que vous retrouverez partout en IA.
+
+Le second, c'est le développement de Taylor. Près d'un point, une courbe ressemble beaucoup à sa tangente. On peut donc remplacer la fonction par une droite, puis par une parabole qui tient compte de la courbure, et ainsi de suite. Sur la figure du cours, la courbe de l'exponentielle est approchée par une droite, une parabole, puis une cubique : plus on ajoute de termes, plus l'approximation colle à la courbe.
+
+Pourquoi est-ce si important ? Parce qu'un algorithme d'apprentissage ne voit jamais toute la courbe de l'erreur. Il ne connaît que la valeur et la pente là où il se trouve. Taylor montre qu'un petit pas dans le sens opposé à la pente fait forcément baisser l'erreur. C'est la justification de la descente de gradient. Et il montre aussi pourquoi un pas trop grand peut faire remonter l'erreur.
+
+À la fin du cours, vous saurez dériver une fonction composée, approcher une fonction près d'un point, et expliquer pourquoi la descente de gradient fonctionne. Bonne découverte !
