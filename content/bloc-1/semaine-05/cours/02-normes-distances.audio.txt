@@ -1,0 +1,9 @@
+Ce cours porte sur une question simple en apparence : comment mesurer une longueur, et donc une distance ? Il y a plusieurs réponses, et en IA, ce choix change les résultats.
+
+La norme que vous connaissez, la norme L2, est la longueur à vol d'oiseau, donnée par Pythagore. La norme L1 additionne les valeurs absolues : c'est la distance d'un taxi dans une ville aux rues à angle droit. Pour aller de trois rues à l'est et quatre au nord, l'oiseau vole cinq blocs, le taxi en roule sept. Et la norme L-infini ne garde que la plus grande composante.
+
+Sur la figure du cours, les vecteurs de longueur un dessinent trois formes : un cercle pour L2, un losange pour L1, un carré pour L-infini. La distance entre deux points, c'est simplement la norme de leur différence. Et normaliser un vecteur, c'est le diviser par sa norme pour lui donner une longueur de un.
+
+Pour mesurer les erreurs d'un modèle, la version L2 élève les écarts au carré : elle amplifie les grosses erreurs, alors que la version L1 y est beaucoup moins sensible. C'est la même différence qu'entre la moyenne et la médiane.
+
+Enfin, un piège très courant : quand une colonne s'exprime en centaines de milliers, comme un salaire, et une autre en dizaines, comme un âge, la première écrase la seconde dans le calcul des distances. Avant de comparer des données, on les met donc à la même échelle. Bonne découverte !
