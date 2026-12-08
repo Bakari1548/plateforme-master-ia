@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.156
+Bienvenue dans la semaine cinq. On commence par l'opération la
+
+2
+00:00:04.256 --> 00:00:08.550
+plus répétée en intelligence artificielle : le produit scalaire.
+
+3
+00:00:09.233 --> 00:00:13.256
+Le calcul est simple : on multiplie les composantes deux à
+
+4
+00:00:13.356 --> 00:00:17.308
+deux, puis on additionne. Le résultat est un seul nombre.
+
+5
+00:00:17.400 --> 00:00:20.135
+Et le produit scalaire d'un vecteur avec
+
+6
+00:00:20.235 --> 00:00:22.900
+lui-même donne le carré de sa longueur.
+
+7
+00:00:23.566 --> 00:00:27.520
+Ce nombre a aussi un sens géométrique : c'est le produit des
+
+8
+00:00:27.620 --> 00:00:32.316
+deux longueurs, multiplié par le cosinus de l'angle entre les vecteurs.
+
+9
+00:00:32.400 --> 00:00:35.076
+Son signe dit donc si les vecteurs vont
+
+10
+00:00:35.176 --> 00:00:37.925
+dans le même sens. Angle aigu : positif.
+
+11
+00:00:38.000 --> 00:00:41.674
+Angle droit : zéro. Deux vecteurs sont perpendiculaires
+
+12
+00:00:41.774 --> 00:00:44.900
+exactement quand leur produit scalaire est nul.
+
+13
+00:00:45.000 --> 00:00:47.350
+Angle obtus : négatif.
+
+14
+00:00:48.033 --> 00:00:51.669
+En IA, on s'en sert pour comparer des objets : c'est la
+
+15
+00:00:51.769 --> 00:00:56.833
+similarité cosinus. Elle oublie les longueurs, et ne garde que la direction.
+
+16
+00:00:56.933 --> 00:01:00.758
+Roi et reine pointent presque dans la même direction : leur
+
+17
+00:01:00.858 --> 00:01:04.683
+similarité est proche de un. Roi et banane, beaucoup moins.
+
+18
+00:01:05.366 --> 00:01:09.221
+Enfin, un neurone artificiel calcule justement un produit
+
+19
+00:01:09.321 --> 00:01:12.066
+scalaire, entre ses poids et ses entrées.
+
+20
+00:01:12.766 --> 00:01:16.821
+À retenir : le produit scalaire mesure si deux vecteurs vont
+
+21
+00:01:16.921 --> 00:01:20.491
+dans le même sens. Place au cours ! Bonne découverte.

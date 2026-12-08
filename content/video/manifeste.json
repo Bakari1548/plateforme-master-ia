@@ -161,6 +161,41 @@
       "duree": 79.3,
       "taille": 1668669,
       "sousTitres": "sous-titres/bloc-1__semaine-04__05-rang-noyau-image.vtt"
+    },
+    "bloc-1/semaine-05/01-produit-scalaire-angle": {
+      "cle": "video/bloc-1/semaine-05/01-produit-scalaire-angle-8ad79a91.mp4",
+      "sha256": "8ad79a9124ac4a2deffd1b5f4c27ef468be0396c81e1ea515210b58850a89522",
+      "duree": 81.4,
+      "taille": 1077708,
+      "sousTitres": "sous-titres/bloc-1__semaine-05__01-produit-scalaire-angle.vtt"
+    },
+    "bloc-1/semaine-05/02-normes-distances": {
+      "cle": "video/bloc-1/semaine-05/02-normes-distances-bb0ca612.mp4",
+      "sha256": "bb0ca612dac818edb9881e0ed54bb7492828565a16de3ec4a4b0ef9fd8ff3d41",
+      "duree": 73.7,
+      "taille": 1028898,
+      "sousTitres": "sous-titres/bloc-1__semaine-05__02-normes-distances.vtt"
+    },
+    "bloc-1/semaine-05/03-orthogonalite-bases-orthonormees": {
+      "cle": "video/bloc-1/semaine-05/03-orthogonalite-bases-orthonormees-6aa50e7e.mp4",
+      "sha256": "6aa50e7ee1ea1760bedb0da68691f73619c4090e28c11a2f749841c4c04b3c82",
+      "duree": 72.0,
+      "taille": 1081326,
+      "sousTitres": "sous-titres/bloc-1__semaine-05__03-orthogonalite-bases-orthonormees.vtt"
+    },
+    "bloc-1/semaine-05/04-projection-orthogonale": {
+      "cle": "video/bloc-1/semaine-05/04-projection-orthogonale-caf7e8aa.mp4",
+      "sha256": "caf7e8aa00152a746fefdbdd41012fa17d30e650a95c106037df593edab24379",
+      "duree": 68.5,
+      "taille": 975009,
+      "sousTitres": "sous-titres/bloc-1__semaine-05__04-projection-orthogonale.vtt"
+    },
+    "bloc-1/semaine-05/05-moindres-carres": {
+      "cle": "video/bloc-1/semaine-05/05-moindres-carres-ba996375.mp4",
+      "sha256": "ba996375a3862a1d659b0330f9ebf88bcacf891ca0803c87d16c7c331cc8dca6",
+      "duree": 86.4,
+      "taille": 1208794,
+      "sousTitres": "sous-titres/bloc-1__semaine-05__05-moindres-carres.vtt"
     }
   }
 }
