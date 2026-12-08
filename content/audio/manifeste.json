@@ -166,6 +166,31 @@
       "cle": "audio/bloc-1/semaine-06/05-approximation-rang-faible-b17665ee.mp3",
       "sha256": "b17665ee5e1cf148d818628bd76d278bf9891ad9870d6dd35fdeb2a316f17c98",
       "duree": 83.0
+    },
+    "bloc-1/semaine-07/01-derivees-taylor": {
+      "cle": "audio/bloc-1/semaine-07/01-derivees-taylor-ce47cf0e.mp3",
+      "sha256": "ce47cf0ebae8760fb1f8f01a964caf0e431615c2ecddc2ce9f77c9f2d93b7c68",
+      "duree": 95.2
+    },
+    "bloc-1/semaine-07/02-derivees-partielles-gradient": {
+      "cle": "audio/bloc-1/semaine-07/02-derivees-partielles-gradient-ac482c66.mp3",
+      "sha256": "ac482c6624e39fbead8864f83c990baa9d11cffe966777d54982627d884efe77",
+      "duree": 89.2
+    },
+    "bloc-1/semaine-07/03-derivee-directionnelle-lignes-niveau": {
+      "cle": "audio/bloc-1/semaine-07/03-derivee-directionnelle-lignes-niveau-1c256024.mp3",
+      "sha256": "1c256024bea506da1a74dade1c88a974a04470af3ed7e9d6ec7d491f2a1743a5",
+      "duree": 91.2
+    },
+    "bloc-1/semaine-07/04-points-critiques": {
+      "cle": "audio/bloc-1/semaine-07/04-points-critiques-0884f780.mp3",
+      "sha256": "0884f7804620620ddeb8928ec895c52c7d75a9e9c9728ae1e80d21149b4335cf",
+      "duree": 92.5
+    },
+    "bloc-1/semaine-07/05-gradient-numerique": {
+      "cle": "audio/bloc-1/semaine-07/05-gradient-numerique-27f90c25.mp3",
+      "sha256": "27f90c257de6e2db4f6b258ad2816ab161428ce4dc179f5e33faee00029ed470",
+      "duree": 92.3
     }
   },
   "vitesse": "0.9"
