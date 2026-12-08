@@ -196,6 +196,41 @@
       "duree": 86.4,
       "taille": 1208794,
       "sousTitres": "sous-titres/bloc-1__semaine-05__05-moindres-carres.vtt"
+    },
+    "bloc-1/semaine-06/01-valeurs-vecteurs-propres": {
+      "cle": "video/bloc-1/semaine-06/01-valeurs-vecteurs-propres-d72cb8b1.mp4",
+      "sha256": "d72cb8b16ea39a6a4988e4079804e18eccaa19534b8f09989964aea8786a346f",
+      "duree": 69.2,
+      "taille": 1125741,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__01-valeurs-vecteurs-propres.vtt"
+    },
+    "bloc-1/semaine-06/02-diagonalisation": {
+      "cle": "video/bloc-1/semaine-06/02-diagonalisation-260f4065.mp4",
+      "sha256": "260f4065c6265a0f51e82f039513f90fa76381def50104f679b829670f23bd1d",
+      "duree": 74.7,
+      "taille": 1104177,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__02-diagonalisation.vtt"
+    },
+    "bloc-1/semaine-06/03-matrices-symetriques-formes-quadratiques": {
+      "cle": "video/bloc-1/semaine-06/03-matrices-symetriques-formes-quadratiques-e292aec2.mp4",
+      "sha256": "e292aec26719189f0d3bd455967d29246450eecbb36112e0c93dd9107381bc3e",
+      "duree": 79.5,
+      "taille": 1248146,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__03-matrices-symetriques-formes-quadratiques.vtt"
+    },
+    "bloc-1/semaine-06/04-decomposition-valeurs-singulieres": {
+      "cle": "video/bloc-1/semaine-06/04-decomposition-valeurs-singulieres-dced153d.mp4",
+      "sha256": "dced153d72742bb3be5776d9892b3d79d9334f1e817974a3a39cd9d073f0eb93",
+      "duree": 74.7,
+      "taille": 1132919,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__04-decomposition-valeurs-singulieres.vtt"
+    },
+    "bloc-1/semaine-06/05-approximation-rang-faible": {
+      "cle": "video/bloc-1/semaine-06/05-approximation-rang-faible-561d6f47.mp4",
+      "sha256": "561d6f47d508974e555a69bc33eedaa94fcdf53e883a737709a96573ead55949",
+      "duree": 77.5,
+      "taille": 1144531,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__05-approximation-rang-faible.vtt"
     }
   }
 }
