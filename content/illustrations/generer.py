@@ -1012,11 +1012,185 @@ def erreur_pas():
     enregistrer(fig, S7, "erreur-pas.svg")
 
 
+# ---------------------------------------------------------------- semaine 8
+
+S8 = "bloc-1/semaine-08"
+
+
+def noeud(ax, xy, texte_noeud, couleur=ENCRE, fond="white", taille=12):
+    """Un nœud de graphe de calcul : une étiquette dans un cadre arrondi."""
+    ax.text(*xy, texte_noeud, ha="center", va="center", fontsize=taille, color=couleur, zorder=3,
+            bbox=dict(boxstyle="round,pad=0.45", fc=fond, ec=couleur, lw=1.4))
+
+
+def arete(ax, debut, fin, valeur=None, gradient=None, decalage=0.0):
+    """Une flèche de la passe avant, avec la valeur au-dessus et le gradient en dessous."""
+    fleche(ax, debut, fin, DOUX, largeur=1.4, shrinkA=22, shrinkB=22)
+    mx, my = (debut[0] + fin[0]) / 2, (debut[1] + fin[1]) / 2 + decalage
+    if valeur is not None:
+        ax.text(mx, my + 0.22, valeur, ha="center", fontsize=10, color=ENCRE, bbox=BOITE, zorder=4)
+    if gradient is not None:
+        ax.text(mx, my - 0.3, gradient, ha="center", fontsize=10, color=AMBRE, bbox=BOITE, zorder=4)
+
+
+def jacobienne_polaire():
+    """Cours 1 : grille (r, θ) et son image par les coordonnées polaires ; petit carré et parallélogramme de J."""
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 4.6), gridspec_kw={"width_ratios": [1, 1.15]})
+    r0, t0, dr, dt = 2.0, np.pi / 6, 0.3, 0.15
+    for r in np.arange(0.5, 3.01, 0.5):
+        g.plot([r, r], [0, np.pi / 2], color=GRILLE, lw=1)
+        t = np.linspace(0, np.pi / 2, 100)
+        d.plot(r * np.cos(t), r * np.sin(t), color=GRILLE, lw=1)
+    for t in np.linspace(0, np.pi / 2, 7):
+        g.plot([0, 3], [t, t], color=GRILLE, lw=1)
+        d.plot([0, 3 * np.cos(t)], [0, 3 * np.sin(t)], color=GRILLE, lw=1)
+    carre = np.array([[r0, t0], [r0 + dr, t0], [r0 + dr, t0 + dt], [r0, t0 + dt], [r0, t0]])
+    g.fill(carre[:, 0], carre[:, 1], color=AMBRE_CLAIR, ec=AMBRE, lw=1.6)
+    g.annotate("petit rectangle\ndr × dθ", (r0 + dr, t0 + dt), (2.35, 1.15), color=AMBRE, fontsize=10,
+               arrowprops=dict(arrowstyle="-", color=AMBRE), bbox=BOITE)
+    g.set_xlim(0, 3.1)
+    g.set_ylim(0, np.pi / 2 + 0.05)
+    g.set_xlabel("r (distance)")
+    g.set_ylabel("θ (angle, en radians)")
+    g.set_title("avant : le plan (r, θ)", fontsize=11, color=ENCRE)
+    # image exacte du rectangle
+    bord = []
+    for r, t in [(r0 + dr * u, t0) for u in np.linspace(0, 1, 20)] + [(r0 + dr, t0 + dt * u) for u in np.linspace(0, 1, 20)] + \
+            [(r0 + dr * (1 - u), t0 + dt) for u in np.linspace(0, 1, 20)] + [(r0, t0 + dt * (1 - u)) for u in np.linspace(0, 1, 20)]:
+        bord.append((r * np.cos(t), r * np.sin(t)))
+    bord = np.array(bord)
+    d.fill(bord[:, 0], bord[:, 1], color=AMBRE_CLAIR, ec=AMBRE, lw=1.6, label="image exacte")
+    J = np.array([[np.cos(t0), -r0 * np.sin(t0)], [np.sin(t0), r0 * np.cos(t0)]])
+    o = np.array([r0 * np.cos(t0), r0 * np.sin(t0)])
+    par = np.array([o, o + J @ [dr, 0], o + J @ [dr, dt], o + J @ [0, dt], o])
+    d.plot(par[:, 0], par[:, 1], color=BLEU, lw=1.6, ls="--", label="parallélogramme de J")
+    d.annotate("aire ≈ r · dr · dθ", (o[0] - 0.05, o[1] + 0.2), (0.6, 2.2), color=BLEU, fontsize=10,
+               arrowprops=dict(arrowstyle="-", color=BLEU), bbox=BOITE)
+    d.set_aspect("equal")
+    d.set_xlim(0, 3.1)
+    d.set_ylim(0, 3.1)
+    d.set_xlabel("x = r cos θ")
+    d.set_ylabel("y = r sin θ")
+    d.set_title("après : le plan (x, y)", fontsize=11, color=ENCRE)
+    d.legend(loc="upper right", frameon=False, fontsize=10)
+    fig.tight_layout()
+    enregistrer(fig, S8, "jacobienne-polaire.svg")
+
+
+def graphe_retropropagation():
+    """Cours 2 : graphe du petit réseau, valeurs (avant) et gradients (arrière)."""
+    fig, ax = plt.subplots(figsize=(10, 3.4))
+    pos = {"x": (0, 1.6), "w1": (0, 0), "m1": (1.8, 0.8), "s": (3.6, 0.8), "w2": (3.6, -0.8),
+           "m2": (5.4, 0.8), "L": (7.4, 0.8)}
+    noeud(ax, pos["x"], "x = 1", DOUX)
+    noeud(ax, pos["w1"], "w₁ = 0,5", BLEU, BLEU_CLAIR)
+    noeud(ax, pos["m1"], "×")
+    noeud(ax, pos["s"], "σ")
+    noeud(ax, pos["w2"], "w₂ = 2", BLEU, BLEU_CLAIR)
+    noeud(ax, pos["m2"], "×")
+    noeud(ax, pos["L"], "(ŷ − 1)²")
+    arete(ax, pos["x"], pos["m1"])
+    arete(ax, pos["w1"], pos["m1"])
+    ax.text(0, -0.6, "∂L/∂w₁ = 0,2302", ha="center", fontsize=10, color=AMBRE, bbox=BOITE)
+    arete(ax, pos["m1"], pos["s"], "z₁ = 0,5", "0,2302")
+    arete(ax, pos["s"], pos["m2"], "h = 0,6225", "0,9797")
+    arete(ax, pos["w2"], pos["m2"])
+    ax.text(3.6, -1.4, "∂L/∂w₂ = 0,3049", ha="center", fontsize=10, color=AMBRE, bbox=BOITE)
+    arete(ax, pos["m2"], pos["L"], "ŷ = 1,2449", "0,4898")
+    ax.text(8.6, 0.8, "L = 0,0600", fontsize=11, color=ENCRE, va="center", bbox=BOITE)
+    ax.text(0.9, 2.3, "passe avant : valeurs →", fontsize=11, color=ENCRE)
+    ax.text(5.4, 2.3, "← passe arrière : gradients", fontsize=11, color=AMBRE)
+    ax.set_xlim(-0.8, 9.8)
+    ax.set_ylim(-1.8, 2.6)
+    ax.axis("off")
+    enregistrer(fig, S8, "graphe-retropropagation.svg")
+
+
+def formes_gradients():
+    """Cours 3 : les formes de ∂L/∂W = 2 r xᵀ et de ∇ₓL = Wᵀ (2r)."""
+    fig, ax = plt.subplots(figsize=(8.6, 4.6))
+
+    def bloc(x, y, lignes, colonnes, nom, couleur, fond):
+        c = 0.42
+        ax.add_patch(plt.Rectangle((x, y - lignes * c), colonnes * c, lignes * c, fc=fond, ec=couleur, lw=1.5))
+        for i in range(1, lignes):
+            ax.plot([x, x + colonnes * c], [y - i * c] * 2, color=couleur, lw=0.5, alpha=0.5)
+        for j in range(1, colonnes):
+            ax.plot([x + j * c] * 2, [y, y - lignes * c], color=couleur, lw=0.5, alpha=0.5)
+        ax.text(x + colonnes * c / 2, y + 0.18, nom, ha="center", fontsize=11, color=couleur)
+        ax.text(x + colonnes * c / 2, y - lignes * c - 0.32, f"{lignes} × {colonnes}", ha="center", fontsize=9, color=DOUX)
+        return x + colonnes * c
+
+    fin = bloc(0, 4.2, 3, 2, "∂L/∂W", BLEU, BLEU_CLAIR)
+    ax.text(fin + 0.35, 3.6, "=", fontsize=18, color=ENCRE, va="center")
+    fin = bloc(fin + 0.9, 4.2, 3, 1, "2 r", AMBRE, AMBRE_CLAIR)
+    ax.text(fin + 0.25, 3.6, "×", fontsize=16, color=ENCRE, va="center")
+    bloc(fin + 0.8, 4.2, 1, 2, "xᵀ", VERT, "#dff0e6")
+    ax.text(5.2, 3.6, "même forme que W :\nune ligne par sortie,\nune colonne par entrée", fontsize=10, color=DOUX, va="center")
+
+    fin = bloc(0, 1.7, 2, 1, "∇ₓL", VERT, "#dff0e6")
+    ax.text(fin + 0.35, 1.1, "=", fontsize=18, color=ENCRE, va="center")
+    fin = bloc(fin + 0.9, 1.7, 2, 3, "Wᵀ", BLEU, BLEU_CLAIR)
+    ax.text(fin + 0.25, 1.1, "×", fontsize=16, color=ENCRE, va="center")
+    bloc(fin + 0.8, 1.7, 3, 1, "2 r", AMBRE, AMBRE_CLAIR)
+    ax.text(5.2, 1.1, "même forme que x :\nle gradient revient\npar la transposée", fontsize=10, color=DOUX, va="center")
+    ax.set_xlim(-0.3, 8.2)
+    ax.set_ylim(-0.1, 4.7)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    enregistrer(fig, S8, "formes-gradients.svg")
+
+
+def newton_gradient():
+    """Cours 4 : sur x² + 10y², descente de gradient (zigzag) contre un pas de Newton."""
+    X, Y = np.meshgrid(np.linspace(-5.6, 1.6, 300), np.linspace(-1.9, 1.9, 300))
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    ax.contour(X, Y, X**2 + 10 * Y**2, levels=[0.5, 2, 5, 10, 18, 28], colors=[DOUX], linewidths=0.9)
+    p, chemin = np.array([-5.0, 1.5]), [np.array([-5.0, 1.5])]
+    for _ in range(20):
+        p = p - 0.09 * np.array([2 * p[0], 20 * p[1]])
+        chemin.append(p.copy())
+    chemin = np.array(chemin)
+    ax.plot(chemin[:, 0], chemin[:, 1], "o-", color=BLEU, ms=3.5, lw=1.3, label="descente de gradient : 20 pas")
+    fleche(ax, (-5, 1.5), (0, 0), AMBRE, largeur=2.4)
+    ax.plot([], [], color=AMBRE, lw=2.4, label="Newton : 1 pas")
+    ax.plot([0], [0], "*", color=VERT, ms=14, zorder=5)
+    ax.text(-5.1, 1.62, "départ", color=ENCRE, fontsize=10, bbox=BOITE)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_title("f(x, y) = x² + 10y²", fontsize=11, color=ENCRE)
+    ax.legend(loc="lower left", frameon=False, fontsize=10)
+    enregistrer(fig, S8, "newton-gradient.svg")
+
+
+def graphe_autodiff():
+    """Cours 5 : f = (x + y) × x ; les gradients de x s'additionnent (5 + 2 = 7)."""
+    fig, ax = plt.subplots(figsize=(8.6, 3.8))
+    pos = {"x": (0, 1.8), "y": (0, -0.2), "a": (2.6, 0.8), "f": (5.4, 1.8)}
+    noeud(ax, pos["x"], "x = 2\ngrad 5 + 2 = 7", BLEU, BLEU_CLAIR)
+    noeud(ax, pos["y"], "y = 3\ngrad 2", BLEU, BLEU_CLAIR)
+    noeud(ax, pos["a"], "+")
+    noeud(ax, pos["f"], "×")
+    arete(ax, pos["x"], pos["a"], gradient="2", decalage=-0.15)
+    arete(ax, pos["y"], pos["a"], gradient="2", decalage=-0.1)
+    arete(ax, pos["a"], pos["f"], "a = 5", "2")
+    fleche(ax, pos["x"], pos["f"], DOUX, largeur=1.4, shrinkA=40, shrinkB=22)
+    ax.text(2.7, 2.15, "x (deuxième usage)", ha="center", fontsize=10, color=ENCRE, bbox=BOITE)
+    ax.text(2.7, 1.62, "5", ha="center", fontsize=10, color=AMBRE, bbox=BOITE)
+    ax.text(6.7, 1.8, "f = 10\ngrad 1", fontsize=11, color=ENCRE, va="center", bbox=BOITE)
+    ax.set_xlim(-1.2, 7.8)
+    ax.set_ylim(-0.9, 2.7)
+    ax.axis("off")
+    enregistrer(fig, S8, "graphe-autodiff.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
                    matrice_colonnes, transformations, composition, trois_cas, determinant, noyau_image,
                    produit_scalaire, normes, gram_schmidt, projection, moindres_carres,
                    vecteurs_propres, chaine_markov, forme_quadratique, svd, compression,
-                   taylor, coupes, gradient_lignes_niveau, zigzag, points_critiques, col_et_minimum, erreur_pas]:
+                   taylor, coupes, gradient_lignes_niveau, zigzag, points_critiques, col_et_minimum, erreur_pas,
+                   jacobienne_polaire, graphe_retropropagation, formes_gradients, newton_gradient, graphe_autodiff]:
         figure()
