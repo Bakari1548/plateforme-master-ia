@@ -1,0 +1,11 @@
+Dernier cours de la semaine, et son objectif central : coder un mini-moteur de gradient.
+
+Il existe trois façons de calculer une dérivée sur ordinateur. La dérivation symbolique manipule des formules, mais elles gonflent vite. La dérivation numérique, avec de petites différences, est simple, mais approchée et lente. La différentiation automatique, enfin, découpe le calcul en opérations élémentaires, et applique la règle de la chaîne sur des nombres. Elle est exacte, rapide, et marche sur n'importe quel programme. C'est elle qu'utilisent PyTorch et TensorFlow.
+
+Son mode arrière donne le gradient par rapport à tous les paramètres en une seule passe arrière, pour à peine plus que le prix du calcul lui-même. Que le réseau ait mille ou un milliard de paramètres.
+
+Chaque opération suit une règle très simple. L'addition distribue le gradient tel quel. La multiplication échange les valeurs. Une fonction multiplie par sa dérivée. Et quand une valeur sert plusieurs fois, les gradients s'additionnent : sur la figure du cours, cinq plus deux donnent sept.
+
+Puis on écrit le moteur, en une cinquantaine de lignes de Python. Il retrouve exactement les gradients calculés à la main au cours deux, et il apprend tout seul à ajuster un neurone. Dans le TP, vous l'utiliserez pour entraîner un vrai petit réseau.
+
+À la fin du cours, quand vous écrirez loss point backward en PyTorch, vous saurez exactement ce qui se passe. C'est la fin de la semaine huit. Bonne découverte !

@@ -1,0 +1,11 @@
+Un réseau de neurones est une longue composition : chaque couche transforme la sortie de la précédente, et l'erreur vient tout au bout. Pour entraîner le réseau, il faut savoir comment l'erreur dépend des poids de la première couche, enfouis sous toutes les autres. C'est le rôle de la règle de la chaîne à plusieurs variables.
+
+On commence par une fourmi qui marche sur une plaque chauffée. Le temps agit sur la température par deux chemins : en déplaçant la fourmi horizontalement, et verticalement. On additionne les contributions des deux chemins. C'est toute l'idée.
+
+Ensuite, on l'écrit avec des matrices : la jacobienne d'une composée est le produit des jacobiennes. Composer des fonctions revient à multiplier leurs approximations linéaires, exactement comme composer des transformations revenait à multiplier des matrices en semaine quatre.
+
+Puis on découvre le graphe de calcul, et la rétropropagation. Sur la figure du cours, un petit réseau est dessiné de gauche à droite. Pendant la passe avant, on calcule les valeurs et on les garde en mémoire. Pendant la passe arrière, les gradients reviennent de droite à gauche, et chaque nœud multiplie simplement le gradient qu'il reçoit par sa propre dérivée.
+
+Enfin, on comprend un problème célèbre : avec des sigmoïdes, chaque couche divise le gradient par au moins quatre. Dans un réseau profond, il s'évanouit, et les premières couches n'apprennent plus.
+
+À la fin du cours, vous saurez faire une rétropropagation à la main. Bonne découverte !

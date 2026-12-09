@@ -1,0 +1,11 @@
+Le gradient dit dans quelle direction descendre. La hessienne dit comment le terrain se courbe. C'est la matrice de toutes les dérivées secondes, et elle explique beaucoup de choses sur l'entraînement des modèles.
+
+D'abord, elle complète le développement de Taylor : après le plan tangent, elle ajoute un terme de courbure, comme la dérivée seconde le faisait pour une seule variable.
+
+Ensuite, ses valeurs propres mesurent la courbure dans chaque direction. Si elles sont toutes positives en un point critique, c'est un minimum ; si elles ont des signes mélangés, c'est un col. C'est le test de la semaine sept, mais valable pour cent, ou pour un million de variables.
+
+La hessienne règle aussi la descente de gradient. La direction la plus courbée impose le pas maximal, au-delà duquel l'entraînement diverge. Et le rapport entre la plus forte et la plus faible courbure dit à quel point la vallée est étroite, donc à quel point la descente sera lente. Vous verrez pourquoi centrer les données accélère énormément l'apprentissage.
+
+Enfin, la méthode de Newton utilise la courbure pour sauter directement au fond. Sur la figure du cours, la descente de gradient zigzague pendant vingt pas, tandis que Newton arrive au minimum en un seul saut. Mais pour un grand réseau, la hessienne serait gigantesque : on comprendra pourquoi on s'en passe.
+
+À la fin du cours, vous saurez lire la courbure d'une fonction et choisir un pas de descente. Bonne découverte !
