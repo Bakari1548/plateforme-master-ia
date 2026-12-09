@@ -191,6 +191,31 @@
       "cle": "audio/bloc-1/semaine-07/05-gradient-numerique-27f90c25.mp3",
       "sha256": "27f90c257de6e2db4f6b258ad2816ab161428ce4dc179f5e33faee00029ed470",
       "duree": 92.3
+    },
+    "bloc-1/semaine-08/01-jacobienne": {
+      "cle": "audio/bloc-1/semaine-08/01-jacobienne-14b04a07.mp3",
+      "sha256": "14b04a0725101e7c850d0f410d930a2bc4982ebb4d4d96b7b8dc3f24e6bc0e12",
+      "duree": 90.6
+    },
+    "bloc-1/semaine-08/02-regle-chaine-plusieurs-variables": {
+      "cle": "audio/bloc-1/semaine-08/02-regle-chaine-plusieurs-variables-4a2e4523.mp3",
+      "sha256": "4a2e4523a5260993cd18bdd68d5c925a4d21a221705ce5804c68bd1972d5350f",
+      "duree": 88.8
+    },
+    "bloc-1/semaine-08/03-gradients-fonctions-vectorielles": {
+      "cle": "audio/bloc-1/semaine-08/03-gradients-fonctions-vectorielles-3e6b39a8.mp3",
+      "sha256": "3e6b39a80c55f663ad95436fd669838e806958b477867b98f5812f49ebc44f91",
+      "duree": 80.7
+    },
+    "bloc-1/semaine-08/04-hessienne": {
+      "cle": "audio/bloc-1/semaine-08/04-hessienne-51338d75.mp3",
+      "sha256": "51338d75b7c9b3fde137d1f9445084f4087059fafface4557594b552df037e27",
+      "duree": 86.5
+    },
+    "bloc-1/semaine-08/05-differentiation-automatique": {
+      "cle": "audio/bloc-1/semaine-08/05-differentiation-automatique-5a66e6c3.mp3",
+      "sha256": "5a66e6c3e33f685f2fcce7b408e03b84808735e379b1f49fc95bf3023dc74007",
+      "duree": 91.6
     }
   },
   "vitesse": "0.9"
