@@ -847,10 +847,176 @@ def compression():
     enregistrer(fig, S6, "compression.svg")
 
 
+# ---------------------------------------------------------------- semaine 7
+
+S7 = "bloc-1/semaine-07"
+
+
+def taylor():
+    """Cours 1 : e^x et ses approximations de Taylor d'ordre 1, 2 et 3 autour de 0."""
+    xs = np.linspace(-2.2, 2.2, 300)
+    fig, ax = plt.subplots(figsize=(6.4, 4.6))
+    ax.plot(xs, np.exp(xs), color=ENCRE, lw=2.6, label="eˣ")
+    styles = [(1, AMBRE, "ordre 1 : 1 + x"), (2, VERT, "ordre 2 : + x²/2"), (3, BLEU, "ordre 3 : + x³/6")]
+    for n, couleur, nom in styles:
+        approx = sum(xs**k / np.prod(range(1, k + 1)) for k in range(n + 1))
+        ax.plot(xs, approx, color=couleur, lw=1.6, ls="--", label=nom)
+    ax.plot([0], [1], "o", color=ENCRE, ms=6)
+    ax.annotate("point de départ (0, 1)", (0, 1), (0.35, 0.25), color=ENCRE, fontsize=10, bbox=BOITE)
+    ax.set_xlim(-2.2, 2.2)
+    ax.set_ylim(-1.2, 7.5)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    ax.axhline(0, color=DOUX, lw=1)
+    ax.axvline(0, color=DOUX, lw=1)
+    ax.set_xlabel("x")
+    ax.legend(loc="upper left", frameon=False, fontsize=10)
+    enregistrer(fig, S7, "taylor.svg")
+
+
+def coupes():
+    """Cours 2 : la colline f = 9 − x² − 2y², coupée en y = 1 et en x = 1 ; pentes −2 et −4 en (1, 1)."""
+    f = lambda x, y: 9 - x**2 - 2 * y**2  # noqa: E731
+    fig = plt.figure(figsize=(7, 5.4))
+    ax = fig.add_subplot(projection="3d")
+    xs = np.linspace(-2, 2, 17)
+    X, Y = np.meshgrid(xs, xs)
+    ax.plot_surface(X, Y, f(X, Y), color=BLEU_CLAIR, edgecolor="white", lw=0.2, alpha=0.55)
+    t = np.linspace(-2, 2, 100)
+    ax.plot(t, np.ones_like(t), f(t, 1), color=AMBRE, lw=2.6, zorder=5, label="coupe y = 1 : pente −2 selon x")
+    ax.plot(np.ones_like(t), t, f(1, t), color=VERT, lw=2.6, zorder=5, label="coupe x = 1 : pente −4 selon y")
+    d = np.linspace(-0.9, 0.9, 2)
+    ax.plot(1 + d, [1, 1], 6 - 2 * d, color=AMBRE, lw=1.8, ls="--", zorder=6)
+    ax.plot([1, 1], 1 + d, 6 - 4 * d, color=VERT, lw=1.8, ls="--", zorder=6)
+    ax.scatter([1], [1], [6], color=ENCRE, s=36, depthshade=False, zorder=7)
+    ax.text(1.1, 1.1, 6.6, "(1, 1, 6)", color=ENCRE, fontsize=10, zorder=8)
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_zlabel("altitude f(x, y)")
+    ax.set_xticks([-2, -1, 0, 1, 2])
+    ax.set_yticks([-2, -1, 0, 1, 2])
+    ax.set_zticks([-3, 0, 3, 6, 9])
+    ax.view_init(elev=26, azim=-130)
+    ax.set_box_aspect((1, 1, 0.75))
+    ax.legend(loc="upper left", frameon=False, fontsize=10)
+    enregistrer(fig, S7, "coupes.svg")
+
+
+def gradient_lignes_niveau():
+    """Cours 3 : lignes de niveau de x² + 3y² et gradients perpendiculaires ; au point (1, 1), (2, 6) ⟂ (3, −1)."""
+    xs = np.linspace(-3, 3, 300)
+    X, Y = np.meshgrid(xs, np.linspace(-2.2, 2.2, 300))
+    fig, ax = plt.subplots(figsize=(6.6, 5))
+    niveaux = [1, 2, 4, 6, 8]
+    cs = ax.contour(X, Y, X**2 + 3 * Y**2, levels=niveaux, colors=[DOUX], linewidths=1)
+    ax.clabel(cs, fontsize=8, fmt="%g")
+    for angle in np.linspace(0, 2 * np.pi, 10, endpoint=False):
+        p = np.array([2 * np.cos(angle), 2 / np.sqrt(3) * np.sin(angle)])  # sur l'ellipse f = 4
+        if np.allclose(p, [1, 1], atol=0.35):
+            continue
+        g = np.array([2 * p[0], 6 * p[1]]) * 0.12
+        fleche(ax, tuple(p), tuple(p + g), AMBRE, largeur=1.6)
+    a = np.array([1.0, 1.0])
+    fleche(ax, tuple(a), tuple(a + np.array([2, 6]) * 0.12), BLEU, largeur=2.4)
+    tangente = np.array([3, -1]) / np.sqrt(10)
+    ax.plot(*np.array([a - 0.9 * tangente, a + 0.9 * tangente]).T, color=VERT, lw=2, ls="--")
+    ax.plot(*a, "o", color=ENCRE, ms=5)
+    ax.text(1.35, 1.75, "∇f(1, 1) = (2, 6)", color=BLEU, fontsize=10, bbox=BOITE)
+    ax.text(1.85, 0.25, "direction (3, −1)\npente nulle", color=VERT, fontsize=10, bbox=BOITE)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_title("f(x, y) = x² + 3y²", fontsize=11, color=ENCRE)
+    enregistrer(fig, S7, "gradient-lignes-niveau.svg")
+
+
+def zigzag():
+    """Cours 3 : descente de gradient sur x² + 10y², pas 0,09, départ (−5 ; 1,5)."""
+    X, Y = np.meshgrid(np.linspace(-5.6, 1.6, 300), np.linspace(-1.9, 1.9, 300))
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    ax.contour(X, Y, X**2 + 10 * Y**2, levels=[0.5, 2, 5, 10, 18, 28], colors=[DOUX], linewidths=0.9)
+    p, chemin = np.array([-5.0, 1.5]), [np.array([-5.0, 1.5])]
+    for _ in range(20):
+        p = p - 0.09 * np.array([2 * p[0], 20 * p[1]])
+        chemin.append(p.copy())
+    chemin = np.array(chemin)
+    ax.plot(chemin[:, 0], chemin[:, 1], "o-", color=BLEU, ms=3.5, lw=1.4, label="descente de gradient (pas 0,09)")
+    ax.plot([0], [0], "*", color=VERT, ms=14)
+    ax.text(-5.1, 1.62, "départ", color=BLEU, fontsize=10, bbox=BOITE)
+    ax.text(0.15, -0.55, "minimum", color=VERT, fontsize=10, bbox=BOITE)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_title("f(x, y) = x² + 10y² : une vallée étroite", fontsize=11, color=ENCRE)
+    ax.legend(loc="lower left", frameon=False, fontsize=10)
+    enregistrer(fig, S7, "zigzag.svg")
+
+
+def points_critiques():
+    """Cours 4 : bol x² + y², dôme −x² − y², selle x² − y²."""
+    fig = plt.figure(figsize=(12, 4))
+    xs = np.linspace(-1.5, 1.5, 11)
+    X, Y = np.meshgrid(xs, xs)
+    cas = [(X**2 + Y**2, "minimum : x² + y²", VERT), (-(X**2) - Y**2, "maximum : −x² − y²", ROUGE),
+           (X**2 - Y**2, "col : x² − y²", AMBRE)]
+    for k, (Z, titre, couleur) in enumerate(cas):
+        ax = fig.add_subplot(1, 3, k + 1, projection="3d", computed_zorder=False)
+        ax.plot_surface(X, Y, Z, color=BLEU_CLAIR, edgecolor="white", lw=0.2, alpha=0.85)
+        ax.scatter([0], [0], [0], color=couleur, s=70, depthshade=False, zorder=10)
+        ax.set_title(titre, fontsize=11, color=couleur)
+        ax.set_xticks([-1, 0, 1])
+        ax.set_yticks([-1, 0, 1])
+        ax.set_zticks([])
+        ax.set_xlabel("x", fontsize=9)
+        ax.set_ylabel("y", fontsize=9)
+        ax.view_init(elev=24, azim=-55)
+    enregistrer(fig, S7, "points-critiques.svg")
+
+
+def col_et_minimum():
+    """Cours 4 : lignes de niveau de x³ − 3x + y² ; minimum local (1, 0) et col (−1, 0)."""
+    X, Y = np.meshgrid(np.linspace(-2.4, 2.4, 400), np.linspace(-2, 2, 400))
+    Z = X**3 - 3 * X + Y**2
+    fig, ax = plt.subplots(figsize=(6.6, 5))
+    niveaux = [-1.8, -1.4, -0.8, 0, 1, 2, 3, 4.5]
+    cs = ax.contour(X, Y, Z, levels=niveaux, colors=[DOUX], linewidths=0.9, linestyles="solid")
+    ax.clabel(cs, levels=[0, 1, 3, 4.5], fontsize=8, fmt="%g")
+    ax.contour(X, Y, Z, levels=[2], colors=[AMBRE], linewidths=1.8)
+    ax.plot([1], [0], "*", color=VERT, ms=14)
+    ax.plot([-1], [0], "X", color=AMBRE, ms=10)
+    ax.text(0.45, -1.35, "minimum local (1, 0)\nf = −2", color=VERT, fontsize=10, bbox=BOITE)
+    ax.text(-2.3, 0.35, "col (−1, 0)\nf = 2", color=AMBRE, fontsize=10, bbox=BOITE)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_title("f(x, y) = x³ − 3x + y²", fontsize=11, color=ENCRE)
+    enregistrer(fig, S7, "col-et-minimum.svg")
+
+
+def erreur_pas():
+    """Cours 5 : erreur des différences avant et centrée sur la dérivée de x³ en 2, selon le pas h."""
+    hs = 10.0 ** -np.arange(1, 15, 0.25)
+    f = lambda x: x**3  # noqa: E731
+    avant = np.abs((f(2 + hs) - f(2)) / hs - 12)
+    centree = np.abs((f(2 + hs) - f(2 - hs)) / (2 * hs) - 12)
+    fig, ax = plt.subplots(figsize=(6.6, 4.4))
+    ax.loglog(hs, np.maximum(avant, 1e-16), "o-", color=AMBRE, ms=3, lw=1.4, label="différence avant")
+    ax.loglog(hs, np.maximum(centree, 1e-16), "o-", color=BLEU, ms=3, lw=1.4, label="différence centrée")
+    ax.invert_xaxis()
+    ax.grid(True, color=GRILLE, lw=0.8, which="major")
+    ax.set_xlabel("pas h (de plus en plus petit vers la droite)")
+    ax.set_ylabel("erreur sur f′(2)")
+    ax.text(1e-2, 2e-12, "erreur de Taylor\n(h trop grand)", color=DOUX, fontsize=10, ha="center", bbox=BOITE)
+    ax.text(1e-12, 2e-12, "erreur d'arrondi\n(h trop petit)", color=DOUX, fontsize=10, ha="center", bbox=BOITE)
+    ax.legend(loc="upper center", frameon=False, fontsize=10)
+    ax.set_ylim(1e-13, 3)
+    enregistrer(fig, S7, "erreur-pas.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
                    matrice_colonnes, transformations, composition, trois_cas, determinant, noyau_image,
                    produit_scalaire, normes, gram_schmidt, projection, moindres_carres,
-                   vecteurs_propres, chaine_markov, forme_quadratique, svd, compression]:
+                   vecteurs_propres, chaine_markov, forme_quadratique, svd, compression,
+                   taylor, coupes, gradient_lignes_niveau, zigzag, points_critiques, col_et_minimum, erreur_pas]:
         figure()

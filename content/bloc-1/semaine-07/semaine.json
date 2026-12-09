@@ -1,0 +1,27 @@
+{
+  "bloc": 1,
+  "numero": 7,
+  "titre": "Fonctions de plusieurs variables",
+  "objectif": "Savoir dans quelle direction une erreur diminue : approcher une fonction avec ses dérivées (Taylor), calculer un gradient et le lire sur une carte de lignes de niveau, reconnaître minima, maxima et cols, et vérifier un gradient par le calcul numérique.",
+  "heures": 12,
+  "ressources": [
+    {
+      "titre": "3Blue1Brown — L'essence de l'analyse (Essence of calculus), chapitres sur la dérivée, la règle de la chaîne et Taylor",
+      "url": "https://www.3blue1brown.com/topics/calculus",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "Khan Academy — Multivariable calculus : dérivées partielles, gradient, dérivée directionnelle et optimisation",
+      "url": "https://www.khanacademy.org/math/multivariable-calculus",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "Mathematics for Machine Learning, chapitre 5 (calcul vectoriel) et chapitre 7 (optimisation continue)",
+      "url": "https://mml-book.github.io/",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

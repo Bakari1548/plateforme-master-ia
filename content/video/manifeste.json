@@ -231,6 +231,41 @@
       "duree": 77.5,
       "taille": 1144531,
       "sousTitres": "sous-titres/bloc-1__semaine-06__05-approximation-rang-faible.vtt"
+    },
+    "bloc-1/semaine-07/01-derivees-taylor": {
+      "cle": "video/bloc-1/semaine-07/01-derivees-taylor-31c62124.mp4",
+      "sha256": "31c6212498309a8ebea49c4e183d64bf7f551926bd0461c91e283557379eacd4",
+      "duree": 93.6,
+      "taille": 1241054,
+      "sousTitres": "sous-titres/bloc-1__semaine-07__01-derivees-taylor.vtt"
+    },
+    "bloc-1/semaine-07/02-derivees-partielles-gradient": {
+      "cle": "video/bloc-1/semaine-07/02-derivees-partielles-gradient-270cdb7a.mp4",
+      "sha256": "270cdb7a180a858a6104c3e491cdf925d6d8afb239960731aa32fc487ef9293f",
+      "duree": 92.0,
+      "taille": 1343814,
+      "sousTitres": "sous-titres/bloc-1__semaine-07__02-derivees-partielles-gradient.vtt"
+    },
+    "bloc-1/semaine-07/03-derivee-directionnelle-lignes-niveau": {
+      "cle": "video/bloc-1/semaine-07/03-derivee-directionnelle-lignes-niveau-14e883ff.mp4",
+      "sha256": "14e883ffe7c93952ab5762ee4cce8f99fd68383e7db0725621d4998d1082018d",
+      "duree": 90.9,
+      "taille": 1340771,
+      "sousTitres": "sous-titres/bloc-1__semaine-07__03-derivee-directionnelle-lignes-niveau.vtt"
+    },
+    "bloc-1/semaine-07/04-points-critiques": {
+      "cle": "video/bloc-1/semaine-07/04-points-critiques-16323348.mp4",
+      "sha256": "16323348e3bab4607df923a23032b8fccd399e7f53132e55bdbf16c0bbf206cb",
+      "duree": 114.6,
+      "taille": 1542548,
+      "sousTitres": "sous-titres/bloc-1__semaine-07__04-points-critiques.vtt"
+    },
+    "bloc-1/semaine-07/05-gradient-numerique": {
+      "cle": "video/bloc-1/semaine-07/05-gradient-numerique-7b864267.mp4",
+      "sha256": "7b864267a4d27e56710e2e336738243002e7a48de63135946069cab3080c83d2",
+      "duree": 92.3,
+      "taille": 1300399,
+      "sousTitres": "sous-titres/bloc-1__semaine-07__05-gradient-numerique.vtt"
     }
   }
 }
