@@ -266,6 +266,41 @@
       "duree": 92.3,
       "taille": 1300399,
       "sousTitres": "sous-titres/bloc-1__semaine-07__05-gradient-numerique.vtt"
+    },
+    "bloc-1/semaine-08/01-jacobienne": {
+      "cle": "video/bloc-1/semaine-08/01-jacobienne-0f87b520.mp4",
+      "sha256": "0f87b5208b12a52a338581abc91dabe307e82577fcb9013eddd666ade66c030e",
+      "duree": 92.3,
+      "taille": 1336113,
+      "sousTitres": "sous-titres/bloc-1__semaine-08__01-jacobienne.vtt"
+    },
+    "bloc-1/semaine-08/02-regle-chaine-plusieurs-variables": {
+      "cle": "video/bloc-1/semaine-08/02-regle-chaine-plusieurs-variables-22ef1d35.mp4",
+      "sha256": "22ef1d356f4726b15368f38fe64ea40edf3f540816c54ba3d6d0905b319f96e1",
+      "duree": 87.1,
+      "taille": 1251191,
+      "sousTitres": "sous-titres/bloc-1__semaine-08__02-regle-chaine-plusieurs-variables.vtt"
+    },
+    "bloc-1/semaine-08/03-gradients-fonctions-vectorielles": {
+      "cle": "video/bloc-1/semaine-08/03-gradients-fonctions-vectorielles-e58dfa3d.mp4",
+      "sha256": "e58dfa3df06dc0ad08a34f396568a94e8eb59e17d831bfa6497cb8e0d781576c",
+      "duree": 81.8,
+      "taille": 1174019,
+      "sousTitres": "sous-titres/bloc-1__semaine-08__03-gradients-fonctions-vectorielles.vtt"
+    },
+    "bloc-1/semaine-08/04-hessienne": {
+      "cle": "video/bloc-1/semaine-08/04-hessienne-14f3a5bd.mp4",
+      "sha256": "14f3a5bd0900349715147d856b748809d6b81a62efdd713f2aa5011a28a14f3d",
+      "duree": 90.0,
+      "taille": 1372615,
+      "sousTitres": "sous-titres/bloc-1__semaine-08__04-hessienne.vtt"
+    },
+    "bloc-1/semaine-08/05-differentiation-automatique": {
+      "cle": "video/bloc-1/semaine-08/05-differentiation-automatique-569386a6.mp4",
+      "sha256": "569386a61648657ad495c03d354bced4c6b88b37afd0a3748c8bc757c5271922",
+      "duree": 114.5,
+      "taille": 1618783,
+      "sousTitres": "sous-titres/bloc-1__semaine-08__05-differentiation-automatique.vtt"
     }
   }
 }
