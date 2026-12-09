@@ -56,12 +56,12 @@ $$
 D = f_{xx}\,f_{yy} - f_{xy}^2
 $$
 
-| Situation                 | Conclusion                |
-| ------------------------- | ------------------------- |
-| $D > 0$ et $f_{xx} > 0$   | minimum local             |
-| $D > 0$ et $f_{xx} < 0$   | maximum local             |
-| $D < 0$                   | col                       |
-| $D = 0$                   | on ne peut pas conclure   |
+| Situation               | Conclusion              |
+| ----------------------- | ----------------------- |
+| $D > 0$ et $f_{xx} > 0$ | minimum local           |
+| $D > 0$ et $f_{xx} < 0$ | maximum local           |
+| $D < 0$                 | col                     |
+| $D = 0$                 | on ne peut pas conclure |
 
 **D'où vient ce test ?** Près d'un point critique, Taylor à l'ordre 2 remplace $f$ par une **forme quadratique** dont la matrice symétrique est
 

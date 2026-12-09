@@ -45,12 +45,12 @@ Les dérivées partielles sont des cas particuliers : avec $\vec{u} = (1, 0)$, o
 
 **Exemple résolu.** $f(x, y) = x^2 + 3y^2$ au point $(1, 1)$, où $f = 4$ et $\nabla f(1, 1) = (2, 6)$.
 
-| Direction                                  | Vecteur unitaire $\vec{u}$      | Pente $\nabla f \cdot \vec{u}$ |
-| ------------------------------------------ | ------------------------------- | ------------------------------ |
-| est                                        | $(1, 0)$                        | $2$                            |
-| nord                                       | $(0, 1)$                        | $6$                            |
-| vers $(3, 4)$                              | $(0{,}6;\ 0{,}8)$               | $1{,}2 + 4{,}8 = 6$            |
-| vers $(3, -1)$                             | $\dfrac{(3, -1)}{\sqrt{10}}$    | $\dfrac{6 - 6}{\sqrt{10}} = 0$ |
+| Direction      | Vecteur unitaire $\vec{u}$   | Pente $\nabla f \cdot \vec{u}$ |
+| -------------- | ---------------------------- | ------------------------------ |
+| est            | $(1, 0)$                     | $2$                            |
+| nord           | $(0, 1)$                     | $6$                            |
+| vers $(3, 4)$  | $(0{,}6;\ 0{,}8)$            | $1{,}2 + 4{,}8 = 6$            |
+| vers $(3, -1)$ | $\dfrac{(3, -1)}{\sqrt{10}}$ | $\dfrac{6 - 6}{\sqrt{10}} = 0$ |
 
 Dans la direction $(3, -1)$, la pente est nulle : on avance à altitude constante. Nous allons voir pourquoi.
 

@@ -114,11 +114,11 @@ $$
 
 On divise par la taille des gradients pour que le résultat ne dépende pas de leur ordre de grandeur. Avec la différence centrée et $h = 10^{-5}$ :
 
-| Erreur relative       | Diagnostic                         |
-| --------------------- | ---------------------------------- |
-| moins de $10^{-7}$    | la formule est juste               |
-| entre $10^{-7}$ et $10^{-4}$ | à examiner                  |
-| plus de $10^{-4}$     | la formule est presque sûrement fausse |
+| Erreur relative              | Diagnostic                             |
+| ---------------------------- | -------------------------------------- |
+| moins de $10^{-7}$           | la formule est juste                   |
+| entre $10^{-7}$ et $10^{-4}$ | à examiner                             |
+| plus de $10^{-4}$            | la formule est presque sûrement fausse |
 
 **Exemple résolu.** Le gradient de l'erreur des salaires (cours 2), au point $m = 1$, $c = 0$.
 

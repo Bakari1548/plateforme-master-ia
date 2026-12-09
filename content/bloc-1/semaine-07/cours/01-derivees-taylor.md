@@ -29,13 +29,13 @@ $$
 
 On l'écrit aussi $\dfrac{df}{dx}$. Les dérivées à connaître :
 
-| Fonction $f(x)$ | Dérivée $f'(x)$ |
-| --------------- | --------------- |
-| $x^n$           | $n\,x^{n-1}$    |
-| $e^x$           | $e^x$           |
-| $\ln x$         | $\dfrac{1}{x}$  |
+| Fonction $f(x)$ | Dérivée $f'(x)$        |
+| --------------- | ---------------------- |
+| $x^n$           | $n\,x^{n-1}$           |
+| $e^x$           | $e^x$                  |
+| $\ln x$         | $\dfrac{1}{x}$         |
 | $\sqrt{x}$      | $\dfrac{1}{2\sqrt{x}}$ |
-| $\dfrac{1}{x}$  | $-\dfrac{1}{x^2}$ |
+| $\dfrac{1}{x}$  | $-\dfrac{1}{x^2}$      |
 
 Plus la somme (on dérive terme à terme), le produit par une constante, et la règle du produit $(uv)' = u'v + uv'$ (semaine 1).
 

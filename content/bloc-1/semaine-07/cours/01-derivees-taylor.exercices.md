@@ -44,13 +44,13 @@ On veut minimiser $f(x) = 2x^2$ par descente : $x \leftarrow x - \eta f'(x)$, en
 
 1. $f'(x) = 4x$, donc $f'(1) = 4$ et la nouvelle position est $1 - 4\eta$.
 
-| $\eta$ | nouvelle position | $f$ après le pas |
-| ------ | ----------------- | ---------------- |
-| 0,1    | 0,6               | 0,72             |
-| 0,25   | 0                 | 0                |
-| 0,4    | −0,6              | 0,72             |
+| $\eta$ | nouvelle position | $f$ après le pas    |
+| ------ | ----------------- | ------------------- |
+| 0,1    | 0,6               | 0,72                |
+| 0,25   | 0                 | 0                   |
+| 0,4    | −0,6              | 0,72                |
 | 0,5    | −1                | 2 (comme au départ) |
-| 0,6    | −1,4              | 3,92             |
+| 0,6    | −1,4              | 3,92                |
 
 2. $f$ baisse quand $|1 - 4\eta| < 1$, c'est-à-dire pour $0 < \eta < 0{,}5$. Avec $\eta = 0{,}4$, on saute par-dessus le minimum mais on retombe plus bas ; à partir de $0{,}5$, on remonte, et l'algorithme diverge si on répète le pas.
 3. $\eta = 0{,}25$ : on arrive directement en 0. Or $f''(x) = 4$, et $0{,}25 = \dfrac{1}{f''}$. L'ordre 2 de Taylor explique pourquoi : pour une parabole, le pas qui va au fond est $h = -\dfrac{f'(x)}{f''(x)}$. C'est la **méthode de Newton**, qui utilise la courbure pour choisir le pas.
