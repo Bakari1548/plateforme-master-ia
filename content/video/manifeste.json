@@ -301,6 +301,41 @@
       "duree": 114.5,
       "taille": 1618783,
       "sousTitres": "sous-titres/bloc-1__semaine-08__05-differentiation-automatique.vtt"
+    },
+    "bloc-1/semaine-09/01-probabilite-conditionnelle-bayes": {
+      "cle": "video/bloc-1/semaine-09/01-probabilite-conditionnelle-bayes-7b294d57.mp4",
+      "sha256": "7b294d5781d214385acbe0cf47ef59c3621917838fe448a50e5c046c56e626fb",
+      "duree": 108.5,
+      "taille": 1826002,
+      "sousTitres": "sous-titres/bloc-1__semaine-09__01-probabilite-conditionnelle-bayes.vtt"
+    },
+    "bloc-1/semaine-09/02-variables-aleatoires-discretes": {
+      "cle": "video/bloc-1/semaine-09/02-variables-aleatoires-discretes-15da2738.mp4",
+      "sha256": "15da27386e47e372340b986bd39f1e0c9a4a5fe0099830a369a661ad8f60ddf3",
+      "duree": 70.7,
+      "taille": 1054608,
+      "sousTitres": "sous-titres/bloc-1__semaine-09__02-variables-aleatoires-discretes.vtt"
+    },
+    "bloc-1/semaine-09/03-lois-bernoulli-binomiale-poisson": {
+      "cle": "video/bloc-1/semaine-09/03-lois-bernoulli-binomiale-poisson-5e6d2026.mp4",
+      "sha256": "5e6d2026468cebc5ac10843367dd381d6e9de470222368b7eb158b4ccccfb605",
+      "duree": 75.8,
+      "taille": 1191118,
+      "sousTitres": "sous-titres/bloc-1__semaine-09__03-lois-bernoulli-binomiale-poisson.vtt"
+    },
+    "bloc-1/semaine-09/04-esperance-variance": {
+      "cle": "video/bloc-1/semaine-09/04-esperance-variance-de617ca8.mp4",
+      "sha256": "de617ca86ad80ff761adc2be39a7f97b9bf6bb56157f7afd73544978ceccffb1",
+      "duree": 90.4,
+      "taille": 1192708,
+      "sousTitres": "sous-titres/bloc-1__semaine-09__04-esperance-variance.vtt"
+    },
+    "bloc-1/semaine-09/05-simulation-monte-carlo": {
+      "cle": "video/bloc-1/semaine-09/05-simulation-monte-carlo-9b9d64c6.mp4",
+      "sha256": "9b9d64c68c0da4027d32e7593b239ed6c82ea569815ee4bc0bc4edeba5040b10",
+      "duree": 81.9,
+      "taille": 1346436,
+      "sousTitres": "sous-titres/bloc-1__semaine-09__05-simulation-monte-carlo.vtt"
     }
   }
 }

@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.662
+La plupart des situations ressemblent à quelques modèles
+
+2
+00:00:03.762 --> 00:00:06.350
+bien connus. Ce cours en présente trois.
+
+3
+00:00:07.033 --> 00:00:10.608
+La loi de Bernoulli décrit un seul essai, avec deux
+
+4
+00:00:10.708 --> 00:00:14.283
+issues. Un client clique sur une publicité, ou pas.
+
+5
+00:00:14.966 --> 00:00:17.882
+La loi binomiale compte le nombre de succès
+
+6
+00:00:17.982 --> 00:00:20.618
+quand on répète le même essai, de façon
+
+7
+00:00:20.718 --> 00:00:24.616
+indépendante. Ici, combien de clients cliquent parmi dix.
+
+8
+00:00:24.700 --> 00:00:29.192
+Sa formule combine la probabilité d'une suite précise de succès et
+
+9
+00:00:29.292 --> 00:00:32.950
+d'échecs, et le nombre de façons de placer les succès.
+
+10
+00:00:33.633 --> 00:00:36.622
+La loi de Poisson compte des événements rares qui
+
+11
+00:00:36.722 --> 00:00:39.900
+arrivent au hasard : des messages, des requêtes, des
+
+12
+00:00:40.000 --> 00:00:43.683
+accidents. Elle n'a besoin que du nombre moyen d'événements.
+
+13
+00:00:43.766 --> 00:00:47.983
+Et quand on a beaucoup d'essais, avec une très petite probabilité,
+
+14
+00:00:48.083 --> 00:00:51.841
+la binomiale devient presque identique à la loi de Poisson.
+
+15
+00:00:52.533 --> 00:00:57.129
+Une conséquence très concrète : la précision mesurée d'un modèle suit
+
+16
+00:00:57.229 --> 00:01:01.008
+une loi binomiale. Elle varie d'un jeu de test à l'autre.
+
+17
+00:01:01.100 --> 00:01:03.899
+Un petit écart de précision entre deux
+
+18
+00:01:03.999 --> 00:01:06.875
+modèles peut donc venir du seul hasard.
+
+19
+00:01:07.566 --> 00:01:10.956
+À retenir : reconnaître la bonne loi donne d'un coup
+
+20
+00:01:11.056 --> 00:01:14.916
+toutes ses probabilités. Place au cours ! Bonne découverte.
