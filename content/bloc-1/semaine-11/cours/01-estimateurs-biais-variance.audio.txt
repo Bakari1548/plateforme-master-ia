@@ -1,0 +1,9 @@
+Bienvenue dans la semaine onze. Son objectif : comprendre d'où viennent les fonctions de perte des modèles. On commence par une idée fondamentale : une estimation est elle-même aléatoire.
+
+Quand on calcule une moyenne sur un échantillon, on obtient une approximation de la vraie valeur. Mais avec un autre échantillon, on obtiendrait un autre nombre. Un estimateur a donc une loi, et on peut juger sa qualité avec deux nombres. Le biais, c'est l'erreur systématique, celle qui reste en moyenne. La variance, c'est la fluctuation d'un échantillon à l'autre. Sur la figure du cours, quatre cibles illustrent ces deux défauts : des tirs décalés, ou des tirs dispersés.
+
+Vous démontrerez une formule simple et très importante : l'erreur totale est la somme du biais au carré et de la variance. Vous comprendrez enfin pourquoi on divise par n moins un pour estimer une variance : diviser par n donne une valeur systématiquement trop petite.
+
+Puis une surprise : un estimateur biaisé peut être meilleur qu'un estimateur sans biais. En tirant un peu la moyenne vers zéro, on accepte un petit biais, mais on réduit beaucoup la variance. C'est exactement le principe de la régularisation des modèles, que vous verrez à la fin de la semaine. Et c'est le fameux compromis biais-variance, qui reviendra tout au long de l'apprentissage automatique.
+
+À la fin du cours, vous saurez évaluer un estimateur, et expliquer pourquoi le plus simple n'est pas toujours le meilleur. Bonne découverte !

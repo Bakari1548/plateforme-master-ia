@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.342
+Cette variable aide-t-elle à prédire la cible ? Pour répondre, il
+
+2
+00:00:04.442 --> 00:00:09.400
+existe un outil plus puissant que la corrélation : l'information mutuelle.
+
+3
+00:00:10.066 --> 00:00:12.723
+Prenons le temps qu'il fait et le fait qu'un
+
+4
+00:00:12.823 --> 00:00:16.795
+passant porte un parapluie. Sans rien observer, l'incertitude sur
+
+5
+00:00:16.895 --> 00:00:20.366
+le temps vaut zéro virgule huit cent quatre-vingt-un bit.
+
+6
+00:00:20.466 --> 00:00:24.382
+Après avoir regardé le parapluie, il ne reste en moyenne que
+
+7
+00:00:24.482 --> 00:00:29.803
+zéro virgule cinq cent trente-trois bit. La différence est l'information mutuelle
+
+8
+00:00:29.903 --> 00:00:33.016
+: ce que le parapluie nous apprend sur la pluie.
+
+9
+00:00:33.700 --> 00:00:37.617
+Représentons les deux entropies par deux disques. Leur partie
+
+10
+00:00:37.717 --> 00:00:41.568
+commune est l'information mutuelle. Elle est symétrique : la
+
+11
+00:00:41.668 --> 00:00:45.125
+pluie renseigne autant sur le parapluie que l'inverse.
+
+12
+00:00:45.200 --> 00:00:47.437
+Et elle est nulle exactement quand
+
+13
+00:00:47.537 --> 00:00:50.050
+les deux variables sont indépendantes.
+
+14
+00:00:50.733 --> 00:00:54.465
+Voici une relation parfaitement nette, en forme de parabole.
+
+15
+00:00:54.565 --> 00:00:57.723
+La corrélation, qui ne voit que les lignes droites,
+
+16
+00:00:57.823 --> 00:01:01.428
+est nulle. L'information mutuelle, elle, est grande : elle
+
+17
+00:01:01.528 --> 00:01:03.983
+détecte toutes les formes de dépendance.
+
+18
+00:01:04.666 --> 00:01:09.230
+À retenir : l'information mutuelle mesure ce qu'une variable apprend
+
+19
+00:01:09.330 --> 00:01:12.591
+sur une autre. Place au cours ! Bonne découverte.

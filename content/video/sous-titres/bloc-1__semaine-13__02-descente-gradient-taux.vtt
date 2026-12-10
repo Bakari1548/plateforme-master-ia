@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.679
+L'algorithme qui entraîne presque tous les modèles a un réglage décisif
+
+2
+00:00:04.779 --> 00:00:08.450
+: la longueur de ses pas. C'est le taux d'apprentissage.
+
+3
+00:00:09.133 --> 00:00:13.305
+La règle est simple : un petit pas dans la direction opposée au
+
+4
+00:00:13.405 --> 00:00:18.458
+gradient. La longueur de ce pas est réglée par le taux d'apprentissage, êta.
+
+5
+00:00:19.133 --> 00:00:23.530
+Comparons trois taux sur la même parabole. Trop petit, on avance
+
+6
+00:00:23.630 --> 00:00:27.958
+à peine. Bien choisi, on descend régulièrement vers le minimum.
+
+7
+00:00:28.033 --> 00:00:31.147
+Trop grand, on saute par-dessus le minimum, de
+
+8
+00:00:31.247 --> 00:00:33.733
+plus en plus loin : la perte explose.
+
+9
+00:00:33.800 --> 00:00:36.710
+La règle générale : le pas doit rester sous
+
+10
+00:00:36.810 --> 00:00:40.350
+deux divisé par la courbure maximale de la fonction.
+
+11
+00:00:41.033 --> 00:00:44.139
+Dans une vallée allongée, le pas est limité par la
+
+12
+00:00:44.239 --> 00:00:47.667
+direction la plus pentue. Alors on rebondit d'un bord à
+
+13
+00:00:47.767 --> 00:00:51.258
+l'autre, et on avance lentement dans la direction plate.
+
+14
+00:00:51.933 --> 00:00:55.291
+C'est exactement ce qui arrive quand les variables ont
+
+15
+00:00:55.391 --> 00:00:58.685
+des échelles très différentes. Pour prédire un prix à
+
+16
+00:00:58.785 --> 00:01:02.335
+partir d'une surface brute, dix mille étapes ne suffisent
+
+17
+00:01:02.435 --> 00:01:06.433
+pas. Avec la surface standardisée, vingt-trois étapes suffisent.
+
+18
+00:01:07.133 --> 00:01:10.363
+À retenir : quand un entraînement échoue, regardez
+
+19
+00:01:10.463 --> 00:01:14.293
+d'abord le taux d'apprentissage et l'échelle des variables.
+
+20
+00:01:14.393 --> 00:01:16.558
+Place au cours ! Bonne découverte.

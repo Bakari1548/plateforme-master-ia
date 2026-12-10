@@ -1,0 +1,9 @@
+Ce cours revient sur l'algorithme qui entraîne presque tous les modèles : la descente de gradient, et sur son réglage le plus important, le taux d'apprentissage.
+
+Le principe est simple : on fait un petit pas dans la direction opposée au gradient, et on recommence. Toute la difficulté est de choisir la longueur du pas. Sur la figure du cours, trois taux sont comparés sur la même fonction. Trop petit, la perte baisse à peine. Bien choisi, elle chute rapidement. Trop grand, on saute par-dessus le minimum, de plus en plus loin, et la perte explose.
+
+Vous verrez que le pas maximal dépend de la courbure de la fonction, et pourquoi la descente zigzague dans une vallée allongée. Vous découvrirez surtout une conséquence très concrète : si vos variables ont des échelles très différentes, comme une surface en mètres carrés et une constante, la descente devient extrêmement lente. Il suffit de standardiser les variables pour qu'elle converge en quelques dizaines d'étapes.
+
+Enfin, vous apprendrez à diagnostiquer un entraînement en lisant sa courbe de perte.
+
+À la fin du cours, vous saurez régler un taux d'apprentissage et comprendre pourquoi un entraînement diverge. Bonne découverte !

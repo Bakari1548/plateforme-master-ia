@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.364
+Comment choisir les paramètres d'un modèle à partir
+
+2
+00:00:03.464 --> 00:00:06.149
+des données ? La réponse la plus utilisée
+
+3
+00:00:06.249 --> 00:00:10.700
+en apprentissage automatique s'appelle le maximum de vraisemblance.
+
+4
+00:00:11.400 --> 00:00:15.475
+Prenons une bannière publicitaire : vingt visiteurs, sept
+
+5
+00:00:15.575 --> 00:00:18.625
+clics. On cherche la probabilité de clic p.
+
+6
+00:00:18.700 --> 00:00:21.632
+L'idée : pour chaque valeur possible de p, on
+
+7
+00:00:21.732 --> 00:00:25.877
+calcule la probabilité d'observer exactement ces données. Et on
+
+8
+00:00:25.977 --> 00:00:28.775
+garde la valeur qui la rend la plus grande.
+
+9
+00:00:28.866 --> 00:00:31.661
+Cette probabilité, vue comme une fonction
+
+10
+00:00:31.761 --> 00:00:33.991
+de p, s'appelle la vraisemblance.
+
+11
+00:00:34.666 --> 00:00:38.155
+Traçons-la. Pour p égale zéro virgule un, les données
+
+12
+00:00:38.255 --> 00:00:41.541
+sont peu plausibles. En avançant, la courbe monte.
+
+13
+00:00:41.633 --> 00:00:45.087
+Le sommet est atteint en zéro virgule trente-cinq :
+
+14
+00:00:45.187 --> 00:00:49.408
+exactement la proportion observée, sept sur vingt. Rassurant !
+
+15
+00:00:50.100 --> 00:00:54.682
+Avec beaucoup de données indépendantes, la vraisemblance est un produit
+
+16
+00:00:54.782 --> 00:00:58.375
+de nombreux petits nombres. On passe donc au logarithme.
+
+17
+00:00:58.466 --> 00:01:01.908
+Le produit devient une somme, les calculs restent
+
+18
+00:01:02.008 --> 00:01:05.016
+stables, et le maximum est au même endroit.
+
+19
+00:01:05.700 --> 00:01:09.642
+Même recette pour une loi de Poisson. Pour ces nombres d'appels
+
+20
+00:01:09.742 --> 00:01:13.750
+par heure, le maximum de vraisemblance donne la moyenne : trois.
+
+21
+00:01:13.833 --> 00:01:17.558
+Quand il n'existe pas de formule, on minimise numériquement
+
+22
+00:01:17.658 --> 00:01:21.577
+l'opposé de la log-vraisemblance. C'est exactement ce que font
+
+23
+00:01:21.677 --> 00:01:24.883
+les bibliothèques quand elles entraînent un modèle.
+
+24
+00:01:25.566 --> 00:01:29.079
+À retenir : entraîner un modèle, c'est très souvent
+
+25
+00:01:29.179 --> 00:01:33.541
+maximiser une vraisemblance. Place au cours ! Bonne découverte.

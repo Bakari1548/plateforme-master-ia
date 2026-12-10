@@ -1,0 +1,11 @@
+Ce cours ouvre la dernière semaine du bloc un, qui relie les mathématiques aux pertes de classification, avant l'examen du bloc.
+
+Tout commence par une question posée par Claude Shannon : comment mesurer la quantité d'information ? Un événement très probable ne nous apprend presque rien ; un événement rare nous surprend beaucoup. Shannon mesure cette surprise par moins le logarithme de la probabilité, en bits. Une chance sur deux vaut un bit, une chance sur huit vaut trois bits.
+
+L'entropie est la surprise moyenne d'une loi : elle mesure son incertitude. Sur la figure du cours, l'entropie d'une pièce est nulle quand le résultat est certain, et maximale, un bit, quand la pièce est équilibrée. En général, la loi uniforme est toujours la plus incertaine.
+
+Vous découvrirez aussi une interprétation très concrète : l'entropie est le nombre moyen de bits nécessaires pour transmettre un résultat avec le meilleur code possible. En donnant les codes courts aux messages fréquents, on atteint exactement l'entropie, et aucun code ne peut faire mieux.
+
+Enfin, vous verrez où l'entropie apparaît en intelligence artificielle : dans les arbres de décision, et pour mesurer l'incertitude d'une prédiction.
+
+À la fin du cours, vous saurez calculer et interpréter une entropie. Bonne découverte !

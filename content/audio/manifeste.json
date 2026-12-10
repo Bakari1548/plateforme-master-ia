@@ -266,6 +266,101 @@
       "cle": "audio/bloc-1/semaine-10/05-theoreme-central-limite-f595327e.mp3",
       "sha256": "f595327e0e34bdc116220390760113781cc70c6bc3d1024b928e9c56a0a78812",
       "duree": 79.7
+    },
+    "bloc-1/semaine-11/01-estimateurs-biais-variance": {
+      "cle": "audio/bloc-1/semaine-11/01-estimateurs-biais-variance-ec87fef1.mp3",
+      "sha256": "ec87fef1a6f55008e109db45068c93bfd6cd031186bdeec11e69cad3b3525d34",
+      "duree": 87.2
+    },
+    "bloc-1/semaine-11/02-maximum-vraisemblance": {
+      "cle": "audio/bloc-1/semaine-11/02-maximum-vraisemblance-961ad30b.mp3",
+      "sha256": "961ad30b6d3f10c7e64351b5e955c53ec41707df062d61f77f098ca7a2eb1a09",
+      "duree": 79.7
+    },
+    "bloc-1/semaine-11/03-vraisemblance-fonctions-perte": {
+      "cle": "audio/bloc-1/semaine-11/03-vraisemblance-fonctions-perte-7fcd5c9b.mp3",
+      "sha256": "7fcd5c9b99863fc266336c903befe0bc7635c1676449a685af13065f64317e52",
+      "duree": 87.0
+    },
+    "bloc-1/semaine-11/04-estimation-map-regularisation": {
+      "cle": "audio/bloc-1/semaine-11/04-estimation-map-regularisation-7aff2fb3.mp3",
+      "sha256": "7aff2fb39ff59cc74b12ed434d9089fddfbc4feceda5ef693c47daafc152b048",
+      "duree": 87.2
+    },
+    "bloc-1/semaine-12/01-intervalles-confiance": {
+      "cle": "audio/bloc-1/semaine-12/01-intervalles-confiance-d9d4d2c4.mp3",
+      "sha256": "d9d4d2c47666688266f8ba7767e9d70087830daaa52fc8a4e336bddfe0419f71",
+      "duree": 74.5
+    },
+    "bloc-1/semaine-12/02-tests-hypothese-p-valeur": {
+      "cle": "audio/bloc-1/semaine-12/02-tests-hypothese-p-valeur-bedf7d1b.mp3",
+      "sha256": "bedf7d1ba0b09ba6ed020d9eef82f9d70e6a57580cec4363dfde675038c1a8fe",
+      "duree": 71.6
+    },
+    "bloc-1/semaine-12/03-test-ab": {
+      "cle": "audio/bloc-1/semaine-12/03-test-ab-2d8f1fc5.mp3",
+      "sha256": "2d8f1fc5e3cb2c21bd43f2ee62071e43246852571e637989236b2c841b852851",
+      "duree": 72.0
+    },
+    "bloc-1/semaine-12/04-bootstrap": {
+      "cle": "audio/bloc-1/semaine-12/04-bootstrap-71805f90.mp3",
+      "sha256": "71805f9064c8151c2d8af1e4db68292f91e8c8f0246604db19b0760589996397",
+      "duree": 72.4
+    },
+    "bloc-1/semaine-12/05-inference-bayesienne": {
+      "cle": "audio/bloc-1/semaine-12/05-inference-bayesienne-b3018aa4.mp3",
+      "sha256": "b3018aa458a46b38262e1580c45751406a8d5d0bd3aa1c1015ff706600b625fc",
+      "duree": 74.8
+    },
+    "bloc-1/semaine-13/01-extremums-convexite": {
+      "cle": "audio/bloc-1/semaine-13/01-extremums-convexite-075a0050.mp3",
+      "sha256": "075a00502b9764dcad764ad261a82de619c5a3d30cb566d67b13ca53d024a062",
+      "duree": 69.2
+    },
+    "bloc-1/semaine-13/02-descente-gradient-taux": {
+      "cle": "audio/bloc-1/semaine-13/02-descente-gradient-taux-b0509e89.mp3",
+      "sha256": "b0509e89a80c1f6351f599f39210530ea772f6e9bb2328979bbe40d9982ae934",
+      "duree": 71.7
+    },
+    "bloc-1/semaine-13/03-gradient-stochastique-mini-lots": {
+      "cle": "audio/bloc-1/semaine-13/03-gradient-stochastique-mini-lots-f21bee99.mp3",
+      "sha256": "f21bee997fba7a9d5e76f95045110cf60785dfd852c133461945697168cc2daf",
+      "duree": 73.3
+    },
+    "bloc-1/semaine-13/04-momentum-adam": {
+      "cle": "audio/bloc-1/semaine-13/04-momentum-adam-86baf91f.mp3",
+      "sha256": "86baf91fb64eb9fee9a11d6753b84fd2a5c3d7a27ea3c28e0c04833f4ef2e60b",
+      "duree": 71.4
+    },
+    "bloc-1/semaine-13/05-contraintes-lagrange": {
+      "cle": "audio/bloc-1/semaine-13/05-contraintes-lagrange-e92c3e66.mp3",
+      "sha256": "e92c3e66a6dab830b75ca35ab364c15605c5249b7a5ef27042ed13ac9fe14435",
+      "duree": 71.3
+    },
+    "bloc-1/semaine-14/01-entropie": {
+      "cle": "audio/bloc-1/semaine-14/01-entropie-c2e172e6.mp3",
+      "sha256": "c2e172e6de6e45c5e037d42e2d314128237f7478cb0bc8b89a2e0ffcc2b7e424",
+      "duree": 79.5
+    },
+    "bloc-1/semaine-14/02-entropie-croisee": {
+      "cle": "audio/bloc-1/semaine-14/02-entropie-croisee-380abc68.mp3",
+      "sha256": "380abc68dde3ca746f8cade871d771f2d1768c9b3a319691caf5a852c5ba20ea",
+      "duree": 76.1
+    },
+    "bloc-1/semaine-14/03-divergence-kullback-leibler": {
+      "cle": "audio/bloc-1/semaine-14/03-divergence-kullback-leibler-4c821a48.mp3",
+      "sha256": "4c821a48133d208da3e1ebdb4c1fdd306680fcc281279d61fff4debb5d17679e",
+      "duree": 77.3
+    },
+    "bloc-1/semaine-14/04-information-mutuelle": {
+      "cle": "audio/bloc-1/semaine-14/04-information-mutuelle-bb3c3f31.mp3",
+      "sha256": "bb3c3f31171e71736830357ab70773cc2a3b2eaa1e4f14334aac405441e6a133",
+      "duree": 75.8
+    },
+    "bloc-1/semaine-14/05-preparer-examen-bloc": {
+      "cle": "audio/bloc-1/semaine-14/05-preparer-examen-bloc-76d33c13.mp3",
+      "sha256": "76d33c1385962fec1bffd3254adb191d71572b67242ac53b55d5a36e8a3928ee",
+      "duree": 73.4
     }
   },
   "vitesse": "0.9"

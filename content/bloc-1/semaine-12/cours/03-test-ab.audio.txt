@@ -1,0 +1,11 @@
+Ce cours présente l'application la plus directe des tests d'hypothèse : le test A-B.
+
+Un nouveau bouton, un nouveau modèle de recommandation : améliorent-ils vraiment les résultats ? La seule façon fiable de le savoir est d'affecter les utilisateurs au hasard à l'ancienne ou à la nouvelle version, et de comparer. Grâce au hasard, les deux groupes se ressemblent en tout, sauf sur le changement testé.
+
+Vous apprendrez à comparer deux taux de conversion avec le test z, puis à donner l'intervalle de confiance de la différence, qui dit de combien la nouvelle version fait mieux. Sur la figure du cours, les deux cloches représentent l'incertitude sur chaque taux.
+
+Vous apprendrez surtout à calculer, avant de commencer, le nombre de visiteurs nécessaire. Détecter un effet deux fois plus petit en demande quatre fois plus.
+
+Enfin, vous découvrirez le piège le plus courant : regarder les résultats tous les jours et s'arrêter dès que la p-valeur passe sous cinq pour cent. Une simulation montre que cela multiplie les faux positifs par plus de quatre.
+
+À la fin du cours, vous saurez concevoir et analyser un test A-B sérieux. Bonne découverte !

@@ -1,0 +1,27 @@
+{
+  "bloc": 1,
+  "numero": 14,
+  "titre": "Théorie de l'information et bilan du bloc",
+  "objectif": "Relier les mathématiques aux pertes de classification (entropie, entropie croisée, divergence de Kullback-Leibler, information mutuelle), puis réviser et valider le bloc 1 avec son examen.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Aurélien Géron — A Short Introduction to Entropy, Cross-Entropy and KL-Divergence",
+      "url": "https://www.youtube.com/watch?v=ZkvmgdZN1Q8",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "Christopher Olah — Visual Information Theory, article illustré",
+      "url": "https://colah.github.io/posts/2015-09-Visual-Information/",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Mathematics for Machine Learning, livre complet (à relire pour préparer l'examen du bloc)",
+      "url": "https://mml-book.github.io/",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

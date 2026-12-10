@@ -1455,6 +1455,475 @@ def tcl_exponentielle():
     enregistrer(fig, S10, "tcl-exponentielle.svg")
 
 
+# ---------------------------------------------------------------- semaine 11
+
+S11 = "bloc-1/semaine-11"
+
+
+def cibles_biais_variance():
+    """Cours 1 : quatre cibles, biais faible ou fort, variance faible ou forte."""
+    rng = np.random.default_rng(5)
+    fig, axes = plt.subplots(2, 2, figsize=(6.6, 6.6))
+    cas = [(0, 0.15, "biais faible, variance faible"), (0.55, 0.15, "biais fort, variance faible"),
+           (0, 0.5, "biais faible, variance forte"), (0.55, 0.5, "biais fort, variance forte")]
+    for ax, (decalage, dispersion, titre) in zip(axes.ravel(), cas):
+        for r, c in [(1.5, "#f1f1ec"), (1.0, "#dfe3f7"), (0.5, BLEU_CLAIR), (0.15, AMBRE_CLAIR)]:
+            ax.add_patch(plt.Circle((0, 0), r, color=c, ec=DOUX, lw=0.8))
+        pts = rng.normal(0, dispersion, size=(15, 2)) + np.array([decalage, decalage * 0.8])
+        ax.plot(pts[:, 0], pts[:, 1], "o", ms=5, color=ROUGE, mew=0)
+        ax.set_xlim(-1.6, 1.6)
+        ax.set_ylim(-1.6, 1.6)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_title(titre, fontsize=10.5, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S11, "cibles-biais-variance.svg")
+
+
+def vraisemblance_clics():
+    """Cours 2 : L(p) = p^7 (1 − p)^13 et sa log-vraisemblance, maximum en 0,35."""
+    p = np.linspace(0.005, 0.995, 400)
+    L = p**7 * (1 - p) ** 13
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.7))
+    g.plot(p, L * 1e6, color=BLEU, lw=2.2)
+    g.axvline(0.35, color=AMBRE, ls="--", lw=1.4)
+    g.set_xlabel("p")
+    g.set_ylabel("L(p)   (× 10⁻⁶)")
+    g.set_title("vraisemblance", fontsize=11, color=ENCRE)
+    d.plot(p, np.log(L), color=BLEU, lw=2.2)
+    d.axvline(0.35, color=AMBRE, ls="--", lw=1.4)
+    d.set_ylim(-40, -10)
+    d.set_xlabel("p")
+    d.set_title("log-vraisemblance", fontsize=11, color=ENCRE)
+    d.text(0.38, -36, "maximum en p = 0,35", fontsize=10, color=AMBRE, bbox=BOITE)
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S11, "vraisemblance-clics.svg")
+
+
+def pertes():
+    """Cours 3 : erreur quadratique et absolue ; entropie croisée pour un exemple positif."""
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.8))
+    e = np.linspace(-3.2, 3.2, 300)
+    g.plot(e, e**2, color=BLEU, lw=2.2, label="erreur quadratique (bruit normal)")
+    g.plot(e, np.abs(e), color=AMBRE, lw=2.2, label="erreur absolue (bruit de Laplace)")
+    g.set_xlabel("écart y − ŷ")
+    g.set_ylim(0, 10.5)
+    g.legend(frameon=False, fontsize=9.5, loc="upper center")
+    g.set_title("régression", fontsize=11, color=ENCRE)
+    p = np.linspace(0.01, 1, 300)
+    d.plot(p, -np.log(p), color=VERT, lw=2.2)
+    for v in (0.1, 0.5, 0.9):
+        d.plot([v], [-np.log(v)], "o", color=ENCRE, ms=5)
+        d.annotate(f"{-np.log(v):.2f}".replace(".", ","), (v, -np.log(v)), (v + 0.04, -np.log(v) + 0.25), fontsize=9.5, color=ENCRE)
+    d.set_xlabel("probabilité prédite p̂ pour un exemple positif")
+    d.set_ylabel("perte − ln p̂")
+    d.set_ylim(0, 4.7)
+    d.set_title("classification : entropie croisée", fontsize=11, color=ENCRE)
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S11, "pertes.svg")
+
+
+def l1_l2():
+    """Cours 4 : ellipses de l'erreur contre le disque (L2) et le losange (L1)."""
+    fig, axes = plt.subplots(1, 2, figsize=(9.4, 4.6))
+    centre = np.array([1.6, 2.4])
+    A = np.array([[1.0, 0.6], [0.6, 1.4]])
+    W1, W2 = np.meshgrid(np.linspace(-2.2, 3.4, 300), np.linspace(-2.2, 3.4, 300))
+    D = np.stack([W1 - centre[0], W2 - centre[1]])
+    Q = A[0, 0] * D[0] ** 2 + 2 * A[0, 1] * D[0] * D[1] + A[1, 1] * D[1] ** 2
+    for ax, titre in zip(axes, ["ridge (L2) : un disque", "lasso (L1) : un losange"]):
+        ax.contour(W1, W2, Q, levels=[0.3, 1.0, 2.0, 3.3, 4.9], colors=[DOUX], linewidths=0.9)
+        ax.plot(*centre, "o", color=ENCRE, ms=5)
+        ax.text(centre[0] + 0.1, centre[1] + 0.15, "moindres carrés", fontsize=9.5, color=ENCRE)
+        ax.axhline(0, color=GRILLE, lw=1)
+        ax.axvline(0, color=GRILLE, lw=1)
+        ax.set_aspect("equal")
+        ax.set_xlim(-2.2, 3.4)
+        ax.set_ylim(-2.2, 3.4)
+        ax.set_xlabel("w₁")
+        ax.set_ylabel("w₂")
+        ax.set_title(titre, fontsize=11, color=ENCRE)
+    t = np.linspace(0, 2 * np.pi, 300)
+    axes[0].fill(1.3 * np.cos(t), 1.3 * np.sin(t), color=BLEU_CLAIR, ec=BLEU, lw=1.6)
+    # point de contact numérique sur le disque
+    angles = np.linspace(0, 2 * np.pi, 4000)
+    pts = 1.3 * np.stack([np.cos(angles), np.sin(angles)])
+    d = pts - centre[:, None]
+    q = A[0, 0] * d[0] ** 2 + 2 * A[0, 1] * d[0] * d[1] + A[1, 1] * d[1] ** 2
+    contact = pts[:, q.argmin()]
+    axes[0].plot(*contact, "o", color=ROUGE, ms=7, zorder=5)
+    axes[0].contour(W1, W2, Q, levels=[q.min()], colors=[ROUGE], linewidths=1.6)
+    axes[1].fill([1.3, 0, -1.3, 0], [0, 1.3, 0, -1.3], color=AMBRE_CLAIR, ec=AMBRE, lw=1.6)
+    u = np.linspace(0, 1, 4000)
+    bord = np.concatenate([np.stack([1.3 * (1 - u), 1.3 * u]), np.stack([-1.3 * u, 1.3 * (1 - u)]),
+                           np.stack([-1.3 * (1 - u), -1.3 * u]), np.stack([1.3 * u, -1.3 * (1 - u)])], axis=1)
+    d = bord - centre[:, None]
+    q1 = A[0, 0] * d[0] ** 2 + 2 * A[0, 1] * d[0] * d[1] + A[1, 1] * d[1] ** 2
+    coin = bord[:, q1.argmin()]
+    axes[1].contour(W1, W2, Q, levels=[q1.min()], colors=[ROUGE], linewidths=1.6)
+    axes[1].plot(*coin, "o", color=ROUGE, ms=7, zorder=5)
+    axes[1].text(0.12, 0.95, "w₁ = 0", fontsize=10, color=ROUGE, bbox=BOITE)
+    fig.tight_layout()
+    enregistrer(fig, S11, "l1-l2.svg")
+
+
+# ---------------------------------------------------------------- semaine 12
+
+S12 = "bloc-1/semaine-12"
+
+
+def ic_simulation():
+    """Cours 1 : cent intervalles de confiance à 95 % autour de la vraie moyenne 10."""
+    from scipy import stats
+
+    rng = np.random.default_rng(4)
+    fig, ax = plt.subplots(figsize=(8, 5.2))
+    t = stats.t.ppf(0.975, 29)
+    manques = 0
+    for i in range(100):
+        x = rng.normal(10, 2, 30)
+        m, h = x.mean(), t * x.std(ddof=1) / np.sqrt(30)
+        ok = m - h < 10 < m + h
+        manques += not ok
+        ax.plot([m - h, m + h], [i, i], color=BLEU if ok else ROUGE, lw=1.6 if ok else 2.2)
+        ax.plot([m], [i], "o", color=BLEU if ok else ROUGE, ms=2.5, mew=0)
+    ax.axvline(10, color=AMBRE, lw=2)
+    ax.set_yticks([])
+    ax.set_xlabel("intervalle de confiance à 95 % de chaque échantillon")
+    ax.set_title(f"100 échantillons de 30 valeurs : {100 - manques} intervalles contiennent la vraie moyenne (10)",
+                 fontsize=11, color=ENCRE)
+    ax.grid(True, axis="x", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S12, "ic-simulation.svg")
+
+
+def p_valeur():
+    """Cours 2 : loi binomiale B(100 ; 0,5), queues au-delà de 60 et en deçà de 40."""
+    from scipy import stats
+
+    k = np.arange(25, 76)
+    pk = stats.binom.pmf(k, 100, 0.5)
+    queue = (k >= 60) | (k <= 40)
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    ax.bar(k[~queue], pk[~queue], width=0.85, color=DOUX)
+    ax.bar(k[queue], pk[queue], width=0.85, color=ROUGE)
+    ax.axvline(50, color=ENCRE, lw=1, ls=":")
+    ax.text(63, 0.05, "60 faces ou plus\n40 faces ou moins\nprobabilité totale ≈ 0,057", fontsize=10, color=ROUGE, bbox=BOITE)
+    ax.set_xlabel("nombre de faces sur 100 lancers (pièce équilibrée)")
+    ax.set_ylabel("probabilité")
+    ax.grid(True, axis="y", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S12, "p-valeur.svg")
+
+
+def ab_test():
+    """Cours 3 : incertitude sur les taux de conversion de A (5 %) et B (6,25 %)."""
+    from scipy import stats
+
+    x = np.linspace(0.035, 0.08, 400)
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    for taux, nom, couleur in [(0.05, "A : 200 / 4 000", DOUX), (0.0625, "B : 250 / 4 000", BLEU)]:
+        es = np.sqrt(taux * (1 - taux) / 4000)
+        y = stats.norm.pdf(x, taux, es)
+        ax.plot(x * 100, y, color=couleur, lw=2.2, label=nom)
+        ax.fill_between(x * 100, y, color=couleur, alpha=0.18)
+    ax.set_xlabel("taux de conversion (%)")
+    ax.set_yticks([])
+    ax.legend(frameon=False, fontsize=10)
+    ax.grid(True, axis="x", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S12, "ab-test.svg")
+
+
+def bootstrap_medianes():
+    """Cours 4 : 10 000 médianes bootstrap des 12 délais de livraison."""
+    d = np.array([2, 3, 3, 4, 4, 5, 5, 6, 7, 9, 14, 21])
+    rng = np.random.default_rng(42)
+    med = np.median(d[rng.integers(0, len(d), size=(10_000, len(d)))], axis=1)
+    valeurs, effectifs = np.unique(med, return_counts=True)
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    ax.bar(valeurs, effectifs, width=0.4, color=BLEU)
+    bas, haut = np.percentile(med, [2.5, 97.5])
+    for v in (bas, haut):
+        ax.axvline(v, color=AMBRE, lw=2, ls="--")
+    ax.text(haut + 0.3, effectifs.max() * 0.8, f"intervalle à 95 % :\n[{bas:g} ; {haut:g}] jours".replace(".", ","),
+            fontsize=10, color=AMBRE, bbox=BOITE)
+    ax.set_xlabel("médiane de l'échantillon bootstrap (jours)")
+    ax.set_ylabel("nombre d'échantillons")
+    ax.grid(True, axis="y", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S12, "bootstrap-medianes.svg")
+
+
+def beta_posterior():
+    """Cours 5 : a priori Beta(2, 38), vraisemblance de 7/20, a posteriori Beta(9, 51)."""
+    from scipy import stats
+
+    p = np.linspace(0.001, 0.7, 500)
+    fig, ax = plt.subplots(figsize=(8.5, 3.9))
+    a_priori = stats.beta.pdf(p, 2, 38)
+    vrais = stats.beta.pdf(p, 8, 14)  # vraisemblance normalisée
+    post = stats.beta.pdf(p, 9, 51)
+    ax.plot(p, a_priori, color=DOUX, lw=2, ls="--", label="a priori Beta(2, 38)")
+    ax.plot(p, vrais, color=AMBRE, lw=2.2, label="vraisemblance : 7 clics sur 20")
+    ax.plot(p, post, color=BLEU, lw=2.6, label="a posteriori Beta(9, 51)")
+    ax.set_xlabel("proportion de clics p")
+    ax.set_ylabel("densité")
+    ax.legend(frameon=False, fontsize=10)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S12, "beta-posterior.svg")
+
+
+# ---------------------------------------------------------------- semaine 13
+
+S13 = "bloc-1/semaine-13"
+
+
+def convexe_non_convexe():
+    """Cours 1 : x⁴ − 4x² + x (deux creux) et une parabole convexe avec une corde."""
+    f = lambda x: x**4 - 4 * x**2 + x
+    df = lambda x: 4 * x**3 - 8 * x + 1
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.9))
+    x = np.linspace(-2.2, 2.1, 400)
+    g.plot(x, f(x), color=ENCRE, lw=2.2)
+    for depart, couleur in [(-2.0, BLEU), (2.0, AMBRE)]:
+        xs = [depart]
+        for _ in range(12):
+            xs.append(xs[-1] - 0.02 * df(xs[-1]))
+        xs = np.array(xs)
+        g.plot(xs, f(xs), "o-", color=couleur, ms=4, lw=1.2, mew=0)
+    g.annotate("minimum global", (-1.47, f(-1.47)), (-1.3, -7.2), fontsize=10, color=BLEU, ha="center")
+    g.annotate("minimum local", (1.35, f(1.35)), (1.25, -4.6), fontsize=10, color=AMBRE, ha="center")
+    g.set_ylim(-8, 8)
+    g.set_title("non convexe : la descente s'arrête dans le creux le plus proche", fontsize=10.5, color=ENCRE)
+    x = np.linspace(-2, 2, 200)
+    d.plot(x, x**2 + 0.3 * x, color=ENCRE, lw=2.2)
+    a, b = -1.6, 1.3
+    d.plot([a, b], [a**2 + 0.3 * a, b**2 + 0.3 * b], "o-", color=VERT, lw=1.8, ms=5)
+    d.text(-0.3, 2.6, "corde au-dessus de la courbe", fontsize=10, color=VERT, ha="center", bbox=BOITE)
+    d.set_title("convexe : un seul creux", fontsize=10.5, color=ENCRE)
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S13, "convexe-non-convexe.svg")
+
+
+def taux_apprentissage():
+    """Cours 2 : descente sur w² avec η = 0,01, 0,1 et 1,1 ; courbes de perte."""
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.9))
+    w = np.linspace(-7.5, 7.5, 300)
+    g.plot(w, w**2, color=GRILLE, lw=1.5)
+    for eta, couleur, nom, depart in [(0.01, DOUX, "η = 0,01", -5.0), (0.1, BLEU, "η = 0,1", 5.0), (1.1, ROUGE, "η = 1,1", 2.0)]:
+        ws = [depart]
+        for _ in range(15 if eta < 1 else 6):
+            ws.append(ws[-1] * (1 - 2 * eta))
+        ws = np.array(ws)
+        g.plot(ws, ws**2, "o-", color=couleur, ms=4.5, lw=1, mew=0, label=nom)
+        t = np.arange(40)
+        d.semilogy(t, (5 * (1 - 2 * eta) ** t) ** 2, color=couleur, lw=2.2, label=nom)
+    g.set_ylim(-1, 56)
+    g.set_xlabel("w")
+    g.legend(frameon=False, fontsize=9.5, loc="upper center")
+    d.set_ylim(1e-6, 1e8)
+    d.set_xlabel("étape")
+    d.set_ylabel("perte w²")
+    d.legend(frameon=False, fontsize=9.5)
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S13, "taux-apprentissage.svg")
+
+
+def sgd_trajectoires():
+    """Cours 3 : trajectoires de la descente complète et des mini-lots ; perte selon les exemples vus."""
+    rng = np.random.default_rng(0)
+    n = 2000
+    X = rng.normal(size=(n, 2)) * np.array([1.0, 0.4])
+    y = X @ np.array([2.0, -3.0]) + rng.normal(0, 1, n)
+    perte = lambda w: np.mean((X @ w - y) ** 2)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 4.1))
+    a, b = np.meshgrid(np.linspace(-1, 4, 120), np.linspace(-5, 1, 120))
+    Z = np.array([[perte(np.array([u, v])) for u, v in zip(lu, lv)] for lu, lv in zip(a, b)])
+    g.contour(a, b, Z, levels=12, colors=GRILLE, linewidths=0.9)
+    w = np.zeros(2)
+    complet = [w.copy()]
+    for _ in range(30):
+        w = w - 0.3 * 2 / n * X.T @ (X @ w - y)
+        complet.append(w.copy())
+    w = np.zeros(2)
+    lots = [w.copy()]
+    for _ in range(150):
+        i = rng.integers(0, n, 16)
+        w = w - 0.05 * 2 / 16 * X[i].T @ (X[i] @ w - y[i])
+        lots.append(w.copy())
+    complet, lots = np.array(complet), np.array(lots)
+    g.plot(lots[:, 0], lots[:, 1], "-", color=AMBRE, lw=1, label="mini-lots de 16")
+    g.plot(complet[:, 0], complet[:, 1], "o-", color=BLEU, ms=3, lw=1.5, mew=0, label="descente complète")
+    g.plot([2], [-3], "*", color=ENCRE, ms=12)
+    g.legend(frameon=False, fontsize=9.5, loc="lower left")
+    g.set_xlabel("w₁")
+    g.set_ylabel("w₂")
+    vus_complet = np.arange(len(complet)) * n
+    vus_lots = np.arange(len(lots)) * 16
+    d.plot(vus_complet[:6], [perte(w) for w in complet[:6]], "o-", color=BLEU, lw=2, ms=4, mew=0, label="descente complète")
+    d.plot(vus_lots, [perte(w) for w in lots], color=AMBRE, lw=1.3, label="mini-lots de 16")
+    d.set_xlabel("exemples parcourus")
+    d.set_ylabel("perte")
+    d.set_xlim(0, 2400)
+    d.legend(frameon=False, fontsize=9.5)
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S13, "sgd-trajectoires.svg")
+
+
+def momentum():
+    """Cours 4 : descente simple et momentum dans la vallée x² + 50y²."""
+    grad = lambda p: np.array([2 * p[0], 100 * p[1]])
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    a, b = np.meshgrid(np.linspace(-11, 11, 200), np.linspace(-1.3, 1.3, 200))
+    ax.contour(a, b, a**2 + 50 * b**2, levels=[1, 5, 15, 35, 60, 100, 150], colors=GRILLE, linewidths=0.9)
+    p = np.array([10.0, 1.0])
+    simple = [p]
+    for _ in range(60):
+        p = p - 0.019 * grad(p)
+        simple.append(p)
+    p, v = np.array([10.0, 1.0]), np.zeros(2)
+    mom = [p]
+    for _ in range(60):
+        v = 0.9 * v + grad(p)
+        p = p - 0.01 * v
+        mom.append(p)
+    simple, mom = np.array(simple), np.array(mom)
+    ax.plot(simple[:, 0], simple[:, 1], "o-", color=DOUX, ms=3, lw=1, mew=0, label="descente simple (η = 0,019)")
+    ax.plot(mom[:, 0], mom[:, 1], "o-", color=BLEU, ms=3, lw=1.6, mew=0, label="momentum (η = 0,01, β = 0,9)")
+    ax.plot([0], [0], "*", color=ENCRE, ms=12)
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_title("60 premières étapes depuis (10, 1)", fontsize=10.5, color=ENCRE)
+    ax.legend(frameon=False, fontsize=9.5, loc="lower left")
+    fig.tight_layout()
+    enregistrer(fig, S13, "momentum.svg")
+
+
+def lagrange():
+    """Cours 5 : cercles de niveau de x² + y², droite x + 2y = 5 tangente en (1, 2)."""
+    fig, ax = plt.subplots(figsize=(5, 4.7))
+    t = np.linspace(0, 2 * np.pi, 300)
+    for r in [1, 1.6, np.sqrt(5), 2.9, 3.5]:
+        ax.plot(r * np.cos(t), r * np.sin(t), color=BLEU if abs(r - np.sqrt(5)) < 1e-9 else GRILLE,
+                lw=2 if abs(r - np.sqrt(5)) < 1e-9 else 1)
+    x = np.linspace(-1.5, 4, 50)
+    ax.plot(x, (5 - x) / 2, color=AMBRE, lw=2.2)
+    ax.text(3.2, 1.25, "x + 2y = 5", fontsize=10.5, color=AMBRE, bbox=BOITE)
+    ax.plot([1], [2], "o", color=ENCRE, ms=6)
+    ax.annotate("", (1.6, 3.2), (1, 2), arrowprops=dict(arrowstyle="-|>", color=BLEU, lw=2))
+    ax.annotate("", (1.3, 2.6), (1, 2), arrowprops=dict(arrowstyle="-|>", color=AMBRE, lw=2))
+    ax.text(1.7, 3.2, r"$\nabla f$", fontsize=12, color=BLEU)
+    ax.text(0.55, 2.65, r"$\nabla g$", fontsize=12, color=AMBRE)
+    ax.text(0.35, 1.5, "(1, 2)", fontsize=10, color=ENCRE)
+    ax.set_xlim(-3.7, 4)
+    ax.set_ylim(-3.7, 3.9)
+    ax.set_aspect("equal")
+    ax.grid(True, color=GRILLE, lw=0.6)
+    fig.tight_layout()
+    enregistrer(fig, S13, "lagrange.svg")
+
+
+# ---------------------------------------------------------------- semaine 14
+
+S14 = "bloc-1/semaine-14"
+
+
+def entropie():
+    """Cours 1 : entropie d'une pièce selon p ; quatre lois sur quatre issues et leurs entropies."""
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.9), gridspec_kw={"width_ratios": [1, 1.3]})
+    p = np.linspace(0.001, 0.999, 300)
+    g.plot(p, -p * np.log2(p) - (1 - p) * np.log2(1 - p), color=BLEU, lw=2.4)
+    h = -0.9 * np.log2(0.9) - 0.1 * np.log2(0.1)
+    g.plot([0.9], [h], "o", color=AMBRE, ms=6)
+    g.annotate("p = 0,9 : 0,47 bit", (0.9, h), (0.52, 0.3), fontsize=10, color=AMBRE, arrowprops=dict(arrowstyle="-", color=AMBRE))
+    g.set_xlabel("probabilité de face p")
+    g.set_ylabel("entropie (bits)")
+    g.set_ylim(0, 1.1)
+    g.grid(True, color=GRILLE, lw=0.8)
+    lois = [[1, 0, 0, 0], [0.85, 0.05, 0.05, 0.05], [0.5, 0.25, 0.125, 0.125], [0.25] * 4]
+    for i, loi in enumerate(lois):
+        loi = np.array(loi)
+        hh = -np.sum(loi[loi > 0] * np.log2(loi[loi > 0]))
+        x = i * 5 + np.arange(4)
+        d.bar(x, loi, width=0.8, color=BLEU if i < 3 else VERT)
+        d.text(i * 5 + 1.5, 1.06, f"H = {abs(hh):.2f}".replace(".", ",").replace(",00", ""), ha="center", fontsize=10, color=ENCRE)
+    d.set_xticks([])
+    d.set_ylim(0, 1.18)
+    d.set_ylabel("probabilité")
+    d.grid(True, axis="y", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S14, "entropie.svg")
+
+
+def perte_entropie_croisee():
+    """Cours 2 : la perte −ln q selon la probabilité donnée à la bonne classe."""
+    fig, ax = plt.subplots(figsize=(8, 3.8))
+    q = np.linspace(0.005, 1, 400)
+    ax.plot(q, -np.log(q), color=BLEU, lw=2.4)
+    for v in (0.01, 0.1, 0.7, 0.99):
+        ax.plot([v], [-np.log(v)], "o", color=AMBRE, ms=6)
+        texte_v = f"q = {v:g} : {-np.log(v):.2f}".replace(".", ",")
+        ax.annotate(texte_v, (v, -np.log(v)), (v + 0.04, -np.log(v) + 0.35), fontsize=10, color=ENCRE, bbox=BOITE)
+    ax.set_xlabel("probabilité q donnée à la bonne classe")
+    ax.set_ylabel("perte − ln q (nats)")
+    ax.set_ylim(0, 5.6)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S14, "perte-entropie-croisee.svg")
+
+
+def kl_deux_sens():
+    """Cours 3 : une loi à deux bosses, ajustée par la divergence directe et par l'inverse."""
+    from scipy.stats import norm
+
+    x = np.linspace(-7, 7, 600)
+    p = 0.5 * norm.pdf(x, -2.5, 0.8) + 0.5 * norm.pdf(x, 2.5, 0.8)
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    ax.fill_between(x, p, color=DOUX, alpha=0.25)
+    ax.plot(x, p, color=DOUX, lw=2, label="loi p à deux bosses")
+    ax.plot(x, norm.pdf(x, 0, 2.62), color=BLEU, lw=2.4, label="ajustée par D(p ‖ q) : couvre tout")
+    ax.plot(x, norm.pdf(x, 2.49, 0.81), color=AMBRE, lw=2.4, ls="--", label="ajustée par D(q ‖ p) : une seule bosse")
+    ax.set_yticks([])
+    ax.legend(frameon=False, fontsize=9.5, loc="upper left")
+    ax.set_ylim(0, 0.62)
+    ax.grid(True, axis="x", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S14, "kl-deux-sens.svg")
+
+
+def information_mutuelle():
+    """Cours 4 : diagramme des entropies, information mutuelle au centre (exemple météo et parapluie)."""
+    from matplotlib.patches import Circle
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    ax.add_patch(Circle((-0.75, 0), 1.6, fc=BLEU_CLAIR, ec=BLEU, lw=2, alpha=0.8))
+    ax.add_patch(Circle((0.75, 0), 1.6, fc=AMBRE_CLAIR, ec=AMBRE, lw=2, alpha=0.6))
+    ax.text(-1.55, 0.1, "H(X | Y)\n0,533", ha="center", fontsize=11, color=BLEU)
+    ax.text(1.55, 0.1, "H(Y | X)\n0,545", ha="center", fontsize=11, color=AMBRE)
+    ax.text(0, 0.1, "I(X ; Y)\n0,348", ha="center", fontsize=11.5, color=ENCRE, weight="bold")
+    ax.text(-1.4, 1.85, "H(X) = 0,881 (temps)", ha="center", fontsize=10.5, color=BLEU)
+    ax.text(1.4, 1.85, "H(Y) = 0,893 (parapluie)", ha="center", fontsize=10.5, color=AMBRE)
+    ax.text(0, -2.05, "ensemble des deux disques : H(X, Y) = 1,426 bit", ha="center", fontsize=10.5, color=DOUX)
+    ax.set_xlim(-3, 3)
+    ax.set_ylim(-2.3, 2.2)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S14, "information-mutuelle.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -1464,5 +1933,9 @@ if __name__ == "__main__":
                    taylor, coupes, gradient_lignes_niveau, zigzag, points_critiques, col_et_minimum, erreur_pas,
                    jacobienne_polaire, graphe_retropropagation, formes_gradients, newton_gradient, graphe_autodiff,
                    frequences_bayes, loi_deux_des, trois_lois, meme_esperance, convergence_pi,
-                   densite_aire, trois_densites, correlations, normale_bivariee, loi_grands_nombres, tcl_exponentielle]:
+                   densite_aire, trois_densites, correlations, normale_bivariee, loi_grands_nombres, tcl_exponentielle,
+                   cibles_biais_variance, vraisemblance_clics, pertes, l1_l2,
+                   ic_simulation, p_valeur, ab_test, bootstrap_medianes, beta_posterior,
+                   convexe_non_convexe, taux_apprentissage, sgd_trajectoires, momentum, lagrange,
+                   entropie, perte_entropie_croisee, kl_deux_sens, information_mutuelle]:
         figure()

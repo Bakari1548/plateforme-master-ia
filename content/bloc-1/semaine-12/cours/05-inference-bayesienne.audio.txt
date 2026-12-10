@@ -1,0 +1,11 @@
+Ce dernier cours de la semaine présente une autre façon de raisonner sur l'incertitude : l'inférence bayésienne.
+
+Jusqu'ici, le paramètre inconnu était un nombre fixe. En bayésien, on décrit ce qu'on sait de lui par une loi de probabilité. On part d'une loi a priori, ce qu'on croit avant de voir les données. On la combine avec la vraisemblance, grâce à la formule de Bayes. Et on obtient la loi a posteriori, ce qu'on croit après.
+
+Pour une proportion, comme un taux de clic, le calcul est particulièrement simple avec la loi bêta : il suffit d'ajouter les succès et les échecs observés à ses deux paramètres. Sur la figure du cours, la loi a posteriori se place entre l'a priori et les données.
+
+Cette approche répond directement aux questions qu'on se pose. Il y a quatre-vingt-quinze pour cent de chances que le taux soit dans cet intervalle. Il y a quatre-vingt-dix-neuf pour cent de chances que la version B soit meilleure que la version A.
+
+Vous verrez aussi comment mettre à jour ses conclusions au fil des données, et comment choisir un a priori raisonnable.
+
+À la fin du cours, vous saurez estimer une proportion à la manière bayésienne et mener un test A-B bayésien. Bonne découverte !

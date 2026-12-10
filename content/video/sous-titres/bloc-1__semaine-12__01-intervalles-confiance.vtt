@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.294
+Bienvenue dans la semaine douze. Son objectif :
+
+2
+00:00:03.394 --> 00:00:06.472
+savoir si un résultat est significatif ou dû
+
+3
+00:00:06.572 --> 00:00:10.300
+au hasard. Premier outil : l'intervalle de confiance.
+
+4
+00:00:10.966 --> 00:00:14.968
+Votre modèle obtient quatre-vingt-sept pour cent de précision,
+
+5
+00:00:15.068 --> 00:00:18.739
+celui de votre collègue quatre-vingt-cinq. Sur deux cents
+
+6
+00:00:18.839 --> 00:00:21.716
+exemples, le vôtre est-il vraiment meilleur ?
+
+7
+00:00:21.800 --> 00:00:25.050
+Sans marge d'erreur, impossible de le dire : avec
+
+8
+00:00:25.150 --> 00:00:28.400
+un autre jeu de test, les scores auraient changé.
+
+9
+00:00:29.066 --> 00:00:33.349
+D'après le théorème central limite, la moyenne fluctue autour
+
+10
+00:00:33.449 --> 00:00:36.511
+de la vraie valeur avec un écart-type égal à
+
+11
+00:00:36.611 --> 00:00:39.241
+s sur racine de n : l'erreur standard.
+
+12
+00:00:39.333 --> 00:00:42.782
+L'intervalle à quatre-vingt-quinze pour cent s'étend sur un
+
+13
+00:00:42.882 --> 00:00:46.573
+virgule quatre-vingt-seize erreur standard de chaque côté. Pour
+
+14
+00:00:46.673 --> 00:00:50.183
+trente-six visites, on obtient deux virgule quatre secondes,
+
+15
+00:00:50.283 --> 00:00:52.108
+plus ou moins zéro virgule deux.
+
+16
+00:00:52.800 --> 00:00:56.063
+Que signifie quatre-vingt-quinze pour cent ? Imaginons
+
+17
+00:00:56.163 --> 00:01:00.050
+quarante échantillons différents, et leurs quarante intervalles.
+
+18
+00:01:00.133 --> 00:01:04.127
+La plupart contiennent la vraie moyenne ; quelques-uns, en rouge, la
+
+19
+00:01:04.227 --> 00:01:08.342
+manquent. Quatre-vingt-quinze pour cent décrit la méthode : on ne sait
+
+20
+00:01:08.442 --> 00:01:11.533
+jamais si son propre intervalle fait partie des bons.
+
+21
+00:01:12.233 --> 00:01:16.370
+Enfin, la largeur diminue comme un sur racine de n. Pour diviser
+
+22
+00:01:16.470 --> 00:01:20.608
+la marge d'erreur par deux, il faut quatre fois plus de données.
+
+23
+00:01:21.300 --> 00:01:24.910
+À retenir : un score sans intervalle de confiance ne
+
+24
+00:01:25.010 --> 00:01:29.050
+permet pas de conclure. Place au cours ! Bonne découverte.

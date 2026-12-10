@@ -1,0 +1,9 @@
+Ce cours présente l'outil le plus utilisé, et le plus mal compris, de la statistique : le test d'hypothèse et sa p-valeur.
+
+Le raisonnement ressemble à un procès. On suppose d'abord qu'il ne se passe rien : c'est l'hypothèse nulle. Puis on se demande à quel point les données observées seraient surprenantes si elle était vraie. Une pièce donne soixante faces sur cent lancers : si elle était équilibrée, un écart aussi grand arriverait environ une fois sur dix-huit. Cette probabilité, c'est la p-valeur. Sur la figure du cours, c'est la surface des deux queues de la loi binomiale.
+
+Si la p-valeur est sous un seuil fixé à l'avance, souvent cinq pour cent, on rejette l'hypothèse nulle. Sinon, on ne la rejette pas, ce qui ne prouve pas qu'elle est vraie.
+
+Vous verrez le test de Student pour une moyenne, les deux façons de se tromper, et la puissance d'un test. Surtout, vous apprendrez ce qu'une p-valeur ne dit pas : ce n'est ni la probabilité de l'hypothèse nulle, ni la taille de l'effet. Et vous découvrirez le piège des comparaisons multiples : vingt tests, et presque deux chances sur trois d'un faux positif.
+
+À la fin du cours, vous saurez lire une p-valeur sans vous laisser piéger. Bonne découverte !

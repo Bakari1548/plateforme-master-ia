@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.847
+Dernier cours de la semaine : comment trouver le
+
+2
+00:00:02.947 --> 00:00:06.225
+meilleur choix quand on doit respecter une contrainte ?
+
+3
+00:00:06.900 --> 00:00:10.594
+Un exemple : quel est le point de cette droite le plus proche
+
+4
+00:00:10.694 --> 00:00:14.825
+de l'origine ? Les cercles sont les lignes de niveau de la distance.
+
+5
+00:00:14.900 --> 00:00:18.498
+On glisse le long de la droite vers des cercles de plus en
+
+6
+00:00:18.598 --> 00:00:23.025
+plus petits, jusqu'au moment où la droite devient tangente à un cercle.
+
+7
+00:00:23.100 --> 00:00:25.773
+En ce point, le gradient de la fonction et
+
+8
+00:00:25.873 --> 00:00:29.603
+celui de la contrainte sont parallèles. Le coefficient qui
+
+9
+00:00:29.703 --> 00:00:33.500
+les relie, lambda, s'appelle le multiplicateur de Lagrange.
+
+10
+00:00:34.166 --> 00:00:37.456
+Autre exemple : parmi les rectangles de périmètre
+
+11
+00:00:37.556 --> 00:00:40.016
+vingt, lequel a la plus grande aire ?
+
+12
+00:00:40.100 --> 00:00:43.368
+La condition de Lagrange impose x égale y :
+
+13
+00:00:43.468 --> 00:00:47.050
+c'est un carré de côté cinq, d'aire vingt-cinq.
+
+14
+00:00:47.133 --> 00:00:50.900
+Et lambda a un sens : c'est le prix de la contrainte. Avec
+
+15
+00:00:51.000 --> 00:00:56.033
+un périmètre de vingt et un, l'aire augmenterait d'environ deux virgule cinq.
+
+16
+00:00:56.733 --> 00:01:01.195
+En apprentissage automatique, les contraintes sont partout. La régression
+
+17
+00:01:01.295 --> 00:01:04.258
+ridge est une contrainte sur la taille des poids,
+
+18
+00:01:04.358 --> 00:01:07.570
+les probabilités doivent sommer à un, et les machines
+
+19
+00:01:07.670 --> 00:01:11.383
+à vecteurs de support reposent sur ces mêmes multiplicateurs.
+
+20
+00:01:12.066 --> 00:01:16.041
+À retenir : sous contrainte, l'optimum est là où la contrainte
+
+21
+00:01:16.141 --> 00:01:20.116
+touche une ligne de niveau. Place au cours ! Bonne découverte.

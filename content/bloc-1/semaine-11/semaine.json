@@ -1,0 +1,27 @@
+{
+  "bloc": 1,
+  "numero": 11,
+  "titre": "Estimation",
+  "objectif": "Comprendre d'où viennent les fonctions de perte des modèles : biais et variance d'un estimateur, maximum de vraisemblance, lien entre vraisemblance et pertes (erreur quadratique, entropie croisée), estimation MAP et régularisation.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "StatQuest — Maximum Likelihood, clearly explained",
+      "url": "https://www.youtube.com/watch?v=XepXtl9YKwc",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "StatQuest — Regularization : Ridge, Lasso et Elastic Net",
+      "url": "https://www.youtube.com/watch?v=Q81RR3yKn30",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "Mathematics for Machine Learning, chapitre 8 (quand les modèles rencontrent les données : vraisemblance, MAP)",
+      "url": "https://mml-book.github.io/",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Dernier cours de la semaine. Avec peu de données, le maximum de vraisemblance surréagit. Trois pile sur trois lancers, et il annonce une pièce qui tombe toujours sur pile. Personne n'y croit, parce qu'on sait que les pièces sont presque toujours équilibrées.
+
+L'estimation MAP ajoute cette connaissance préalable. On applique le théorème de Bayes aux paramètres eux-mêmes : on combine la vraisemblance des données avec une croyance a priori, et on prend la valeur la plus probable après avoir vu les données. Pour la pièce, on trouve zéro virgule huit au lieu de un. C'est le lissage de Laplace, qui évite aussi qu'un filtre anti-spam donne une probabilité nulle à un mot jamais vu.
+
+Puis le résultat le plus important de la semaine : la régularisation des modèles n'est pas une astuce. Si l'on croit au départ que les coefficients d'un modèle sont plutôt petits, selon une loi normale, le MAP donne exactement la régression ridge. Avec une loi de Laplace, il donne le lasso, qui met certains coefficients exactement à zéro. Sur la figure du cours, vous verrez pourquoi : le losange du lasso a des coins sur les axes.
+
+Enfin, sur un vrai jeu de données médicales, le lasso sélectionne tout seul les quelques variables utiles pour prédire.
+
+À la fin du cours, vous comprendrez la régularisation, et le lien entre statistiques bayésiennes et apprentissage automatique. C'est la fin de la semaine onze. Bonne découverte !
