@@ -241,6 +241,31 @@
       "cle": "audio/bloc-1/semaine-09/05-simulation-monte-carlo-25236094.mp3",
       "sha256": "252360948b083efb95240a3d8835bca461537f60bf2a90da4a01ada4bb8f18cf",
       "duree": 94.1
+    },
+    "bloc-1/semaine-10/01-densite-fonction-repartition": {
+      "cle": "audio/bloc-1/semaine-10/01-densite-fonction-repartition-01c55409.mp3",
+      "sha256": "01c55409369cb109f341eb5479bbb57ef6f5b1823f52949b4bc6a4afc9593fa4",
+      "duree": 83.9
+    },
+    "bloc-1/semaine-10/02-lois-uniforme-exponentielle-normale": {
+      "cle": "audio/bloc-1/semaine-10/02-lois-uniforme-exponentielle-normale-90bcaa82.mp3",
+      "sha256": "90bcaa82a52700f11e93efb621b75de2e7d289bfee371547518152921a2daa0a",
+      "duree": 81.1
+    },
+    "bloc-1/semaine-10/03-covariance-correlation-normale-multivariee": {
+      "cle": "audio/bloc-1/semaine-10/03-covariance-correlation-normale-multivariee-bd86f4e7.mp3",
+      "sha256": "bd86f4e7a09d1585804f4cdd0f45e1c7d219d25f2c882dc299cfc9130db9f8fe",
+      "duree": 80.9
+    },
+    "bloc-1/semaine-10/04-loi-grands-nombres": {
+      "cle": "audio/bloc-1/semaine-10/04-loi-grands-nombres-72be6fb2.mp3",
+      "sha256": "72be6fb28a961336bf7ba38a8150ffd5ecaf0926f1e811273808e8ba8285df4b",
+      "duree": 83.6
+    },
+    "bloc-1/semaine-10/05-theoreme-central-limite": {
+      "cle": "audio/bloc-1/semaine-10/05-theoreme-central-limite-f595327e.mp3",
+      "sha256": "f595327e0e34bdc116220390760113781cc70c6bc3d1024b928e9c56a0a78812",
+      "duree": 79.7
     }
   },
   "vitesse": "0.9"

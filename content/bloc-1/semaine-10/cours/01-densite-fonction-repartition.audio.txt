@@ -1,0 +1,11 @@
+Bienvenue dans la semaine dix. Son objectif : modéliser des données réelles, et comprendre pourquoi la loi normale est partout. On commence par les variables continues.
+
+La plupart des données réelles sont continues : une taille, une tension artérielle, un temps de réponse. Et elles posent une question étrange. Si l'on tire un nombre au hasard entre zéro et un, quelle est la probabilité de tomber exactement sur zéro virgule cinq ? La réponse est zéro. Il y a une infinité de valeurs possibles : ce qui a du sens, ce sont les probabilités d'intervalles.
+
+Pour les décrire, on utilise une densité. Sur la figure du cours, un histogramme de cent mille valeurs se rapproche d'une courbe lisse : c'est la densité. Et une probabilité devient une aire sous cette courbe. Vous verrez qu'une densité peut dépasser un, parce que ce n'est pas une probabilité, mais une probabilité par unité de longueur.
+
+On retrouve aussi la fonction de répartition de la semaine neuf, qui n'est plus un escalier mais une courbe continue, et qui permet de lire la médiane et les quantiles.
+
+Enfin, l'espérance et la variance se calculent comme avant, en remplaçant les sommes par des intégrales. Et une méthode simple permet de simuler n'importe quelle loi à partir de nombres uniformes.
+
+À la fin du cours, vous saurez calculer des probabilités avec une densité et la relier à un histogramme. Bonne découverte !

@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.360
+Les données réelles ont plusieurs colonnes, et elles
+
+2
+00:00:03.460 --> 00:00:06.355
+ne sont pas indépendantes. Ce cours apprend à
+
+3
+00:00:06.455 --> 00:00:09.550
+mesurer comment deux variables varient ensemble.
+
+4
+00:00:10.233 --> 00:00:13.821
+La covariance est positive quand deux variables montent
+
+5
+00:00:13.921 --> 00:00:17.375
+ensemble. Divisée par les écarts-types, elle donne la
+
+6
+00:00:17.475 --> 00:00:20.258
+corrélation, toujours entre moins un et un.
+
+7
+00:00:20.333 --> 00:00:22.575
+Quand la corrélation approche un, les
+
+8
+00:00:22.675 --> 00:00:25.233
+points s'alignent sur une droite montante.
+
+9
+00:00:25.300 --> 00:00:30.475
+Négative, la droite descend. Proche de zéro, aucune tendance linéaire.
+
+10
+00:00:31.166 --> 00:00:34.711
+Attention à ce que la corrélation ne dit pas. Ce nuage en
+
+11
+00:00:34.811 --> 00:00:40.146
+forme de parabole est parfaitement prévisible, et pourtant sa corrélation est presque
+
+12
+00:00:40.246 --> 00:00:43.791
+nulle : elle ne mesure que les relations en ligne droite.
+
+13
+00:00:43.866 --> 00:00:47.964
+Et surtout, corrélation n'est pas causalité. Les ventes de glaces
+
+14
+00:00:48.064 --> 00:00:52.291
+et les noyades montent ensemble, simplement parce qu'il fait chaud.
+
+15
+00:00:52.966 --> 00:00:57.712
+En plusieurs dimensions, la loi normale a la forme d'une ellipse. Voici
+
+16
+00:00:57.812 --> 00:01:02.216
+la taille et le poids d'adultes, de corrélation zéro virgule sept.
+
+17
+00:01:02.300 --> 00:01:05.559
+Les axes de ces ellipses sont les vecteurs propres
+
+18
+00:01:05.659 --> 00:01:09.255
+de la matrice de covariance : exactement les directions
+
+19
+00:01:09.355 --> 00:01:11.675
+que cherche l'ACP de la semaine six.
+
+20
+00:01:12.366 --> 00:01:16.842
+À retenir : la corrélation est un premier outil d'exploration,
+
+21
+00:01:16.942 --> 00:01:21.491
+à interpréter avec prudence. Place au cours ! Bonne découverte.

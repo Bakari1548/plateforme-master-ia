@@ -1,0 +1,9 @@
+Dernier cours de la semaine, et peut-être le résultat le plus étonnant des probabilités : le théorème central limite.
+
+La loi des grands nombres dit que la moyenne se rapproche de l'espérance. Le théorème central limite dit comment elle fluctue autour : selon une loi normale. Et cela quelle que soit la loi de départ. Sur la figure du cours, on part d'une loi très dissymétrique. La moyenne de deux valeurs ne ressemble pas encore à une cloche. Mais la moyenne de trente valeurs, si.
+
+Ce théorème a des conséquences très concrètes. Il donne la vraie probabilité d'un écart, là où l'inégalité de la leçon précédente était trop prudente. Il permet de donner une marge d'erreur à une précision mesurée. Et il permet de construire votre premier intervalle de confiance : la moyenne, plus ou moins un virgule quatre-vingt-seize erreur type. Vous comprendrez aussi pourquoi les sondages interrogent environ deux mille personnes.
+
+Enfin, il explique pourquoi la loi normale est partout : beaucoup de grandeurs sont la somme de nombreux petits effets indépendants. Mais vous verrez aussi quand elle ne l'est pas, avec des effets qui se multiplient, ou des valeurs extrêmes trop fréquentes.
+
+À la fin du cours, vous saurez utiliser la loi normale pour quantifier l'incertitude d'une moyenne. C'est la fin de la semaine dix. Bonne découverte !

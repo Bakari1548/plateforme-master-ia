@@ -1,0 +1,11 @@
+Les données réelles ont plusieurs colonnes, et ces colonnes ne sont pas indépendantes. Ce cours apprend à mesurer comment deux variables varient ensemble.
+
+La covariance est positive quand deux variables ont tendance à monter ensemble, et négative quand l'une monte pendant que l'autre descend. Vous découvrirez un lien surprenant avec la semaine cinq : la pente de la droite des moindres carrés est simplement la covariance divisée par la variance.
+
+La corrélation est la version sans unité de la covariance, toujours comprise entre moins un et un. Mais attention à ce qu'elle ne dit pas. Sur la figure du cours, un nuage en forme de parabole est parfaitement prévisible, et pourtant sa corrélation est presque nulle : la corrélation ne mesure que les relations en ligne droite. Et surtout, corrélation n'est pas causalité.
+
+Ensuite, on range toutes les covariances dans une matrice, celle-là même dont l'ACP de la semaine six cherche les vecteurs propres. Et on découvre la loi normale à plusieurs dimensions : ses nuages de points ont la forme d'ellipses, dont les axes sont justement ces vecteurs propres.
+
+Enfin, vous explorerez un vrai jeu de données médicales, pour repérer les variables les plus liées à la progression d'une maladie.
+
+À la fin du cours, vous saurez mesurer et interpréter les liens entre variables. Bonne découverte !

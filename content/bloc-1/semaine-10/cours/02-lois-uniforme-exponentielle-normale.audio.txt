@@ -1,0 +1,11 @@
+Trois lois continues reviennent sans cesse en IA. Ce cours les présente.
+
+La loi uniforme ne favorise aucune valeur : c'est le temps d'attente d'un bus quand on arrive sans connaître l'horaire. C'est aussi la loi de base de toutes les simulations.
+
+La loi exponentielle décrit le temps d'attente entre deux événements qui arrivent au hasard, comme des messages ou des requêtes sur un serveur. Elle est la cousine de la loi de Poisson de la semaine neuf. Et elle a une propriété étonnante : elle n'a pas de mémoire. Avoir déjà attendu longtemps ne rend pas l'arrivée plus proche.
+
+Enfin, la loi normale, la célèbre courbe en cloche. Sur la figure du cours, vous verrez la règle à retenir : soixante-huit pour cent des valeurs sont à moins d'un écart-type de la moyenne, quatre-vingt-quinze pour cent à moins de deux, et presque toutes à moins de trois. Vous apprendrez à standardiser une valeur, c'est-à-dire à dire à combien d'écarts-types de la moyenne elle se trouve. C'est le score z, qui permet par exemple de comparer des notes obtenues à deux examens différents.
+
+En IA, ces lois sont partout : pour initialiser les poids d'un réseau, pour le bruit des modèles qui génèrent des images, ou pour modéliser des temps d'attente.
+
+À la fin du cours, vous saurez calculer des probabilités avec ces trois lois, et éviter les pièges de leurs paramètres en Python. Bonne découverte !
