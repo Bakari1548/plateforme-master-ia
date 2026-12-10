@@ -1,0 +1,11 @@
+On ne recalcule pas une loi à chaque nouveau problème. La plupart des situations ressemblent à quelques modèles bien connus. Ce cours en présente trois.
+
+La loi de Bernoulli décrit un seul essai, avec deux issues : un client clique ou ne clique pas, un e-mail est un spam ou n'en est pas un.
+
+La loi binomiale compte le nombre de succès quand on répète le même essai plusieurs fois, de façon indépendante. Combien de clients cliqueront parmi dix ? Vous verrez d'où vient sa formule, qui combine la probabilité d'une suite précise de succès et d'échecs, et le nombre de façons de placer ces succès.
+
+La loi de Poisson compte des événements rares qui arrivent au hasard : des messages dans une boîte, des requêtes sur un serveur, des accidents sur une route. Elle n'a besoin que d'un seul nombre, le nombre moyen d'événements. Et quand on a beaucoup d'essais avec une très petite probabilité, la loi binomiale et la loi de Poisson deviennent presque identiques : sur la figure du cours, les points de l'une se posent exactement sur les bâtons de l'autre.
+
+Enfin, une conséquence très concrète pour l'IA : la précision d'un modèle mesurée sur un jeu de test suit une loi binomiale. Elle varie donc d'un jeu de test à l'autre, et un petit écart entre deux modèles ne prouve rien.
+
+À la fin du cours, vous saurez reconnaître ces trois lois et calculer leurs probabilités avec Python. Bonne découverte !

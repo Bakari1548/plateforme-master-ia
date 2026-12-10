@@ -1,0 +1,11 @@
+En IA, on ne manipule pas des événements isolés, mais des quantités incertaines : un nombre de clics, l'étiquette d'une image, le mot suivant d'une phrase. Ce cours introduit l'outil qui transforme le hasard en nombres : la variable aléatoire.
+
+On lance deux dés et on regarde leur somme. Avant le lancer, on ne connaît pas sa valeur ; on sait seulement qu'elle sera entre deux et douze, avec certaines probabilités. La liste de ces probabilités s'appelle la loi de la variable. Sur la figure du cours, la loi de la somme de deux dés forme un triangle : sept est la somme la plus fréquente, deux et douze les plus rares.
+
+On découvre aussi la fonction de répartition, qui cumule les probabilités et dessine un escalier de zéro à un. Elle permet de calculer en une soustraction la probabilité de tomber dans un intervalle.
+
+Puis on regarde deux variables à la fois, comme le temps qu'il fait et les ventes d'un vendeur de glaces. Le tableau de leur loi jointe permet de retrouver la loi de chacune, et de tester si elles sont indépendantes.
+
+Enfin, le lien avec l'IA : quand un classifieur répond soixante-dix pour cent chat, vingt pour cent chien et dix pour cent oiseau, il donne la loi d'une variable aléatoire. Et un modèle de langage qui écrit du texte tire chaque mot au hasard selon une telle loi.
+
+À la fin du cours, vous saurez décrire une variable aléatoire et calculer des probabilités avec sa loi. Bonne découverte !
