@@ -1,0 +1,27 @@
+{
+  "bloc": 1,
+  "numero": 10,
+  "titre": "Variables continues et théorèmes limites",
+  "objectif": "Modéliser des données réelles et comprendre pourquoi la loi normale est partout : densités et fonctions de répartition, lois uniforme, exponentielle et normale, covariance et loi normale multivariée, loi des grands nombres et théorème central limite.",
+  "heures": 12,
+  "ressources": [
+    {
+      "titre": "3Blue1Brown — Mais qu'est-ce que le théorème central limite ?",
+      "url": "https://www.youtube.com/watch?v=zeJD6dqJ5lo",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "Seeing Theory — une introduction visuelle et interactive aux probabilités et statistiques",
+      "url": "https://seeing-theory.brown.edu/",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "Introduction to Probability (Blitzstein et Hwang), chapitres 5, 7 et 10 — livre en ligne gratuit",
+      "url": "https://projects.iq.harvard.edu/stat110/home",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

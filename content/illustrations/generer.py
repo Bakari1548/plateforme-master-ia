@@ -1311,6 +1311,150 @@ def convergence_pi():
     enregistrer(fig, S9, "convergence-pi.svg")
 
 
+# ---------------------------------------------------------------- semaine 10
+
+S10 = "bloc-1/semaine-10"
+
+
+def densite_aire():
+    """Cours 1 : histogramme normalisé de √U contre la densité 2x ; aire P(X ≤ 0,5) = 0,25."""
+    rng = np.random.default_rng(0)
+    X = np.sqrt(rng.random(100_000))
+    xs = np.linspace(0, 1, 100)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.8), sharey=True)
+    g.hist(X, bins=25, range=(0, 1), density=True, color=BLEU_CLAIR, edgecolor="white")
+    g.plot(xs, 2 * xs, color=AMBRE, lw=2.4, label="densité f(x) = 2x")
+    g.set_title("histogramme normalisé de 100 000 valeurs", fontsize=11, color=ENCRE)
+    g.legend(frameon=False, fontsize=10, loc="upper left")
+    d.plot(xs, 2 * xs, color=AMBRE, lw=2.4)
+    zone = xs[xs <= 0.5]
+    d.fill_between(zone, 0, 2 * zone, color=AMBRE_CLAIR)
+    d.text(0.33, 0.22, "aire = 0,25", fontsize=11, color=ENCRE, bbox=BOITE)
+    d.set_title("P(X ≤ 0,5) : l'aire sous la courbe", fontsize=11, color=ENCRE)
+    for ax in (g, d):
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 2.15)
+        ax.set_xlabel("x")
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S10, "densite-aire.svg")
+
+
+def trois_densites():
+    """Cours 2 : uniforme, exponentielle, normale ; règle 68-95-99,7."""
+    from scipy.stats import norm
+
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10.5, 3.9))
+    xs = np.linspace(-0.5, 5, 600)
+    g.plot(xs, np.where((xs >= 0) & (xs <= 4), 0.25, 0), color=BLEU, lw=2.2, label="uniforme sur [0, 4]")
+    g.plot(xs[xs >= 0], np.exp(-xs[xs >= 0]), color=AMBRE, lw=2.2, label="exponentielle, λ = 1")
+    g.plot(xs, norm.pdf(xs, 2, 0.7), color=VERT, lw=2.2, label="normale, μ = 2, σ = 0,7")
+    g.set_ylim(0, 1.05)
+    g.legend(frameon=False, fontsize=9.5)
+    g.set_title("trois densités", fontsize=11, color=ENCRE)
+    g.grid(True, color=GRILLE, lw=0.8)
+    z = np.linspace(-4, 4, 800)
+    d.plot(z, norm.pdf(z), color=ENCRE, lw=2)
+    for k, couleur, texte_k in [(3, "#e8e8e3", "99,7 %"), (2, BLEU_CLAIR, "95 %"), (1, AMBRE_CLAIR, "68 %")]:
+        zone = z[np.abs(z) <= k]
+        d.fill_between(zone, 0, norm.pdf(zone), color=couleur)
+    d.text(0, 0.17, "68 %", ha="center", fontsize=11, color=ENCRE)
+    d.annotate("95 %", (-1.5, 0.06), (-3.6, 0.25), fontsize=11, color=ENCRE, arrowprops=dict(arrowstyle="-", color=DOUX))
+    d.annotate("99,7 %", (2.5, 0.01), (2.6, 0.2), fontsize=11, color=ENCRE, arrowprops=dict(arrowstyle="-", color=DOUX))
+    d.set_xticks([-3, -2, -1, 0, 1, 2, 3], ["−3σ", "−2σ", "−σ", "μ", "+σ", "+2σ", "+3σ"])
+    d.set_ylim(0, 0.45)
+    d.set_title("la règle des 68-95-99,7", fontsize=11, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S10, "trois-densites.svg")
+
+
+def correlations():
+    """Cours 3 : nuages de corrélations −0,8, 0, 0,5, 0,95 et une parabole de corrélation ≈ 0."""
+    rng = np.random.default_rng(1)
+    fig, axes = plt.subplots(1, 5, figsize=(12.5, 2.9))
+    for ax, rho in zip(axes[:4], [-0.8, 0, 0.5, 0.95]):
+        pts = rng.multivariate_normal([0, 0], [[1, rho], [rho, 1]], size=150)
+        ax.plot(pts[:, 0], pts[:, 1], "o", ms=2.6, color=BLEU, mew=0)
+        ax.set_title(f"ρ = {rho:g}".replace(".", ",").replace("-", "−"), fontsize=11, color=ENCRE)
+    x = rng.normal(size=150)
+    y = x**2 + rng.normal(scale=0.3, size=150)
+    axes[4].plot(x, y, "o", ms=2.6, color=AMBRE, mew=0)
+    axes[4].set_title(f"y ≈ x² : ρ = {np.corrcoef(x, y)[0, 1]:.2f}".replace(".", ","), fontsize=11, color=ENCRE)
+    for ax in axes:
+        ax.set_xticks([])
+        ax.set_yticks([])
+    fig.tight_layout()
+    enregistrer(fig, S10, "correlations.svg")
+
+
+def normale_bivariee():
+    """Cours 3 : (taille, poids) ~ N((170, 70), [[49, 49], [49, 100]]) ; ellipses et vecteurs propres."""
+    rng = np.random.default_rng(0)
+    mu = np.array([170, 70])
+    Sigma = np.array([[49, 49], [49, 100]])
+    pts = rng.multivariate_normal(mu, Sigma, size=400)
+    fig, ax = plt.subplots(figsize=(6.4, 5))
+    ax.plot(pts[:, 0], pts[:, 1], "o", ms=2.4, color=BLEU, mew=0, alpha=0.6)
+    valeurs, vecteurs = np.linalg.eigh(Sigma)
+    t = np.linspace(0, 2 * np.pi, 200)
+    for k in (1, 2, 3):
+        cercle = np.stack([np.cos(t), np.sin(t)])
+        ell = mu[:, None] + vecteurs @ (k * np.sqrt(valeurs)[:, None] * cercle)
+        ax.plot(ell[0], ell[1], color=ENCRE, lw=1.2)
+    for v, lam, couleur in zip(vecteurs.T, valeurs, [VERT, AMBRE]):
+        fin = mu + 2 * np.sqrt(lam) * v * (1 if v[1] >= 0 else -1)
+        fleche(ax, tuple(mu), tuple(fin), couleur, largeur=2.4)
+    ax.text(178, 98, "axe principal\nλ ≈ 129,7", fontsize=10, color=AMBRE, bbox=BOITE)
+    ax.text(150, 82, "λ ≈ 19,3", fontsize=10, color=VERT, bbox=BOITE)
+    ax.set_xlabel("taille (cm)")
+    ax.set_ylabel("poids (kg)")
+    ax.set_aspect("equal")
+    ax.grid(True, color=GRILLE, lw=0.8)
+    enregistrer(fig, S10, "normale-bivariee.svg")
+
+
+def loi_grands_nombres():
+    """Cours 4 : moyennes courantes de cinq suites de lancers de dé, et l'entonnoir ± 2 erreurs types."""
+    rng = np.random.default_rng(2)
+    n = np.arange(1, 10_001)
+    fig, ax = plt.subplots(figsize=(7.2, 4))
+    couleurs = [BLEU, AMBRE, VERT, ROUGE, "#7a5cc8"]
+    for c in couleurs:
+        des = rng.integers(1, 7, size=10_000)
+        idx = np.unique(np.logspace(0, 4, 300).astype(int)) - 1
+        ax.plot(n[idx], (des.cumsum() / n)[idx], color=c, lw=1.2, alpha=0.9)
+    n = np.unique(np.logspace(0, 4, 300).astype(int))
+    et = np.sqrt(35 / 12 / n)
+    ax.plot(n, 3.5 + 2 * et, color=DOUX, ls="--", lw=1)
+    ax.plot(n, 3.5 - 2 * et, color=DOUX, ls="--", lw=1)
+    ax.axhline(3.5, color=ENCRE, lw=1.4)
+    ax.set_xscale("log")
+    ax.set_ylim(1, 6)
+    ax.set_xlabel("nombre de lancers n")
+    ax.set_ylabel("moyenne des n premiers lancers")
+    ax.text(1.3e3, 4.3, "espérance 3,5 ± 2 erreurs types", fontsize=10, color=DOUX, bbox=BOITE)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    enregistrer(fig, S10, "loi-grands-nombres.svg")
+
+
+def tcl_exponentielle():
+    """Cours 5 : moyennes de n exponentielles (n = 1, 2, 5, 30) contre la normale de même moyenne et écart-type."""
+    from scipy.stats import norm
+
+    rng = np.random.default_rng(0)
+    fig, axes = plt.subplots(1, 4, figsize=(12, 3.1))
+    for ax, k in zip(axes, [1, 2, 5, 30]):
+        m = rng.exponential(size=(100_000, k)).mean(axis=1)
+        ax.hist(m, bins=60, range=(0, 3.5), density=True, color=BLEU, alpha=0.35, edgecolor="white", lw=0.3)
+        xs = np.linspace(0, 3.5, 300)
+        ax.plot(xs, norm.pdf(xs, 1, 1 / np.sqrt(k)), color=AMBRE, lw=2)
+        ax.set_title(f"n = {k}", fontsize=11, color=ENCRE)
+        ax.set_yticks([])
+        ax.set_xlabel("moyenne")
+    fig.tight_layout()
+    enregistrer(fig, S10, "tcl-exponentielle.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -1319,5 +1463,6 @@ if __name__ == "__main__":
                    vecteurs_propres, chaine_markov, forme_quadratique, svd, compression,
                    taylor, coupes, gradient_lignes_niveau, zigzag, points_critiques, col_et_minimum, erreur_pas,
                    jacobienne_polaire, graphe_retropropagation, formes_gradients, newton_gradient, graphe_autodiff,
-                   frequences_bayes, loi_deux_des, trois_lois, meme_esperance, convergence_pi]:
+                   frequences_bayes, loi_deux_des, trois_lois, meme_esperance, convergence_pi,
+                   densite_aire, trois_densites, correlations, normale_bivariee, loi_grands_nombres, tcl_exponentielle]:
         figure()
