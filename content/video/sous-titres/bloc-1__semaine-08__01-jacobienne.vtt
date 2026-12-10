@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.148
+Bienvenue dans la semaine huit. Son objectif :
+
+2
+00:00:03.248 --> 00:00:06.962
+préparer la rétropropagation, et coder un petit moteur
+
+3
+00:00:07.062 --> 00:00:10.000
+de gradient. On commence par la jacobienne.
+
+4
+00:00:10.666 --> 00:00:15.136
+Jusqu'ici, nos fonctions renvoyaient un seul nombre. Mais une couche
+
+5
+00:00:15.236 --> 00:00:18.966
+de neurones prend un vecteur et renvoie un autre vecteur.
+
+6
+00:00:19.066 --> 00:00:22.819
+On range toutes les dérivées partielles dans un tableau : une
+
+7
+00:00:22.919 --> 00:00:27.241
+ligne par sortie, une colonne par entrée. C'est la matrice jacobienne.
+
+8
+00:00:27.333 --> 00:00:30.783
+Au point deux, un, elle vaut quatre, quatre, un, trois.
+
+9
+00:00:31.466 --> 00:00:34.471
+Voici une transformation qui courbe toutes les
+
+10
+00:00:34.571 --> 00:00:37.441
+lignes d'une grille. Suivons un petit carré.
+
+11
+00:00:37.533 --> 00:00:41.304
+Après la transformation, les lignes sont courbes. Mais le
+
+12
+00:00:41.404 --> 00:00:45.108
+petit carré, lui, est devenu presque un parallélogramme.
+
+13
+00:00:45.200 --> 00:00:49.057
+Ce parallélogramme, c'est celui que dessine la jacobienne.
+
+14
+00:00:49.157 --> 00:00:51.922
+Vue de près, la fonction se comporte comme
+
+15
+00:00:52.022 --> 00:00:54.925
+une transformation linéaire : la jacobienne.
+
+16
+00:00:55.000 --> 00:00:57.507
+Et son déterminant dit de combien les
+
+17
+00:00:57.607 --> 00:01:00.750
+aires sont agrandies, comme en semaine quatre.
+
+18
+00:01:01.433 --> 00:01:05.313
+Pour une couche de neurones, c'est très simple. La jacobienne
+
+19
+00:01:05.413 --> 00:01:09.033
+de la partie linéaire est la matrice des poids elle-même.
+
+20
+00:01:09.133 --> 00:01:11.860
+Et l'activation agit sur chaque neurone
+
+21
+00:01:11.960 --> 00:01:14.833
+séparément : sa jacobienne est diagonale.
+
+22
+00:01:14.933 --> 00:01:19.238
+Quand la dérivée de l'activation est presque nulle, le neurone est
+
+23
+00:01:19.338 --> 00:01:22.508
+saturé : il ne réagit presque plus à ses entrées.
+
+24
+00:01:23.200 --> 00:01:27.216
+À retenir : la jacobienne généralise la dérivée aux fonctions
+
+25
+00:01:27.316 --> 00:01:31.400
+qui renvoient des vecteurs. Place au cours ! Bonne découverte.

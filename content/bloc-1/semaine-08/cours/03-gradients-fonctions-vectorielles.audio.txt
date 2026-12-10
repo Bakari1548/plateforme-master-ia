@@ -1,0 +1,11 @@
+Un réseau a des matrices de poids de milliers de lignes et de colonnes. Écrire une dérivée par coefficient est impossible. Ce cours montre comment calculer tous les gradients d'un coup, avec des vecteurs et des matrices.
+
+Première règle : le gradient a toujours la forme de la variable. Le gradient par rapport à un vecteur est un vecteur de même taille ; par rapport à une matrice, c'est une matrice de même taille. C'est logique, puisqu'on soustrait l'un de l'autre à chaque pas de descente. Et c'est un excellent moyen de vérifier une formule.
+
+Ensuite, quatre formules de base, qui ressemblent à celles que vous connaissez pour une seule variable. Par exemple, le gradient de la norme au carré est deux fois le vecteur, comme la dérivée de x carré est deux x.
+
+Puis la règle clé de la rétropropagation : dans la passe avant, une couche multiplie par sa matrice de poids ; dans la passe arrière, le gradient revient multiplié par la transposée. Avec elle, on retrouve en trois lignes le gradient de l'erreur quadratique de la semaine sept.
+
+Enfin, le gradient par rapport à une matrice de poids. C'est un produit extérieur : une colonne fois une ligne. Sur la figure du cours, des rectangles montrent comment les tailles s'emboîtent.
+
+À la fin du cours, vous saurez écrire vous-même la passe arrière d'une couche linéaire. Bonne découverte !

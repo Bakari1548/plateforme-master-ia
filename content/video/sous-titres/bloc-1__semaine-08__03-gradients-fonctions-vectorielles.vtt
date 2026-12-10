@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.684
+Un réseau a des matrices de poids immenses.
+
+2
+00:00:02.784 --> 00:00:05.986
+Ce cours montre comment calculer tous les gradients
+
+3
+00:00:06.086 --> 00:00:08.900
+d'un coup, avec des vecteurs et des matrices.
+
+4
+00:00:09.566 --> 00:00:12.887
+Première règle : le gradient a toujours la forme de la
+
+5
+00:00:12.987 --> 00:00:16.751
+variable. Par rapport à une matrice de trois lignes et quatre
+
+6
+00:00:16.851 --> 00:00:20.741
+colonnes, c'est une matrice de trois lignes et quatre colonnes.
+
+7
+00:00:20.833 --> 00:00:24.594
+C'est logique : à chaque pas de descente, on soustrait l'un
+
+8
+00:00:24.694 --> 00:00:28.783
+de l'autre. Et c'est un excellent moyen de vérifier une formule.
+
+9
+00:00:29.466 --> 00:00:33.331
+Ensuite, quelques formules de base. Elles ressemblent beaucoup à
+
+10
+00:00:33.431 --> 00:00:36.491
+celles que vous connaissez pour une seule variable.
+
+11
+00:00:37.166 --> 00:00:41.397
+Voici la règle clé de la rétropropagation. Dans la passe avant,
+
+12
+00:00:41.497 --> 00:00:45.866
+une couche multiplie le vecteur d'entrée par sa matrice de poids.
+
+13
+00:00:45.966 --> 00:00:49.612
+Dans la passe arrière, le gradient revient multiplié par
+
+14
+00:00:49.712 --> 00:00:53.090
+la transposée. Les tailles le confirment : on repart
+
+15
+00:00:53.190 --> 00:00:55.766
+de trois nombres, et on retrouve quatre.
+
+16
+00:00:56.466 --> 00:01:00.416
+Enfin, le gradient par rapport à une matrice de poids. C'est un
+
+17
+00:01:00.516 --> 00:01:04.916
+produit extérieur : la colonne des résidus, fois la ligne des entrées.
+
+18
+00:01:05.000 --> 00:01:08.835
+Les poids reliés à la plus grande entrée reçoivent le plus grand
+
+19
+00:01:08.935 --> 00:01:12.525
+gradient : ce sont eux qui ont le plus d'effet sur l'erreur.
+
+20
+00:01:13.200 --> 00:01:16.711
+À retenir : avec ces règles, on écrit la passe arrière
+
+21
+00:01:16.811 --> 00:01:20.925
+d'une couche en deux lignes. Place au cours ! Bonne découverte.

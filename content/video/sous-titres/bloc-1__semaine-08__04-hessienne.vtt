@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.277
+Le gradient dit dans quelle direction descendre. La
+
+2
+00:00:03.377 --> 00:00:06.125
+hessienne dit comment le terrain se courbe.
+
+3
+00:00:06.800 --> 00:00:10.488
+La hessienne est la matrice de toutes les dérivées secondes.
+
+4
+00:00:10.588 --> 00:00:14.025
+Elle est symétrique, et c'est la jacobienne du gradient.
+
+5
+00:00:14.100 --> 00:00:17.293
+Elle complète le développement de Taylor : après
+
+6
+00:00:17.393 --> 00:00:19.900
+le plan tangent, un terme de courbure.
+
+7
+00:00:20.566 --> 00:00:23.813
+Ses valeurs propres mesurent la courbure dans chaque
+
+8
+00:00:23.913 --> 00:00:27.159
+direction propre. Une grande valeur propre, c'est un
+
+9
+00:00:27.259 --> 00:00:29.991
+ravin ; une petite, un terrain presque plat.
+
+10
+00:00:30.066 --> 00:00:34.313
+En un point critique, leurs signes disent tout : minimum, maximum
+
+11
+00:00:34.413 --> 00:00:37.791
+ou col. Pour deux, cent, ou un million de variables.
+
+12
+00:00:38.466 --> 00:00:42.589
+La hessienne règle aussi la descente de gradient. La direction
+
+13
+00:00:42.689 --> 00:00:46.131
+la plus courbée impose le pas maximal. Et le rapport
+
+14
+00:00:46.231 --> 00:00:49.741
+des courbures dit à quel point la vallée est étroite.
+
+15
+00:00:49.833 --> 00:00:54.444
+Exemple : en centrant les données des salaires, la vallée devient presque
+
+16
+00:00:54.544 --> 00:00:58.058
+ronde. Il faut sept pas au lieu de près de quatre cents.
+
+17
+00:00:58.733 --> 00:01:01.676
+La méthode de Newton utilise la courbure pour
+
+18
+00:01:01.776 --> 00:01:05.259
+sauter directement au fond. Sur cette vallée étroite,
+
+19
+00:01:05.359 --> 00:01:08.708
+la descente de gradient zigzague pendant vingt pas.
+
+20
+00:01:08.800 --> 00:01:12.425
+Newton, lui, arrive au minimum en un seul saut.
+
+21
+00:01:12.500 --> 00:01:16.062
+Mais pour un réseau d'un million de paramètres, la hessienne
+
+22
+00:01:16.162 --> 00:01:20.275
+aurait mille milliards de coefficients. C'est pourquoi on s'en passe.
+
+23
+00:01:20.966 --> 00:01:24.911
+À retenir : la hessienne explique la vitesse et la stabilité
+
+24
+00:01:25.011 --> 00:01:29.091
+de la descente de gradient. Place au cours ! Bonne découverte.
