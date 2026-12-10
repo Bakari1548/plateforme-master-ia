@@ -1679,6 +1679,162 @@ def beta_posterior():
     enregistrer(fig, S12, "beta-posterior.svg")
 
 
+# ---------------------------------------------------------------- semaine 13
+
+S13 = "bloc-1/semaine-13"
+
+
+def convexe_non_convexe():
+    """Cours 1 : x⁴ − 4x² + x (deux creux) et une parabole convexe avec une corde."""
+    f = lambda x: x**4 - 4 * x**2 + x
+    df = lambda x: 4 * x**3 - 8 * x + 1
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.9))
+    x = np.linspace(-2.2, 2.1, 400)
+    g.plot(x, f(x), color=ENCRE, lw=2.2)
+    for depart, couleur in [(-2.0, BLEU), (2.0, AMBRE)]:
+        xs = [depart]
+        for _ in range(12):
+            xs.append(xs[-1] - 0.02 * df(xs[-1]))
+        xs = np.array(xs)
+        g.plot(xs, f(xs), "o-", color=couleur, ms=4, lw=1.2, mew=0)
+    g.annotate("minimum global", (-1.47, f(-1.47)), (-1.3, -7.2), fontsize=10, color=BLEU, ha="center")
+    g.annotate("minimum local", (1.35, f(1.35)), (1.25, -4.6), fontsize=10, color=AMBRE, ha="center")
+    g.set_ylim(-8, 8)
+    g.set_title("non convexe : la descente s'arrête dans le creux le plus proche", fontsize=10.5, color=ENCRE)
+    x = np.linspace(-2, 2, 200)
+    d.plot(x, x**2 + 0.3 * x, color=ENCRE, lw=2.2)
+    a, b = -1.6, 1.3
+    d.plot([a, b], [a**2 + 0.3 * a, b**2 + 0.3 * b], "o-", color=VERT, lw=1.8, ms=5)
+    d.text(-0.3, 2.6, "corde au-dessus de la courbe", fontsize=10, color=VERT, ha="center", bbox=BOITE)
+    d.set_title("convexe : un seul creux", fontsize=10.5, color=ENCRE)
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S13, "convexe-non-convexe.svg")
+
+
+def taux_apprentissage():
+    """Cours 2 : descente sur w² avec η = 0,01, 0,1 et 1,1 ; courbes de perte."""
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.9))
+    w = np.linspace(-7.5, 7.5, 300)
+    g.plot(w, w**2, color=GRILLE, lw=1.5)
+    for eta, couleur, nom, depart in [(0.01, DOUX, "η = 0,01", -5.0), (0.1, BLEU, "η = 0,1", 5.0), (1.1, ROUGE, "η = 1,1", 2.0)]:
+        ws = [depart]
+        for _ in range(15 if eta < 1 else 6):
+            ws.append(ws[-1] * (1 - 2 * eta))
+        ws = np.array(ws)
+        g.plot(ws, ws**2, "o-", color=couleur, ms=4.5, lw=1, mew=0, label=nom)
+        t = np.arange(40)
+        d.semilogy(t, (5 * (1 - 2 * eta) ** t) ** 2, color=couleur, lw=2.2, label=nom)
+    g.set_ylim(-1, 56)
+    g.set_xlabel("w")
+    g.legend(frameon=False, fontsize=9.5, loc="upper center")
+    d.set_ylim(1e-6, 1e8)
+    d.set_xlabel("étape")
+    d.set_ylabel("perte w²")
+    d.legend(frameon=False, fontsize=9.5)
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S13, "taux-apprentissage.svg")
+
+
+def sgd_trajectoires():
+    """Cours 3 : trajectoires de la descente complète et des mini-lots ; perte selon les exemples vus."""
+    rng = np.random.default_rng(0)
+    n = 2000
+    X = rng.normal(size=(n, 2)) * np.array([1.0, 0.4])
+    y = X @ np.array([2.0, -3.0]) + rng.normal(0, 1, n)
+    perte = lambda w: np.mean((X @ w - y) ** 2)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 4.1))
+    a, b = np.meshgrid(np.linspace(-1, 4, 120), np.linspace(-5, 1, 120))
+    Z = np.array([[perte(np.array([u, v])) for u, v in zip(lu, lv)] for lu, lv in zip(a, b)])
+    g.contour(a, b, Z, levels=12, colors=GRILLE, linewidths=0.9)
+    w = np.zeros(2)
+    complet = [w.copy()]
+    for _ in range(30):
+        w = w - 0.3 * 2 / n * X.T @ (X @ w - y)
+        complet.append(w.copy())
+    w = np.zeros(2)
+    lots = [w.copy()]
+    for _ in range(150):
+        i = rng.integers(0, n, 16)
+        w = w - 0.05 * 2 / 16 * X[i].T @ (X[i] @ w - y[i])
+        lots.append(w.copy())
+    complet, lots = np.array(complet), np.array(lots)
+    g.plot(lots[:, 0], lots[:, 1], "-", color=AMBRE, lw=1, label="mini-lots de 16")
+    g.plot(complet[:, 0], complet[:, 1], "o-", color=BLEU, ms=3, lw=1.5, mew=0, label="descente complète")
+    g.plot([2], [-3], "*", color=ENCRE, ms=12)
+    g.legend(frameon=False, fontsize=9.5, loc="lower left")
+    g.set_xlabel("w₁")
+    g.set_ylabel("w₂")
+    vus_complet = np.arange(len(complet)) * n
+    vus_lots = np.arange(len(lots)) * 16
+    d.plot(vus_complet[:6], [perte(w) for w in complet[:6]], "o-", color=BLEU, lw=2, ms=4, mew=0, label="descente complète")
+    d.plot(vus_lots, [perte(w) for w in lots], color=AMBRE, lw=1.3, label="mini-lots de 16")
+    d.set_xlabel("exemples parcourus")
+    d.set_ylabel("perte")
+    d.set_xlim(0, 2400)
+    d.legend(frameon=False, fontsize=9.5)
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S13, "sgd-trajectoires.svg")
+
+
+def momentum():
+    """Cours 4 : descente simple et momentum dans la vallée x² + 50y²."""
+    grad = lambda p: np.array([2 * p[0], 100 * p[1]])
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    a, b = np.meshgrid(np.linspace(-11, 11, 200), np.linspace(-1.3, 1.3, 200))
+    ax.contour(a, b, a**2 + 50 * b**2, levels=[1, 5, 15, 35, 60, 100, 150], colors=GRILLE, linewidths=0.9)
+    p = np.array([10.0, 1.0])
+    simple = [p]
+    for _ in range(60):
+        p = p - 0.019 * grad(p)
+        simple.append(p)
+    p, v = np.array([10.0, 1.0]), np.zeros(2)
+    mom = [p]
+    for _ in range(60):
+        v = 0.9 * v + grad(p)
+        p = p - 0.01 * v
+        mom.append(p)
+    simple, mom = np.array(simple), np.array(mom)
+    ax.plot(simple[:, 0], simple[:, 1], "o-", color=DOUX, ms=3, lw=1, mew=0, label="descente simple (η = 0,019)")
+    ax.plot(mom[:, 0], mom[:, 1], "o-", color=BLEU, ms=3, lw=1.6, mew=0, label="momentum (η = 0,01, β = 0,9)")
+    ax.plot([0], [0], "*", color=ENCRE, ms=12)
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_title("60 premières étapes depuis (10, 1)", fontsize=10.5, color=ENCRE)
+    ax.legend(frameon=False, fontsize=9.5, loc="lower left")
+    fig.tight_layout()
+    enregistrer(fig, S13, "momentum.svg")
+
+
+def lagrange():
+    """Cours 5 : cercles de niveau de x² + y², droite x + 2y = 5 tangente en (1, 2)."""
+    fig, ax = plt.subplots(figsize=(5, 4.7))
+    t = np.linspace(0, 2 * np.pi, 300)
+    for r in [1, 1.6, np.sqrt(5), 2.9, 3.5]:
+        ax.plot(r * np.cos(t), r * np.sin(t), color=BLEU if abs(r - np.sqrt(5)) < 1e-9 else GRILLE,
+                lw=2 if abs(r - np.sqrt(5)) < 1e-9 else 1)
+    x = np.linspace(-1.5, 4, 50)
+    ax.plot(x, (5 - x) / 2, color=AMBRE, lw=2.2)
+    ax.text(3.2, 1.25, "x + 2y = 5", fontsize=10.5, color=AMBRE, bbox=BOITE)
+    ax.plot([1], [2], "o", color=ENCRE, ms=6)
+    ax.annotate("", (1.6, 3.2), (1, 2), arrowprops=dict(arrowstyle="-|>", color=BLEU, lw=2))
+    ax.annotate("", (1.3, 2.6), (1, 2), arrowprops=dict(arrowstyle="-|>", color=AMBRE, lw=2))
+    ax.text(1.7, 3.2, r"$\nabla f$", fontsize=12, color=BLEU)
+    ax.text(0.55, 2.65, r"$\nabla g$", fontsize=12, color=AMBRE)
+    ax.text(0.35, 1.5, "(1, 2)", fontsize=10, color=ENCRE)
+    ax.set_xlim(-3.7, 4)
+    ax.set_ylim(-3.7, 3.9)
+    ax.set_aspect("equal")
+    ax.grid(True, color=GRILLE, lw=0.6)
+    fig.tight_layout()
+    enregistrer(fig, S13, "lagrange.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -1690,5 +1846,6 @@ if __name__ == "__main__":
                    frequences_bayes, loi_deux_des, trois_lois, meme_esperance, convergence_pi,
                    densite_aire, trois_densites, correlations, normale_bivariee, loi_grands_nombres, tcl_exponentielle,
                    cibles_biais_variance, vraisemblance_clics, pertes, l1_l2,
-                   ic_simulation, p_valeur, ab_test, bootstrap_medianes, beta_posterior]:
+                   ic_simulation, p_valeur, ab_test, bootstrap_medianes, beta_posterior,
+                   convexe_non_convexe, taux_apprentissage, sgd_trajectoires, momentum, lagrange]:
         figure()

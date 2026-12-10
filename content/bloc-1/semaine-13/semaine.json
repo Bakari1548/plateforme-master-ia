@@ -1,0 +1,27 @@
+{
+  "bloc": 1,
+  "numero": 13,
+  "titre": "Optimisation",
+  "objectif": "Comprendre comment un modèle apprend, et pourquoi l'entraînement échoue parfois : convexité, descente de gradient et taux d'apprentissage, gradient stochastique et mini-lots, momentum et Adam, contraintes et multiplicateurs de Lagrange.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "3Blue1Brown — Gradient descent, how neural networks learn",
+      "url": "https://www.youtube.com/watch?v=IHZwWFHWa-w",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "Distill — Why Momentum Really Works (Gabriel Goh), article interactif",
+      "url": "https://distill.pub/2017/momentum/",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Mathematics for Machine Learning, chapitre 7 (optimisation continue)",
+      "url": "https://mml-book.github.io/",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

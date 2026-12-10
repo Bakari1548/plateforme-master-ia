@@ -1,0 +1,11 @@
+Ce cours explique comment on entraîne des modèles sur des millions d'exemples : avec le gradient stochastique et les mini-lots.
+
+Le gradient exact d'une perte est une moyenne sur tous les exemples. Pour faire un seul pas, il faudrait donc parcourir tout le jeu de données. C'est beaucoup trop lent. L'idée est d'estimer ce gradient sur un petit paquet d'exemples tirés au hasard, un mini-lot, puis de faire un pas, et de recommencer avec le paquet suivant.
+
+Chaque pas est approximatif, mais on en fait beaucoup plus. Sur la figure du cours, la trajectoire des mini-lots est bruitée, mais elle atteint le minimum bien plus vite que la descente complète, pour le même calcul.
+
+Vous apprendrez le vocabulaire que vous retrouverez dans toutes les bibliothèques : époque, taille de lot. Vous verrez que le bruit du gradient diminue comme un sur la racine de la taille du lot, et pourquoi le choix de cette taille est un compromis.
+
+Enfin, vous comprendrez pourquoi on fait décroître le taux d'apprentissage au fil de l'entraînement : avec un taux constant, les paramètres tremblent autour du minimum sans jamais s'y poser.
+
+À la fin du cours, vous saurez choisir une taille de lot et un calendrier de taux. Bonne découverte !
