@@ -399,6 +399,41 @@
       "duree": 87.3,
       "taille": 1220178,
       "sousTitres": "sous-titres/bloc-1__semaine-11__04-estimation-map-regularisation.vtt"
+    },
+    "bloc-1/semaine-12/01-intervalles-confiance": {
+      "cle": "video/bloc-1/semaine-12/01-intervalles-confiance-30584edc.mp4",
+      "sha256": "30584edcccf32cb81cf51d756247960233550cbd6e65c1349dc5f6622162994c",
+      "duree": 89.9,
+      "taille": 1208195,
+      "sousTitres": "sous-titres/bloc-1__semaine-12__01-intervalles-confiance.vtt"
+    },
+    "bloc-1/semaine-12/02-tests-hypothese-p-valeur": {
+      "cle": "video/bloc-1/semaine-12/02-tests-hypothese-p-valeur-d224ca61.mp4",
+      "sha256": "d224ca61778c9e6de94af16ea27d4708d8478df39c089bba82729b2f78472ddd",
+      "duree": 91.0,
+      "taille": 1341767,
+      "sousTitres": "sous-titres/bloc-1__semaine-12__02-tests-hypothese-p-valeur.vtt"
+    },
+    "bloc-1/semaine-12/03-test-ab": {
+      "cle": "video/bloc-1/semaine-12/03-test-ab-f8709141.mp4",
+      "sha256": "f8709141f7ad65f328ffd9eec5d330215aa4e51d85083a2d74a98cf4415a66c9",
+      "duree": 86.6,
+      "taille": 1155458,
+      "sousTitres": "sous-titres/bloc-1__semaine-12__03-test-ab.vtt"
+    },
+    "bloc-1/semaine-12/04-bootstrap": {
+      "cle": "video/bloc-1/semaine-12/04-bootstrap-80235aa7.mp4",
+      "sha256": "80235aa7842159269476f1f46c55358658e244a85adf3b732f9bcbd7f7793ba7",
+      "duree": 84.7,
+      "taille": 1297956,
+      "sousTitres": "sous-titres/bloc-1__semaine-12__04-bootstrap.vtt"
+    },
+    "bloc-1/semaine-12/05-inference-bayesienne": {
+      "cle": "video/bloc-1/semaine-12/05-inference-bayesienne-0619619b.mp4",
+      "sha256": "0619619bc1808d5647cf523ed1e4983bd39f8ec8d9d4b414c600ee892acef65b",
+      "duree": 89.9,
+      "taille": 1194380,
+      "sousTitres": "sous-titres/bloc-1__semaine-12__05-inference-bayesienne.vtt"
     }
   }
 }

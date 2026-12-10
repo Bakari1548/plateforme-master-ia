@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.977
+Comment obtenir l'intervalle de confiance d'une médiane, ou
+
+2
+00:00:04.077 --> 00:00:07.157
+d'un score F1, quand aucune formule n'existe ?
+
+3
+00:00:07.257 --> 00:00:10.475
+Avec une idée étonnamment simple : le bootstrap.
+
+4
+00:00:11.166 --> 00:00:15.436
+Voici douze délais de livraison. Leur médiane vaut cinq jours. Mais
+
+5
+00:00:15.536 --> 00:00:19.741
+avec d'autres commandes, elle aurait été différente : de combien ?
+
+6
+00:00:19.833 --> 00:00:24.407
+L'idée du bootstrap : faire comme si l'échantillon était la population.
+
+7
+00:00:24.507 --> 00:00:28.358
+On tire douze valeurs dans nos propres données, avec remise.
+
+8
+00:00:28.433 --> 00:00:31.994
+Certaines valeurs apparaissent deux fois, d'autres pas du
+
+9
+00:00:32.094 --> 00:00:34.564
+tout. On calcule la médiane de ce nouvel
+
+10
+00:00:34.664 --> 00:00:37.583
+échantillon, puis on recommence dix mille fois.
+
+11
+00:00:38.266 --> 00:00:42.954
+Les dix mille médianes forment un histogramme. Sa dispersion imite
+
+12
+00:00:43.054 --> 00:00:47.016
+la variabilité de la médiane d'un échantillon à l'autre.
+
+13
+00:00:47.100 --> 00:00:50.597
+Il suffit de prendre ses percentiles deux virgule cinq et
+
+14
+00:00:50.697 --> 00:00:55.267
+quatre-vingt-dix-sept virgule cinq : l'intervalle va de trois virgule cinq
+
+15
+00:00:55.367 --> 00:00:58.675
+à huit jours. Il est dissymétrique, comme les données.
+
+16
+00:00:59.366 --> 00:01:04.153
+La méthode fonctionne pour n'importe quelle statistique, sans hypothèse sur
+
+17
+00:01:04.253 --> 00:01:07.996
+la loi des données. Une seule règle d'or : rééchantillonner
+
+18
+00:01:08.096 --> 00:01:11.254
+l'unité qui a été tirée au hasard, par exemple les
+
+19
+00:01:11.354 --> 00:01:14.316
+exemples de test quand on compare deux modèles.
+
+20
+00:01:15.000 --> 00:01:18.887
+À retenir : avec le bootstrap, chacun de vos scores peut
+
+21
+00:01:18.987 --> 00:01:23.800
+avoir son intervalle de confiance. Place au cours ! Bonne découverte.

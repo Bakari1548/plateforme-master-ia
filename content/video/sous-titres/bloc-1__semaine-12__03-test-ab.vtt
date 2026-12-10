@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.111
+Un nouveau bouton, un nouveau modèle : font-ils vraiment mieux ?
+
+2
+00:00:04.211 --> 00:00:08.125
+La méthode de référence pour le savoir s'appelle le test A-B.
+
+3
+00:00:08.800 --> 00:00:12.607
+Chaque visiteur est envoyé au hasard vers l'ancienne version
+
+4
+00:00:12.707 --> 00:00:15.798
+ou la nouvelle. Grâce au hasard, les deux groupes
+
+5
+00:00:15.898 --> 00:00:19.250
+se ressemblent en tout, sauf sur le changement testé.
+
+6
+00:00:19.933 --> 00:00:24.240
+Après une semaine, la version B convertit six virgule vingt-cinq
+
+7
+00:00:24.340 --> 00:00:27.958
+pour cent des visiteurs, contre cinq pour cent pour A.
+
+8
+00:00:28.033 --> 00:00:31.473
+Le test z compare l'écart à son erreur standard
+
+9
+00:00:31.573 --> 00:00:35.239
+: z vaut deux virgule quatre-trois, et la p-valeur
+
+10
+00:00:35.339 --> 00:00:39.683
+zéro virgule zéro un cinq. La différence est significative.
+
+11
+00:00:39.766 --> 00:00:42.841
+Mais le plus utile est l'intervalle de confiance du
+
+12
+00:00:42.941 --> 00:00:45.705
+gain : entre zéro virgule deux et deux virgule
+
+13
+00:00:45.805 --> 00:00:49.191
+trois points. C'est lui qu'il faut présenter à l'équipe.
+
+14
+00:00:49.866 --> 00:00:53.934
+Le nombre de visiteurs se calcule avant de commencer. Pour détecter
+
+15
+00:00:54.034 --> 00:00:56.796
+un passage de cinq à six pour cent, il en faut
+
+16
+00:00:56.896 --> 00:01:00.529
+environ huit mille trois cents par version. Et un effet deux
+
+17
+00:01:00.629 --> 00:01:03.266
+fois plus petit en demande quatre fois plus.
+
+18
+00:01:03.966 --> 00:01:07.870
+Dernier piège : regarder la p-valeur tous les jours et s'arrêter
+
+19
+00:01:07.970 --> 00:01:12.187
+dès qu'elle passe sous cinq pour cent. Avec deux versions identiques,
+
+20
+00:01:12.287 --> 00:01:15.941
+on déclare alors un faux gagnant près d'une fois sur quatre.
+
+21
+00:01:16.633 --> 00:01:20.484
+À retenir : un test A-B se prépare avant de commencer, et
+
+22
+00:01:20.584 --> 00:01:25.683
+ne s'interrompt pas au premier résultat. Place au cours ! Bonne découverte.

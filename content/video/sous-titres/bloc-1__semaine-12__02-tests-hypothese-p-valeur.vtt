@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.578
+Une pièce donne soixante faces sur cent lancers. Est-elle
+
+2
+00:00:03.678 --> 00:00:06.675
+truquée ? Ce cours présente l'outil qui répond à
+
+3
+00:00:06.775 --> 00:00:09.450
+ce genre de question : le test d'hypothèse.
+
+4
+00:00:10.133 --> 00:00:13.910
+Le raisonnement ressemble à un procès. On suppose d'abord qu'il
+
+5
+00:00:14.010 --> 00:00:17.050
+ne se passe rien : c'est l'hypothèse nulle. Puis on
+
+6
+00:00:17.150 --> 00:00:20.558
+regarde si les données seraient surprenantes dans ce cas.
+
+7
+00:00:20.633 --> 00:00:23.765
+Si elles le sont vraiment, on rejette l'hypothèse
+
+8
+00:00:23.865 --> 00:00:27.458
+nulle. Comme au tribunal, l'accusé est présumé innocent.
+
+9
+00:00:28.133 --> 00:00:31.837
+Si la pièce est équilibrée, le nombre de faces suit une
+
+10
+00:00:31.937 --> 00:00:36.333
+loi binomiale, centrée sur cinquante, avec un écart-type de cinq.
+
+11
+00:00:36.400 --> 00:00:40.146
+On a observé soixante. La p-valeur est la probabilité, si
+
+12
+00:00:40.246 --> 00:00:43.993
+la pièce est équilibrée, d'un écart au moins aussi grand,
+
+13
+00:00:44.093 --> 00:00:47.030
+dans un sens ou dans l'autre : la surface des
+
+14
+00:00:47.130 --> 00:00:50.675
+deux queues. Ici, environ zéro virgule zéro cinq sept.
+
+15
+00:00:50.766 --> 00:00:53.551
+Au seuil habituel de cinq pour cent, on ne rejette
+
+16
+00:00:53.651 --> 00:00:57.128
+pas l'hypothèse d'une pièce équilibrée. Mais on n'a pas prouvé
+
+17
+00:00:57.228 --> 00:01:00.416
+qu'elle l'est : les données ne suffisent pas, c'est tout.
+
+18
+00:01:01.100 --> 00:01:06.023
+Attention aux contresens. Une p-valeur n'est pas la probabilité que l'hypothèse
+
+19
+00:01:06.123 --> 00:01:09.775
+nulle soit vraie, ni une mesure de l'importance de l'effet.
+
+20
+00:01:09.866 --> 00:01:13.928
+Et méfiez-vous des comparaisons multiples : avec vingt tests sur
+
+21
+00:01:14.028 --> 00:01:17.505
+des données sans aucun effet, on a presque deux chances
+
+22
+00:01:17.605 --> 00:01:21.016
+sur trois d'obtenir au moins un résultat significatif.
+
+23
+00:01:21.700 --> 00:01:25.615
+À retenir : une p-valeur mesure la surprise des données sous
+
+24
+00:01:25.715 --> 00:01:30.100
+l'hypothèse nulle, rien de plus. Place au cours ! Bonne découverte.
