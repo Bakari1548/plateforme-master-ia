@@ -266,6 +266,26 @@
       "cle": "audio/bloc-1/semaine-10/05-theoreme-central-limite-f595327e.mp3",
       "sha256": "f595327e0e34bdc116220390760113781cc70c6bc3d1024b928e9c56a0a78812",
       "duree": 79.7
+    },
+    "bloc-1/semaine-11/01-estimateurs-biais-variance": {
+      "cle": "audio/bloc-1/semaine-11/01-estimateurs-biais-variance-ec87fef1.mp3",
+      "sha256": "ec87fef1a6f55008e109db45068c93bfd6cd031186bdeec11e69cad3b3525d34",
+      "duree": 87.2
+    },
+    "bloc-1/semaine-11/02-maximum-vraisemblance": {
+      "cle": "audio/bloc-1/semaine-11/02-maximum-vraisemblance-961ad30b.mp3",
+      "sha256": "961ad30b6d3f10c7e64351b5e955c53ec41707df062d61f77f098ca7a2eb1a09",
+      "duree": 79.7
+    },
+    "bloc-1/semaine-11/03-vraisemblance-fonctions-perte": {
+      "cle": "audio/bloc-1/semaine-11/03-vraisemblance-fonctions-perte-7fcd5c9b.mp3",
+      "sha256": "7fcd5c9b99863fc266336c903befe0bc7635c1676449a685af13065f64317e52",
+      "duree": 87.0
+    },
+    "bloc-1/semaine-11/04-estimation-map-regularisation": {
+      "cle": "audio/bloc-1/semaine-11/04-estimation-map-regularisation-7aff2fb3.mp3",
+      "sha256": "7aff2fb39ff59cc74b12ed434d9089fddfbc4feceda5ef693c47daafc152b048",
+      "duree": 87.2
     }
   },
   "vitesse": "0.9"
