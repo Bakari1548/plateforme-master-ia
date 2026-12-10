@@ -469,6 +469,41 @@
       "duree": 81.0,
       "taille": 1136887,
       "sousTitres": "sous-titres/bloc-1__semaine-13__05-contraintes-lagrange.vtt"
+    },
+    "bloc-1/semaine-14/01-entropie": {
+      "cle": "video/bloc-1/semaine-14/01-entropie-adfaec5a.mp4",
+      "sha256": "adfaec5a8f8de9c4bf095b5c9087552069f564b4bd9071bf6445a1acd9938fcf",
+      "duree": 68.6,
+      "taille": 899440,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__01-entropie.vtt"
+    },
+    "bloc-1/semaine-14/02-entropie-croisee": {
+      "cle": "video/bloc-1/semaine-14/02-entropie-croisee-e44bfd71.mp4",
+      "sha256": "e44bfd714fa0cdf38925129f30ef6b7f0c92788f2cae34e76389237dba51c562",
+      "duree": 75.6,
+      "taille": 1032836,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__02-entropie-croisee.vtt"
+    },
+    "bloc-1/semaine-14/03-divergence-kullback-leibler": {
+      "cle": "video/bloc-1/semaine-14/03-divergence-kullback-leibler-a99a169d.mp4",
+      "sha256": "a99a169def68176286859b714c0d97da350afcf4310fe2dd4baf0a5459240be8",
+      "duree": 65.2,
+      "taille": 865855,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__03-divergence-kullback-leibler.vtt"
+    },
+    "bloc-1/semaine-14/04-information-mutuelle": {
+      "cle": "video/bloc-1/semaine-14/04-information-mutuelle-a82f8604.mp4",
+      "sha256": "a82f86046dafc458dfe976892ec3c1290b19ddbc5c66411431e9cd7ff3f8d555",
+      "duree": 73.5,
+      "taille": 1019310,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__04-information-mutuelle.vtt"
+    },
+    "bloc-1/semaine-14/05-preparer-examen-bloc": {
+      "cle": "video/bloc-1/semaine-14/05-preparer-examen-bloc-a6992ca0.mp4",
+      "sha256": "a6992ca0fb72e4cf8d52886a2f847f5c2f03e879ea23052e271c64b96b2e00b6",
+      "duree": 72.5,
+      "taille": 1062098,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__05-preparer-examen-bloc.vtt"
     }
   }
 }
