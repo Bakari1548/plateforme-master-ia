@@ -1571,6 +1571,114 @@ def l1_l2():
     enregistrer(fig, S11, "l1-l2.svg")
 
 
+# ---------------------------------------------------------------- semaine 12
+
+S12 = "bloc-1/semaine-12"
+
+
+def ic_simulation():
+    """Cours 1 : cent intervalles de confiance à 95 % autour de la vraie moyenne 10."""
+    from scipy import stats
+
+    rng = np.random.default_rng(4)
+    fig, ax = plt.subplots(figsize=(8, 5.2))
+    t = stats.t.ppf(0.975, 29)
+    manques = 0
+    for i in range(100):
+        x = rng.normal(10, 2, 30)
+        m, h = x.mean(), t * x.std(ddof=1) / np.sqrt(30)
+        ok = m - h < 10 < m + h
+        manques += not ok
+        ax.plot([m - h, m + h], [i, i], color=BLEU if ok else ROUGE, lw=1.6 if ok else 2.2)
+        ax.plot([m], [i], "o", color=BLEU if ok else ROUGE, ms=2.5, mew=0)
+    ax.axvline(10, color=AMBRE, lw=2)
+    ax.set_yticks([])
+    ax.set_xlabel("intervalle de confiance à 95 % de chaque échantillon")
+    ax.set_title(f"100 échantillons de 30 valeurs : {100 - manques} intervalles contiennent la vraie moyenne (10)",
+                 fontsize=11, color=ENCRE)
+    ax.grid(True, axis="x", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S12, "ic-simulation.svg")
+
+
+def p_valeur():
+    """Cours 2 : loi binomiale B(100 ; 0,5), queues au-delà de 60 et en deçà de 40."""
+    from scipy import stats
+
+    k = np.arange(25, 76)
+    pk = stats.binom.pmf(k, 100, 0.5)
+    queue = (k >= 60) | (k <= 40)
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    ax.bar(k[~queue], pk[~queue], width=0.85, color=DOUX)
+    ax.bar(k[queue], pk[queue], width=0.85, color=ROUGE)
+    ax.axvline(50, color=ENCRE, lw=1, ls=":")
+    ax.text(63, 0.05, "60 faces ou plus\n40 faces ou moins\nprobabilité totale ≈ 0,057", fontsize=10, color=ROUGE, bbox=BOITE)
+    ax.set_xlabel("nombre de faces sur 100 lancers (pièce équilibrée)")
+    ax.set_ylabel("probabilité")
+    ax.grid(True, axis="y", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S12, "p-valeur.svg")
+
+
+def ab_test():
+    """Cours 3 : incertitude sur les taux de conversion de A (5 %) et B (6,25 %)."""
+    from scipy import stats
+
+    x = np.linspace(0.035, 0.08, 400)
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    for taux, nom, couleur in [(0.05, "A : 200 / 4 000", DOUX), (0.0625, "B : 250 / 4 000", BLEU)]:
+        es = np.sqrt(taux * (1 - taux) / 4000)
+        y = stats.norm.pdf(x, taux, es)
+        ax.plot(x * 100, y, color=couleur, lw=2.2, label=nom)
+        ax.fill_between(x * 100, y, color=couleur, alpha=0.18)
+    ax.set_xlabel("taux de conversion (%)")
+    ax.set_yticks([])
+    ax.legend(frameon=False, fontsize=10)
+    ax.grid(True, axis="x", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S12, "ab-test.svg")
+
+
+def bootstrap_medianes():
+    """Cours 4 : 10 000 médianes bootstrap des 12 délais de livraison."""
+    d = np.array([2, 3, 3, 4, 4, 5, 5, 6, 7, 9, 14, 21])
+    rng = np.random.default_rng(42)
+    med = np.median(d[rng.integers(0, len(d), size=(10_000, len(d)))], axis=1)
+    valeurs, effectifs = np.unique(med, return_counts=True)
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    ax.bar(valeurs, effectifs, width=0.4, color=BLEU)
+    bas, haut = np.percentile(med, [2.5, 97.5])
+    for v in (bas, haut):
+        ax.axvline(v, color=AMBRE, lw=2, ls="--")
+    ax.text(haut + 0.3, effectifs.max() * 0.8, f"intervalle à 95 % :\n[{bas:g} ; {haut:g}] jours".replace(".", ","),
+            fontsize=10, color=AMBRE, bbox=BOITE)
+    ax.set_xlabel("médiane de l'échantillon bootstrap (jours)")
+    ax.set_ylabel("nombre d'échantillons")
+    ax.grid(True, axis="y", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S12, "bootstrap-medianes.svg")
+
+
+def beta_posterior():
+    """Cours 5 : a priori Beta(2, 38), vraisemblance de 7/20, a posteriori Beta(9, 51)."""
+    from scipy import stats
+
+    p = np.linspace(0.001, 0.7, 500)
+    fig, ax = plt.subplots(figsize=(8.5, 3.9))
+    a_priori = stats.beta.pdf(p, 2, 38)
+    vrais = stats.beta.pdf(p, 8, 14)  # vraisemblance normalisée
+    post = stats.beta.pdf(p, 9, 51)
+    ax.plot(p, a_priori, color=DOUX, lw=2, ls="--", label="a priori Beta(2, 38)")
+    ax.plot(p, vrais, color=AMBRE, lw=2.2, label="vraisemblance : 7 clics sur 20")
+    ax.plot(p, post, color=BLEU, lw=2.6, label="a posteriori Beta(9, 51)")
+    ax.set_xlabel("proportion de clics p")
+    ax.set_ylabel("densité")
+    ax.legend(frameon=False, fontsize=10)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S12, "beta-posterior.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -1581,5 +1689,6 @@ if __name__ == "__main__":
                    jacobienne_polaire, graphe_retropropagation, formes_gradients, newton_gradient, graphe_autodiff,
                    frequences_bayes, loi_deux_des, trois_lois, meme_esperance, convergence_pi,
                    densite_aire, trois_densites, correlations, normale_bivariee, loi_grands_nombres, tcl_exponentielle,
-                   cibles_biais_variance, vraisemblance_clics, pertes, l1_l2]:
+                   cibles_biais_variance, vraisemblance_clics, pertes, l1_l2,
+                   ic_simulation, p_valeur, ab_test, bootstrap_medianes, beta_posterior]:
         figure()

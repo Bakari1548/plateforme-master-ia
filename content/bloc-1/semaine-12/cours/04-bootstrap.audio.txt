@@ -1,0 +1,9 @@
+Ce cours présente une méthode simple et puissante pour mesurer l'incertitude de n'importe quel résultat : le bootstrap.
+
+Les formules des cours précédents couvrent la moyenne et la proportion. Mais comment obtenir l'intervalle de confiance d'une médiane, d'un score F1, ou de l'écart entre deux modèles ? L'idée du bootstrap est de faire comme si l'échantillon était la population. On tire dans ses propres données, avec remise, autant de valeurs qu'il y en a, on calcule la statistique, et on recommence dix mille fois.
+
+La dispersion des dix mille résultats imite la variabilité d'un échantillon à l'autre. Sur la figure du cours, l'histogramme des médianes bootstrap donne directement l'intervalle : il suffit de prendre ses percentiles deux virgule cinq et quatre-vingt-dix-sept virgule cinq.
+
+Vous verrez aussi comment comparer deux modèles évalués sur le même jeu de test, avec le bootstrap apparié, et la règle d'or : rééchantillonner l'unité qui a été tirée au hasard. Enfin, vous connaîtrez les limites de la méthode, en particulier pour les très petits échantillons et pour les valeurs extrêmes.
+
+À la fin du cours, vous saurez accompagner chacun de vos scores d'un intervalle de confiance. Bonne découverte !
