@@ -1,0 +1,11 @@
+On n'entraîne jamais un modèle sur toutes les données possibles, seulement sur un échantillon. Pourquoi a-t-on le droit de faire confiance à une moyenne calculée sur quelques milliers d'exemples ? Ce cours répond à cette question.
+
+La loi des grands nombres dit que la moyenne de nombreuses observations indépendantes se rapproche de la vraie espérance. Sur la figure du cours, cinq séries de lancers de dé partent dans tous les sens, puis se resserrent toutes autour de trois virgule cinq. C'est aussi elle qui dit que la fréquence d'un événement se rapproche de sa probabilité.
+
+Vous verrez une démonstration très courte, grâce à une inégalité qui marche pour toutes les lois : l'inégalité de Bienaymé-Tchebychev.
+
+Puis deux erreurs à éviter. Première erreur : croire que le hasard compense. Après dix pile, face n'est pas plus probable. Ce ne sont pas les nombres de pile et de face qui s'égalisent, mais leurs proportions. Seconde erreur : oublier que certaines lois n'ont pas d'espérance. Leur moyenne ne se stabilise jamais.
+
+Enfin, le lien avec l'IA : l'erreur moyenne d'un modèle sur ses données est une estimation de sa vraie erreur. C'est ce qui justifie d'entraîner et d'évaluer des modèles sur des échantillons, à condition que ces échantillons soient représentatifs.
+
+À la fin du cours, vous saurez pourquoi les moyennes sont fiables, et quand elles ne le sont pas. Bonne découverte !
