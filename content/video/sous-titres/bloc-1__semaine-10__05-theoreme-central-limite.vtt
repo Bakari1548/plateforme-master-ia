@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.727
+Dernier cours de la semaine, et peut-être
+
+2
+00:00:02.827 --> 00:00:05.900
+le résultat le plus étonnant des probabilités.
+
+3
+00:00:06.566 --> 00:00:10.664
+On part d'une loi très dissymétrique : la loi exponentielle.
+
+4
+00:00:10.764 --> 00:00:14.441
+Son histogramme ne ressemble pas du tout à une cloche.
+
+5
+00:00:14.533 --> 00:00:19.008
+Prenons la moyenne de deux valeurs : c'est encore dissymétrique.
+
+6
+00:00:19.100 --> 00:00:23.025
+La moyenne de cinq valeurs se rapproche de la cloche.
+
+7
+00:00:23.100 --> 00:00:25.627
+Et la moyenne de trente valeurs colle
+
+8
+00:00:25.727 --> 00:00:28.325
+presque parfaitement à la loi normale.
+
+9
+00:00:28.400 --> 00:00:31.273
+C'est le théorème central limite : la moyenne
+
+10
+00:00:31.373 --> 00:00:35.767
+de nombreuses variables indépendantes suit approximativement une loi
+
+11
+00:00:35.867 --> 00:00:38.675
+normale, quelle que soit leur loi de départ.
+
+12
+00:00:39.366 --> 00:00:42.708
+Conséquence directe : on peut donner une marge d'erreur
+
+13
+00:00:42.808 --> 00:00:45.899
+à une moyenne. C'est l'intervalle de confiance : la
+
+14
+00:00:45.999 --> 00:00:49.966
+moyenne, plus ou moins un virgule quatre-vingt-seize erreur type.
+
+15
+00:00:50.066 --> 00:00:53.967
+Pour l'indice de masse corporelle de quatre cent quarante-deux
+
+16
+00:00:54.067 --> 00:00:57.516
+patients, la moyenne est connue à quatre dixièmes près.
+
+17
+00:00:57.600 --> 00:00:59.802
+C'est aussi pourquoi un sondage
+
+18
+00:00:59.902 --> 00:01:02.700
+interroge environ deux mille personnes.
+
+19
+00:01:03.400 --> 00:01:06.795
+Voilà pourquoi la loi normale est partout : beaucoup de
+
+20
+00:01:06.895 --> 00:01:10.800
+grandeurs sont la somme de nombreux petits effets indépendants.
+
+21
+00:01:10.900 --> 00:01:14.024
+Mais pas toujours : des effets qui se multiplient,
+
+22
+00:01:14.124 --> 00:01:17.120
+qui dépendent les uns des autres, ou des valeurs
+
+23
+00:01:17.220 --> 00:01:20.925
+extrêmes trop fréquentes font exception. Vérifiez toujours.
+
+24
+00:01:21.600 --> 00:01:25.689
+À retenir : le théorème central limite transforme une moyenne
+
+25
+00:01:25.789 --> 00:01:29.535
+en une affirmation chiffrée, avec sa marge. C'est la fin
+
+26
+00:01:29.635 --> 00:01:33.175
+de la semaine dix. Place au cours ! Bonne découverte.

@@ -336,6 +336,41 @@
       "duree": 81.9,
       "taille": 1346436,
       "sousTitres": "sous-titres/bloc-1__semaine-09__05-simulation-monte-carlo.vtt"
+    },
+    "bloc-1/semaine-10/01-densite-fonction-repartition": {
+      "cle": "video/bloc-1/semaine-10/01-densite-fonction-repartition-6e29a874.mp4",
+      "sha256": "6e29a874d014aba3af88ce1f33df53d5b3e770db086a28a2f7aeedc4bfd7e0b1",
+      "duree": 85.3,
+      "taille": 1196190,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__01-densite-fonction-repartition.vtt"
+    },
+    "bloc-1/semaine-10/02-lois-uniforme-exponentielle-normale": {
+      "cle": "video/bloc-1/semaine-10/02-lois-uniforme-exponentielle-normale-9820ed8d.mp4",
+      "sha256": "9820ed8dfa1deb3c9ab05c5688a923d7f4d858ad790b8ac28170ba871b50122b",
+      "duree": 72.1,
+      "taille": 1056944,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__02-lois-uniforme-exponentielle-normale.vtt"
+    },
+    "bloc-1/semaine-10/03-covariance-correlation-normale-multivariee": {
+      "cle": "video/bloc-1/semaine-10/03-covariance-correlation-normale-multivariee-a5d20af6.mp4",
+      "sha256": "a5d20af659a0332a482919767ac6dabd4c9906db79f01712e7ba7e856537b725",
+      "duree": 82.4,
+      "taille": 1446001,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__03-covariance-correlation-normale-multivariee.vtt"
+    },
+    "bloc-1/semaine-10/04-loi-grands-nombres": {
+      "cle": "video/bloc-1/semaine-10/04-loi-grands-nombres-3a230ab2.mp4",
+      "sha256": "3a230ab22c89de0f18fed83e5340ac2b1661da17f6be339dcc72dd361260fe42",
+      "duree": 91.0,
+      "taille": 1328244,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__04-loi-grands-nombres.vtt"
+    },
+    "bloc-1/semaine-10/05-theoreme-central-limite": {
+      "cle": "video/bloc-1/semaine-10/05-theoreme-central-limite-9e91c9fa.mp4",
+      "sha256": "9e91c9fa405e59f382b15e468fe179fa0bfbb4b37c08a2981bc9b4bbb3462945",
+      "duree": 94.1,
+      "taille": 1387521,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__05-theoreme-central-limite.vtt"
     }
   }
 }

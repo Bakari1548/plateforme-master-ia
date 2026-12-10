@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.783
+Trois lois continues reviennent sans cesse
+
+2
+00:00:02.883 --> 00:00:04.775
+en IA. Ce cours les présente.
+
+3
+00:00:05.466 --> 00:00:08.457
+La loi uniforme ne favorise aucune valeur : c'est
+
+4
+00:00:08.557 --> 00:00:11.485
+le temps d'attente d'un bus qui passe toutes les
+
+5
+00:00:11.585 --> 00:00:14.891
+dix minutes, quand on arrive sans connaître l'horaire.
+
+6
+00:00:14.966 --> 00:00:19.265
+La loi exponentielle décrit l'attente entre deux événements aléatoires,
+
+7
+00:00:19.365 --> 00:00:22.548
+comme des messages qui arrivent en moyenne trois fois
+
+8
+00:00:22.648 --> 00:00:24.716
+par heure. Elle n'a pas de mémoire.
+
+9
+00:00:25.400 --> 00:00:28.263
+Enfin, la loi normale, la célèbre courbe
+
+10
+00:00:28.363 --> 00:00:31.450
+en cloche, symétrique autour de sa moyenne.
+
+11
+00:00:31.533 --> 00:00:34.233
+Soixante-huit pour cent des valeurs sont à
+
+12
+00:00:34.333 --> 00:00:36.633
+moins d'un écart-type de la moyenne.
+
+13
+00:00:36.733 --> 00:00:40.333
+Quatre-vingt-quinze pour cent à moins de deux écarts-types.
+
+14
+00:00:40.433 --> 00:00:43.801
+Et presque toutes, quatre-vingt-dix-neuf virgule sept
+
+15
+00:00:43.901 --> 00:00:45.633
+pour cent, à moins de trois.
+
+16
+00:00:46.333 --> 00:00:50.756
+Pour comparer, on standardise : on compte à combien d'écarts-types de
+
+17
+00:00:50.856 --> 00:00:54.033
+la moyenne se trouve une valeur. C'est le score z.
+
+18
+00:00:54.133 --> 00:00:57.143
+Awa a une note plus basse que Moussa, mais un
+
+19
+00:00:57.243 --> 00:01:01.083
+meilleur score z : sa performance relative est meilleure.
+
+20
+00:01:01.766 --> 00:01:04.506
+À retenir : ces trois lois servent partout,
+
+21
+00:01:04.606 --> 00:01:08.204
+de l'initialisation des réseaux aux modèles qui génèrent
+
+22
+00:01:08.304 --> 00:01:11.241
+des images. Place au cours ! Bonne découverte.

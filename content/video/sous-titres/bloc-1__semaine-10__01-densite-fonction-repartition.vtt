@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.868
+Bienvenue dans la semaine dix. Son objectif : modéliser des
+
+2
+00:00:03.968 --> 00:00:08.375
+données réelles, et comprendre pourquoi la loi normale est partout.
+
+3
+00:00:09.066 --> 00:00:12.805
+Si l'on tire un nombre au hasard entre zéro et un, quelle
+
+4
+00:00:12.905 --> 00:00:17.250
+est la probabilité de tomber exactement sur zéro virgule cinq ? Il
+
+5
+00:00:17.350 --> 00:00:21.291
+y a une infinité de valeurs possibles : la réponse est zéro.
+
+6
+00:00:21.366 --> 00:00:23.838
+Pour une variable continue, ce qui a
+
+7
+00:00:23.938 --> 00:00:27.266
+du sens, ce sont les probabilités d'intervalles.
+
+8
+00:00:27.933 --> 00:00:31.910
+Faisons un histogramme de cent mille valeurs, normalisé pour que
+
+9
+00:00:32.010 --> 00:00:35.733
+l'aire de chaque barre soit la proportion de valeurs dedans.
+
+10
+00:00:35.800 --> 00:00:38.634
+Avec des barres de plus en plus fines, le haut
+
+11
+00:00:38.734 --> 00:00:42.525
+de l'histogramme dessine une courbe lisse : c'est la densité.
+
+12
+00:00:42.600 --> 00:00:46.525
+Une probabilité devient une aire sous la courbe. Ici, la
+
+13
+00:00:46.625 --> 00:00:50.550
+probabilité d'être sous zéro virgule cinq vaut un quart.
+
+14
+00:00:50.633 --> 00:00:54.308
+Attention : la densité peut dépasser un. Ce n'est pas
+
+15
+00:00:54.408 --> 00:00:58.583
+une probabilité, mais une probabilité par unité de longueur.
+
+16
+00:00:59.266 --> 00:01:03.137
+La fonction de répartition donne la probabilité d'être sous
+
+17
+00:01:03.237 --> 00:01:05.830
+x : c'est l'aire à gauche. Elle monte de
+
+18
+00:01:05.930 --> 00:01:08.791
+zéro à un, et sa dérivée redonne la densité.
+
+19
+00:01:08.866 --> 00:01:12.028
+On y lit la médiane : la valeur qui laisse la
+
+20
+00:01:12.128 --> 00:01:16.666
+moitié de la probabilité à sa gauche, environ zéro virgule sept.
+
+21
+00:01:17.366 --> 00:01:21.057
+À retenir : pour une variable continue, une probabilité
+
+22
+00:01:21.157 --> 00:01:24.366
+est une aire. Place au cours ! Bonne découverte.
