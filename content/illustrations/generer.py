@@ -1835,6 +1835,95 @@ def lagrange():
     enregistrer(fig, S13, "lagrange.svg")
 
 
+# ---------------------------------------------------------------- semaine 14
+
+S14 = "bloc-1/semaine-14"
+
+
+def entropie():
+    """Cours 1 : entropie d'une pièce selon p ; quatre lois sur quatre issues et leurs entropies."""
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.9), gridspec_kw={"width_ratios": [1, 1.3]})
+    p = np.linspace(0.001, 0.999, 300)
+    g.plot(p, -p * np.log2(p) - (1 - p) * np.log2(1 - p), color=BLEU, lw=2.4)
+    h = -0.9 * np.log2(0.9) - 0.1 * np.log2(0.1)
+    g.plot([0.9], [h], "o", color=AMBRE, ms=6)
+    g.annotate("p = 0,9 : 0,47 bit", (0.9, h), (0.52, 0.3), fontsize=10, color=AMBRE, arrowprops=dict(arrowstyle="-", color=AMBRE))
+    g.set_xlabel("probabilité de face p")
+    g.set_ylabel("entropie (bits)")
+    g.set_ylim(0, 1.1)
+    g.grid(True, color=GRILLE, lw=0.8)
+    lois = [[1, 0, 0, 0], [0.85, 0.05, 0.05, 0.05], [0.5, 0.25, 0.125, 0.125], [0.25] * 4]
+    for i, loi in enumerate(lois):
+        loi = np.array(loi)
+        hh = -np.sum(loi[loi > 0] * np.log2(loi[loi > 0]))
+        x = i * 5 + np.arange(4)
+        d.bar(x, loi, width=0.8, color=BLEU if i < 3 else VERT)
+        d.text(i * 5 + 1.5, 1.06, f"H = {abs(hh):.2f}".replace(".", ",").replace(",00", ""), ha="center", fontsize=10, color=ENCRE)
+    d.set_xticks([])
+    d.set_ylim(0, 1.18)
+    d.set_ylabel("probabilité")
+    d.grid(True, axis="y", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S14, "entropie.svg")
+
+
+def perte_entropie_croisee():
+    """Cours 2 : la perte −ln q selon la probabilité donnée à la bonne classe."""
+    fig, ax = plt.subplots(figsize=(8, 3.8))
+    q = np.linspace(0.005, 1, 400)
+    ax.plot(q, -np.log(q), color=BLEU, lw=2.4)
+    for v in (0.01, 0.1, 0.7, 0.99):
+        ax.plot([v], [-np.log(v)], "o", color=AMBRE, ms=6)
+        texte_v = f"q = {v:g} : {-np.log(v):.2f}".replace(".", ",")
+        ax.annotate(texte_v, (v, -np.log(v)), (v + 0.04, -np.log(v) + 0.35), fontsize=10, color=ENCRE, bbox=BOITE)
+    ax.set_xlabel("probabilité q donnée à la bonne classe")
+    ax.set_ylabel("perte − ln q (nats)")
+    ax.set_ylim(0, 5.6)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S14, "perte-entropie-croisee.svg")
+
+
+def kl_deux_sens():
+    """Cours 3 : une loi à deux bosses, ajustée par la divergence directe et par l'inverse."""
+    from scipy.stats import norm
+
+    x = np.linspace(-7, 7, 600)
+    p = 0.5 * norm.pdf(x, -2.5, 0.8) + 0.5 * norm.pdf(x, 2.5, 0.8)
+    fig, ax = plt.subplots(figsize=(8.5, 3.8))
+    ax.fill_between(x, p, color=DOUX, alpha=0.25)
+    ax.plot(x, p, color=DOUX, lw=2, label="loi p à deux bosses")
+    ax.plot(x, norm.pdf(x, 0, 2.62), color=BLEU, lw=2.4, label="ajustée par D(p ‖ q) : couvre tout")
+    ax.plot(x, norm.pdf(x, 2.49, 0.81), color=AMBRE, lw=2.4, ls="--", label="ajustée par D(q ‖ p) : une seule bosse")
+    ax.set_yticks([])
+    ax.legend(frameon=False, fontsize=9.5, loc="upper left")
+    ax.set_ylim(0, 0.62)
+    ax.grid(True, axis="x", color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S14, "kl-deux-sens.svg")
+
+
+def information_mutuelle():
+    """Cours 4 : diagramme des entropies, information mutuelle au centre (exemple météo et parapluie)."""
+    from matplotlib.patches import Circle
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.2))
+    ax.add_patch(Circle((-0.75, 0), 1.6, fc=BLEU_CLAIR, ec=BLEU, lw=2, alpha=0.8))
+    ax.add_patch(Circle((0.75, 0), 1.6, fc=AMBRE_CLAIR, ec=AMBRE, lw=2, alpha=0.6))
+    ax.text(-1.55, 0.1, "H(X | Y)\n0,533", ha="center", fontsize=11, color=BLEU)
+    ax.text(1.55, 0.1, "H(Y | X)\n0,545", ha="center", fontsize=11, color=AMBRE)
+    ax.text(0, 0.1, "I(X ; Y)\n0,348", ha="center", fontsize=11.5, color=ENCRE, weight="bold")
+    ax.text(-1.4, 1.85, "H(X) = 0,881 (temps)", ha="center", fontsize=10.5, color=BLEU)
+    ax.text(1.4, 1.85, "H(Y) = 0,893 (parapluie)", ha="center", fontsize=10.5, color=AMBRE)
+    ax.text(0, -2.05, "ensemble des deux disques : H(X, Y) = 1,426 bit", ha="center", fontsize=10.5, color=DOUX)
+    ax.set_xlim(-3, 3)
+    ax.set_ylim(-2.3, 2.2)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S14, "information-mutuelle.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -1847,5 +1936,6 @@ if __name__ == "__main__":
                    densite_aire, trois_densites, correlations, normale_bivariee, loi_grands_nombres, tcl_exponentielle,
                    cibles_biais_variance, vraisemblance_clics, pertes, l1_l2,
                    ic_simulation, p_valeur, ab_test, bootstrap_medianes, beta_posterior,
-                   convexe_non_convexe, taux_apprentissage, sgd_trajectoires, momentum, lagrange]:
+                   convexe_non_convexe, taux_apprentissage, sgd_trajectoires, momentum, lagrange,
+                   entropie, perte_entropie_croisee, kl_deux_sens, information_mutuelle]:
         figure()

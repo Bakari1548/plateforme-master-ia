@@ -1,0 +1,11 @@
+Ce cours présente la perte de presque tous les classifieurs : l'entropie croisée.
+
+Imaginez que vous codiez des messages avec un code conçu pour une mauvaise loi de probabilité. Vous dépensez plus de bits que nécessaire. Ce coût moyen, c'est l'entropie croisée entre la vraie loi et votre modèle. Elle est toujours supérieure ou égale à l'entropie, et égale seulement quand le modèle est parfait.
+
+Pour un classifieur, la vraie loi d'une image est certaine : c'est sa bonne étiquette. L'entropie croisée se réduit alors à moins le logarithme de la probabilité donnée à la bonne classe. Sur la figure du cours, cette perte est presque nulle quand le modèle a raison avec assurance, et énorme quand il se trompe avec assurance.
+
+Vous verrez que minimiser cette perte revient exactement à maximiser la vraisemblance, comme à la semaine onze. Vous découvrirez la fonction softmax, qui transforme des scores en probabilités, et un résultat remarquable : le gradient de la perte par rapport aux scores est simplement la différence entre les probabilités prédites et la vraie loi.
+
+Enfin, vous comprendrez pourquoi on n'entraîne pas un classifieur avec l'erreur quadratique.
+
+À la fin du cours, vous saurez calculer cette perte et son gradient. Bonne découverte !

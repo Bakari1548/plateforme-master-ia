@@ -1,0 +1,11 @@
+Ce cours présente une mesure de dépendance plus puissante que la corrélation : l'information mutuelle.
+
+Prenons deux variables : le temps qu'il fait, et le fait qu'un passant porte un parapluie. Voir un parapluie réduit notre incertitude sur la pluie. L'incertitude qui reste, en moyenne, s'appelle l'entropie conditionnelle. Et la réduction d'incertitude, c'est l'information mutuelle : ce qu'une variable nous apprend sur l'autre.
+
+Sur la figure du cours, les deux entropies sont représentées par deux disques ; leur partie commune est l'information mutuelle. Elle est symétrique, et elle est nulle exactement quand les deux variables sont indépendantes.
+
+Contrairement à la corrélation, qui ne voit que les relations en ligne droite, l'information mutuelle détecte toutes les formes de dépendance. Pour une relation en forme de parabole, la corrélation est nulle, mais l'information mutuelle est grande.
+
+Vous verrez comment l'utiliser pour sélectionner les variables les plus utiles à une prédiction, et comment les arbres de décision choisissent leurs questions grâce au gain d'information.
+
+À la fin du cours, vous saurez calculer une information mutuelle et l'utiliser pour juger l'utilité d'une variable. Bonne découverte !

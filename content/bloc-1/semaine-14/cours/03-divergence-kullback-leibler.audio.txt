@@ -1,0 +1,11 @@
+Ce cours présente une mesure de l'écart entre deux lois de probabilité : la divergence de Kullback-Leibler.
+
+Quand on code des données avec un modèle imparfait, on dépense des bits en trop. Ce surcoût, la différence entre l'entropie croisée et l'entropie, s'appelle la divergence de Kullback-Leibler. Elle est toujours positive, et nulle seulement quand le modèle coïncide avec la réalité.
+
+Une conséquence importante : comme l'entropie des données ne dépend pas du modèle, minimiser l'entropie croisée revient à minimiser la divergence. Maximum de vraisemblance, entropie croisée et divergence de Kullback-Leibler sont trois façons de décrire le même entraînement.
+
+Mais attention : cette divergence n'est pas symétrique, ce n'est donc pas une distance. Sur la figure du cours, on ajuste une seule cloche à une loi à deux bosses. Dans un sens, la cloche s'étale pour couvrir les deux bosses. Dans l'autre, elle se loge dans une seule.
+
+Vous verrez enfin où cette divergence intervient : la distillation, où un petit modèle imite un grand, l'ajustement des grands modèles de langage, et la détection d'une dérive des données.
+
+À la fin du cours, vous saurez calculer cette divergence et choisir son sens. Bonne découverte !

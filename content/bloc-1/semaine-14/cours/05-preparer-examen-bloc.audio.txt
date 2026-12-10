@@ -1,0 +1,9 @@
+Ce dernier cours du bloc un vous aide à préparer l'examen du bloc.
+
+Vous avez parcouru douze semaines : l'algèbre linéaire, le calcul différentiel, les probabilités, la statistique, l'optimisation et la théorie de l'information. Ces parties forment une chaîne, et elles convergent vers une même idée : entraîner un modèle, c'est minimiser une perte calculée sur des données incertaines. Le cours commence par une vue d'ensemble qui montre comment elles s'enchaînent.
+
+Vous découvrirez ensuite le déroulement de l'examen : vingt-quatre questions tirées au hasard dans chaque thème, soixante minutes, un seuil de réussite de soixante-dix pour cent, et la possibilité de le repasser après quarante-huit heures. Sa réussite ouvre le bloc deux.
+
+Surtout, vous apprendrez à réviser efficacement. Relire ses notes donne une impression de maîtrise, mais marche peu. Ce qui marche, c'est se tester sans regarder le cours, espacer les séances, et mélanger les exercices de semaines différentes. Le cours propose un plan de révision sur une semaine, une méthode pour construire votre fiche de synthèse, et la liste des pièges classiques.
+
+À la fin du cours, vous aurez un plan clair pour aborder l'examen sereinement. Bonne révision, et bonne chance !
