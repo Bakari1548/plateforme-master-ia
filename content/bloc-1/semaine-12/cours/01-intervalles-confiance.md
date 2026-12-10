@@ -29,7 +29,7 @@ $$
 \text{ES} = \frac{\sigma}{\sqrt{n}} \approx \frac{s}{\sqrt{n}} = \frac{0{,}6}{\sqrt{36}} = 0{,}1
 $$
 
-Cet écart-type de l'estimateur s'appelle l'**erreur standard** (ES). Ne la confondez pas avec l'écart-type des données : $s = 0{,}6$ mesure la dispersion des temps de chargement, $\text{ES} = 0{,}1$ mesure l'incertitude sur leur **moyenne**.
+Cet écart-type de l'estimateur s'appelle l'**erreur standard** (ES), ou erreur type, comme à la semaine 10. Ne la confondez pas avec l'écart-type des données : $s = 0{,}6$ mesure la dispersion des temps de chargement, $\text{ES} = 0{,}1$ mesure l'incertitude sur leur **moyenne**.
 
 ## L'intervalle de confiance à 95 %
 
@@ -39,7 +39,7 @@ $$
 \left[\, \bar{x} - 1{,}96\,\frac{s}{\sqrt{n}} \;;\; \bar{x} + 1{,}96\,\frac{s}{\sqrt{n}} \,\right]
 $$
 
-contient $\mu$ pour 95 % des échantillons. C'est l'**intervalle de confiance à 95 %**. La quantité $1{,}96 \times \text{ES}$ s'appelle la **marge d'erreur**.
+contient $\mu$ pour 95 % des échantillons. C'est l'**intervalle de confiance à 95 %**, déjà rencontré à la semaine 10 ; ce cours en précise le sens et les limites. La quantité $1{,}96 \times \text{ES}$ s'appelle la **marge d'erreur**.
 
 **Exemple résolu : le temps de chargement.**
 
