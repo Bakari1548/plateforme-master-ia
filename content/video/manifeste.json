@@ -371,6 +371,34 @@
       "duree": 94.1,
       "taille": 1387521,
       "sousTitres": "sous-titres/bloc-1__semaine-10__05-theoreme-central-limite.vtt"
+    },
+    "bloc-1/semaine-11/01-estimateurs-biais-variance": {
+      "cle": "video/bloc-1/semaine-11/01-estimateurs-biais-variance-f3ae5648.mp4",
+      "sha256": "f3ae5648c4b00a66671907a2cb2641a9e09ec9f8796f036a12df7f8fd9831822",
+      "duree": 97.2,
+      "taille": 1399416,
+      "sousTitres": "sous-titres/bloc-1__semaine-11__01-estimateurs-biais-variance.vtt"
+    },
+    "bloc-1/semaine-11/02-maximum-vraisemblance": {
+      "cle": "video/bloc-1/semaine-11/02-maximum-vraisemblance-0b8630b0.mp4",
+      "sha256": "0b8630b0c271f315bf85cef1ff7fa199f22aa5b0931d51c48bd1ab521765394c",
+      "duree": 94.4,
+      "taille": 1309265,
+      "sousTitres": "sous-titres/bloc-1__semaine-11__02-maximum-vraisemblance.vtt"
+    },
+    "bloc-1/semaine-11/03-vraisemblance-fonctions-perte": {
+      "cle": "video/bloc-1/semaine-11/03-vraisemblance-fonctions-perte-d2ab6dd0.mp4",
+      "sha256": "d2ab6dd0813703f1b37569b30d14553983d2e27477d982f2c5653f18d5f69950",
+      "duree": 79.1,
+      "taille": 1050261,
+      "sousTitres": "sous-titres/bloc-1__semaine-11__03-vraisemblance-fonctions-perte.vtt"
+    },
+    "bloc-1/semaine-11/04-estimation-map-regularisation": {
+      "cle": "video/bloc-1/semaine-11/04-estimation-map-regularisation-614f333f.mp4",
+      "sha256": "614f333f7db93a6c96ffd34ebbd5578bf10bd1af487192ce5d01df92ac44bd56",
+      "duree": 87.3,
+      "taille": 1220178,
+      "sousTitres": "sous-titres/bloc-1__semaine-11__04-estimation-map-regularisation.vtt"
     }
   }
 }
