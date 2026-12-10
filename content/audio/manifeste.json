@@ -336,6 +336,31 @@
       "cle": "audio/bloc-1/semaine-13/05-contraintes-lagrange-e92c3e66.mp3",
       "sha256": "e92c3e66a6dab830b75ca35ab364c15605c5249b7a5ef27042ed13ac9fe14435",
       "duree": 71.3
+    },
+    "bloc-1/semaine-14/01-entropie": {
+      "cle": "audio/bloc-1/semaine-14/01-entropie-c2e172e6.mp3",
+      "sha256": "c2e172e6de6e45c5e037d42e2d314128237f7478cb0bc8b89a2e0ffcc2b7e424",
+      "duree": 79.5
+    },
+    "bloc-1/semaine-14/02-entropie-croisee": {
+      "cle": "audio/bloc-1/semaine-14/02-entropie-croisee-380abc68.mp3",
+      "sha256": "380abc68dde3ca746f8cade871d771f2d1768c9b3a319691caf5a852c5ba20ea",
+      "duree": 76.1
+    },
+    "bloc-1/semaine-14/03-divergence-kullback-leibler": {
+      "cle": "audio/bloc-1/semaine-14/03-divergence-kullback-leibler-4c821a48.mp3",
+      "sha256": "4c821a48133d208da3e1ebdb4c1fdd306680fcc281279d61fff4debb5d17679e",
+      "duree": 77.3
+    },
+    "bloc-1/semaine-14/04-information-mutuelle": {
+      "cle": "audio/bloc-1/semaine-14/04-information-mutuelle-bb3c3f31.mp3",
+      "sha256": "bb3c3f31171e71736830357ab70773cc2a3b2eaa1e4f14334aac405441e6a133",
+      "duree": 75.8
+    },
+    "bloc-1/semaine-14/05-preparer-examen-bloc": {
+      "cle": "audio/bloc-1/semaine-14/05-preparer-examen-bloc-76d33c13.mp3",
+      "sha256": "76d33c1385962fec1bffd3254adb191d71572b67242ac53b55d5a36e8a3928ee",
+      "duree": 73.4
     }
   },
   "vitesse": "0.9"
