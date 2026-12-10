@@ -1455,6 +1455,122 @@ def tcl_exponentielle():
     enregistrer(fig, S10, "tcl-exponentielle.svg")
 
 
+# ---------------------------------------------------------------- semaine 11
+
+S11 = "bloc-1/semaine-11"
+
+
+def cibles_biais_variance():
+    """Cours 1 : quatre cibles, biais faible ou fort, variance faible ou forte."""
+    rng = np.random.default_rng(5)
+    fig, axes = plt.subplots(2, 2, figsize=(6.6, 6.6))
+    cas = [(0, 0.15, "biais faible, variance faible"), (0.55, 0.15, "biais fort, variance faible"),
+           (0, 0.5, "biais faible, variance forte"), (0.55, 0.5, "biais fort, variance forte")]
+    for ax, (decalage, dispersion, titre) in zip(axes.ravel(), cas):
+        for r, c in [(1.5, "#f1f1ec"), (1.0, "#dfe3f7"), (0.5, BLEU_CLAIR), (0.15, AMBRE_CLAIR)]:
+            ax.add_patch(plt.Circle((0, 0), r, color=c, ec=DOUX, lw=0.8))
+        pts = rng.normal(0, dispersion, size=(15, 2)) + np.array([decalage, decalage * 0.8])
+        ax.plot(pts[:, 0], pts[:, 1], "o", ms=5, color=ROUGE, mew=0)
+        ax.set_xlim(-1.6, 1.6)
+        ax.set_ylim(-1.6, 1.6)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        ax.set_title(titre, fontsize=10.5, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S11, "cibles-biais-variance.svg")
+
+
+def vraisemblance_clics():
+    """Cours 2 : L(p) = p^7 (1 − p)^13 et sa log-vraisemblance, maximum en 0,35."""
+    p = np.linspace(0.005, 0.995, 400)
+    L = p**7 * (1 - p) ** 13
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.7))
+    g.plot(p, L * 1e6, color=BLEU, lw=2.2)
+    g.axvline(0.35, color=AMBRE, ls="--", lw=1.4)
+    g.set_xlabel("p")
+    g.set_ylabel("L(p)   (× 10⁻⁶)")
+    g.set_title("vraisemblance", fontsize=11, color=ENCRE)
+    d.plot(p, np.log(L), color=BLEU, lw=2.2)
+    d.axvline(0.35, color=AMBRE, ls="--", lw=1.4)
+    d.set_ylim(-40, -10)
+    d.set_xlabel("p")
+    d.set_title("log-vraisemblance", fontsize=11, color=ENCRE)
+    d.text(0.38, -36, "maximum en p = 0,35", fontsize=10, color=AMBRE, bbox=BOITE)
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S11, "vraisemblance-clics.svg")
+
+
+def pertes():
+    """Cours 3 : erreur quadratique et absolue ; entropie croisée pour un exemple positif."""
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.8))
+    e = np.linspace(-3.2, 3.2, 300)
+    g.plot(e, e**2, color=BLEU, lw=2.2, label="erreur quadratique (bruit normal)")
+    g.plot(e, np.abs(e), color=AMBRE, lw=2.2, label="erreur absolue (bruit de Laplace)")
+    g.set_xlabel("écart y − ŷ")
+    g.set_ylim(0, 10.5)
+    g.legend(frameon=False, fontsize=9.5, loc="upper center")
+    g.set_title("régression", fontsize=11, color=ENCRE)
+    p = np.linspace(0.01, 1, 300)
+    d.plot(p, -np.log(p), color=VERT, lw=2.2)
+    for v in (0.1, 0.5, 0.9):
+        d.plot([v], [-np.log(v)], "o", color=ENCRE, ms=5)
+        d.annotate(f"{-np.log(v):.2f}".replace(".", ","), (v, -np.log(v)), (v + 0.04, -np.log(v) + 0.25), fontsize=9.5, color=ENCRE)
+    d.set_xlabel("probabilité prédite p̂ pour un exemple positif")
+    d.set_ylabel("perte − ln p̂")
+    d.set_ylim(0, 4.7)
+    d.set_title("classification : entropie croisée", fontsize=11, color=ENCRE)
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S11, "pertes.svg")
+
+
+def l1_l2():
+    """Cours 4 : ellipses de l'erreur contre le disque (L2) et le losange (L1)."""
+    fig, axes = plt.subplots(1, 2, figsize=(9.4, 4.6))
+    centre = np.array([1.6, 2.4])
+    A = np.array([[1.0, 0.6], [0.6, 1.4]])
+    W1, W2 = np.meshgrid(np.linspace(-2.2, 3.4, 300), np.linspace(-2.2, 3.4, 300))
+    D = np.stack([W1 - centre[0], W2 - centre[1]])
+    Q = A[0, 0] * D[0] ** 2 + 2 * A[0, 1] * D[0] * D[1] + A[1, 1] * D[1] ** 2
+    for ax, titre in zip(axes, ["ridge (L2) : un disque", "lasso (L1) : un losange"]):
+        ax.contour(W1, W2, Q, levels=[0.3, 1.0, 2.0, 3.3, 4.9], colors=[DOUX], linewidths=0.9)
+        ax.plot(*centre, "o", color=ENCRE, ms=5)
+        ax.text(centre[0] + 0.1, centre[1] + 0.15, "moindres carrés", fontsize=9.5, color=ENCRE)
+        ax.axhline(0, color=GRILLE, lw=1)
+        ax.axvline(0, color=GRILLE, lw=1)
+        ax.set_aspect("equal")
+        ax.set_xlim(-2.2, 3.4)
+        ax.set_ylim(-2.2, 3.4)
+        ax.set_xlabel("w₁")
+        ax.set_ylabel("w₂")
+        ax.set_title(titre, fontsize=11, color=ENCRE)
+    t = np.linspace(0, 2 * np.pi, 300)
+    axes[0].fill(1.3 * np.cos(t), 1.3 * np.sin(t), color=BLEU_CLAIR, ec=BLEU, lw=1.6)
+    # point de contact numérique sur le disque
+    angles = np.linspace(0, 2 * np.pi, 4000)
+    pts = 1.3 * np.stack([np.cos(angles), np.sin(angles)])
+    d = pts - centre[:, None]
+    q = A[0, 0] * d[0] ** 2 + 2 * A[0, 1] * d[0] * d[1] + A[1, 1] * d[1] ** 2
+    contact = pts[:, q.argmin()]
+    axes[0].plot(*contact, "o", color=ROUGE, ms=7, zorder=5)
+    axes[0].contour(W1, W2, Q, levels=[q.min()], colors=[ROUGE], linewidths=1.6)
+    axes[1].fill([1.3, 0, -1.3, 0], [0, 1.3, 0, -1.3], color=AMBRE_CLAIR, ec=AMBRE, lw=1.6)
+    u = np.linspace(0, 1, 4000)
+    bord = np.concatenate([np.stack([1.3 * (1 - u), 1.3 * u]), np.stack([-1.3 * u, 1.3 * (1 - u)]),
+                           np.stack([-1.3 * (1 - u), -1.3 * u]), np.stack([1.3 * u, -1.3 * (1 - u)])], axis=1)
+    d = bord - centre[:, None]
+    q1 = A[0, 0] * d[0] ** 2 + 2 * A[0, 1] * d[0] * d[1] + A[1, 1] * d[1] ** 2
+    coin = bord[:, q1.argmin()]
+    axes[1].contour(W1, W2, Q, levels=[q1.min()], colors=[ROUGE], linewidths=1.6)
+    axes[1].plot(*coin, "o", color=ROUGE, ms=7, zorder=5)
+    axes[1].text(0.12, 0.95, "w₁ = 0", fontsize=10, color=ROUGE, bbox=BOITE)
+    fig.tight_layout()
+    enregistrer(fig, S11, "l1-l2.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -1464,5 +1580,6 @@ if __name__ == "__main__":
                    taylor, coupes, gradient_lignes_niveau, zigzag, points_critiques, col_et_minimum, erreur_pas,
                    jacobienne_polaire, graphe_retropropagation, formes_gradients, newton_gradient, graphe_autodiff,
                    frequences_bayes, loi_deux_des, trois_lois, meme_esperance, convergence_pi,
-                   densite_aire, trois_densites, correlations, normale_bivariee, loi_grands_nombres, tcl_exponentielle]:
+                   densite_aire, trois_densites, correlations, normale_bivariee, loi_grands_nombres, tcl_exponentielle,
+                   cibles_biais_variance, vraisemblance_clics, pertes, l1_l2]:
         figure()
