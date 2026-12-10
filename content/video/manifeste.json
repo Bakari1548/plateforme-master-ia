@@ -434,6 +434,41 @@
       "duree": 89.9,
       "taille": 1194380,
       "sousTitres": "sous-titres/bloc-1__semaine-12__05-inference-bayesienne.vtt"
+    },
+    "bloc-1/semaine-13/01-extremums-convexite": {
+      "cle": "video/bloc-1/semaine-13/01-extremums-convexite-2e408800.mp4",
+      "sha256": "2e408800955ae508da65a45b552c4743e271f9b2fad4d59e06e99e8406a472d3",
+      "duree": 79.1,
+      "taille": 1065973,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__01-extremums-convexite.vtt"
+    },
+    "bloc-1/semaine-13/02-descente-gradient-taux": {
+      "cle": "video/bloc-1/semaine-13/02-descente-gradient-taux-4c4971a2.mp4",
+      "sha256": "4c4971a228790bc1bc252db460bb5a7a285de6ce27efee3e455cc361218d4a58",
+      "duree": 77.4,
+      "taille": 1052476,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__02-descente-gradient-taux.vtt"
+    },
+    "bloc-1/semaine-13/03-gradient-stochastique-mini-lots": {
+      "cle": "video/bloc-1/semaine-13/03-gradient-stochastique-mini-lots-c3addec1.mp4",
+      "sha256": "c3addec1d315d625d652a6db204ede8e11be936ccf1e650ed41ba9e4ab9c0eed",
+      "duree": 76.7,
+      "taille": 1093091,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__03-gradient-stochastique-mini-lots.vtt"
+    },
+    "bloc-1/semaine-13/04-momentum-adam": {
+      "cle": "video/bloc-1/semaine-13/04-momentum-adam-93494ca7.mp4",
+      "sha256": "93494ca709755c01e7417648ffddb7833fa5f5fa824878ab941f9d82fcc1c517",
+      "duree": 67.2,
+      "taille": 999493,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__04-momentum-adam.vtt"
+    },
+    "bloc-1/semaine-13/05-contraintes-lagrange": {
+      "cle": "video/bloc-1/semaine-13/05-contraintes-lagrange-446de846.mp4",
+      "sha256": "446de846f210e5bb3114cd4f5ceea971e942870850697864000e8490892033bd",
+      "duree": 81.0,
+      "taille": 1136887,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__05-contraintes-lagrange.vtt"
     }
   }
 }

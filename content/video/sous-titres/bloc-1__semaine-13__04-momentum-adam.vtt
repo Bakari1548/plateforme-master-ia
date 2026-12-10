@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.470
+La descente de gradient simple est rarement utilisée
+
+2
+00:00:03.570 --> 00:00:07.247
+seule. Ce cours présente les optimiseurs qui entraînent
+
+3
+00:00:07.347 --> 00:00:10.200
+les réseaux modernes : le momentum et Adam.
+
+4
+00:00:10.866 --> 00:00:14.389
+Dans une vallée allongée, la descente simple rebondit
+
+5
+00:00:14.489 --> 00:00:17.191
+d'un bord à l'autre, et avance lentement.
+
+6
+00:00:17.266 --> 00:00:21.123
+Le momentum, lui, garde de l'élan, comme une bille qui roule.
+
+7
+00:00:21.223 --> 00:00:24.691
+Il dépasse un peu le but, mais l'atteint bien plus tôt.
+
+8
+00:00:25.366 --> 00:00:28.870
+Le momentum garde une vitesse, la moyenne des gradients
+
+9
+00:00:28.970 --> 00:00:33.194
+récents. Dans une direction constante, l'élan s'accumule. Quand la
+
+10
+00:00:33.294 --> 00:00:37.191
+pente change de sens, les poussées successives se compensent.
+
+11
+00:00:37.866 --> 00:00:41.035
+Adam combine deux idées. Une moyenne des gradients,
+
+12
+00:00:41.135 --> 00:00:43.727
+c'est le momentum. Et une moyenne de leurs
+
+13
+00:00:43.827 --> 00:00:47.316
+carrés, qui mesure leur taille, paramètre par paramètre.
+
+14
+00:00:47.400 --> 00:00:51.050
+En divisant l'une par la racine de l'autre, chaque paramètre
+
+15
+00:00:51.150 --> 00:00:54.800
+avance d'environ êta par étape, quelle que soit l'échelle de
+
+16
+00:00:54.900 --> 00:00:58.550
+son gradient. Ses réglages par défaut marchent très souvent.
+
+17
+00:00:59.233 --> 00:01:02.577
+À retenir : Adam fait avancer chaque paramètre à
+
+18
+00:01:02.677 --> 00:01:06.308
+sa juste vitesse. Place au cours ! Bonne découverte.
