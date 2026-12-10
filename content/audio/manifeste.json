@@ -216,6 +216,31 @@
       "cle": "audio/bloc-1/semaine-08/05-differentiation-automatique-5a66e6c3.mp3",
       "sha256": "5a66e6c3e33f685f2fcce7b408e03b84808735e379b1f49fc95bf3023dc74007",
       "duree": 91.6
+    },
+    "bloc-1/semaine-09/01-probabilite-conditionnelle-bayes": {
+      "cle": "audio/bloc-1/semaine-09/01-probabilite-conditionnelle-bayes-76c0bc42.mp3",
+      "sha256": "76c0bc423ad8726df5892566d6144dff75333ddfc1575f6dfe487727ca85fb0b",
+      "duree": 89.7
+    },
+    "bloc-1/semaine-09/02-variables-aleatoires-discretes": {
+      "cle": "audio/bloc-1/semaine-09/02-variables-aleatoires-discretes-70515222.mp3",
+      "sha256": "70515222bb3cd32eb961b44ba6f496b33de94364d53a704a44e0da7e294f631a",
+      "duree": 87.3
+    },
+    "bloc-1/semaine-09/03-lois-bernoulli-binomiale-poisson": {
+      "cle": "audio/bloc-1/semaine-09/03-lois-bernoulli-binomiale-poisson-e0615502.mp3",
+      "sha256": "e06155029d9e7ac57d0f1612a279f3956915a6529fd478475a2ff0fa5e5d10a5",
+      "duree": 87.0
+    },
+    "bloc-1/semaine-09/04-esperance-variance": {
+      "cle": "audio/bloc-1/semaine-09/04-esperance-variance-55196505.mp3",
+      "sha256": "551965055dd15ad455fca0706b05e1eb68a066133e920260f16426a053aa3404",
+      "duree": 89.0
+    },
+    "bloc-1/semaine-09/05-simulation-monte-carlo": {
+      "cle": "audio/bloc-1/semaine-09/05-simulation-monte-carlo-25236094.mp3",
+      "sha256": "252360948b083efb95240a3d8835bca461537f60bf2a90da4a01ada4bb8f18cf",
+      "duree": 94.1
     }
   },
   "vitesse": "0.9"

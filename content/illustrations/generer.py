@@ -1185,6 +1185,132 @@ def graphe_autodiff():
     enregistrer(fig, S8, "graphe-autodiff.svg")
 
 
+# ---------------------------------------------------------------- semaine 9
+
+S9 = "bloc-1/semaine-09"
+
+
+def frequences_bayes():
+    """Cours 1 : 1 000 personnes ; 20 malades dont 18 positifs, 49 faux positifs parmi les 980 saines."""
+    rng = np.random.default_rng(3)
+    colonnes, lignes = 50, 20
+    xs, ys = np.meshgrid(np.arange(colonnes), np.arange(lignes))
+    xs, ys = xs.ravel(), lignes - 1 - ys.ravel()
+    ordre = rng.permutation(1000)
+    malades = ordre[:20]
+    vrais_positifs = malades[:18]
+    faux_positifs = ordre[20:69]
+    fig, ax = plt.subplots(figsize=(9.5, 4.6))
+    sains = np.setdiff1d(np.arange(1000), malades)
+    ax.scatter(xs[sains], ys[sains], s=16, color=GRILLE, zorder=2)
+    ax.scatter(xs[malades], ys[malades], s=26, color=ROUGE, zorder=3)
+    positifs = np.concatenate([vrais_positifs, faux_positifs])
+    ax.scatter(xs[positifs], ys[positifs], s=120, facecolors="none", edgecolors=ENCRE, linewidths=1.3, zorder=4)
+    ax.scatter([], [], s=26, color=ROUGE, label="malade (20)")
+    ax.scatter([], [], s=16, color=GRILLE, label="sain (980)")
+    ax.scatter([], [], s=120, facecolors="none", edgecolors=ENCRE, label="test positif (18 + 49 = 67)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=3, frameon=False, fontsize=10)
+    ax.set_title("1 000 personnes testées : parmi les 67 positifs, 18 sont malades (≈ 27 %)", fontsize=11, color=ENCRE)
+    ax.set_xlim(-1, colonnes)
+    ax.set_ylim(-1, lignes)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    enregistrer(fig, S9, "frequences-bayes.svg")
+
+
+def loi_deux_des():
+    """Cours 2 : loi de la somme de deux dés et sa fonction de répartition."""
+    k = np.arange(2, 13)
+    p = np.minimum(k - 1, 13 - k) / 36
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.8))
+    g.bar(k, p, width=0.55, color=BLEU)
+    g.set_xticks(k)
+    g.set_yticks(np.arange(0, 7) / 36, [f"{i}/36" for i in range(7)])
+    g.set_xlabel("somme k")
+    g.set_title("loi : P(S = k)", fontsize=11, color=ENCRE)
+    g.grid(True, axis="y", color=GRILLE, lw=0.8)
+    F = np.cumsum(p)
+    d.step(np.concatenate([[1], k, [13]]), np.concatenate([[0], F, [1]]), where="post", color=AMBRE, lw=2)
+    d.plot(k, F, "o", color=AMBRE, ms=5)
+    d.set_xticks(k)
+    d.set_xlim(1, 13)
+    d.set_ylim(0, 1.05)
+    d.set_xlabel("x")
+    d.set_title("fonction de répartition : F(x) = P(S ≤ x)", fontsize=11, color=ENCRE)
+    d.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S9, "loi-deux-des.svg")
+
+
+def trois_lois():
+    """Cours 3 : Bernoulli(0,3), binomiale(10 ; 0,3), Poisson(3) contre binomiale(1000 ; 0,003)."""
+    from scipy.stats import binom, poisson
+
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6), sharey=True)
+    axes[0].bar([0, 1], [0.7, 0.3], width=0.5, color=BLEU)
+    axes[0].set_xticks([0, 1])
+    axes[0].set_title("Bernoulli, p = 0,3", fontsize=11, color=ENCRE)
+    k = np.arange(11)
+    axes[1].bar(k, binom.pmf(k, 10, 0.3), width=0.6, color=BLEU)
+    axes[1].set_xticks(k)
+    axes[1].set_title("binomiale, n = 10, p = 0,3", fontsize=11, color=ENCRE)
+    k = np.arange(11)
+    axes[2].bar(k, poisson.pmf(k, 3), width=0.6, color=VERT, label="Poisson, λ = 3")
+    axes[2].plot(k, binom.pmf(k, 1000, 0.003), "o", color=AMBRE, ms=6, label="binomiale, n = 1 000, p = 0,003")
+    axes[2].set_xticks(k)
+    axes[2].set_title("Poisson ≈ binomiale (n grand, p petit)", fontsize=11, color=ENCRE)
+    axes[2].legend(frameon=False, fontsize=9, loc="upper right")
+    for ax in axes:
+        ax.grid(True, axis="y", color=GRILLE, lw=0.8)
+        ax.set_xlabel("k")
+    axes[0].set_ylabel("P(X = k)")
+    fig.tight_layout()
+    enregistrer(fig, S9, "trois-lois.svg")
+
+
+def meme_esperance():
+    """Cours 4 : dé ordinaire et dé truqué (1 ou 6), même espérance 3,5, écarts-types 1,71 et 2,5."""
+    fig, axes = plt.subplots(2, 1, figsize=(7, 4.8), sharex=True)
+    cas = [(np.arange(1, 7), np.full(6, 1 / 6), "dé ordinaire : σ ≈ 1,71", BLEU),
+           (np.array([1, 6]), np.array([0.5, 0.5]), "dé truqué (1 ou 6) : σ = 2,5", AMBRE)]
+    for ax, (x, p, titre, couleur) in zip(axes, cas):
+        ax.bar(x, p, width=0.5, color=couleur)
+        ax.plot([3.5], [-0.035], marker="^", color=ENCRE, ms=13, clip_on=False)
+        ax.annotate("espérance 3,5", (3.5, -0.035), (3.95, 0.33), color=ENCRE, fontsize=10,
+                    arrowprops=dict(arrowstyle="-", color=DOUX), bbox=BOITE)
+        ax.axhline(0, color=DOUX, lw=1.2)
+        ax.set_ylim(-0.06, 0.6)
+        ax.set_title(titre, fontsize=11, color=couleur)
+        ax.set_yticks([0, 1 / 6, 0.5], ["0", "1/6", "1/2"])
+        ax.grid(True, axis="y", color=GRILLE, lw=0.8)
+    axes[1].set_xticks(range(1, 7))
+    axes[1].set_xlabel("valeur")
+    fig.tight_layout()
+    enregistrer(fig, S9, "meme-esperance.svg")
+
+
+def convergence_pi():
+    """Cours 5 : estimation de π par Monte-Carlo selon N, avec la bande ± 2 écarts-types."""
+    rng = np.random.default_rng(0)
+    N = 1_000_000
+    points = rng.random((N, 2))
+    dedans = ((points**2).sum(axis=1) <= 1).cumsum()
+    ns = np.unique(np.logspace(1, 6, 400).astype(int))
+    estim = 4 * dedans[ns - 1] / ns
+    sigma = 4 * np.sqrt(np.pi / 4 * (1 - np.pi / 4) / ns)
+    fig, ax = plt.subplots(figsize=(7.2, 4))
+    ax.fill_between(ns, np.pi - 2 * sigma, np.pi + 2 * sigma, color=GRILLE, alpha=0.8, label="π ± 2 écarts-types")
+    ax.plot(ns, estim, color=BLEU, lw=1.6, label="estimation de Monte-Carlo")
+    ax.axhline(np.pi, color=AMBRE, lw=1.4, ls="--", label="π")
+    ax.set_xscale("log")
+    ax.set_ylim(2.6, 3.7)
+    ax.set_xlabel("nombre de fléchettes N")
+    ax.set_ylabel("estimation de π")
+    ax.legend(frameon=False, fontsize=10, loc="upper right")
+    ax.grid(True, color=GRILLE, lw=0.8)
+    enregistrer(fig, S9, "convergence-pi.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -1192,5 +1318,6 @@ if __name__ == "__main__":
                    produit_scalaire, normes, gram_schmidt, projection, moindres_carres,
                    vecteurs_propres, chaine_markov, forme_quadratique, svd, compression,
                    taylor, coupes, gradient_lignes_niveau, zigzag, points_critiques, col_et_minimum, erreur_pas,
-                   jacobienne_polaire, graphe_retropropagation, formes_gradients, newton_gradient, graphe_autodiff]:
+                   jacobienne_polaire, graphe_retropropagation, formes_gradients, newton_gradient, graphe_autodiff,
+                   frequences_bayes, loi_deux_des, trois_lois, meme_esperance, convergence_pi]:
         figure()
