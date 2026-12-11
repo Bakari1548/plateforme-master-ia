@@ -539,6 +539,34 @@
       "duree": 73.9,
       "taille": 1007915,
       "sousTitres": "sous-titres/bloc-2__semaine-15__05-validation-croisee-flux-scikit-learn.vtt"
+    },
+    "bloc-2/semaine-16/01-regression-lineaire": {
+      "cle": "video/bloc-2/semaine-16/01-regression-lineaire-6eca112a.mp4",
+      "sha256": "6eca112a80f70776503b940b98d403e60c6272e0872ac8beab5013cfde9fdcd0",
+      "duree": 79.7,
+      "taille": 1077597,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__01-regression-lineaire.vtt"
+    },
+    "bloc-2/semaine-16/02-regression-polynomiale": {
+      "cle": "video/bloc-2/semaine-16/02-regression-polynomiale-9da05c6f.mp4",
+      "sha256": "9da05c6f05b3f143b9b77382e6bd7cd00d57e31aa72620dc0775fb9ccdf0cdd4",
+      "duree": 67.4,
+      "taille": 940606,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__02-regression-polynomiale.vtt"
+    },
+    "bloc-2/semaine-16/03-regression-ridge": {
+      "cle": "video/bloc-2/semaine-16/03-regression-ridge-03412949.mp4",
+      "sha256": "034129491b0afbde57f8b5bb182701100a3f3983351e0ecba2fd7173aba6deff",
+      "duree": 69.7,
+      "taille": 958414,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__03-regression-ridge.vtt"
+    },
+    "bloc-2/semaine-16/04-lasso-elastic-net": {
+      "cle": "video/bloc-2/semaine-16/04-lasso-elastic-net-b430f8c5.mp4",
+      "sha256": "b430f8c5ea2a244ccb7af6ab345d1bae15574d8aeb7f7a9c89d2f4d405aa79ef",
+      "duree": 67.2,
+      "taille": 927945,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__04-lasso-elastic-net.vtt"
     }
   }
 }
