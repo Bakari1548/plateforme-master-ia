@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.745
+Pourquoi le meilleur modèle n'est-il ni le plus simple, ni
+
+2
+00:00:03.845 --> 00:00:07.525
+le plus complexe ? Réponse : le compromis biais-variance.
+
+3
+00:00:08.200 --> 00:00:12.790
+Un modèle entraîné dépend de son échantillon. Recommençons l'entraînement
+
+4
+00:00:12.890 --> 00:00:16.838
+sur de nombreux échantillons. Premier défaut possible, le biais
+
+5
+00:00:16.938 --> 00:00:19.601
+: le modèle se trompe toujours dans le même
+
+6
+00:00:19.701 --> 00:00:22.300
+sens, comme un tireur au viseur mal réglé.
+
+7
+00:00:22.400 --> 00:00:26.245
+Second défaut, la variance : d'un échantillon à l'autre, le
+
+8
+00:00:26.345 --> 00:00:30.325
+modèle change beaucoup, comme un tireur dont la main tremble.
+
+9
+00:00:31.000 --> 00:00:36.064
+Voici quinze droites ajustées sur quinze échantillons. Elles se ressemblent toutes,
+
+10
+00:00:36.164 --> 00:00:39.175
+mais aucune ne suit la courbe : beaucoup de biais.
+
+11
+00:00:39.266 --> 00:00:43.040
+Quinze polynômes de degré sept suivent la courbe en moyenne,
+
+12
+00:00:43.140 --> 00:00:46.591
+mais partent dans tous les sens : beaucoup de variance.
+
+13
+00:00:47.266 --> 00:00:51.584
+L'erreur de prédiction se décompose en trois termes : le biais au
+
+14
+00:00:51.684 --> 00:00:55.866
+carré, la variance, et le bruit, que personne ne peut éliminer.
+
+15
+00:00:55.966 --> 00:00:59.291
+Quand la complexité augmente, le biais chute, la
+
+16
+00:00:59.391 --> 00:01:03.216
+variance monte. Le meilleur modèle minimise leur somme.
+
+17
+00:01:03.900 --> 00:01:07.378
+À retenir : on cherche la plus petite somme du biais
+
+18
+00:01:07.478 --> 00:01:11.025
+et de la variance. Place au cours ! Bonne découverte.

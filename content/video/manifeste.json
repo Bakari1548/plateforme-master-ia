@@ -504,6 +504,41 @@
       "duree": 72.5,
       "taille": 1062098,
       "sousTitres": "sous-titres/bloc-1__semaine-14__05-preparer-examen-bloc.vtt"
+    },
+    "bloc-2/semaine-15/01-types-apprentissage": {
+      "cle": "video/bloc-2/semaine-15/01-types-apprentissage-6bb42072.mp4",
+      "sha256": "6bb42072a29d1cce4f13f9fa248c76e884f63022f036cf8484b6e8c8aa86af3a",
+      "duree": 81.2,
+      "taille": 1166059,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__01-types-apprentissage.vtt"
+    },
+    "bloc-2/semaine-15/02-generalisation-sur-sous-apprentissage": {
+      "cle": "video/bloc-2/semaine-15/02-generalisation-sur-sous-apprentissage-e97bb53b.mp4",
+      "sha256": "e97bb53b7d0b7b5832c8bbea3968990947c28032ea14ff3ce4ba98acae03fd95",
+      "duree": 68.7,
+      "taille": 924134,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__02-generalisation-sur-sous-apprentissage.vtt"
+    },
+    "bloc-2/semaine-15/03-compromis-biais-variance": {
+      "cle": "video/bloc-2/semaine-15/03-compromis-biais-variance-3ccbf3ac.mp4",
+      "sha256": "3ccbf3ac83b19e26610b18bf4628430abcfe99fc68e744f92f1a2b33165ea8d0",
+      "duree": 71.9,
+      "taille": 956199,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__03-compromis-biais-variance.vtt"
+    },
+    "bloc-2/semaine-15/04-decouper-donnees-fuites": {
+      "cle": "video/bloc-2/semaine-15/04-decouper-donnees-fuites-196fcef1.mp4",
+      "sha256": "196fcef1a5274fb5f74a00be8357f6ae77afae8e818d1df5c937041c0f1b8146",
+      "duree": 79.7,
+      "taille": 1081265,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__04-decouper-donnees-fuites.vtt"
+    },
+    "bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn": {
+      "cle": "video/bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn-ce823ffc.mp4",
+      "sha256": "ce823ffc20dad458933ee0af1d94ed5b26b7b492668e651aed2a05ca38fe87ce",
+      "duree": 73.9,
+      "taille": 1007915,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__05-validation-croisee-flux-scikit-learn.vtt"
     }
   }
 }
