@@ -1,0 +1,2383 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="645.83pt" height="329.04pt" viewBox="0 0 645.83 329.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 329.04 
+L 645.83 329.04 
+L 645.83 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 53.46 138.02 
+L 635.03 138.02 
+L 635.03 26.97 
+L 53.46 26.97 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 79.89 138.02 
+L 79.89 26.97 
+" clip-path="url(#p5241ad2832)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m485d2db91a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5b5f68; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m485d2db91a" x="79.89" y="138.02" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 185.74 138.02 
+L 185.74 26.97 
+" clip-path="url(#p5241ad2832)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m485d2db91a" x="185.74" y="138.02" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 291.59 138.02 
+L 291.59 26.97 
+" clip-path="url(#p5241ad2832)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m485d2db91a" x="291.59" y="138.02" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 397.43 138.02 
+L 397.43 26.97 
+" clip-path="url(#p5241ad2832)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m485d2db91a" x="397.43" y="138.02" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 503.28 138.02 
+L 503.28 26.97 
+" clip-path="url(#p5241ad2832)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m485d2db91a" x="503.28" y="138.02" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 609.12 138.02 
+L 609.12 26.97 
+" clip-path="url(#p5241ad2832)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m485d2db91a" x="609.12" y="138.02" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <path d="M 53.46 116.75 
+L 635.03 116.75 
+" clip-path="url(#p5241ad2832)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <defs>
+       <path id="m016f267795" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5b5f68; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m016f267795" x="53.46" y="116.75" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="46.46" y="122.08" transform="rotate(-0 46.46 122.08)">60</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_15">
+      <path d="M 53.46 83.87 
+L 635.03 83.87 
+" clip-path="url(#p5241ad2832)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m016f267795" x="53.46" y="83.87" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="46.46" y="89.20" transform="rotate(-0 46.46 89.20)">80</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17">
+      <path d="M 53.46 50.99 
+L 635.03 50.99 
+" clip-path="url(#p5241ad2832)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m016f267795" x="53.46" y="50.99" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="46.46" y="56.32" transform="rotate(-0 46.46 56.32)">100</text>
+     </g>
+    </g>
+    <g id="text_4">
+     <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="21.45" y="82.49" transform="rotate(-90 21.45 82.49)">ventes</text>
+    </g>
+   </g>
+   <g id="line2d_19">
+    <path d="M 79.89 50.79 
+L 80.42 51.01 
+L 80.95 49.95 
+L 81.48 49.78 
+L 82.01 50.66 
+L 82.54 50.07 
+L 83.07 47.92 
+L 83.60 46.37 
+L 84.13 47.52 
+L 84.66 49.60 
+L 85.19 50.63 
+L 85.72 50.56 
+L 86.24 54.38 
+L 86.77 54.74 
+L 87.30 56.79 
+L 87.83 57.99 
+L 88.36 58.89 
+L 88.89 59.41 
+L 89.42 58.73 
+L 89.95 57.02 
+L 90.48 57.23 
+L 91.01 54.98 
+L 91.54 56.08 
+L 92.07 55.50 
+L 92.60 54.01 
+L 93.12 53.86 
+L 93.65 55.08 
+L 94.18 56.60 
+L 94.71 57.35 
+L 95.24 56.99 
+L 95.77 58.65 
+L 96.83 59.25 
+L 97.36 58.36 
+L 97.89 58.01 
+L 98.42 57.43 
+L 98.95 58.50 
+L 99.48 58.71 
+L 100.00 57.42 
+L 100.53 54.97 
+L 101.06 57.04 
+L 102.12 52.34 
+L 102.65 51.05 
+L 103.18 50.62 
+L 103.71 51.13 
+L 104.24 48.74 
+L 105.30 42.55 
+L 105.83 40.39 
+L 106.36 39.80 
+L 106.88 41.79 
+L 107.41 41.80 
+L 107.94 40.72 
+L 108.47 42.84 
+L 109.53 41.48 
+L 110.06 40.34 
+L 110.59 42.28 
+L 111.12 43.37 
+L 111.65 44.09 
+L 112.18 46.01 
+L 112.71 43.15 
+L 113.24 43.97 
+L 113.76 43.43 
+L 114.29 43.85 
+L 115.35 39.08 
+L 115.88 38.04 
+L 116.41 41.66 
+L 116.94 41.57 
+L 117.47 40.45 
+L 118.00 38.80 
+L 118.53 39.82 
+L 119.06 36.82 
+L 119.59 38.99 
+L 120.12 40.08 
+L 120.64 38.54 
+L 121.17 38.46 
+L 121.70 35.17 
+L 122.23 34.86 
+L 122.76 35.90 
+L 123.29 36.52 
+L 124.35 40.41 
+L 125.41 38.42 
+L 125.94 36.29 
+L 126.47 37.54 
+L 127.00 34.76 
+L 127.52 35.23 
+L 128.05 32.64 
+L 128.58 33.35 
+L 129.11 34.56 
+L 129.64 34.15 
+L 130.17 32.46 
+L 130.70 32.19 
+L 131.23 33.15 
+L 132.29 37.66 
+L 132.82 36.84 
+L 133.35 35.21 
+L 133.88 35.48 
+L 134.40 37.25 
+L 134.93 35.81 
+L 135.46 37.92 
+L 135.99 39.09 
+L 136.52 38.07 
+L 137.05 41.77 
+L 137.58 41.13 
+L 138.11 42.09 
+L 138.64 41.91 
+L 139.17 42.03 
+L 139.70 41.70 
+L 140.23 40.56 
+L 140.76 41.81 
+L 141.28 39.47 
+L 142.34 36.89 
+L 142.87 34.97 
+L 143.93 32.29 
+L 144.46 32.17 
+L 144.99 34.51 
+L 145.52 34.74 
+L 146.05 36.00 
+L 146.58 38.34 
+L 147.11 37.91 
+L 147.64 38.85 
+L 148.69 42.26 
+L 149.22 41.81 
+L 149.75 41.23 
+L 150.28 39.05 
+L 150.81 39.07 
+L 151.34 37.36 
+L 152.40 33.17 
+L 152.93 37.05 
+L 153.46 35.03 
+L 154.52 33.78 
+L 156.10 32.01 
+L 156.63 32.60 
+L 157.16 35.73 
+L 157.69 35.91 
+L 158.22 37.23 
+L 158.75 35.46 
+L 159.28 35.93 
+L 159.81 35.79 
+L 160.34 37.19 
+L 160.87 38.03 
+L 161.40 38.05 
+L 161.92 40.49 
+L 162.45 40.00 
+L 162.98 40.17 
+L 163.51 42.12 
+L 164.04 46.06 
+L 164.57 45.22 
+L 165.10 45.71 
+L 165.63 46.58 
+L 166.16 46.97 
+L 166.69 43.98 
+L 167.22 44.06 
+L 167.75 43.92 
+L 168.28 46.36 
+L 168.80 43.66 
+L 169.86 40.39 
+L 170.39 40.32 
+L 170.92 38.81 
+L 171.45 38.20 
+L 171.98 37.19 
+L 172.51 37.44 
+L 173.04 39.86 
+L 173.57 38.17 
+L 174.10 41.35 
+L 175.16 42.08 
+L 175.68 43.80 
+L 176.21 42.79 
+L 176.74 43.12 
+L 177.27 43.84 
+L 177.80 42.98 
+L 178.33 43.77 
+L 178.86 41.48 
+L 179.39 40.91 
+L 179.92 41.69 
+L 180.45 44.88 
+L 180.98 47.03 
+L 181.51 45.25 
+L 182.04 45.33 
+L 182.56 45.79 
+L 183.09 43.09 
+L 183.62 45.20 
+L 184.68 46.94 
+L 185.21 45.98 
+L 186.27 48.08 
+L 186.80 50.71 
+L 187.86 48.19 
+L 188.39 48.97 
+L 188.92 48.71 
+L 189.44 50.83 
+L 189.97 51.61 
+L 190.50 49.34 
+L 191.03 49.12 
+L 191.56 45.32 
+L 192.09 46.61 
+L 192.62 45.66 
+L 193.15 45.98 
+L 193.68 45.05 
+L 194.21 45.06 
+L 194.74 45.99 
+L 195.27 47.41 
+L 195.80 42.37 
+L 196.32 42.50 
+L 196.85 45.81 
+L 197.38 46.88 
+L 197.91 45.77 
+L 198.44 46.59 
+L 198.97 44.35 
+L 199.50 42.70 
+L 200.03 42.95 
+L 200.56 43.73 
+L 201.09 45.38 
+L 201.62 46.53 
+L 202.15 48.95 
+L 202.68 46.97 
+L 203.20 44.36 
+L 204.26 48.37 
+L 204.79 51.27 
+L 205.32 52.86 
+L 205.85 57.96 
+L 206.38 59.84 
+L 206.91 57.71 
+L 207.44 58.28 
+L 207.97 56.87 
+L 208.50 57.68 
+L 209.03 54.78 
+L 209.56 54.46 
+L 210.08 55.08 
+L 210.61 50.89 
+L 211.14 51.42 
+L 211.67 53.43 
+L 212.20 53.10 
+L 212.73 53.16 
+L 213.26 51.41 
+L 213.79 52.92 
+L 214.85 50.20 
+L 215.38 51.30 
+L 215.91 51.03 
+L 216.44 52.39 
+L 216.96 48.54 
+L 217.49 49.69 
+L 218.02 50.44 
+L 218.55 52.19 
+L 219.08 52.76 
+L 219.61 52.77 
+L 220.14 51.51 
+L 220.67 52.51 
+L 221.20 52.82 
+L 221.73 55.15 
+L 222.26 56.51 
+L 222.79 51.98 
+L 223.32 50.26 
+L 223.84 51.55 
+L 224.37 53.75 
+L 224.90 55.35 
+L 225.96 55.33 
+L 226.49 56.55 
+L 227.02 58.67 
+L 227.55 56.33 
+L 228.08 55.59 
+L 228.61 56.20 
+L 229.14 56.57 
+L 229.67 57.44 
+L 230.20 62.26 
+L 230.72 62.07 
+L 231.78 65.48 
+L 232.31 66.53 
+L 232.84 65.33 
+L 233.37 67.25 
+L 233.90 69.61 
+L 234.96 67.32 
+L 235.49 68.90 
+L 236.02 67.97 
+L 236.55 68.45 
+L 237.08 67.95 
+L 237.60 70.03 
+L 238.13 68.66 
+L 238.66 66.68 
+L 239.72 64.72 
+L 240.25 70.92 
+L 240.78 70.49 
+L 241.31 70.53 
+L 241.84 70.77 
+L 242.37 71.81 
+L 242.90 71.72 
+L 243.43 71.04 
+L 243.96 71.47 
+L 244.48 72.24 
+L 245.01 70.21 
+L 245.54 72.03 
+L 246.07 70.34 
+L 246.60 70.05 
+L 247.13 71.37 
+L 247.66 71.85 
+L 248.19 73.36 
+L 248.72 72.25 
+L 249.25 71.68 
+L 249.78 72.59 
+L 250.31 74.40 
+L 250.84 73.91 
+L 251.36 72.33 
+L 251.89 72.52 
+L 252.42 71.83 
+L 252.95 72.45 
+L 253.48 72.34 
+L 254.01 72.82 
+L 254.54 72.34 
+L 255.07 74.82 
+L 255.60 73.76 
+L 256.13 74.14 
+L 256.66 73.55 
+L 257.19 74.11 
+L 257.72 73.58 
+L 258.24 75.34 
+L 258.77 73.39 
+L 259.30 76.19 
+L 259.83 77.90 
+L 260.36 77.51 
+L 260.89 75.10 
+L 261.42 74.65 
+L 261.95 75.05 
+L 262.48 77.40 
+L 263.01 77.71 
+L 263.54 77.74 
+L 264.07 74.97 
+L 264.60 73.94 
+L 265.12 76.46 
+L 265.65 73.12 
+L 266.18 73.77 
+L 266.71 75.22 
+L 267.24 72.80 
+L 267.77 72.88 
+L 268.30 73.48 
+L 268.83 73.12 
+L 269.89 70.10 
+L 270.42 72.36 
+L 270.95 69.08 
+L 271.48 67.52 
+L 272.00 68.14 
+L 273.06 71.08 
+L 273.59 70.88 
+L 274.65 73.20 
+L 275.18 71.87 
+L 275.71 71.27 
+L 276.24 71.92 
+L 276.77 70.71 
+L 277.30 68.46 
+L 277.83 70.26 
+L 278.36 71.25 
+L 278.88 69.70 
+L 279.41 68.52 
+L 279.94 68.15 
+L 280.47 66.24 
+L 281.00 68.03 
+L 281.53 70.46 
+L 282.06 71.88 
+L 282.59 71.68 
+L 283.12 72.99 
+L 283.65 73.79 
+L 284.18 75.39 
+L 284.71 76.41 
+L 285.24 78.06 
+L 285.76 77.46 
+L 286.29 76.15 
+L 286.82 76.94 
+L 287.35 77.28 
+L 287.88 78.24 
+L 288.41 77.37 
+L 288.94 77.22 
+L 289.47 74.60 
+L 290.00 76.40 
+L 291.06 75.07 
+L 291.59 75.67 
+L 292.12 74.71 
+L 292.64 77.07 
+L 293.17 73.59 
+L 293.70 75.80 
+L 294.23 74.28 
+L 294.76 76.13 
+L 295.29 74.23 
+L 295.82 74.87 
+L 296.35 74.61 
+L 296.88 74.52 
+L 297.41 72.71 
+L 297.94 73.24 
+L 298.47 78.12 
+L 299.00 79.37 
+L 299.52 79.06 
+L 300.05 79.79 
+L 300.58 78.52 
+L 301.11 76.85 
+L 301.64 77.10 
+L 302.17 79.54 
+L 302.70 77.27 
+L 303.23 75.49 
+L 303.76 75.98 
+L 304.29 72.51 
+L 304.82 73.09 
+L 305.35 74.96 
+L 305.88 75.21 
+L 306.40 73.44 
+L 306.93 74.98 
+L 307.46 71.78 
+L 307.99 73.25 
+L 308.52 71.68 
+L 309.05 70.79 
+L 309.58 71.04 
+L 310.11 69.26 
+L 310.64 71.73 
+L 311.17 69.50 
+L 311.70 69.60 
+L 312.23 70.49 
+L 312.76 69.26 
+L 313.28 67.52 
+L 313.81 66.25 
+L 314.34 62.97 
+L 315.40 59.08 
+L 315.93 59.97 
+L 316.46 59.79 
+L 316.99 58.87 
+L 317.52 58.90 
+L 318.05 58.40 
+L 318.58 57.70 
+L 319.11 56.31 
+L 319.64 56.48 
+L 320.16 57.05 
+L 321.22 59.88 
+L 321.75 57.95 
+L 322.28 58.09 
+L 322.81 56.80 
+L 323.34 58.93 
+L 323.87 62.12 
+L 324.40 63.84 
+L 325.46 60.20 
+L 325.99 59.66 
+L 326.52 60.97 
+L 327.04 61.19 
+L 328.10 62.25 
+L 328.63 66.37 
+L 329.16 67.78 
+L 329.69 68.09 
+L 330.22 65.60 
+L 330.75 65.33 
+L 331.28 63.03 
+L 331.81 63.68 
+L 332.34 64.09 
+L 332.87 70.50 
+L 333.92 68.84 
+L 334.45 65.94 
+L 334.98 66.74 
+L 335.51 66.59 
+L 336.04 67.75 
+L 336.57 69.68 
+L 337.10 70.85 
+L 337.63 71.42 
+L 338.16 69.19 
+L 338.69 69.19 
+L 339.22 70.49 
+L 339.75 70.25 
+L 340.28 69.90 
+L 340.80 71.01 
+L 341.33 69.13 
+L 341.86 72.23 
+L 342.39 72.58 
+L 342.92 71.49 
+L 343.45 73.69 
+L 343.98 73.10 
+L 344.51 70.97 
+L 345.04 70.23 
+L 345.57 73.00 
+L 346.10 74.20 
+L 346.63 72.18 
+L 347.16 71.68 
+L 347.68 71.70 
+L 348.21 70.98 
+L 348.74 69.79 
+L 349.27 70.96 
+L 349.80 71.43 
+L 350.33 71.20 
+L 350.86 72.09 
+L 351.39 72.31 
+L 351.92 70.18 
+L 352.45 71.77 
+L 353.51 65.51 
+L 354.04 68.33 
+L 354.56 68.56 
+L 355.09 68.00 
+L 356.15 70.47 
+L 356.68 70.86 
+L 357.21 69.64 
+L 357.74 70.48 
+L 358.27 67.48 
+L 358.80 67.00 
+L 359.33 67.17 
+L 359.86 64.79 
+L 360.39 63.76 
+L 360.92 63.15 
+L 361.44 63.70 
+L 361.97 60.71 
+L 362.50 59.38 
+L 363.03 59.71 
+L 363.56 62.31 
+L 364.09 61.69 
+L 364.62 63.57 
+L 365.15 66.39 
+L 365.68 66.85 
+L 366.21 66.39 
+L 366.74 64.28 
+L 367.27 63.82 
+L 367.80 62.49 
+L 368.32 64.51 
+L 368.85 64.55 
+L 369.38 64.34 
+L 369.91 62.92 
+L 370.44 62.73 
+L 370.97 61.41 
+L 371.50 62.24 
+L 372.56 60.97 
+L 373.09 63.02 
+L 373.62 62.74 
+L 374.15 63.26 
+L 374.68 66.39 
+L 375.20 64.82 
+L 375.73 65.41 
+L 376.26 66.81 
+L 376.79 67.43 
+L 377.32 67.21 
+L 377.85 64.73 
+L 378.38 65.00 
+L 378.91 64.22 
+L 379.44 61.97 
+L 379.97 61.09 
+L 380.50 59.33 
+L 381.03 60.12 
+L 381.56 58.85 
+L 382.08 58.94 
+L 382.61 57.18 
+L 383.14 58.83 
+L 383.67 60.11 
+L 384.20 58.02 
+L 384.73 58.34 
+L 385.26 58.93 
+L 385.79 58.81 
+L 386.32 59.94 
+L 386.85 57.75 
+L 387.38 59.80 
+L 387.91 60.05 
+L 388.43 59.48 
+L 388.96 59.65 
+L 390.02 62.40 
+L 390.55 61.70 
+L 391.08 63.39 
+L 391.61 62.33 
+L 392.14 64.84 
+L 392.67 65.75 
+L 393.20 65.69 
+L 393.73 67.75 
+L 394.26 66.68 
+L 394.79 66.71 
+L 395.31 68.41 
+L 396.37 73.48 
+L 396.90 73.40 
+L 397.96 77.54 
+L 398.49 77.92 
+L 399.02 74.18 
+L 399.55 73.72 
+L 400.08 72.47 
+L 400.61 72.12 
+L 401.14 70.83 
+L 401.67 73.04 
+L 402.19 73.75 
+L 402.72 73.32 
+L 403.25 73.35 
+L 403.78 73.66 
+L 404.31 74.76 
+L 404.84 75.18 
+L 405.37 76.45 
+L 405.90 80.44 
+L 406.43 82.40 
+L 406.96 81.62 
+L 408.02 76.08 
+L 408.55 75.92 
+L 409.60 72.96 
+L 410.13 74.09 
+L 410.66 76.89 
+L 411.19 76.83 
+L 411.72 79.73 
+L 412.25 80.26 
+L 412.78 79.26 
+L 413.31 81.59 
+L 413.84 81.54 
+L 414.37 79.50 
+L 414.90 78.91 
+L 415.43 78.05 
+L 415.95 76.56 
+L 416.48 73.71 
+L 417.01 73.46 
+L 417.54 71.44 
+L 418.07 71.54 
+L 418.60 72.44 
+L 419.13 71.92 
+L 420.72 74.86 
+L 421.25 78.63 
+L 421.78 78.46 
+L 422.31 80.54 
+L 422.83 80.72 
+L 423.36 78.33 
+L 424.42 80.08 
+L 424.95 77.84 
+L 425.48 76.94 
+L 426.01 75.33 
+L 426.54 75.92 
+L 427.07 74.69 
+L 428.13 76.93 
+L 428.66 75.95 
+L 429.19 76.93 
+L 429.71 75.67 
+L 430.24 71.74 
+L 430.77 74.51 
+L 431.30 75.75 
+L 431.83 73.91 
+L 432.36 74.14 
+L 432.89 72.23 
+L 433.42 73.90 
+L 433.95 73.35 
+L 434.48 73.60 
+L 435.01 73.37 
+L 435.54 72.82 
+L 436.59 76.59 
+L 437.12 74.29 
+L 437.65 73.81 
+L 438.18 73.64 
+L 438.71 73.71 
+L 439.24 73.12 
+L 440.30 76.67 
+L 440.83 74.52 
+L 441.36 74.27 
+L 441.89 72.88 
+L 442.42 73.87 
+L 442.95 71.61 
+L 443.47 71.04 
+L 444.53 69.35 
+L 445.06 70.66 
+L 445.59 73.72 
+L 446.12 75.49 
+L 447.18 70.67 
+L 448.24 71.74 
+L 448.77 70.03 
+L 449.30 70.31 
+L 449.83 72.45 
+L 450.35 70.37 
+L 450.88 69.58 
+L 451.41 73.72 
+L 451.94 74.23 
+L 452.47 74.00 
+L 453.00 73.21 
+L 453.53 72.96 
+L 454.06 74.00 
+L 454.59 74.19 
+L 455.12 73.71 
+L 455.65 74.15 
+L 456.18 74.76 
+L 456.71 72.70 
+L 457.23 74.26 
+L 457.76 74.83 
+L 458.29 78.17 
+L 458.82 77.28 
+L 459.35 75.92 
+L 459.88 75.02 
+L 460.41 73.51 
+L 462.00 71.44 
+L 462.53 71.88 
+L 463.06 69.93 
+L 463.59 70.50 
+L 464.11 72.91 
+L 464.64 71.51 
+L 465.17 68.47 
+L 465.70 70.04 
+L 466.23 70.21 
+L 466.76 71.34 
+L 467.29 71.96 
+L 467.82 71.89 
+L 468.35 73.93 
+L 468.88 74.39 
+L 469.41 76.80 
+L 469.94 77.73 
+L 470.99 81.42 
+L 471.52 84.25 
+L 472.05 82.24 
+L 472.58 81.41 
+L 473.11 84.56 
+L 474.17 86.64 
+L 474.70 87.78 
+L 475.23 90.16 
+L 475.76 88.92 
+L 476.29 89.57 
+L 477.35 87.93 
+L 477.87 85.67 
+L 478.40 88.65 
+L 478.93 85.80 
+L 479.46 83.71 
+L 479.99 82.77 
+L 480.52 78.85 
+L 481.05 78.51 
+L 481.58 77.16 
+L 482.11 78.38 
+L 482.64 76.51 
+L 483.17 76.24 
+L 483.70 76.98 
+L 484.23 73.50 
+L 484.75 74.00 
+L 485.28 73.98 
+L 485.81 74.31 
+L 486.34 75.55 
+L 486.87 74.68 
+L 487.40 73.46 
+L 487.93 72.88 
+L 488.46 76.76 
+L 488.99 75.10 
+L 489.52 75.68 
+L 490.05 77.68 
+L 491.11 75.76 
+L 491.63 77.48 
+L 492.16 73.41 
+L 492.69 75.40 
+L 493.22 78.25 
+L 493.75 80.15 
+L 494.28 77.81 
+L 494.81 78.10 
+L 495.34 78.71 
+L 495.87 78.81 
+L 497.46 81.98 
+L 497.99 80.82 
+L 498.51 79.14 
+L 499.04 80.88 
+L 499.57 80.48 
+L 500.10 79.19 
+L 500.63 80.97 
+L 501.16 81.79 
+L 501.69 83.50 
+L 502.22 85.62 
+L 502.75 85.45 
+L 503.28 86.66 
+L 503.81 85.63 
+L 504.34 85.68 
+L 504.87 85.00 
+L 505.39 85.48 
+L 505.92 86.52 
+L 506.45 86.67 
+L 506.98 86.68 
+L 507.51 87.84 
+L 508.04 87.14 
+L 508.57 85.91 
+L 509.10 85.65 
+L 509.63 82.83 
+L 510.16 83.87 
+L 510.69 83.02 
+L 511.22 83.69 
+L 511.75 83.30 
+L 512.27 84.67 
+L 512.80 82.83 
+L 513.33 82.55 
+L 513.86 80.59 
+L 514.39 82.67 
+L 514.92 83.48 
+L 515.45 84.95 
+L 515.98 85.82 
+L 516.51 86.96 
+L 517.04 87.16 
+L 518.10 87.25 
+L 518.63 88.17 
+L 519.15 87.86 
+L 519.68 86.42 
+L 520.21 87.90 
+L 520.74 87.90 
+L 521.27 88.02 
+L 521.80 87.25 
+L 522.86 87.38 
+L 523.39 89.01 
+L 523.92 88.98 
+L 524.45 90.49 
+L 524.98 89.64 
+L 525.51 89.81 
+L 526.03 89.75 
+L 526.56 91.21 
+L 528.15 87.34 
+L 528.68 83.68 
+L 529.21 83.76 
+L 529.74 81.78 
+L 530.27 81.99 
+L 531.33 80.74 
+L 531.86 80.30 
+L 532.39 79.22 
+L 532.91 79.72 
+L 533.44 79.65 
+L 533.97 78.77 
+L 534.50 75.90 
+L 535.03 77.29 
+L 535.56 80.25 
+L 536.09 81.05 
+L 536.62 80.90 
+L 537.15 80.62 
+L 537.68 80.46 
+L 538.74 76.91 
+L 539.27 77.00 
+L 539.79 77.77 
+L 540.85 78.92 
+L 541.38 79.29 
+L 541.91 81.88 
+L 542.97 83.33 
+L 544.03 84.06 
+L 544.56 82.96 
+L 545.62 84.55 
+L 546.15 83.66 
+L 546.67 84.05 
+L 547.20 83.69 
+L 547.73 82.59 
+L 548.26 81.90 
+L 548.79 81.49 
+L 549.32 81.81 
+L 549.85 80.69 
+L 550.38 80.40 
+L 550.91 81.23 
+L 551.44 81.48 
+L 552.50 85.06 
+L 553.03 88.16 
+L 553.55 89.28 
+L 554.08 87.08 
+L 554.61 88.00 
+L 555.14 86.70 
+L 555.67 86.71 
+L 556.20 87.86 
+L 556.73 85.66 
+L 557.26 84.70 
+L 557.79 87.58 
+L 558.32 85.87 
+L 558.85 87.64 
+L 559.38 87.93 
+L 559.91 86.83 
+L 560.43 87.32 
+L 560.96 85.48 
+L 561.49 84.23 
+L 562.02 86.82 
+L 562.55 87.60 
+L 563.08 87.14 
+L 563.61 88.08 
+L 564.14 88.44 
+L 564.67 87.12 
+L 565.20 86.60 
+L 565.73 88.12 
+L 566.26 87.83 
+L 566.79 88.84 
+L 567.84 92.69 
+L 568.37 92.22 
+L 569.43 92.26 
+L 569.96 94.14 
+L 570.49 94.44 
+L 571.55 97.67 
+L 572.08 97.94 
+L 572.61 100.22 
+L 573.14 99.12 
+L 573.67 95.03 
+L 574.19 94.27 
+L 574.72 95.99 
+L 575.25 96.43 
+L 575.78 98.99 
+L 576.31 99.61 
+L 577.37 97.81 
+L 577.90 99.50 
+L 578.43 99.01 
+L 578.96 97.11 
+L 579.49 94.23 
+L 580.02 95.38 
+L 580.55 96.80 
+L 581.07 96.71 
+L 581.60 101.52 
+L 582.13 102.40 
+L 582.66 102.84 
+L 583.19 103.60 
+L 583.72 106.20 
+L 584.25 106.60 
+L 584.78 107.88 
+L 585.31 106.64 
+L 585.84 108.15 
+L 586.90 108.99 
+L 587.43 108.06 
+L 587.95 112.24 
+L 588.48 112.80 
+L 589.01 111.56 
+L 589.54 112.15 
+L 590.07 114.66 
+L 591.13 113.57 
+L 591.66 114.01 
+L 592.19 115.92 
+L 592.72 117.14 
+L 593.25 117.65 
+L 593.78 119.09 
+L 594.31 122.25 
+L 594.83 123.52 
+L 595.36 123.62 
+L 595.89 124.45 
+L 596.42 124.57 
+L 596.95 124.44 
+L 597.48 122.96 
+L 598.01 119.34 
+L 598.54 118.14 
+L 599.07 120.45 
+L 599.60 124.81 
+L 600.13 124.97 
+L 600.66 124.85 
+L 601.19 126.76 
+L 601.71 126.31 
+L 602.24 127.57 
+L 602.77 126.91 
+L 603.30 127.45 
+L 603.83 126.79 
+L 604.36 129.66 
+L 604.89 130.38 
+L 605.42 130.63 
+L 605.95 132.97 
+L 606.48 129.87 
+L 607.01 130.76 
+L 607.54 128.48 
+L 608.07 129.57 
+L 608.59 129.95 
+L 608.59 129.95 
+" clip-path="url(#p5241ad2832)" style="fill: none; stroke: #3d4edb; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_20">
+    <defs>
+     <path id="m2312b25e05" d="M 0 1.5 
+C 0.39 1.5 0.77 1.34 1.06 1.06 
+C 1.34 0.77 1.5 0.39 1.5 0 
+C 1.5 -0.39 1.34 -0.77 1.06 -1.06 
+C 0.77 -1.34 0.39 -1.5 0 -1.5 
+C -0.39 -1.5 -0.77 -1.34 -1.06 -1.06 
+C -1.34 -0.77 -1.5 -0.39 -1.5 0 
+C -1.5 0.39 -1.34 0.77 -1.06 1.06 
+C -0.77 1.34 -0.39 1.5 0 1.5 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p5241ad2832)">
+     <use xlink:href="#m2312b25e05" x="82.54" y="50.07" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="88.36" y="58.89" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="92.07" y="55.50" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="94.71" y="57.35" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="97.89" y="58.01" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="105.30" y="42.55" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="108.47" y="42.84" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="112.71" y="43.15" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="119.06" y="36.82" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="132.29" y="37.66" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="133.88" y="35.48" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="135.46" y="37.92" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="141.28" y="39.47" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="152.40" y="33.17" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="155.04" y="33.17" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="169.86" y="40.39" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="171.98" y="37.19" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="180.45" y="44.88" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="186.27" y="48.08" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="190.50" y="49.34" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="197.38" y="46.88" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="203.73" y="46.42" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="205.32" y="52.86" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="212.73" y="53.16" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="216.44" y="52.39" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="218.55" y="52.19" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="226.49" y="56.55" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="241.31" y="70.53" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="243.96" y="71.47" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="249.25" y="71.68" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="251.89" y="72.52" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="256.13" y="74.14" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="261.42" y="74.65" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="273.59" y="70.88" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="277.30" y="68.46" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="279.41" y="68.52" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="282.59" y="71.68" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="288.94" y="77.22" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="292.64" y="77.07" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="296.88" y="74.52" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="302.70" y="77.27" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="309.58" y="71.04" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="311.70" y="69.60" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="314.87" y="61.19" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="317.52" y="58.90" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="320.69" y="58.42" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="324.40" y="63.84" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="326.52" y="60.97" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="341.33" y="69.13" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="354.04" y="68.33" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="358.27" y="67.48" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="365.15" y="66.39" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="370.44" y="62.73" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="376.26" y="66.81" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="380.50" y="59.33" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="396.37" y="73.48" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="400.08" y="72.47" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="402.72" y="73.32" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="406.43" y="82.40" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="409.07" y="74.45" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="412.25" y="80.26" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="413.84" y="81.54" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="419.66" y="72.92" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="424.95" y="77.84" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="431.30" y="75.75" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="436.07" y="74.83" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="438.71" y="73.71" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="442.42" y="73.87" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="452.47" y="74.00" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="456.18" y="74.76" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="463.59" y="70.50" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="466.76" y="71.34" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="472.05" y="82.24" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="475.23" y="90.16" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="478.40" y="88.65" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="479.46" y="83.71" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="484.23" y="73.50" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="485.28" y="73.98" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="490.05" y="77.68" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="493.22" y="78.25" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="497.99" y="80.82" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="499.04" y="80.88" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="505.39" y="85.48" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="510.16" y="83.87" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="519.68" y="86.42" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="525.51" y="89.81" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="527.09" y="89.89" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="528.15" y="87.34" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="529.74" y="81.78" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="536.09" y="81.05" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="540.32" y="78.34" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="544.03" y="84.06" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="553.55" y="89.28" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="558.85" y="87.64" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="565.20" y="86.60" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="571.55" y="97.67" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="587.95" y="112.24" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="589.54" y="112.15" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="594.83" y="123.52" style="fill: #c26a12"/>
+     <use xlink:href="#m2312b25e05" x="605.95" y="132.97" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 53.46 138.02 
+L 53.46 26.97 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 53.46 138.02 
+L 635.03 138.02 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="344.24" y="20.97" transform="rotate(-0 344.24 20.97)">découpage au hasard : chaque jour de test est entouré de jours d'entraînement</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_21">
+     <path d="M 61.56 109.20 
+L 70.56 109.20 
+L 79.56 109.20 
+" style="fill: none; stroke: #3d4edb; stroke-linecap: square"/>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="86.76" y="112.35" transform="rotate(-0 86.76 112.35)">entraînement</text>
+    </g>
+    <g id="line2d_22">
+     <g>
+      <use xlink:href="#m2312b25e05" x="70.56" y="124.59" style="fill: #c26a12"/>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="86.76" y="127.74" transform="rotate(-0 86.76 127.74)">test</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 53.46 280.62 
+L 635.03 280.62 
+L 635.03 169.57 
+L 53.46 169.57 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_7">
+     <g id="line2d_23">
+      <path d="M 79.89 280.62 
+L 79.89 169.57 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m485d2db91a" x="79.89" y="280.62" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="79.89" y="298.27" transform="rotate(-0 79.89 298.27)">0</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_25">
+      <path d="M 185.74 280.62 
+L 185.74 169.57 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m485d2db91a" x="185.74" y="280.62" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="185.74" y="298.27" transform="rotate(-0 185.74 298.27)">200</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_27">
+      <path d="M 291.59 280.62 
+L 291.59 169.57 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m485d2db91a" x="291.59" y="280.62" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="291.59" y="298.27" transform="rotate(-0 291.59 298.27)">400</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_29">
+      <path d="M 397.43 280.62 
+L 397.43 169.57 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m485d2db91a" x="397.43" y="280.62" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="397.43" y="298.27" transform="rotate(-0 397.43 298.27)">600</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_31">
+      <path d="M 503.28 280.62 
+L 503.28 169.57 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m485d2db91a" x="503.28" y="280.62" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="503.28" y="298.27" transform="rotate(-0 503.28 298.27)">800</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_33">
+      <path d="M 609.12 280.62 
+L 609.12 169.57 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m485d2db91a" x="609.12" y="280.62" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="609.12" y="298.27" transform="rotate(-0 609.12 298.27)">1000</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="344.24" y="315.58" transform="rotate(-0 344.24 315.58)">jour</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_4">
+     <g id="line2d_35">
+      <path d="M 53.46 259.35 
+L 635.03 259.35 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#m016f267795" x="53.46" y="259.35" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="46.46" y="264.68" transform="rotate(-0 46.46 264.68)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_37">
+      <path d="M 53.46 226.47 
+L 635.03 226.47 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#m016f267795" x="53.46" y="226.47" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="46.46" y="231.80" transform="rotate(-0 46.46 231.80)">80</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_39">
+      <path d="M 53.46 193.60 
+L 635.03 193.60 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#m016f267795" x="53.46" y="193.60" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="46.46" y="198.92" transform="rotate(-0 46.46 198.92)">100</text>
+     </g>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="21.45" y="225.09" transform="rotate(-90 21.45 225.09)">ventes</text>
+    </g>
+   </g>
+   <g id="line2d_41">
+    <path d="M 79.89 193.39 
+L 80.42 193.61 
+L 80.95 192.55 
+L 81.48 192.38 
+L 82.01 193.26 
+L 82.54 192.67 
+L 83.07 190.52 
+L 83.60 188.97 
+L 84.13 190.12 
+L 84.66 192.20 
+L 85.19 193.23 
+L 85.72 193.16 
+L 86.24 196.98 
+L 86.77 197.34 
+L 87.30 199.39 
+L 87.83 200.59 
+L 88.36 201.49 
+L 88.89 202.01 
+L 89.42 201.33 
+L 89.95 199.62 
+L 90.48 199.83 
+L 91.01 197.58 
+L 91.54 198.68 
+L 92.07 198.10 
+L 92.60 196.61 
+L 93.12 196.46 
+L 93.65 197.68 
+L 94.18 199.20 
+L 94.71 199.95 
+L 95.24 199.59 
+L 95.77 201.25 
+L 96.83 201.85 
+L 97.36 200.96 
+L 97.89 200.61 
+L 98.42 200.03 
+L 98.95 201.10 
+L 99.48 201.31 
+L 100.00 200.02 
+L 100.53 197.57 
+L 101.06 199.64 
+L 102.12 194.94 
+L 102.65 193.65 
+L 103.18 193.22 
+L 103.71 193.74 
+L 104.24 191.34 
+L 105.30 185.15 
+L 105.83 182.99 
+L 106.36 182.41 
+L 106.88 184.39 
+L 107.41 184.40 
+L 107.94 183.32 
+L 108.47 185.44 
+L 109.53 184.08 
+L 110.06 182.94 
+L 110.59 184.88 
+L 111.12 185.97 
+L 111.65 186.69 
+L 112.18 188.61 
+L 112.71 185.75 
+L 113.24 186.57 
+L 113.76 186.03 
+L 114.29 186.45 
+L 115.35 181.68 
+L 115.88 180.64 
+L 116.41 184.26 
+L 116.94 184.17 
+L 117.47 183.05 
+L 118.00 181.40 
+L 118.53 182.42 
+L 119.06 179.42 
+L 119.59 181.59 
+L 120.12 182.68 
+L 120.64 181.14 
+L 121.17 181.06 
+L 121.70 177.77 
+L 122.23 177.46 
+L 122.76 178.50 
+L 123.29 179.12 
+L 124.35 183.01 
+L 125.41 181.02 
+L 125.94 178.90 
+L 126.47 180.14 
+L 127.00 177.36 
+L 127.52 177.83 
+L 128.05 175.24 
+L 128.58 175.95 
+L 129.11 177.16 
+L 129.64 176.75 
+L 130.17 175.06 
+L 130.70 174.79 
+L 131.23 175.76 
+L 132.29 180.26 
+L 132.82 179.44 
+L 133.35 177.81 
+L 133.88 178.08 
+L 134.40 179.85 
+L 134.93 178.41 
+L 135.46 180.52 
+L 135.99 181.69 
+L 136.52 180.67 
+L 137.05 184.37 
+L 137.58 183.73 
+L 138.11 184.69 
+L 138.64 184.51 
+L 139.17 184.63 
+L 139.70 184.30 
+L 140.23 183.16 
+L 140.76 184.41 
+L 141.28 182.07 
+L 142.34 179.49 
+L 142.87 177.57 
+L 143.93 174.89 
+L 144.46 174.77 
+L 144.99 177.11 
+L 145.52 177.34 
+L 146.05 178.60 
+L 146.58 180.94 
+L 147.11 180.51 
+L 147.64 181.45 
+L 148.69 184.86 
+L 149.22 184.42 
+L 149.75 183.83 
+L 150.28 181.65 
+L 150.81 181.67 
+L 151.34 179.96 
+L 152.40 175.77 
+L 152.93 179.65 
+L 153.46 177.63 
+L 154.52 176.38 
+L 156.10 174.61 
+L 156.63 175.20 
+L 157.16 178.33 
+L 157.69 178.51 
+L 158.22 179.83 
+L 158.75 178.06 
+L 159.28 178.53 
+L 159.81 178.39 
+L 160.34 179.79 
+L 160.87 180.63 
+L 161.40 180.65 
+L 161.92 183.09 
+L 162.45 182.60 
+L 162.98 182.77 
+L 163.51 184.72 
+L 164.04 188.66 
+L 164.57 187.82 
+L 165.10 188.31 
+L 165.63 189.18 
+L 166.16 189.57 
+L 166.69 186.58 
+L 167.22 186.66 
+L 167.75 186.52 
+L 168.28 188.96 
+L 168.80 186.26 
+L 169.86 182.99 
+L 170.39 182.92 
+L 170.92 181.41 
+L 171.45 180.80 
+L 171.98 179.79 
+L 172.51 180.04 
+L 173.04 182.46 
+L 173.57 180.77 
+L 174.10 183.95 
+L 175.16 184.68 
+L 175.68 186.40 
+L 176.21 185.39 
+L 176.74 185.72 
+L 177.27 186.44 
+L 177.80 185.58 
+L 178.33 186.37 
+L 178.86 184.08 
+L 179.39 183.51 
+L 179.92 184.29 
+L 180.45 187.48 
+L 180.98 189.63 
+L 181.51 187.85 
+L 182.04 187.93 
+L 182.56 188.39 
+L 183.09 185.69 
+L 183.62 187.80 
+L 184.68 189.54 
+L 185.21 188.58 
+L 186.27 190.68 
+L 186.80 193.32 
+L 187.86 190.79 
+L 188.39 191.57 
+L 188.92 191.31 
+L 189.44 193.43 
+L 189.97 194.21 
+L 190.50 191.94 
+L 191.03 191.72 
+L 191.56 187.92 
+L 192.09 189.21 
+L 192.62 188.26 
+L 193.15 188.58 
+L 193.68 187.65 
+L 194.21 187.66 
+L 194.74 188.59 
+L 195.27 190.01 
+L 195.80 184.97 
+L 196.32 185.10 
+L 196.85 188.41 
+L 197.38 189.48 
+L 197.91 188.37 
+L 198.44 189.19 
+L 198.97 186.95 
+L 199.50 185.30 
+L 200.03 185.55 
+L 200.56 186.33 
+L 201.09 187.98 
+L 201.62 189.13 
+L 202.15 191.55 
+L 202.68 189.57 
+L 203.20 186.96 
+L 204.26 190.97 
+L 204.79 193.87 
+L 205.32 195.46 
+L 205.85 200.56 
+L 206.38 202.44 
+L 206.91 200.31 
+L 207.44 200.88 
+L 207.97 199.47 
+L 208.50 200.28 
+L 209.03 197.38 
+L 209.56 197.06 
+L 210.08 197.68 
+L 210.61 193.49 
+L 211.14 194.02 
+L 211.67 196.03 
+L 212.20 195.70 
+L 212.73 195.76 
+L 213.26 194.01 
+L 213.79 195.52 
+L 214.85 192.80 
+L 215.38 193.90 
+L 215.91 193.63 
+L 216.44 194.99 
+L 216.96 191.14 
+L 217.49 192.29 
+L 218.02 193.04 
+L 218.55 194.79 
+L 219.08 195.36 
+L 219.61 195.37 
+L 220.14 194.11 
+L 220.67 195.11 
+L 221.20 195.42 
+L 221.73 197.75 
+L 222.26 199.11 
+L 222.79 194.58 
+L 223.32 192.86 
+L 223.84 194.15 
+L 224.37 196.35 
+L 224.90 197.95 
+L 225.96 197.93 
+L 226.49 199.15 
+L 227.02 201.27 
+L 227.55 198.93 
+L 228.08 198.19 
+L 228.61 198.80 
+L 229.14 199.17 
+L 229.67 200.04 
+L 230.20 204.86 
+L 230.72 204.67 
+L 231.78 208.08 
+L 232.31 209.13 
+L 232.84 207.93 
+L 233.37 209.85 
+L 233.90 212.21 
+L 234.96 209.92 
+L 235.49 211.50 
+L 236.02 210.57 
+L 236.55 211.05 
+L 237.08 210.56 
+L 237.60 212.63 
+L 238.13 211.26 
+L 238.66 209.28 
+L 239.72 207.32 
+L 240.25 213.52 
+L 240.78 213.09 
+L 241.31 213.13 
+L 241.84 213.37 
+L 242.37 214.41 
+L 242.90 214.32 
+L 243.43 213.64 
+L 243.96 214.07 
+L 244.48 214.84 
+L 245.01 212.81 
+L 245.54 214.63 
+L 246.07 212.94 
+L 246.60 212.65 
+L 247.13 213.97 
+L 247.66 214.45 
+L 248.19 215.96 
+L 248.72 214.85 
+L 249.25 214.28 
+L 249.78 215.19 
+L 250.31 217.00 
+L 250.84 216.51 
+L 251.36 214.93 
+L 251.89 215.12 
+L 252.42 214.43 
+L 252.95 215.05 
+L 253.48 214.94 
+L 254.01 215.42 
+L 254.54 214.94 
+L 255.07 217.42 
+L 255.60 216.36 
+L 256.13 216.74 
+L 256.66 216.15 
+L 257.19 216.71 
+L 257.72 216.18 
+L 258.24 217.94 
+L 258.77 215.99 
+L 259.30 218.79 
+L 259.83 220.50 
+L 260.36 220.11 
+L 260.89 217.71 
+L 261.42 217.25 
+L 261.95 217.66 
+L 262.48 220.00 
+L 263.01 220.31 
+L 263.54 220.35 
+L 264.07 217.57 
+L 264.60 216.54 
+L 265.12 219.06 
+L 265.65 215.73 
+L 266.18 216.37 
+L 266.71 217.82 
+L 267.24 215.40 
+L 267.77 215.48 
+L 268.30 216.08 
+L 268.83 215.72 
+L 269.89 212.70 
+L 270.42 214.96 
+L 270.95 211.68 
+L 271.48 210.12 
+L 272.00 210.74 
+L 273.06 213.68 
+L 273.59 213.48 
+L 274.65 215.80 
+L 275.18 214.47 
+L 275.71 213.87 
+L 276.24 214.52 
+L 276.77 213.31 
+L 277.30 211.06 
+L 277.83 212.86 
+L 278.36 213.85 
+L 278.88 212.30 
+L 279.41 211.12 
+L 279.94 210.75 
+L 280.47 208.84 
+L 281.00 210.63 
+L 281.53 213.06 
+L 282.06 214.48 
+L 282.59 214.28 
+L 283.12 215.59 
+L 283.65 216.39 
+L 284.18 217.99 
+L 284.71 219.01 
+L 285.24 220.67 
+L 285.76 220.06 
+L 286.29 218.75 
+L 286.82 219.54 
+L 287.35 219.89 
+L 287.88 220.84 
+L 288.41 219.97 
+L 288.94 219.82 
+L 289.47 217.20 
+L 290.00 219.00 
+L 291.06 217.67 
+L 291.59 218.27 
+L 292.12 217.31 
+L 292.64 219.67 
+L 293.17 216.19 
+L 293.70 218.40 
+L 294.23 216.88 
+L 294.76 218.73 
+L 295.29 216.84 
+L 295.82 217.47 
+L 296.35 217.21 
+L 296.88 217.12 
+L 297.41 215.31 
+L 297.94 215.84 
+L 298.47 220.72 
+L 299.00 221.97 
+L 299.52 221.66 
+L 300.05 222.39 
+L 300.58 221.12 
+L 301.11 219.45 
+L 301.64 219.70 
+L 302.17 222.14 
+L 302.70 219.87 
+L 303.23 218.09 
+L 303.76 218.58 
+L 304.29 215.12 
+L 304.82 215.69 
+L 305.35 217.56 
+L 305.88 217.81 
+L 306.40 216.04 
+L 306.93 217.58 
+L 307.46 214.38 
+L 307.99 215.85 
+L 308.52 214.28 
+L 309.05 213.39 
+L 309.58 213.64 
+L 310.11 211.86 
+L 310.64 214.33 
+L 311.17 212.10 
+L 311.70 212.20 
+L 312.23 213.09 
+L 312.76 211.86 
+L 313.28 210.12 
+L 313.81 208.85 
+L 314.34 205.57 
+L 315.40 201.68 
+L 315.93 202.57 
+L 316.46 202.39 
+L 316.99 201.47 
+L 317.52 201.50 
+L 318.05 201.00 
+L 318.58 200.30 
+L 319.11 198.91 
+L 319.64 199.08 
+L 320.16 199.65 
+L 321.22 202.48 
+L 321.75 200.55 
+L 322.28 200.69 
+L 322.81 199.40 
+L 323.34 201.53 
+L 323.87 204.72 
+L 324.40 206.44 
+L 325.46 202.80 
+L 325.99 202.26 
+L 326.52 203.58 
+L 327.04 203.79 
+L 328.10 204.85 
+L 328.63 208.97 
+L 329.16 210.38 
+L 329.69 210.69 
+L 330.22 208.20 
+L 330.75 207.93 
+L 331.28 205.63 
+L 331.81 206.28 
+L 332.34 206.69 
+L 332.87 213.10 
+L 333.92 211.44 
+L 334.45 208.54 
+L 334.98 209.34 
+L 335.51 209.19 
+L 336.04 210.35 
+L 336.57 212.28 
+L 337.10 213.45 
+L 337.63 214.02 
+L 338.16 211.79 
+L 338.69 211.79 
+L 339.22 213.09 
+L 339.75 212.85 
+L 340.28 212.50 
+L 340.80 213.61 
+L 341.33 211.73 
+L 341.86 214.83 
+L 342.39 215.18 
+L 342.92 214.09 
+L 343.45 216.29 
+L 343.98 215.70 
+L 344.51 213.57 
+L 345.04 212.83 
+L 345.57 215.60 
+L 346.10 216.80 
+L 346.63 214.78 
+L 347.16 214.29 
+L 347.68 214.30 
+L 348.21 213.58 
+L 348.74 212.39 
+L 349.27 213.56 
+L 349.80 214.03 
+L 350.33 213.80 
+L 350.86 214.69 
+L 351.39 214.91 
+L 351.92 212.78 
+L 352.45 214.37 
+L 353.51 208.11 
+L 354.04 210.93 
+L 354.56 211.16 
+L 355.09 210.60 
+L 356.15 213.07 
+L 356.68 213.46 
+L 357.21 212.24 
+L 357.74 213.08 
+L 358.27 210.08 
+L 358.80 209.60 
+L 359.33 209.77 
+L 359.86 207.39 
+L 360.39 206.36 
+L 360.92 205.75 
+L 361.44 206.30 
+L 361.97 203.31 
+L 362.50 201.98 
+L 363.03 202.31 
+L 363.56 204.91 
+L 364.09 204.29 
+L 364.62 206.17 
+L 365.15 209.00 
+L 365.68 209.45 
+L 366.21 208.99 
+L 366.74 206.88 
+L 367.27 206.42 
+L 367.80 205.09 
+L 368.32 207.11 
+L 368.85 207.15 
+L 369.38 206.94 
+L 369.91 205.52 
+L 370.44 205.33 
+L 370.97 204.01 
+L 371.50 204.84 
+L 372.56 203.57 
+L 373.09 205.62 
+L 373.62 205.34 
+L 374.15 205.86 
+L 374.68 208.99 
+L 375.20 207.42 
+L 375.73 208.01 
+L 376.26 209.41 
+L 376.79 210.03 
+L 377.32 209.81 
+L 377.85 207.33 
+L 378.38 207.60 
+L 378.91 206.82 
+L 379.44 204.57 
+L 379.97 203.69 
+L 380.50 201.93 
+L 381.03 202.72 
+L 381.56 201.45 
+L 382.08 201.54 
+L 382.61 199.78 
+L 383.14 201.43 
+L 383.67 202.71 
+L 384.20 200.62 
+L 384.73 200.95 
+L 385.26 201.54 
+L 385.79 201.41 
+L 386.32 202.54 
+L 386.85 200.35 
+L 387.38 202.41 
+L 387.91 202.65 
+L 388.43 202.08 
+L 388.96 202.25 
+L 390.02 205.00 
+L 390.55 204.30 
+L 391.08 206.00 
+L 391.61 204.93 
+L 392.14 207.44 
+L 392.67 208.35 
+L 393.20 208.29 
+L 393.73 210.35 
+L 394.26 209.28 
+L 394.79 209.31 
+L 395.31 211.01 
+L 396.37 216.08 
+L 396.90 216.00 
+L 397.96 220.14 
+L 398.49 220.52 
+L 399.02 216.78 
+L 399.55 216.32 
+L 400.08 215.07 
+L 400.61 214.72 
+L 401.14 213.43 
+L 401.67 215.64 
+L 402.19 216.35 
+L 402.72 215.92 
+L 403.25 215.95 
+L 403.78 216.26 
+L 404.31 217.36 
+L 404.84 217.78 
+L 405.37 219.06 
+L 405.90 223.04 
+L 406.43 225.00 
+L 406.96 224.22 
+L 408.02 218.68 
+L 408.55 218.52 
+L 409.60 215.56 
+L 410.13 216.69 
+L 410.66 219.49 
+L 411.19 219.44 
+L 411.72 222.33 
+L 412.25 222.86 
+L 412.78 221.86 
+L 413.31 224.19 
+L 413.84 224.14 
+L 414.37 222.10 
+L 414.90 221.51 
+L 415.43 220.65 
+L 415.95 219.16 
+L 416.48 216.31 
+L 417.01 216.06 
+L 417.54 214.04 
+L 418.07 214.14 
+L 418.60 215.04 
+L 419.13 214.52 
+L 420.72 217.46 
+L 421.25 221.24 
+L 421.78 221.06 
+L 422.31 223.14 
+L 422.83 223.32 
+L 423.36 220.93 
+L 424.42 222.68 
+L 424.95 220.44 
+L 425.48 219.54 
+L 426.01 217.93 
+L 426.54 218.52 
+L 427.07 217.29 
+L 428.13 219.53 
+L 428.66 218.55 
+L 429.19 219.53 
+L 429.71 218.27 
+L 430.24 214.34 
+L 430.77 217.11 
+L 431.30 218.35 
+L 431.83 216.51 
+L 432.36 216.74 
+L 432.89 214.84 
+L 433.42 216.50 
+L 433.95 215.95 
+L 434.48 216.20 
+L 435.01 215.97 
+L 435.54 215.42 
+L 436.59 219.19 
+L 437.12 216.89 
+L 437.65 216.41 
+L 438.18 216.24 
+L 438.71 216.31 
+L 439.24 215.72 
+L 440.30 219.27 
+L 440.83 217.12 
+L 441.36 216.87 
+L 441.89 215.48 
+L 442.42 216.47 
+L 442.95 214.21 
+L 443.47 213.64 
+L 444.53 211.95 
+L 445.06 213.26 
+L 445.59 216.32 
+L 446.12 218.09 
+L 447.18 213.27 
+L 448.24 214.34 
+L 448.77 212.64 
+L 449.30 212.91 
+L 449.83 215.05 
+L 450.35 212.97 
+L 450.88 212.18 
+L 451.41 216.32 
+L 451.94 216.83 
+L 452.47 216.60 
+L 453.00 215.81 
+L 453.53 215.56 
+L 454.06 216.60 
+L 454.59 216.79 
+L 455.12 216.31 
+L 455.65 216.75 
+L 456.18 217.36 
+L 456.71 215.30 
+L 457.23 216.86 
+L 457.76 217.43 
+L 458.29 220.77 
+L 458.82 219.88 
+L 459.35 218.52 
+L 459.88 217.62 
+L 460.41 216.11 
+L 462.00 214.04 
+L 462.53 214.48 
+L 463.06 212.53 
+L 463.59 213.10 
+L 464.11 215.51 
+L 464.64 214.11 
+L 465.17 211.07 
+L 465.70 212.65 
+L 466.23 212.81 
+L 466.76 213.94 
+L 467.29 214.56 
+L 467.82 214.49 
+L 468.35 216.53 
+L 468.88 216.99 
+L 469.41 219.40 
+L 469.94 220.33 
+L 470.99 224.02 
+L 471.52 226.85 
+L 472.05 224.84 
+L 472.58 224.01 
+L 473.11 227.16 
+L 474.17 229.24 
+L 474.70 230.38 
+L 475.23 232.76 
+L 475.76 231.52 
+L 476.29 232.17 
+L 477.35 230.53 
+L 477.87 228.27 
+L 478.40 231.25 
+L 478.93 228.40 
+L 479.46 226.31 
+L 479.99 225.37 
+L 480.52 221.45 
+L 481.05 221.11 
+L 481.58 219.76 
+L 482.11 220.98 
+L 482.64 219.11 
+L 483.17 218.84 
+L 483.70 219.58 
+L 484.23 216.10 
+L 484.75 216.60 
+L 485.28 216.58 
+L 485.81 216.91 
+L 486.34 218.15 
+L 486.87 217.28 
+L 487.40 216.06 
+L 487.93 215.48 
+L 488.46 219.36 
+L 488.99 217.70 
+L 489.52 218.28 
+L 490.05 220.28 
+L 491.11 218.36 
+L 491.63 220.08 
+L 492.16 216.01 
+L 492.69 218.00 
+L 493.22 220.85 
+L 493.75 222.75 
+L 494.28 220.41 
+L 494.81 220.70 
+L 495.34 221.31 
+L 495.87 221.42 
+L 497.46 224.58 
+L 497.99 223.42 
+L 498.51 221.74 
+L 499.04 223.48 
+L 499.57 223.08 
+L 500.10 221.79 
+L 500.63 223.57 
+L 501.16 224.39 
+L 501.69 226.10 
+L 502.22 228.22 
+L 502.75 228.05 
+L 502.75 228.05 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #3d4edb; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_42">
+    <path d="M 503.28 229.26 
+L 503.81 228.23 
+L 504.34 228.28 
+L 504.87 227.60 
+L 505.39 228.08 
+L 505.92 229.12 
+L 506.45 229.27 
+L 506.98 229.28 
+L 507.51 230.44 
+L 508.04 229.74 
+L 508.57 228.51 
+L 509.10 228.25 
+L 509.63 225.43 
+L 510.16 226.47 
+L 510.69 225.62 
+L 511.22 226.29 
+L 511.75 225.90 
+L 512.27 227.27 
+L 512.80 225.44 
+L 513.33 225.15 
+L 513.86 223.19 
+L 514.39 225.27 
+L 514.92 226.08 
+L 515.45 227.55 
+L 515.98 228.42 
+L 516.51 229.56 
+L 517.04 229.76 
+L 518.10 229.85 
+L 518.63 230.77 
+L 519.15 230.46 
+L 519.68 229.02 
+L 520.21 230.50 
+L 520.74 230.50 
+L 521.27 230.62 
+L 521.80 229.85 
+L 522.86 229.98 
+L 523.39 231.61 
+L 523.92 231.58 
+L 524.45 233.09 
+L 524.98 232.24 
+L 525.51 232.41 
+L 526.03 232.35 
+L 526.56 233.81 
+L 528.15 229.94 
+L 528.68 226.28 
+L 529.21 226.36 
+L 529.74 224.38 
+L 530.27 224.59 
+L 531.33 223.34 
+L 531.86 222.90 
+L 532.39 221.82 
+L 532.91 222.32 
+L 533.44 222.25 
+L 533.97 221.37 
+L 534.50 218.50 
+L 535.03 219.89 
+L 535.56 222.86 
+L 536.09 223.65 
+L 536.62 223.50 
+L 537.15 223.22 
+L 537.68 223.06 
+L 538.74 219.52 
+L 539.27 219.60 
+L 539.79 220.37 
+L 540.85 221.52 
+L 541.38 221.89 
+L 541.91 224.48 
+L 542.97 225.93 
+L 544.03 226.66 
+L 544.56 225.56 
+L 545.62 227.15 
+L 546.15 226.26 
+L 546.67 226.65 
+L 547.20 226.29 
+L 547.73 225.19 
+L 548.26 224.50 
+L 548.79 224.09 
+L 549.32 224.41 
+L 549.85 223.29 
+L 550.38 223.00 
+L 550.91 223.83 
+L 551.44 224.08 
+L 552.50 227.66 
+L 553.03 230.76 
+L 553.55 231.88 
+L 554.08 229.68 
+L 554.61 230.60 
+L 555.14 229.30 
+L 555.67 229.31 
+L 556.20 230.46 
+L 556.73 228.26 
+L 557.26 227.30 
+L 557.79 230.18 
+L 558.32 228.47 
+L 558.85 230.24 
+L 559.38 230.53 
+L 559.91 229.43 
+L 560.43 229.92 
+L 560.96 228.08 
+L 561.49 226.83 
+L 562.02 229.42 
+L 562.55 230.20 
+L 563.08 229.74 
+L 563.61 230.68 
+L 564.14 231.04 
+L 564.67 229.72 
+L 565.20 229.20 
+L 565.73 230.72 
+L 566.26 230.43 
+L 566.79 231.44 
+L 567.84 235.29 
+L 568.37 234.82 
+L 569.43 234.86 
+L 569.96 236.74 
+L 570.49 237.04 
+L 571.55 240.27 
+L 572.08 240.54 
+L 572.61 242.82 
+L 573.14 241.72 
+L 573.67 237.63 
+L 574.19 236.87 
+L 574.72 238.59 
+L 575.25 239.03 
+L 575.78 241.59 
+L 576.31 242.21 
+L 577.37 240.41 
+L 577.90 242.10 
+L 578.43 241.61 
+L 578.96 239.71 
+L 579.49 236.83 
+L 580.02 237.98 
+L 580.55 239.40 
+L 581.07 239.31 
+L 581.60 244.12 
+L 582.13 245.00 
+L 582.66 245.44 
+L 583.19 246.20 
+L 583.72 248.80 
+L 584.25 249.20 
+L 584.78 250.48 
+L 585.31 249.24 
+L 585.84 250.75 
+L 586.90 251.59 
+L 587.43 250.66 
+L 587.95 254.85 
+L 588.48 255.40 
+L 589.01 254.16 
+L 589.54 254.75 
+L 590.07 257.26 
+L 591.13 256.17 
+L 591.66 256.62 
+L 592.19 258.52 
+L 592.72 259.74 
+L 593.25 260.26 
+L 593.78 261.69 
+L 594.31 264.85 
+L 594.83 266.12 
+L 595.36 266.22 
+L 595.89 267.05 
+L 596.42 267.17 
+L 596.95 267.04 
+L 597.48 265.56 
+L 598.01 261.94 
+L 598.54 260.74 
+L 599.07 263.05 
+L 599.60 267.41 
+L 600.13 267.57 
+L 600.66 267.45 
+L 601.19 269.36 
+L 601.71 268.91 
+L 602.24 270.18 
+L 602.77 269.51 
+L 603.30 270.05 
+L 603.83 269.40 
+L 604.36 272.26 
+L 604.89 272.98 
+L 605.42 273.23 
+L 605.95 275.57 
+L 606.48 272.47 
+L 607.01 273.36 
+L 607.54 271.08 
+L 608.07 272.17 
+L 608.59 272.55 
+L 608.59 272.55 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke: #c26a12; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_43">
+    <path d="M 503.28 280.62 
+L 503.28 169.57 
+" clip-path="url(#pc19099e5b7)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #5b5f68; stroke-width: 1.5"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 53.46 280.62 
+L 53.46 169.57 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 53.46 280.62 
+L 635.03 280.62 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="344.24" y="163.57" transform="rotate(-0 344.24 163.57)">découpage dans le temps : le test est dans le futur</text>
+   </g>
+   <g id="legend_2">
+    <g id="line2d_44">
+     <path d="M 61.56 251.81 
+L 70.56 251.81 
+L 79.56 251.81 
+" style="fill: none; stroke: #3d4edb; stroke-linecap: square"/>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="86.76" y="254.96" transform="rotate(-0 86.76 254.96)">entraînement</text>
+    </g>
+    <g id="line2d_45">
+     <path d="M 61.56 267.19 
+L 70.56 267.19 
+L 79.56 267.19 
+" style="fill: none; stroke: #c26a12; stroke-width: 2; stroke-linecap: square"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="86.76" y="270.34" transform="rotate(-0 86.76 270.34)">test</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5241ad2832">
+   <rect x="53.46" y="26.97" width="581.57" height="111.04"/>
+  </clipPath>
+  <clipPath id="pc19099e5b7">
+   <rect x="53.46" y="169.57" width="581.57" height="111.04"/>
+  </clipPath>
+ </defs>
+</svg>

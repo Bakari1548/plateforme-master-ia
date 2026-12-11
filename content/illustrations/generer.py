@@ -1924,6 +1924,169 @@ def information_mutuelle():
     enregistrer(fig, S14, "information-mutuelle.svg")
 
 
+# ---------------------------------------------------------------- semaine 15
+
+S15 = "bloc-2/semaine-15"
+
+
+def supervise_non_supervise():
+    """Cours 1 : iris colorés par espèce, puis par groupe des k-moyennes."""
+    from sklearn.cluster import KMeans
+    from sklearn.datasets import load_iris
+
+    X, y = load_iris(return_X_y=True)
+    groupes = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X).labels_
+    # chaque groupe prend la couleur de l'espèce majoritaire qu'il contient
+    correspondance = {g: np.bincount(y[groupes == g]).argmax() for g in range(3)}
+    groupes = np.array([correspondance[g] for g in groupes])
+    couleurs = np.array([BLEU, AMBRE, VERT])
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.9), sharey=True)
+    for ax, etiquettes, titre in [(g, y, "vraies espèces (supervisé)"), (d, groupes, "groupes des k-moyennes, sans étiquettes")]:
+        ax.scatter(X[:, 2], X[:, 3], c=couleurs[etiquettes], s=16, linewidths=0)
+        ax.set_title(titre, fontsize=10.5, color=ENCRE)
+        ax.set_xlabel("longueur des pétales (cm)")
+        ax.grid(True, color=GRILLE, lw=0.8)
+    g.set_ylabel("largeur des pétales (cm)")
+    fig.tight_layout()
+    enregistrer(fig, S15, "supervise-non-supervise.svg")
+
+
+def sur_sous_apprentissage():
+    """Cours 2 : polynômes de degré 1, 3 et 9 sur 15 points ; erreurs selon le degré."""
+    from sklearn.linear_model import LinearRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import PolynomialFeatures
+
+    rng = np.random.default_rng(0)
+    x = rng.uniform(0, 1, 15)
+    y = np.sin(2 * np.pi * x) + rng.normal(0, 0.3, 15)
+    xt = rng.uniform(0, 1, 1000)
+    yt = np.sin(2 * np.pi * xt) + rng.normal(0, 0.3, 1000)
+    fig = plt.figure(figsize=(11, 3.6))
+    grille = np.linspace(0, 1, 400)
+    for i, degre in enumerate([1, 3, 9]):
+        ax = fig.add_subplot(1, 4, i + 1)
+        m = make_pipeline(PolynomialFeatures(degre), LinearRegression()).fit(x.reshape(-1, 1), y)
+        ax.plot(grille, np.sin(2 * np.pi * grille), color=DOUX, ls="--", lw=1.2)
+        ax.plot(grille, m.predict(grille.reshape(-1, 1)), color=BLEU, lw=2)
+        ax.plot(x, y, "o", color=AMBRE, ms=4, mew=0)
+        ax.set_ylim(-2, 2)
+        ax.set_title(f"degré {degre}", fontsize=10.5, color=ENCRE)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    ax = fig.add_subplot(1, 4, 4)
+    degres = list(range(0, 13))
+    e_tr, e_te = [], []
+    for degre in degres:
+        m = make_pipeline(PolynomialFeatures(degre), LinearRegression()).fit(x.reshape(-1, 1), y)
+        e_tr.append(np.sqrt(np.mean((m.predict(x.reshape(-1, 1)) - y) ** 2)))
+        e_te.append(np.sqrt(np.mean((m.predict(xt.reshape(-1, 1)) - yt) ** 2)))
+    ax.plot(degres, e_tr, "o-", color=BLEU, ms=3, mew=0, label="entraînement")
+    ax.plot(degres, e_te, "o-", color=ROUGE, ms=3, mew=0, label="test")
+    ax.set_ylim(0, 1.2)
+    ax.set_xlabel("degré")
+    ax.set_ylabel("RMSE")
+    ax.legend(frameon=False, fontsize=9)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S15, "sur-sous-apprentissage.svg")
+
+
+def biais_variance():
+    """Cours 3 : vingt ajustements de degré 1 et 7 ; biais², variance et erreur selon le degré."""
+    from sklearn.linear_model import LinearRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import PolynomialFeatures
+
+    f = lambda x: np.sin(2 * np.pi * x)
+    grille = np.linspace(0.05, 0.95, 100).reshape(-1, 1)
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6))
+    for ax, degre in zip(axes[:2], [1, 7]):
+        rng = np.random.default_rng(3)
+        for _ in range(20):
+            x = rng.uniform(0, 1, 30)
+            y = f(x) + rng.normal(0, 0.3, 30)
+            m = make_pipeline(PolynomialFeatures(degre), LinearRegression()).fit(x.reshape(-1, 1), y)
+            ax.plot(grille, m.predict(grille), color=BLEU, lw=0.8, alpha=0.6)
+        ax.plot(grille, f(grille), color=AMBRE, lw=2.2, ls="--")
+        ax.set_ylim(-2, 2)
+        ax.set_title(f"degré {degre} : 20 échantillons", fontsize=10.5, color=ENCRE)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    degres = list(range(0, 9))
+    b2, var = [], []
+    for degre in degres:
+        rng = np.random.default_rng(1)
+        preds = []
+        for _ in range(300):
+            x = rng.uniform(0, 1, 30)
+            y = f(x) + rng.normal(0, 0.3, 30)
+            preds.append(make_pipeline(PolynomialFeatures(degre), LinearRegression()).fit(x.reshape(-1, 1), y).predict(grille))
+        preds = np.array(preds)
+        b2.append(np.mean((preds.mean(axis=0) - f(grille.ravel())) ** 2))
+        var.append(np.mean(preds.var(axis=0)))
+    b2, var = np.array(b2), np.array(var)
+    ax = axes[2]
+    ax.plot(degres, b2, "o-", color=AMBRE, ms=3, mew=0, label="biais²")
+    ax.plot(degres, var, "o-", color=BLEU, ms=3, mew=0, label="variance")
+    ax.plot(degres, b2 + var + 0.09, "o-", color=ROUGE, ms=3, mew=0, lw=2, label="erreur totale")
+    ax.set_ylim(0, 0.8)
+    ax.set_xlabel("degré")
+    ax.legend(frameon=False, fontsize=9)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S15, "biais-variance.svg")
+
+
+def decoupage_temporel():
+    """Cours 4 : découpage au hasard et découpage dans le temps d'une série."""
+    rng = np.random.default_rng(0)
+    jours = np.arange(1000)
+    ventes = np.cumsum(rng.normal(0, 1, 1000)) + 100
+    test = np.zeros(1000, bool)
+    test[np.random.default_rng(1).choice(1000, 200, replace=False)] = True
+    fig, (h, b) = plt.subplots(2, 1, figsize=(9, 4.6), sharex=True)
+    h.plot(jours, ventes, "-", color=BLEU, lw=1, label="entraînement")
+    h.plot(jours[test][::2], ventes[test][::2], "o", color=AMBRE, ms=3, mew=0, label="test")
+    h.set_title("découpage au hasard : chaque jour de test est entouré de jours d'entraînement", fontsize=10.5, color=ENCRE)
+    b.plot(jours[:800], ventes[:800], "-", color=BLEU, lw=1, label="entraînement")
+    b.plot(jours[800:], ventes[800:], "-", color=AMBRE, lw=2, label="test")
+    b.axvline(800, color=DOUX, ls="--")
+    b.set_title("découpage dans le temps : le test est dans le futur", fontsize=10.5, color=ENCRE)
+    b.set_xlabel("jour")
+    for ax in (h, b):
+        ax.legend(frameon=False, fontsize=9, loc="lower left")
+        ax.grid(True, color=GRILLE, lw=0.8)
+        ax.set_ylabel("ventes")
+    fig.tight_layout()
+    enregistrer(fig, S15, "decoupage-temporel.svg")
+
+
+def validation_croisee():
+    """Cours 5 : schéma de la validation croisée à 5 plis, avec le test à part."""
+    from matplotlib.patches import Rectangle
+
+    scores = [0.956, 0.967, 0.989, 0.956, 0.978]
+    fig, ax = plt.subplots(figsize=(9, 4.0))
+    for tour in range(5):
+        y = 4.6 - tour
+        for pli in range(5):
+            couleur = AMBRE if pli == tour else BLEU
+            ax.add_patch(Rectangle((pli * 1.2, y), 1.1, 0.7, fc=couleur, ec="white", alpha=0.85))
+        ax.text(-0.3, y + 0.35, f"tour {tour + 1}", ha="right", va="center", fontsize=10, color=ENCRE)
+        ax.text(6.2, y + 0.35, f"score {scores[tour]:.3f}".replace(".", ","), va="center", fontsize=10, color=ENCRE)
+    ax.text(6.2, -0.15, "moyenne 0,969 ± 0,013", va="center", fontsize=10.5, color=ROUGE)
+    ax.add_patch(Rectangle((0, -0.6), 2.2, 0.7, fc=DOUX, ec="white", alpha=0.7))
+    ax.text(1.1, -0.25, "test (à part)", ha="center", va="center", fontsize=10, color="white")
+    ax.text(0.55, 5.55, "validation", fontsize=9.5, color=AMBRE)
+    ax.text(2.0, 5.55, "entraînement", fontsize=9.5, color=BLEU)
+    ax.set_xlim(-1.4, 8.6)
+    ax.set_ylim(-0.8, 5.9)
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S15, "validation-croisee.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -1937,5 +2100,6 @@ if __name__ == "__main__":
                    cibles_biais_variance, vraisemblance_clics, pertes, l1_l2,
                    ic_simulation, p_valeur, ab_test, bootstrap_medianes, beta_posterior,
                    convexe_non_convexe, taux_apprentissage, sgd_trajectoires, momentum, lagrange,
-                   entropie, perte_entropie_croisee, kl_deux_sens, information_mutuelle]:
+                   entropie, perte_entropie_croisee, kl_deux_sens, information_mutuelle,
+                   supervise_non_supervise, sur_sous_apprentissage, biais_variance, decoupage_temporel, validation_croisee]:
         figure()

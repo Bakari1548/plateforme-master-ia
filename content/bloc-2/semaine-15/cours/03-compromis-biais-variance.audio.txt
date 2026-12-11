@@ -1,0 +1,9 @@
+Ce cours explique pourquoi le meilleur modèle n'est ni le plus simple, ni le plus complexe : c'est le compromis biais-variance.
+
+Un modèle entraîné dépend de son échantillon. Avec d'autres données, on aurait obtenu un autre modèle. Imaginez qu'on recommence l'entraînement des centaines de fois sur des échantillons différents. Deux défauts peuvent apparaître. Le biais : en moyenne, le modèle se trompe toujours dans le même sens, comme un tireur dont le viseur est mal réglé. La variance : d'un échantillon à l'autre, le modèle change énormément, comme un tireur dont la main tremble.
+
+Sur la figure du cours, vingt droites ajustées sur vingt échantillons sont presque identiques, mais toutes loin de la vraie courbe : beaucoup de biais. Vingt polynômes de degré sept suivent la courbe en moyenne, mais partent dans tous les sens : beaucoup de variance. L'erreur de prédiction est la somme des deux, plus le bruit des données.
+
+Vous verrez quels leviers agissent sur l'un ou l'autre : plus de données et la moyenne de plusieurs modèles réduisent la variance, un modèle plus souple réduit le biais.
+
+À la fin du cours, vous saurez choisir la bonne action pour améliorer un modèle. Bonne découverte !

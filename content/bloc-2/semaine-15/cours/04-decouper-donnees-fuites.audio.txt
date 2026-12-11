@@ -1,0 +1,9 @@
+Ce cours vous apprend à construire une évaluation honnête, et à éviter l'erreur la plus fréquente de l'apprentissage automatique : la fuite de données.
+
+On découpe les données, avant toute chose, en trois ensembles. L'entraînement sert à ajuster le modèle. La validation sert à comparer des modèles et à choisir leurs réglages. Le test ne sert qu'une fois, à la fin, pour estimer la performance.
+
+Le découpage doit ressembler à l'usage réel. Pour prévoir les ventes, le test doit être dans le futur : sur la figure du cours, un découpage au hasard laisse chaque jour de test entouré de jours d'entraînement, et le modèle semble parfait alors qu'il est incapable de prévoir. Si un patient a plusieurs radiographies, toutes vont du même côté.
+
+Une fuite, c'est une information du test ou du futur qui se glisse dans l'entraînement. L'exemple du cours est saisissant : avec des milliers de variables de pur bruit, une sélection faite avant le découpage donne quatre-vingt-cinq pour cent de bonnes réponses, au lieu des cinquante pour cent du hasard. Un score trop beau doit toujours éveiller les soupçons.
+
+À la fin du cours, vous saurez découper vos données correctement et repérer les fuites. Bonne découverte !

@@ -1,0 +1,27 @@
+{
+  "bloc": 2,
+  "numero": 15,
+  "titre": "Fondamentaux de l’apprentissage",
+  "objectif": "Savoir évaluer honnêtement un modèle avant d’en construire : types d'apprentissage, généralisation, compromis biais-variance, découpage des données sans fuite, validation croisée et pipelines scikit-learn.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "MOOC « Machine learning in Python with scikit-learn » (Inria), modules 1 et 2 : évaluation et surapprentissage",
+      "url": "https://inria.github.io/scikit-learn-mooc/",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "StatQuest — Machine Learning Fundamentals : Bias and Variance",
+      "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "An Introduction to Statistical Learning with Python (ISLP), chapitres 2 et 5, livre gratuit",
+      "url": "https://www.statlearning.com/",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}
