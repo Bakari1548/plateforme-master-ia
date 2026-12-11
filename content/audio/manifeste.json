@@ -451,6 +451,26 @@
       "cle": "audio/bloc-2/semaine-18/04-astuce-noyau-2abbde06.mp3",
       "sha256": "2abbde067122f9128e976234244219f98dacf0a614094fe9d8d8d93e2ca9dcf5",
       "duree": 60.0
+    },
+    "bloc-2/semaine-19/01-arbres-decision": {
+      "cle": "audio/bloc-2/semaine-19/01-arbres-decision-6c9c1d1c.mp3",
+      "sha256": "6c9c1d1ca9ecad163a77054d3170f1a166b914672383618a956e362be2b04af0",
+      "duree": 61.1
+    },
+    "bloc-2/semaine-19/02-bagging-forets-aleatoires": {
+      "cle": "audio/bloc-2/semaine-19/02-bagging-forets-aleatoires-91d25b9f.mp3",
+      "sha256": "91d25b9f14acd35e612b2256ee0382854def82dd2fe36a68b43e5215a5408cbb",
+      "duree": 55.3
+    },
+    "bloc-2/semaine-19/03-boosting": {
+      "cle": "audio/bloc-2/semaine-19/03-boosting-28f3ee9c.mp3",
+      "sha256": "28f3ee9cb36043101d0e3cc69d6cc6e3566f029adb63ddd1ad041ff7a99189e5",
+      "duree": 49.6
+    },
+    "bloc-2/semaine-19/04-xgboost-lightgbm-pratique": {
+      "cle": "audio/bloc-2/semaine-19/04-xgboost-lightgbm-pratique-4cc930b0.mp3",
+      "sha256": "4cc930b0cb780637b48e30825f705d2a02245f5ba7617319dc58a1507da17714",
+      "duree": 55.7
     }
   },
   "vitesse": "0.9"
