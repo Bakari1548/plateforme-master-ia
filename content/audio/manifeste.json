@@ -431,6 +431,26 @@
       "cle": "audio/bloc-2/semaine-17/05-donnees-desequilibrees-11bf4f61.mp3",
       "sha256": "11bf4f6153816d894ad06eb7288cca176e9547b21309b2a6340c74bcb2b17c86",
       "duree": 53.9
+    },
+    "bloc-2/semaine-18/01-k-plus-proches-voisins": {
+      "cle": "audio/bloc-2/semaine-18/01-k-plus-proches-voisins-d6c9d0dc.mp3",
+      "sha256": "d6c9d0dc62c2f87f0c40aa42e8e87ed1f28ee9530e49477e4f10c4eb8df85a1b",
+      "duree": 63.6
+    },
+    "bloc-2/semaine-18/02-classifieur-bayesien-naif": {
+      "cle": "audio/bloc-2/semaine-18/02-classifieur-bayesien-naif-dbe2e4d6.mp3",
+      "sha256": "dbe2e4d6b1e4323a2b10cc0d2271db36d35aed6ac02b6ea665892d552ce0d24b",
+      "duree": 57.2
+    },
+    "bloc-2/semaine-18/03-svm-marge-maximale": {
+      "cle": "audio/bloc-2/semaine-18/03-svm-marge-maximale-01a18b11.mp3",
+      "sha256": "01a18b11d1b6535eee848245c7f18966b942920f8813decaae01d4460df7097c",
+      "duree": 60.2
+    },
+    "bloc-2/semaine-18/04-astuce-noyau": {
+      "cle": "audio/bloc-2/semaine-18/04-astuce-noyau-2abbde06.mp3",
+      "sha256": "2abbde067122f9128e976234244219f98dacf0a614094fe9d8d8d93e2ca9dcf5",
+      "duree": 60.0
     }
   },
   "vitesse": "0.9"
