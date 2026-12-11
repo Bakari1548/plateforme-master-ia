@@ -2228,6 +2228,190 @@ def lasso():
     enregistrer(fig, S16, "lasso.svg")
 
 
+# ---------------------------------------------------------------- semaine 17
+S17 = "bloc-2/semaine-17"
+
+
+def _tumeurs():
+    from sklearn.datasets import load_breast_cancer
+    from sklearn.model_selection import train_test_split
+
+    donnees = load_breast_cancer(as_frame=True)
+    X = donnees.data[["mean radius", "mean texture"]]
+    y = 1 - donnees.target
+    return train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+
+
+def frontiere_logistique():
+    """Cours 1 : probabilité d'être maligne dans le plan rayon, texture ; frontière à 0,5."""
+    from matplotlib.colors import LinearSegmentedColormap
+    from sklearn.linear_model import LogisticRegression
+
+    X_tr, X_te, y_tr, y_te = _tumeurs()
+    m = LogisticRegression().fit(X_tr, y_tr)
+    import pandas as pd
+
+    xs, ys = np.linspace(6, 26, 120), np.linspace(9, 36, 120)
+    gx, gy = np.meshgrid(xs, ys)
+    grille = pd.DataFrame({"mean radius": gx.ravel(), "mean texture": gy.ravel()})
+    p = m.predict_proba(grille)[:, 1].reshape(gx.shape)
+    fig, ax = plt.subplots(figsize=(7.6, 5))
+    fond = LinearSegmentedColormap.from_list("f", [BLEU_CLAIR, "white", AMBRE_CLAIR])
+    ax.contourf(gx, gy, p, levels=np.linspace(0, 1, 11), cmap=fond)
+    ax.contour(gx, gy, p, levels=[0.5], colors=[ENCRE], linewidths=2)
+    ax.contour(gx, gy, p, levels=[0.1, 0.9], colors=[DOUX], linewidths=1, linestyles="--")
+    X_te = X_te.to_numpy()
+    for classe, couleur, nom in [(0, BLEU, "bénigne"), (1, AMBRE, "maligne")]:
+        sel = np.asarray(y_te) == classe
+        ax.plot(X_te[sel, 0], X_te[sel, 1], "o", color=couleur, ms=5, mew=0.6, mec="white", label=nom)
+    ax.text(16.9, 10.2, "p = 0,5", color=ENCRE, fontsize=10, bbox=BOITE)
+    ax.set_xlabel("rayon moyen")
+    ax.set_ylabel("texture moyenne")
+    ax.legend(frameon=False, loc="upper left")
+    fig.tight_layout()
+    enregistrer(fig, S17, "frontiere-logistique.svg")
+
+
+def softmax_chiffres():
+    """Cours 2 : six chiffres de test et leurs dix probabilités."""
+    from sklearn.datasets import load_digits
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import train_test_split
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    X, y = load_digits(return_X_y=True)
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
+    m = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_tr, y_tr)
+    P = m.predict_proba(X_te)
+    pmax = P.max(axis=1)
+    nets = [i for i in np.argsort(-pmax) if m.predict(X_te[i:i + 1])[0] == y_te[i]][:200:70][:3]
+    ambigus = list(np.argsort(pmax)[:3])
+    fig, axes = plt.subplots(2, 6, figsize=(11, 3.9), gridspec_kw={"height_ratios": [1.1, 1]})
+    for j, i in enumerate(nets + ambigus):
+        axes[0, j].imshow(X_te[i].reshape(8, 8), cmap="Greys", interpolation="nearest")
+        axes[0, j].set_xticks([])
+        axes[0, j].set_yticks([])
+        axes[0, j].set_title(f"vrai : {y_te[i]}", fontsize=10, color=ENCRE)
+        couleurs = [AMBRE if k == y_te[i] else BLEU for k in range(10)]
+        axes[1, j].bar(range(10), P[i], color=couleurs, width=0.75)
+        axes[1, j].set_ylim(0, 1)
+        axes[1, j].set_xticks(range(10))
+        axes[1, j].tick_params(labelsize=8)
+        axes[1, j].grid(True, axis="y", color=GRILLE, lw=0.8)
+        if j:
+            axes[1, j].set_yticklabels([])
+    axes[1, 0].set_ylabel("probabilité")
+    fig.text(0.27, 0.98, "chiffres nets", ha="center", fontsize=11, color=ENCRE)
+    fig.text(0.76, 0.98, "chiffres ambigus", ha="center", fontsize=11, color=ENCRE)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    enregistrer(fig, S17, "softmax-chiffres.svg")
+
+
+def matrices_confusion():
+    """Cours 3 : la matrice du dépistage et celle des tumeurs, avec leurs métriques."""
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.4))
+    for ax, titre, (vn, fp, fn, vp) in [(axes[0], "dépistage", (855, 95, 5, 45)),
+                                         (axes[1], "tumeurs (30 variables)", (90, 0, 2, 51))]:
+        cases = [[(vn, "VN", VERT), (fp, "FP", ROUGE)], [(fn, "FN", ROUGE), (vp, "VP", VERT)]]
+        for r in range(2):
+            for c in range(2):
+                n, nom, coul = cases[r][c]
+                ax.add_patch(Rectangle((c, 1 - r), 1, 1, fc=coul, alpha=0.14 if n else 0.05, ec="white", lw=3))
+                ax.text(c + 0.5, 1.58 - r, nom, ha="center", fontsize=10, color=DOUX)
+                ax.text(c + 0.5, 1.38 - r, f"{n}", ha="center", va="center", fontsize=18, color=coul)
+        ax.set_xlim(0, 2)
+        ax.set_ylim(0, 2)
+        ax.set_aspect("equal")
+        ax.set_xticks([0.5, 1.5], ["prédit négatif", "prédit positif"])
+        ax.set_yticks([1.5, 0.5], ["vrai négatif", "vrai positif"])
+        ax.tick_params(length=0)
+        ax.spines[:].set_visible(False)
+        ax.set_title(titre, fontsize=12, color=ENCRE)
+        total = vn + fp + fn + vp
+        pr, ra = vp / (vp + fp), vp / (vp + fn)
+        f1 = 2 * pr * ra / (pr + ra)
+        txt = f"exactitude {(vp + vn) / total:.3f}   précision {pr:.2f}\nrappel {ra:.3f}   F1 {f1:.3f}".replace(".", ",")
+        ax.text(1, -0.32, txt, ha="center", va="top", fontsize=10, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S17, "matrices-confusion.svg")
+
+
+def roc_precision_rappel():
+    """Cours 4 : courbes ROC et précision-rappel des modèles rayon + texture et texture seule."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import precision_recall_curve, roc_auc_score, roc_curve
+
+    X_tr, X_te, y_tr, y_te = _tumeurs()
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 4.6))
+    for cols, couleur, nom in [(["mean radius", "mean texture"], BLEU, "rayon et texture"),
+                               (["mean texture"], AMBRE, "texture seule")]:
+        p = LogisticRegression().fit(X_tr[cols], y_tr).predict_proba(X_te[cols])[:, 1]
+        fa, vp, _ = roc_curve(y_te, p)
+        auc = roc_auc_score(y_te, p)
+        g.plot(fa, vp, color=couleur, lw=2.3, label=f"{nom} (AUC {auc:.3f})".replace(".", ","))
+        pr, ra, _ = precision_recall_curve(y_te, p)
+        d.plot(ra, pr, color=couleur, lw=2.3, label=nom)
+        if couleur == BLEU:
+            yv = np.asarray(y_te)
+            for s, dx in [(0.9, 0.04), (0.5, 0.04), (0.1, 0.04)]:
+                pred = p >= s
+                x, yy = np.mean(pred[yv == 0]), np.mean(pred[yv == 1])
+                g.plot([x], [yy], "o", color=ENCRE, ms=6)
+                g.text(x + dx, yy - 0.06, f"seuil {s}".replace(".", ","), fontsize=9, color=ENCRE, bbox=BOITE)
+    g.plot([0, 1], [0, 1], color=DOUX, ls="--", lw=1.2, label="hasard")
+    d.axhline(np.mean(y_te), color=DOUX, ls="--", lw=1.2, label="hasard")
+    g.set_xlabel("taux de fausses alertes")
+    g.set_ylabel("taux de vrais positifs (rappel)")
+    d.set_xlabel("rappel")
+    d.set_ylabel("précision")
+    g.set_title("courbe ROC", fontsize=12, color=ENCRE)
+    d.set_title("courbe précision-rappel", fontsize=12, color=ENCRE)
+    for ax in (g, d):
+        ax.set_xlim(-0.02, 1.02)
+        ax.set_ylim(0, 1.04)
+        ax.grid(True, color=GRILLE, lw=0.8)
+        ax.legend(frameon=False, fontsize=9, loc="lower right" if ax is g else "lower left")
+    fig.tight_layout()
+    enregistrer(fig, S17, "roc-precision-rappel.svg")
+
+
+def desequilibre():
+    """Cours 5 : précision et rappel des fraudes selon le remède, sur les transactions simulées."""
+    from sklearn.datasets import make_classification
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import precision_score, recall_score
+    from sklearn.model_selection import train_test_split
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    X, y = make_classification(n_samples=20000, n_features=10, n_informative=4, weights=[0.98],
+                               flip_y=0.005, class_sep=2.0, random_state=1)
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+    base = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_tr, y_tr)
+    pond = make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced")).fit(X_tr, y_tr)
+    p = base.predict_proba(X_te)[:, 1]
+    lignes = [("toujours « normal »", np.zeros_like(y_te)), ("logistique, seuil 0,5", base.predict(X_te)),
+              ("seuil abaissé à 0,212", (p >= 0.212).astype(int)), ("classes pondérées", pond.predict(X_te))]
+    fig, ax = plt.subplots(figsize=(8.4, 3.6))
+    for k, (nom, pred) in enumerate(lignes):
+        ra = recall_score(y_te, pred)
+        pr = precision_score(y_te, pred, zero_division=0)
+        yk = len(lignes) - 1 - k
+        ax.barh(yk + 0.18, ra, height=0.34, color=AMBRE, label="rappel" if k == 0 else None)
+        ax.barh(yk - 0.18, pr, height=0.34, color=BLEU, label="précision" if k == 0 else None)
+        ax.text(ra + 0.01, yk + 0.18, f"{ra:.2f}".replace(".", ","), va="center", fontsize=9, color=ENCRE)
+        ax.text(pr + 0.01, yk - 0.18, f"{pr:.2f}".replace(".", ","), va="center", fontsize=9, color=ENCRE)
+    ax.set_yticks(range(len(lignes)), [n for n, _ in lignes][::-1])
+    ax.set_xlim(0, 1.08)
+    ax.set_xlabel("sur les 111 fraudes du test")
+    ax.grid(True, axis="x", color=GRILLE, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, loc="upper right", fontsize=10)
+    fig.tight_layout()
+    enregistrer(fig, S17, "desequilibre.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -2243,5 +2427,6 @@ if __name__ == "__main__":
                    convexe_non_convexe, taux_apprentissage, sgd_trajectoires, momentum, lagrange,
                    entropie, perte_entropie_croisee, kl_deux_sens, information_mutuelle,
                    supervise_non_supervise, sur_sous_apprentissage, biais_variance, decoupage_temporel, validation_croisee,
-                   regression_lineaire_residus, regression_polynomiale, chemin_ridge, lasso]:
+                   regression_lineaire_residus, regression_polynomiale, chemin_ridge, lasso,
+                   frontiere_logistique, softmax_chiffres, matrices_confusion, roc_precision_rappel, desequilibre]:
         figure()

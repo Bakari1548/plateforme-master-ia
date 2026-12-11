@@ -1,0 +1,9 @@
+Cette semaine, on passe de la régression à la classification : prédire une classe plutôt qu'un nombre. Et l'on commence par le modèle le plus utilisé pour cela, la régression logistique.
+
+L'idée est simple. On calcule, comme en régression linéaire, une combinaison des variables. Puis on la fait passer dans la fonction sigmoïde, qui la transforme en une probabilité entre zéro et un. Au-dessus d'un demi, on prédit la classe positive.
+
+On verra comment le modèle apprend, en minimisant l'entropie croisée, la perte que vous avez rencontrée en théorie de l'information. On verra aussi comment lire ses coefficients : chacun multiplie la cote de la classe positive. Sur les tumeurs du sein, deux mesures suffisent déjà à classer correctement plus de neuf tumeurs sur dix.
+
+Enfin, on retrouvera la régularisation de la semaine dernière, réglée ici par le paramètre C.
+
+À la fin du cours, vous saurez entraîner, lire et régler une régression logistique. Bonne découverte !
