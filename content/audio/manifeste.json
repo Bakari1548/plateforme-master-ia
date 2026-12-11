@@ -361,6 +361,31 @@
       "cle": "audio/bloc-1/semaine-14/05-preparer-examen-bloc-76d33c13.mp3",
       "sha256": "76d33c1385962fec1bffd3254adb191d71572b67242ac53b55d5a36e8a3928ee",
       "duree": 73.4
+    },
+    "bloc-2/semaine-15/01-types-apprentissage": {
+      "cle": "audio/bloc-2/semaine-15/01-types-apprentissage-7d531b78.mp3",
+      "sha256": "7d531b78a25e44c8b84687afb22f07596f8465eba4f323532329da6c7d1fc282",
+      "duree": 83.6
+    },
+    "bloc-2/semaine-15/02-generalisation-sur-sous-apprentissage": {
+      "cle": "audio/bloc-2/semaine-15/02-generalisation-sur-sous-apprentissage-eddeb15f.mp3",
+      "sha256": "eddeb15f0dfba75c66e2ad20e901b20ead343d8fbb3691d5b62cfa84ea315208",
+      "duree": 72.3
+    },
+    "bloc-2/semaine-15/03-compromis-biais-variance": {
+      "cle": "audio/bloc-2/semaine-15/03-compromis-biais-variance-9959d218.mp3",
+      "sha256": "9959d218243df9b71687ff26d75600627aed2bc8bd3a63f92734f76bea7ccc54",
+      "duree": 70.6
+    },
+    "bloc-2/semaine-15/04-decouper-donnees-fuites": {
+      "cle": "audio/bloc-2/semaine-15/04-decouper-donnees-fuites-eef15edd.mp3",
+      "sha256": "eef15eddc3fb8f1cd6248f74119a5d9bf157dffd65d6cbc74aed0f4994fce1c6",
+      "duree": 72.9
+    },
+    "bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn": {
+      "cle": "audio/bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn-df465304.mp3",
+      "sha256": "df465304d8243d5ccdeec63eb2de17f3813b940e0378beaa97f444df149d5a89",
+      "duree": 70.0
     }
   },
   "vitesse": "0.9"
