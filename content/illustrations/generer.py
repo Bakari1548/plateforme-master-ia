@@ -2087,6 +2087,147 @@ def validation_croisee():
     enregistrer(fig, S15, "validation-croisee.svg")
 
 
+# ---------------------------------------------------------------- semaine 16
+
+S16 = "bloc-2/semaine-16"
+
+
+def _logements():
+    import pandas as pd
+
+    rng = np.random.default_rng(0)
+    n = 500
+    logements = pd.DataFrame({
+        "surface": rng.uniform(20, 150, n).round(),
+        "distance": rng.uniform(0, 20, n).round(1),
+        "etage": rng.integers(0, 8, n),
+    })
+    prix = 50 + 3 * logements["surface"] - 4 * logements["distance"] + 2 * logements["etage"] + rng.normal(0, 25, n)
+    return logements, prix
+
+
+def regression_lineaire_residus():
+    """Cours 1 : prédit contre réel, et résidus, sur le test des logements."""
+    from sklearn.linear_model import LinearRegression
+    from sklearn.model_selection import train_test_split
+
+    logements, prix = _logements()
+    X_tr, X_te, y_tr, y_te = train_test_split(logements, prix, test_size=0.2, random_state=0)
+    pred = LinearRegression().fit(X_tr, y_tr).predict(X_te)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.9))
+    g.plot(pred, y_te, "o", color=BLEU, ms=4, mew=0)
+    lim = [min(pred.min(), y_te.min()) - 10, max(pred.max(), y_te.max()) + 10]
+    g.plot(lim, lim, color=AMBRE, lw=1.5, ls="--")
+    g.set_xlabel("prix prédit (k€)")
+    g.set_ylabel("vrai prix (k€)")
+    d.plot(pred, y_te - pred, "o", color=BLEU, ms=4, mew=0)
+    d.axhline(0, color=AMBRE, lw=1.5, ls="--")
+    d.set_xlabel("prix prédit (k€)")
+    d.set_ylabel("résidu (k€)")
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S16, "regression-lineaire-residus.svg")
+
+
+def regression_polynomiale():
+    """Cours 2 : consommation selon la vitesse, droite et parabole."""
+    from sklearn.linear_model import LinearRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import PolynomialFeatures
+
+    rng = np.random.default_rng(0)
+    vitesse = rng.uniform(30, 130, 200)
+    conso = 4 + 0.0012 * (vitesse - 70) ** 2 + rng.normal(0, 0.4, 200)
+    grille = np.linspace(30, 130, 200).reshape(-1, 1)
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.plot(vitesse, conso, "o", color=DOUX, ms=3.5, mew=0, alpha=0.8, label="trajets")
+    for degre, couleur, nom in [(1, ROUGE, "droite (degré 1)"), (2, BLEU, "parabole (degré 2)")]:
+        m = make_pipeline(PolynomialFeatures(degre), LinearRegression()).fit(vitesse.reshape(-1, 1), conso)
+        ax.plot(grille, m.predict(grille), color=couleur, lw=2.4, label=nom)
+    ax.set_xlabel("vitesse (km/h)")
+    ax.set_ylabel("consommation (L/100 km)")
+    ax.legend(frameon=False, fontsize=10)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S16, "regression-polynomiale.svg")
+
+
+def chemin_ridge():
+    """Cours 3 : coefficients de Ridge sur le diabète selon alpha."""
+    from sklearn.datasets import load_diabetes
+    from sklearn.linear_model import Ridge
+    from sklearn.preprocessing import StandardScaler
+
+    donnees = load_diabetes(as_frame=True)
+    X = StandardScaler().fit_transform(donnees.data)
+    y = donnees.target
+    alphas = np.logspace(-2, 4, 60)
+    coefs = np.array([Ridge(alpha=a).fit(X, y).coef_ for a in alphas])
+    fig, ax = plt.subplots(figsize=(8.5, 4))
+    palette = [BLEU, AMBRE, VERT, ROUGE, "#7a5195", "#2f4b7c", "#a05195", "#665191", "#d45087", "#888888"]
+    for j, nom in enumerate(donnees.data.columns):
+        ax.plot(alphas, coefs[:, j], color=palette[j], lw=1.8)
+        ax.text(alphas[0] * 0.8, coefs[0, j], nom, fontsize=8.5, color=palette[j], ha="right", va="center")
+    ax.set_xscale("log")
+    ax.axhline(0, color=ENCRE, lw=0.8)
+    ax.set_xlabel("alpha (échelle logarithmique)")
+    ax.set_ylabel("coefficient")
+    ax.set_xlim(alphas[0] * 0.15, alphas[-1])
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S16, "chemin-ridge.svg")
+
+
+def lasso():
+    """Cours 4 : disque et losange de contrainte ; chemin du Lasso sur le diabète."""
+    from sklearn.datasets import load_diabetes
+    from sklearn.linear_model import lasso_path
+    from sklearn.preprocessing import StandardScaler
+
+    fig = plt.figure(figsize=(11, 3.9))
+    w1, w2 = np.meshgrid(np.linspace(-1.5, 3.5, 300), np.linspace(-1.5, 3.5, 300))
+    centre = np.array([2.4, 0.7])
+    for k, (forme, titre) in enumerate([("disque", "Ridge : disque"), ("losange", "Lasso : losange, w₂ = 0")]):
+        ax = fig.add_subplot(1, 3, k + 1)
+        Z = (w1 - centre[0]) ** 2 + 2 * (w2 - centre[1]) ** 2 - 0.8 * (w1 - centre[0]) * (w2 - centre[1])
+        if forme == "disque":
+            t = np.linspace(0, 2 * np.pi, 200)
+            ax.fill(np.cos(t), np.sin(t), color=BLEU_CLAIR, ec=BLEU, lw=1.5)
+            niveaux = [1.939, 4, 7]
+        else:
+            ax.fill([1, 0, -1, 0], [0, 1, 0, -1], color=BLEU_CLAIR, ec=BLEU, lw=1.5)
+            niveaux = [2.156, 4, 7]
+        ax.contour(w1, w2, Z, levels=niveaux, colors=[AMBRE, GRILLE, GRILLE], linewidths=[2, 1, 1])
+        ax.plot(*centre, "o", color=AMBRE, ms=5)
+        ax.axhline(0, color=ENCRE, lw=0.6)
+        ax.axvline(0, color=ENCRE, lw=0.6)
+        ax.set_aspect("equal")
+        ax.set_xlim(-1.5, 3.5)
+        ax.set_ylim(-1.5, 3.5)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(titre, fontsize=10.5, color=ENCRE)
+    donnees = load_diabetes(as_frame=True)
+    X = StandardScaler().fit_transform(donnees.data)
+    y = donnees.target.values - donnees.target.mean()
+    alphas, coefs, _ = lasso_path(X, y, alphas=np.logspace(-1.5, 1.8, 80))
+    ax = fig.add_subplot(1, 3, 3)
+    palette = [BLEU, AMBRE, VERT, ROUGE, "#7a5195", "#2f4b7c", "#a05195", "#665191", "#d45087", "#888888"]
+    for j, nom in enumerate(donnees.data.columns):
+        ax.plot(alphas, coefs[j], color=palette[j], lw=1.6)
+        if nom in ("bmi", "s5", "bp", "s1"):
+            ax.text(alphas.min() * 0.9, coefs[j, -1], nom, fontsize=8.5, color=palette[j], ha="right", va="center")
+    ax.set_xscale("log")
+    ax.axhline(0, color=ENCRE, lw=0.8)
+    ax.set_xlabel("alpha")
+    ax.set_title("chemin du Lasso (diabète)", fontsize=10.5, color=ENCRE)
+    ax.set_xlim(alphas.min() * 0.25, alphas.max())
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S16, "lasso.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -2101,5 +2242,6 @@ if __name__ == "__main__":
                    ic_simulation, p_valeur, ab_test, bootstrap_medianes, beta_posterior,
                    convexe_non_convexe, taux_apprentissage, sgd_trajectoires, momentum, lagrange,
                    entropie, perte_entropie_croisee, kl_deux_sens, information_mutuelle,
-                   supervise_non_supervise, sur_sous_apprentissage, biais_variance, decoupage_temporel, validation_croisee]:
+                   supervise_non_supervise, sur_sous_apprentissage, biais_variance, decoupage_temporel, validation_croisee,
+                   regression_lineaire_residus, regression_polynomiale, chemin_ridge, lasso]:
         figure()

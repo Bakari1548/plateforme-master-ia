@@ -1,0 +1,27 @@
+{
+  "bloc": 2,
+  "numero": 16,
+  "titre": "Régression et régularisation",
+  "objectif": "Prédire une valeur et maîtriser le surapprentissage : régression linéaire et ses métriques, régression polynomiale, Ridge, Lasso et Elastic Net.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "MOOC « Machine learning in Python with scikit-learn » (Inria), module 4 : modèles linéaires et régularisation",
+      "url": "https://inria.github.io/scikit-learn-mooc/",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Guide de scikit-learn : modèles linéaires (moindres carrés, Ridge, Lasso, Elastic Net)",
+      "url": "https://scikit-learn.org/stable/modules/linear_model.html",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "An Introduction to Statistical Learning with Python (ISLP), chapitres 3 et 6",
+      "url": "https://www.statlearning.com/",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}
