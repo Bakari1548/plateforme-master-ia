@@ -1,0 +1,9 @@
+Cette semaine est consacrée aux modèles les plus performants sur les données en tableaux : les arbres de décision et leurs ensembles. On commence par la brique de base, l'arbre de décision.
+
+Un arbre pose une suite de questions simples, chacune sur une seule variable : le rayon de la tumeur dépasse-t-il tel seuil ? Selon la réponse, on descend dans une branche, jusqu'à une feuille qui donne la prédiction. Le modèle se lit comme un ensemble de règles, et il n'a besoin d'aucune standardisation.
+
+On verra comment l'arbre choisit ses questions, en mesurant la pureté des groupes avec l'indice de Gini. On verra aussi qu'un arbre sans limite apprend tout par cœur, et comment régler sa profondeur.
+
+Enfin, on découvrira son grand défaut : une forte instabilité. Un petit changement des données peut changer tout l'arbre. C'est exactement ce que les cours suivants vont corriger.
+
+À la fin du cours, vous saurez construire, lire et régler un arbre de décision. Bonne découverte !

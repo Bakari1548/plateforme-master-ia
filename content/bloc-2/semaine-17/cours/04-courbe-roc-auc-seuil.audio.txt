@@ -1,0 +1,9 @@
+Un classifieur ne décide rien tout seul : il donne une probabilité, et c'est nous qui fixons le seuil à partir duquel on agit. Ce cours montre que ce seuil est un vrai choix.
+
+Avec un seuil bas, on détecte presque tous les positifs, au prix de nombreuses fausses alertes. Avec un seuil haut, c'est l'inverse. La courbe ROC représente tous ces compromis d'un coup, et l'aire sous cette courbe, l'AUC, résume la qualité du modèle sans dépendre du seuil. Elle a une interprétation très parlante : c'est la probabilité qu'un positif soit mieux classé qu'un négatif.
+
+On verra aussi la courbe précision-rappel, plus fiable quand les positifs sont rares.
+
+Enfin, on choisira le seuil à partir du coût réel des erreurs. Sur les tumeurs du sein, un simple changement de seuil divise le coût par deux et demi, sans toucher au modèle.
+
+À la fin du cours, vous saurez évaluer un modèle indépendamment du seuil, puis régler ce seuil sans fuite. Bonne découverte !

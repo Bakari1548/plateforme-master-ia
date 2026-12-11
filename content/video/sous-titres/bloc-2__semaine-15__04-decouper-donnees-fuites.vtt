@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.346
+L'erreur la plus fréquente en apprentissage automatique n'est pas
+
+2
+00:00:04.446 --> 00:00:08.450
+un mauvais algorithme : c'est une évaluation trop optimiste.
+
+3
+00:00:09.133 --> 00:00:12.648
+On découpe les données en trois ensembles, avant toute
+
+4
+00:00:12.748 --> 00:00:16.731
+chose. L'entraînement sert à ajuster le modèle, la validation
+
+5
+00:00:16.831 --> 00:00:19.878
+à choisir entre plusieurs modèles, et le test à
+
+6
+00:00:19.978 --> 00:00:23.158
+estimer la performance, une seule fois, à la fin.
+
+7
+00:00:23.233 --> 00:00:27.933
+Et surtout, le test doit ressembler à l'usage réel du modèle.
+
+8
+00:00:28.600 --> 00:00:32.246
+Prenons une série de ventes. Si l'on tire les jours de test
+
+9
+00:00:32.346 --> 00:00:36.563
+au hasard, chacun est entouré de jours d'entraînement : il suffit de
+
+10
+00:00:36.663 --> 00:00:40.500
+regarder la veille et le lendemain. Le score paraît excellent.
+
+11
+00:00:40.566 --> 00:00:43.889
+Mais le vrai problème est de prévoir l'avenir. En
+
+12
+00:00:43.989 --> 00:00:47.941
+testant sur les derniers jours, le même modèle s'effondre.
+
+13
+00:00:48.633 --> 00:00:52.027
+Une fuite, c'est une information du test qui se glisse
+
+14
+00:00:52.127 --> 00:00:56.492
+dans l'entraînement. Exemple saisissant : cinq mille variables de pur
+
+15
+00:00:56.592 --> 00:00:59.533
+bruit, aucun modèle ne peut dépasser le hasard.
+
+16
+00:00:59.633 --> 00:01:03.349
+Si l'on choisit les variables sur toutes les données avant de
+
+17
+00:01:03.449 --> 00:01:08.354
+découper, on obtient quatre-vingt-cinq pour cent. En refaisant la sélection dans
+
+18
+00:01:08.454 --> 00:01:11.608
+chaque découpage, on retrouve la vérité : le hasard.
+
+19
+00:01:12.300 --> 00:01:15.075
+À retenir : un score trop beau doit toujours
+
+20
+00:01:15.175 --> 00:01:18.800
+éveiller les soupçons. Place au cours ! Bonne découverte.

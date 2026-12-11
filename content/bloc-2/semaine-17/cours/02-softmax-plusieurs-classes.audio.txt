@@ -1,0 +1,7 @@
+La régression logistique sépare deux classes. Mais comment reconnaître un chiffre parmi dix, ou un vin parmi trois cépages ?
+
+La réponse s'appelle la softmax. Le modèle calcule un score pour chaque classe, puis la softmax transforme ces scores en probabilités positives dont la somme vaut un. La classe la plus probable est la prédiction.
+
+On verra que la perte reste l'entropie croisée, et que scikit-learn fait tout cela automatiquement dès qu'il y a plus de deux classes. On verra aussi que les probabilités servent à autre chose qu'à décider : elles disent quand le modèle hésite. Sur les chiffres manuscrits, les images où il hésite le plus sont justement les chiffres mal écrits.
+
+À la fin du cours, vous saurez classer entre plusieurs classes, lire les probabilités du modèle, et mesurer son exactitude, y compris dans les deux ou trois premières propositions. Bonne découverte !

@@ -1,0 +1,9 @@
+Ce cours montre comment un modèle linéaire peut suivre des courbes : c'est la régression polynomiale.
+
+Prenons la consommation d'une voiture en fonction de sa vitesse. Elle est minimale vers soixante-dix kilomètres heure, et augmente de part et d'autre : la relation a la forme d'un U. Une droite ne peut pas suivre un U. Mais il suffit d'ajouter une nouvelle colonne aux données, le carré de la vitesse. Le modèle reste une régression linéaire ordinaire, et pourtant il trace maintenant une parabole. Sur la figure du cours, la droite traverse le nuage sans le suivre, la parabole en épouse la forme.
+
+Avec plusieurs variables apparaissent les interactions : l'effet d'une variable peut dépendre d'une autre. Par exemple, un mètre carré vaut plus cher au centre-ville qu'en périphérie.
+
+Vous verrez aussi les limites de cette méthode. Le nombre de colonnes explose avec le degré et le nombre de variables, ce qui ouvre la porte au surapprentissage. On choisit donc le degré par validation croisée. Et surtout, un polynôme devient fantaisiste dès qu'on sort de la zone des données : il ne faut jamais l'utiliser pour extrapoler.
+
+À la fin du cours, vous saurez capturer des relations non linéaires avec un modèle linéaire. Bonne découverte !

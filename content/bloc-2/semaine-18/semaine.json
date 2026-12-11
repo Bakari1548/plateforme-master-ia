@@ -1,0 +1,27 @@
+{
+  "bloc": 2,
+  "numero": 18,
+  "titre": "SVM, noyaux et autres classifieurs",
+  "objectif": "Connaître les alternatives et traiter les frontières non linéaires : k plus proches voisins, classifieur bayésien naïf, SVM à marge maximale et astuce du noyau.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "StatQuest — Support Vector Machines, partie 1 : les idées principales (marge, marge souple, noyaux)",
+      "url": "https://www.youtube.com/watch?v=efR1C6CvhmE",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "Guide de scikit-learn : machines à vecteurs de support (SVM), noyaux et réglage de C et gamma",
+      "url": "https://scikit-learn.org/stable/modules/svm.html",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "An Introduction to Statistical Learning with Python (ISLP), chapitre 4 (bayésien naïf, k plus proches voisins) et chapitre 9 (SVM)",
+      "url": "https://www.statlearning.com/",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

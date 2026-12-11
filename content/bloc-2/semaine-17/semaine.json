@@ -1,0 +1,27 @@
+{
+  "bloc": 2,
+  "numero": 17,
+  "titre": "Classification et évaluation",
+  "objectif": "Classer et choisir la bonne métrique selon le coût des erreurs : régression logistique, softmax, matrice de confusion, précision, rappel, F1, courbe ROC, choix du seuil et données déséquilibrées.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Google Machine Learning Crash Course — module Classification (seuils, matrice de confusion, ROC et AUC)",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "Guide de scikit-learn : métriques et évaluation des modèles",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "MOOC « Machine learning in Python with scikit-learn » (Inria), module 7 : évaluation des performances",
+      "url": "https://inria.github.io/scikit-learn-mooc/",
+      "type": "COURSE",
+      "langue": "fr"
+    }
+  ]
+}

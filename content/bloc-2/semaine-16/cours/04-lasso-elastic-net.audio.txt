@@ -1,0 +1,9 @@
+Ce dernier cours de la semaine présente une régularisation qui fait le tri parmi les variables : le Lasso.
+
+Ridge rétrécit tous les coefficients, sans jamais les annuler. Le Lasso utilise une autre pénalité, la somme des valeurs absolues des coefficients, et ce petit changement a un effet spectaculaire : beaucoup de coefficients tombent exactement à zéro. Le modèle obtenu n'utilise que quelques variables. Sur la figure du cours, la contrainte du Lasso a la forme d'un losange, avec des pointes sur les axes, et la solution tombe souvent sur une pointe, là où un coefficient est nul. Quand on renforce la pénalité, les variables sortent du modèle une à une.
+
+Le Lasso est idéal quand peu de variables comptent parmi beaucoup. Dans l'exemple du cours, avec cinq variables utiles sur cent, il fait bien mieux que Ridge. Mais il a un défaut : face à des variables très corrélées, il en garde une au hasard et élimine les autres.
+
+Elastic Net combine les deux pénalités. Il produit un modèle creux, comme le Lasso, mais garde ensemble les variables corrélées, comme Ridge.
+
+À la fin du cours, vous saurez choisir entre Ridge, Lasso et Elastic Net, et obtenir des modèles plus simples. Bonne découverte !

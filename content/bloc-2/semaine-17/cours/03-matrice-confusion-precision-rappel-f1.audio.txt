@@ -1,0 +1,9 @@
+Un modèle de dépistage qui annonce quatre-vingt-quinze pour cent de bonnes réponses peut être parfaitement inutile. Ce cours explique pourquoi, et comment mesurer vraiment un classifieur.
+
+L'outil de base est la matrice de confusion. Elle range les prédictions en quatre cases : les vrais positifs, les vrais négatifs, les fausses alertes et les cas manqués.
+
+De ces quatre nombres, on tire deux métriques essentielles. La précision répond à la question : quand le modèle donne l'alerte, a-t-il raison ? Le rappel répond à une autre question : parmi tous les cas positifs, combien le modèle en détecte-t-il ? Les deux tirent souvent en sens contraire, et le score F1 les résume en un seul nombre.
+
+On verra quelle métrique privilégier selon le coût des erreurs, et comment les étendre à plusieurs classes, avec les moyennes macro et pondérée.
+
+À la fin du cours, vous saurez lire un rapport de classification et choisir la bonne métrique. Bonne découverte !

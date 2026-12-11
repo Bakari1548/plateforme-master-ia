@@ -361,6 +361,116 @@
       "cle": "audio/bloc-1/semaine-14/05-preparer-examen-bloc-76d33c13.mp3",
       "sha256": "76d33c1385962fec1bffd3254adb191d71572b67242ac53b55d5a36e8a3928ee",
       "duree": 73.4
+    },
+    "bloc-2/semaine-15/01-types-apprentissage": {
+      "cle": "audio/bloc-2/semaine-15/01-types-apprentissage-7d531b78.mp3",
+      "sha256": "7d531b78a25e44c8b84687afb22f07596f8465eba4f323532329da6c7d1fc282",
+      "duree": 83.6
+    },
+    "bloc-2/semaine-15/02-generalisation-sur-sous-apprentissage": {
+      "cle": "audio/bloc-2/semaine-15/02-generalisation-sur-sous-apprentissage-eddeb15f.mp3",
+      "sha256": "eddeb15f0dfba75c66e2ad20e901b20ead343d8fbb3691d5b62cfa84ea315208",
+      "duree": 72.3
+    },
+    "bloc-2/semaine-15/03-compromis-biais-variance": {
+      "cle": "audio/bloc-2/semaine-15/03-compromis-biais-variance-9959d218.mp3",
+      "sha256": "9959d218243df9b71687ff26d75600627aed2bc8bd3a63f92734f76bea7ccc54",
+      "duree": 70.6
+    },
+    "bloc-2/semaine-15/04-decouper-donnees-fuites": {
+      "cle": "audio/bloc-2/semaine-15/04-decouper-donnees-fuites-eef15edd.mp3",
+      "sha256": "eef15eddc3fb8f1cd6248f74119a5d9bf157dffd65d6cbc74aed0f4994fce1c6",
+      "duree": 72.9
+    },
+    "bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn": {
+      "cle": "audio/bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn-df465304.mp3",
+      "sha256": "df465304d8243d5ccdeec63eb2de17f3813b940e0378beaa97f444df149d5a89",
+      "duree": 70.0
+    },
+    "bloc-2/semaine-16/01-regression-lineaire": {
+      "cle": "audio/bloc-2/semaine-16/01-regression-lineaire-f7bb0c7e.mp3",
+      "sha256": "f7bb0c7e91b073b3ca8486243d8dcd2373d4c4342a8d3bf40896a3a1f74819ea",
+      "duree": 79.4
+    },
+    "bloc-2/semaine-16/02-regression-polynomiale": {
+      "cle": "audio/bloc-2/semaine-16/02-regression-polynomiale-61ccd3f4.mp3",
+      "sha256": "61ccd3f469c17c88d77b29b3846add14ce939f11a2df9466f466562187011e26",
+      "duree": 75.1
+    },
+    "bloc-2/semaine-16/03-regression-ridge": {
+      "cle": "audio/bloc-2/semaine-16/03-regression-ridge-63c299ba.mp3",
+      "sha256": "63c299baee7cc23ac08d2cc4816e2945c7e0f966ffeb223ad3e522c00e3a0b0b",
+      "duree": 79.0
+    },
+    "bloc-2/semaine-16/04-lasso-elastic-net": {
+      "cle": "audio/bloc-2/semaine-16/04-lasso-elastic-net-4a9445a9.mp3",
+      "sha256": "4a9445a9b75fc9942d9b9392bd8d74d43f2c12c2c3a90ce50ca9a8dca0a63b1a",
+      "duree": 76.9
+    },
+    "bloc-2/semaine-17/01-regression-logistique": {
+      "cle": "audio/bloc-2/semaine-17/01-regression-logistique-a0844dfa.mp3",
+      "sha256": "a0844dfa879c445432c622d007acc14e122f16bd7a9db1cd7becd24e209b729e",
+      "duree": 61.4
+    },
+    "bloc-2/semaine-17/02-softmax-plusieurs-classes": {
+      "cle": "audio/bloc-2/semaine-17/02-softmax-plusieurs-classes-748704bf.mp3",
+      "sha256": "748704bf90af4f9ea5822febab5f4c3ba4201dc7802916e805405d5ff4a46aee",
+      "duree": 54.6
+    },
+    "bloc-2/semaine-17/03-matrice-confusion-precision-rappel-f1": {
+      "cle": "audio/bloc-2/semaine-17/03-matrice-confusion-precision-rappel-f1-af6e6af0.mp3",
+      "sha256": "af6e6af0b24fd57c2e09bd120f66ad2f3397a1f39abdc1fb88c48c5e2099eebf",
+      "duree": 59.2
+    },
+    "bloc-2/semaine-17/04-courbe-roc-auc-seuil": {
+      "cle": "audio/bloc-2/semaine-17/04-courbe-roc-auc-seuil-c33549f7.mp3",
+      "sha256": "c33549f7d3f7daae7142827e460e0ed98f1a2c765f26f70e5014de061455b856",
+      "duree": 58.4
+    },
+    "bloc-2/semaine-17/05-donnees-desequilibrees": {
+      "cle": "audio/bloc-2/semaine-17/05-donnees-desequilibrees-11bf4f61.mp3",
+      "sha256": "11bf4f6153816d894ad06eb7288cca176e9547b21309b2a6340c74bcb2b17c86",
+      "duree": 53.9
+    },
+    "bloc-2/semaine-18/01-k-plus-proches-voisins": {
+      "cle": "audio/bloc-2/semaine-18/01-k-plus-proches-voisins-d6c9d0dc.mp3",
+      "sha256": "d6c9d0dc62c2f87f0c40aa42e8e87ed1f28ee9530e49477e4f10c4eb8df85a1b",
+      "duree": 63.6
+    },
+    "bloc-2/semaine-18/02-classifieur-bayesien-naif": {
+      "cle": "audio/bloc-2/semaine-18/02-classifieur-bayesien-naif-dbe2e4d6.mp3",
+      "sha256": "dbe2e4d6b1e4323a2b10cc0d2271db36d35aed6ac02b6ea665892d552ce0d24b",
+      "duree": 57.2
+    },
+    "bloc-2/semaine-18/03-svm-marge-maximale": {
+      "cle": "audio/bloc-2/semaine-18/03-svm-marge-maximale-01a18b11.mp3",
+      "sha256": "01a18b11d1b6535eee848245c7f18966b942920f8813decaae01d4460df7097c",
+      "duree": 60.2
+    },
+    "bloc-2/semaine-18/04-astuce-noyau": {
+      "cle": "audio/bloc-2/semaine-18/04-astuce-noyau-2abbde06.mp3",
+      "sha256": "2abbde067122f9128e976234244219f98dacf0a614094fe9d8d8d93e2ca9dcf5",
+      "duree": 60.0
+    },
+    "bloc-2/semaine-19/01-arbres-decision": {
+      "cle": "audio/bloc-2/semaine-19/01-arbres-decision-6c9c1d1c.mp3",
+      "sha256": "6c9c1d1ca9ecad163a77054d3170f1a166b914672383618a956e362be2b04af0",
+      "duree": 61.1
+    },
+    "bloc-2/semaine-19/02-bagging-forets-aleatoires": {
+      "cle": "audio/bloc-2/semaine-19/02-bagging-forets-aleatoires-91d25b9f.mp3",
+      "sha256": "91d25b9f14acd35e612b2256ee0382854def82dd2fe36a68b43e5215a5408cbb",
+      "duree": 55.3
+    },
+    "bloc-2/semaine-19/03-boosting": {
+      "cle": "audio/bloc-2/semaine-19/03-boosting-28f3ee9c.mp3",
+      "sha256": "28f3ee9cb36043101d0e3cc69d6cc6e3566f029adb63ddd1ad041ff7a99189e5",
+      "duree": 49.6
+    },
+    "bloc-2/semaine-19/04-xgboost-lightgbm-pratique": {
+      "cle": "audio/bloc-2/semaine-19/04-xgboost-lightgbm-pratique-4cc930b0.mp3",
+      "sha256": "4cc930b0cb780637b48e30825f705d2a02245f5ba7617319dc58a1507da17714",
+      "duree": 55.7
     }
   },
   "vitesse": "0.9"

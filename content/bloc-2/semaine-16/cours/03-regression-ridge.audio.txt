@@ -1,0 +1,11 @@
+Ce cours présente le premier remède au surapprentissage des modèles linéaires : la régression Ridge.
+
+Quand les variables sont nombreuses ou très corrélées, la régression linéaire donne des coefficients énormes, qui se compensent les uns les autres et changent complètement d'un échantillon à l'autre. Ridge ajoute à l'erreur une pénalité sur la taille des coefficients. Le modèle doit alors faire un compromis : bien coller aux données, mais avec des coefficients modestes.
+
+Un réglage, appelé alpha, dose cette pénalité. À zéro, on retrouve la régression ordinaire. Très grand, tous les coefficients sont écrasés vers zéro. Sur la figure du cours, quand alpha augmente, les coefficients se resserrent progressivement vers zéro, et les plus instables, ceux de deux mesures de cholestérol très corrélées, se calment en premier.
+
+Vous apprendrez pourquoi il faut toujours standardiser les variables avant de régulariser, et comment choisir alpha par validation croisée, sur une grille de valeurs très espacées.
+
+C'est exactement le compromis biais-variance de la semaine précédente : accepter un peu de biais pour gagner beaucoup en stabilité. Dans les réseaux de neurones, la même idée porte le nom de weight decay.
+
+À la fin du cours, vous saurez régulariser une régression et régler sa force. Bonne découverte !

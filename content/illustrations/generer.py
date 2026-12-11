@@ -1924,6 +1924,846 @@ def information_mutuelle():
     enregistrer(fig, S14, "information-mutuelle.svg")
 
 
+# ---------------------------------------------------------------- semaine 15
+
+S15 = "bloc-2/semaine-15"
+
+
+def supervise_non_supervise():
+    """Cours 1 : iris colorés par espèce, puis par groupe des k-moyennes."""
+    from sklearn.cluster import KMeans
+    from sklearn.datasets import load_iris
+
+    X, y = load_iris(return_X_y=True)
+    groupes = KMeans(n_clusters=3, n_init=10, random_state=0).fit(X).labels_
+    # chaque groupe prend la couleur de l'espèce majoritaire qu'il contient
+    correspondance = {g: np.bincount(y[groupes == g]).argmax() for g in range(3)}
+    groupes = np.array([correspondance[g] for g in groupes])
+    couleurs = np.array([BLEU, AMBRE, VERT])
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.9), sharey=True)
+    for ax, etiquettes, titre in [(g, y, "vraies espèces (supervisé)"), (d, groupes, "groupes des k-moyennes, sans étiquettes")]:
+        ax.scatter(X[:, 2], X[:, 3], c=couleurs[etiquettes], s=16, linewidths=0)
+        ax.set_title(titre, fontsize=10.5, color=ENCRE)
+        ax.set_xlabel("longueur des pétales (cm)")
+        ax.grid(True, color=GRILLE, lw=0.8)
+    g.set_ylabel("largeur des pétales (cm)")
+    fig.tight_layout()
+    enregistrer(fig, S15, "supervise-non-supervise.svg")
+
+
+def sur_sous_apprentissage():
+    """Cours 2 : polynômes de degré 1, 3 et 9 sur 15 points ; erreurs selon le degré."""
+    from sklearn.linear_model import LinearRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import PolynomialFeatures
+
+    rng = np.random.default_rng(0)
+    x = rng.uniform(0, 1, 15)
+    y = np.sin(2 * np.pi * x) + rng.normal(0, 0.3, 15)
+    xt = rng.uniform(0, 1, 1000)
+    yt = np.sin(2 * np.pi * xt) + rng.normal(0, 0.3, 1000)
+    fig = plt.figure(figsize=(11, 3.6))
+    grille = np.linspace(0, 1, 400)
+    for i, degre in enumerate([1, 3, 9]):
+        ax = fig.add_subplot(1, 4, i + 1)
+        m = make_pipeline(PolynomialFeatures(degre), LinearRegression()).fit(x.reshape(-1, 1), y)
+        ax.plot(grille, np.sin(2 * np.pi * grille), color=DOUX, ls="--", lw=1.2)
+        ax.plot(grille, m.predict(grille.reshape(-1, 1)), color=BLEU, lw=2)
+        ax.plot(x, y, "o", color=AMBRE, ms=4, mew=0)
+        ax.set_ylim(-2, 2)
+        ax.set_title(f"degré {degre}", fontsize=10.5, color=ENCRE)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    ax = fig.add_subplot(1, 4, 4)
+    degres = list(range(0, 13))
+    e_tr, e_te = [], []
+    for degre in degres:
+        m = make_pipeline(PolynomialFeatures(degre), LinearRegression()).fit(x.reshape(-1, 1), y)
+        e_tr.append(np.sqrt(np.mean((m.predict(x.reshape(-1, 1)) - y) ** 2)))
+        e_te.append(np.sqrt(np.mean((m.predict(xt.reshape(-1, 1)) - yt) ** 2)))
+    ax.plot(degres, e_tr, "o-", color=BLEU, ms=3, mew=0, label="entraînement")
+    ax.plot(degres, e_te, "o-", color=ROUGE, ms=3, mew=0, label="test")
+    ax.set_ylim(0, 1.2)
+    ax.set_xlabel("degré")
+    ax.set_ylabel("RMSE")
+    ax.legend(frameon=False, fontsize=9)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S15, "sur-sous-apprentissage.svg")
+
+
+def biais_variance():
+    """Cours 3 : vingt ajustements de degré 1 et 7 ; biais², variance et erreur selon le degré."""
+    from sklearn.linear_model import LinearRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import PolynomialFeatures
+
+    f = lambda x: np.sin(2 * np.pi * x)
+    grille = np.linspace(0.05, 0.95, 100).reshape(-1, 1)
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.6))
+    for ax, degre in zip(axes[:2], [1, 7]):
+        rng = np.random.default_rng(3)
+        for _ in range(20):
+            x = rng.uniform(0, 1, 30)
+            y = f(x) + rng.normal(0, 0.3, 30)
+            m = make_pipeline(PolynomialFeatures(degre), LinearRegression()).fit(x.reshape(-1, 1), y)
+            ax.plot(grille, m.predict(grille), color=BLEU, lw=0.8, alpha=0.6)
+        ax.plot(grille, f(grille), color=AMBRE, lw=2.2, ls="--")
+        ax.set_ylim(-2, 2)
+        ax.set_title(f"degré {degre} : 20 échantillons", fontsize=10.5, color=ENCRE)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    degres = list(range(0, 9))
+    b2, var = [], []
+    for degre in degres:
+        rng = np.random.default_rng(1)
+        preds = []
+        for _ in range(300):
+            x = rng.uniform(0, 1, 30)
+            y = f(x) + rng.normal(0, 0.3, 30)
+            preds.append(make_pipeline(PolynomialFeatures(degre), LinearRegression()).fit(x.reshape(-1, 1), y).predict(grille))
+        preds = np.array(preds)
+        b2.append(np.mean((preds.mean(axis=0) - f(grille.ravel())) ** 2))
+        var.append(np.mean(preds.var(axis=0)))
+    b2, var = np.array(b2), np.array(var)
+    ax = axes[2]
+    ax.plot(degres, b2, "o-", color=AMBRE, ms=3, mew=0, label="biais²")
+    ax.plot(degres, var, "o-", color=BLEU, ms=3, mew=0, label="variance")
+    ax.plot(degres, b2 + var + 0.09, "o-", color=ROUGE, ms=3, mew=0, lw=2, label="erreur totale")
+    ax.set_ylim(0, 0.8)
+    ax.set_xlabel("degré")
+    ax.legend(frameon=False, fontsize=9)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S15, "biais-variance.svg")
+
+
+def decoupage_temporel():
+    """Cours 4 : découpage au hasard et découpage dans le temps d'une série."""
+    rng = np.random.default_rng(0)
+    jours = np.arange(1000)
+    ventes = np.cumsum(rng.normal(0, 1, 1000)) + 100
+    test = np.zeros(1000, bool)
+    test[np.random.default_rng(1).choice(1000, 200, replace=False)] = True
+    fig, (h, b) = plt.subplots(2, 1, figsize=(9, 4.6), sharex=True)
+    h.plot(jours, ventes, "-", color=BLEU, lw=1, label="entraînement")
+    h.plot(jours[test][::2], ventes[test][::2], "o", color=AMBRE, ms=3, mew=0, label="test")
+    h.set_title("découpage au hasard : chaque jour de test est entouré de jours d'entraînement", fontsize=10.5, color=ENCRE)
+    b.plot(jours[:800], ventes[:800], "-", color=BLEU, lw=1, label="entraînement")
+    b.plot(jours[800:], ventes[800:], "-", color=AMBRE, lw=2, label="test")
+    b.axvline(800, color=DOUX, ls="--")
+    b.set_title("découpage dans le temps : le test est dans le futur", fontsize=10.5, color=ENCRE)
+    b.set_xlabel("jour")
+    for ax in (h, b):
+        ax.legend(frameon=False, fontsize=9, loc="lower left")
+        ax.grid(True, color=GRILLE, lw=0.8)
+        ax.set_ylabel("ventes")
+    fig.tight_layout()
+    enregistrer(fig, S15, "decoupage-temporel.svg")
+
+
+def validation_croisee():
+    """Cours 5 : schéma de la validation croisée à 5 plis, avec le test à part."""
+    from matplotlib.patches import Rectangle
+
+    scores = [0.956, 0.967, 0.989, 0.956, 0.978]
+    fig, ax = plt.subplots(figsize=(9, 4.0))
+    for tour in range(5):
+        y = 4.6 - tour
+        for pli in range(5):
+            couleur = AMBRE if pli == tour else BLEU
+            ax.add_patch(Rectangle((pli * 1.2, y), 1.1, 0.7, fc=couleur, ec="white", alpha=0.85))
+        ax.text(-0.3, y + 0.35, f"tour {tour + 1}", ha="right", va="center", fontsize=10, color=ENCRE)
+        ax.text(6.2, y + 0.35, f"score {scores[tour]:.3f}".replace(".", ","), va="center", fontsize=10, color=ENCRE)
+    ax.text(6.2, -0.15, "moyenne 0,969 ± 0,013", va="center", fontsize=10.5, color=ROUGE)
+    ax.add_patch(Rectangle((0, -0.6), 2.2, 0.7, fc=DOUX, ec="white", alpha=0.7))
+    ax.text(1.1, -0.25, "test (à part)", ha="center", va="center", fontsize=10, color="white")
+    ax.text(0.55, 5.55, "validation", fontsize=9.5, color=AMBRE)
+    ax.text(2.0, 5.55, "entraînement", fontsize=9.5, color=BLEU)
+    ax.set_xlim(-1.4, 8.6)
+    ax.set_ylim(-0.8, 5.9)
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S15, "validation-croisee.svg")
+
+
+# ---------------------------------------------------------------- semaine 16
+
+S16 = "bloc-2/semaine-16"
+
+
+def _logements():
+    import pandas as pd
+
+    rng = np.random.default_rng(0)
+    n = 500
+    logements = pd.DataFrame({
+        "surface": rng.uniform(20, 150, n).round(),
+        "distance": rng.uniform(0, 20, n).round(1),
+        "etage": rng.integers(0, 8, n),
+    })
+    prix = 50 + 3 * logements["surface"] - 4 * logements["distance"] + 2 * logements["etage"] + rng.normal(0, 25, n)
+    return logements, prix
+
+
+def regression_lineaire_residus():
+    """Cours 1 : prédit contre réel, et résidus, sur le test des logements."""
+    from sklearn.linear_model import LinearRegression
+    from sklearn.model_selection import train_test_split
+
+    logements, prix = _logements()
+    X_tr, X_te, y_tr, y_te = train_test_split(logements, prix, test_size=0.2, random_state=0)
+    pred = LinearRegression().fit(X_tr, y_tr).predict(X_te)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 3.9))
+    g.plot(pred, y_te, "o", color=BLEU, ms=4, mew=0)
+    lim = [min(pred.min(), y_te.min()) - 10, max(pred.max(), y_te.max()) + 10]
+    g.plot(lim, lim, color=AMBRE, lw=1.5, ls="--")
+    g.set_xlabel("prix prédit (k€)")
+    g.set_ylabel("vrai prix (k€)")
+    d.plot(pred, y_te - pred, "o", color=BLEU, ms=4, mew=0)
+    d.axhline(0, color=AMBRE, lw=1.5, ls="--")
+    d.set_xlabel("prix prédit (k€)")
+    d.set_ylabel("résidu (k€)")
+    for ax in (g, d):
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S16, "regression-lineaire-residus.svg")
+
+
+def regression_polynomiale():
+    """Cours 2 : consommation selon la vitesse, droite et parabole."""
+    from sklearn.linear_model import LinearRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import PolynomialFeatures
+
+    rng = np.random.default_rng(0)
+    vitesse = rng.uniform(30, 130, 200)
+    conso = 4 + 0.0012 * (vitesse - 70) ** 2 + rng.normal(0, 0.4, 200)
+    grille = np.linspace(30, 130, 200).reshape(-1, 1)
+    fig, ax = plt.subplots(figsize=(8, 4))
+    ax.plot(vitesse, conso, "o", color=DOUX, ms=3.5, mew=0, alpha=0.8, label="trajets")
+    for degre, couleur, nom in [(1, ROUGE, "droite (degré 1)"), (2, BLEU, "parabole (degré 2)")]:
+        m = make_pipeline(PolynomialFeatures(degre), LinearRegression()).fit(vitesse.reshape(-1, 1), conso)
+        ax.plot(grille, m.predict(grille), color=couleur, lw=2.4, label=nom)
+    ax.set_xlabel("vitesse (km/h)")
+    ax.set_ylabel("consommation (L/100 km)")
+    ax.legend(frameon=False, fontsize=10)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S16, "regression-polynomiale.svg")
+
+
+def chemin_ridge():
+    """Cours 3 : coefficients de Ridge sur le diabète selon alpha."""
+    from sklearn.datasets import load_diabetes
+    from sklearn.linear_model import Ridge
+    from sklearn.preprocessing import StandardScaler
+
+    donnees = load_diabetes(as_frame=True)
+    X = StandardScaler().fit_transform(donnees.data)
+    y = donnees.target
+    alphas = np.logspace(-2, 4, 60)
+    coefs = np.array([Ridge(alpha=a).fit(X, y).coef_ for a in alphas])
+    fig, ax = plt.subplots(figsize=(8.5, 4))
+    palette = [BLEU, AMBRE, VERT, ROUGE, "#7a5195", "#2f4b7c", "#a05195", "#665191", "#d45087", "#888888"]
+    for j, nom in enumerate(donnees.data.columns):
+        ax.plot(alphas, coefs[:, j], color=palette[j], lw=1.8)
+        ax.text(alphas[0] * 0.8, coefs[0, j], nom, fontsize=8.5, color=palette[j], ha="right", va="center")
+    ax.set_xscale("log")
+    ax.axhline(0, color=ENCRE, lw=0.8)
+    ax.set_xlabel("alpha (échelle logarithmique)")
+    ax.set_ylabel("coefficient")
+    ax.set_xlim(alphas[0] * 0.15, alphas[-1])
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S16, "chemin-ridge.svg")
+
+
+def lasso():
+    """Cours 4 : disque et losange de contrainte ; chemin du Lasso sur le diabète."""
+    from sklearn.datasets import load_diabetes
+    from sklearn.linear_model import lasso_path
+    from sklearn.preprocessing import StandardScaler
+
+    fig = plt.figure(figsize=(11, 3.9))
+    w1, w2 = np.meshgrid(np.linspace(-1.5, 3.5, 300), np.linspace(-1.5, 3.5, 300))
+    centre = np.array([2.4, 0.7])
+    for k, (forme, titre) in enumerate([("disque", "Ridge : disque"), ("losange", "Lasso : losange, w₂ = 0")]):
+        ax = fig.add_subplot(1, 3, k + 1)
+        Z = (w1 - centre[0]) ** 2 + 2 * (w2 - centre[1]) ** 2 - 0.8 * (w1 - centre[0]) * (w2 - centre[1])
+        if forme == "disque":
+            t = np.linspace(0, 2 * np.pi, 200)
+            ax.fill(np.cos(t), np.sin(t), color=BLEU_CLAIR, ec=BLEU, lw=1.5)
+            niveaux = [1.939, 4, 7]
+        else:
+            ax.fill([1, 0, -1, 0], [0, 1, 0, -1], color=BLEU_CLAIR, ec=BLEU, lw=1.5)
+            niveaux = [2.156, 4, 7]
+        ax.contour(w1, w2, Z, levels=niveaux, colors=[AMBRE, GRILLE, GRILLE], linewidths=[2, 1, 1])
+        ax.plot(*centre, "o", color=AMBRE, ms=5)
+        ax.axhline(0, color=ENCRE, lw=0.6)
+        ax.axvline(0, color=ENCRE, lw=0.6)
+        ax.set_aspect("equal")
+        ax.set_xlim(-1.5, 3.5)
+        ax.set_ylim(-1.5, 3.5)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_title(titre, fontsize=10.5, color=ENCRE)
+    donnees = load_diabetes(as_frame=True)
+    X = StandardScaler().fit_transform(donnees.data)
+    y = donnees.target.values - donnees.target.mean()
+    alphas, coefs, _ = lasso_path(X, y, alphas=np.logspace(-1.5, 1.8, 80))
+    ax = fig.add_subplot(1, 3, 3)
+    palette = [BLEU, AMBRE, VERT, ROUGE, "#7a5195", "#2f4b7c", "#a05195", "#665191", "#d45087", "#888888"]
+    for j, nom in enumerate(donnees.data.columns):
+        ax.plot(alphas, coefs[j], color=palette[j], lw=1.6)
+        if nom in ("bmi", "s5", "bp", "s1"):
+            ax.text(alphas.min() * 0.9, coefs[j, -1], nom, fontsize=8.5, color=palette[j], ha="right", va="center")
+    ax.set_xscale("log")
+    ax.axhline(0, color=ENCRE, lw=0.8)
+    ax.set_xlabel("alpha")
+    ax.set_title("chemin du Lasso (diabète)", fontsize=10.5, color=ENCRE)
+    ax.set_xlim(alphas.min() * 0.25, alphas.max())
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S16, "lasso.svg")
+
+
+# ---------------------------------------------------------------- semaine 17
+S17 = "bloc-2/semaine-17"
+
+
+def _tumeurs():
+    from sklearn.datasets import load_breast_cancer
+    from sklearn.model_selection import train_test_split
+
+    donnees = load_breast_cancer(as_frame=True)
+    X = donnees.data[["mean radius", "mean texture"]]
+    y = 1 - donnees.target
+    return train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+
+
+def frontiere_logistique():
+    """Cours 1 : probabilité d'être maligne dans le plan rayon, texture ; frontière à 0,5."""
+    from matplotlib.colors import LinearSegmentedColormap
+    from sklearn.linear_model import LogisticRegression
+
+    X_tr, X_te, y_tr, y_te = _tumeurs()
+    m = LogisticRegression().fit(X_tr, y_tr)
+    import pandas as pd
+
+    xs, ys = np.linspace(6, 26, 120), np.linspace(9, 36, 120)
+    gx, gy = np.meshgrid(xs, ys)
+    grille = pd.DataFrame({"mean radius": gx.ravel(), "mean texture": gy.ravel()})
+    p = m.predict_proba(grille)[:, 1].reshape(gx.shape)
+    fig, ax = plt.subplots(figsize=(7.6, 5))
+    fond = LinearSegmentedColormap.from_list("f", [BLEU_CLAIR, "white", AMBRE_CLAIR])
+    ax.contourf(gx, gy, p, levels=np.linspace(0, 1, 11), cmap=fond)
+    ax.contour(gx, gy, p, levels=[0.5], colors=[ENCRE], linewidths=2)
+    ax.contour(gx, gy, p, levels=[0.1, 0.9], colors=[DOUX], linewidths=1, linestyles="--")
+    X_te = X_te.to_numpy()
+    for classe, couleur, nom in [(0, BLEU, "bénigne"), (1, AMBRE, "maligne")]:
+        sel = np.asarray(y_te) == classe
+        ax.plot(X_te[sel, 0], X_te[sel, 1], "o", color=couleur, ms=5, mew=0.6, mec="white", label=nom)
+    ax.text(16.9, 10.2, "p = 0,5", color=ENCRE, fontsize=10, bbox=BOITE)
+    ax.set_xlabel("rayon moyen")
+    ax.set_ylabel("texture moyenne")
+    ax.legend(frameon=False, loc="upper left")
+    fig.tight_layout()
+    enregistrer(fig, S17, "frontiere-logistique.svg")
+
+
+def softmax_chiffres():
+    """Cours 2 : six chiffres de test et leurs dix probabilités."""
+    from sklearn.datasets import load_digits
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import train_test_split
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    X, y = load_digits(return_X_y=True)
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
+    m = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_tr, y_tr)
+    P = m.predict_proba(X_te)
+    pmax = P.max(axis=1)
+    nets = [i for i in np.argsort(-pmax) if m.predict(X_te[i:i + 1])[0] == y_te[i]][:200:70][:3]
+    ambigus = list(np.argsort(pmax)[:3])
+    fig, axes = plt.subplots(2, 6, figsize=(11, 3.9), gridspec_kw={"height_ratios": [1.1, 1]})
+    for j, i in enumerate(nets + ambigus):
+        axes[0, j].imshow(X_te[i].reshape(8, 8), cmap="Greys", interpolation="nearest")
+        axes[0, j].set_xticks([])
+        axes[0, j].set_yticks([])
+        axes[0, j].set_title(f"vrai : {y_te[i]}", fontsize=10, color=ENCRE)
+        couleurs = [AMBRE if k == y_te[i] else BLEU for k in range(10)]
+        axes[1, j].bar(range(10), P[i], color=couleurs, width=0.75)
+        axes[1, j].set_ylim(0, 1)
+        axes[1, j].set_xticks(range(10))
+        axes[1, j].tick_params(labelsize=8)
+        axes[1, j].grid(True, axis="y", color=GRILLE, lw=0.8)
+        if j:
+            axes[1, j].set_yticklabels([])
+    axes[1, 0].set_ylabel("probabilité")
+    fig.text(0.27, 0.98, "chiffres nets", ha="center", fontsize=11, color=ENCRE)
+    fig.text(0.76, 0.98, "chiffres ambigus", ha="center", fontsize=11, color=ENCRE)
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    enregistrer(fig, S17, "softmax-chiffres.svg")
+
+
+def matrices_confusion():
+    """Cours 3 : la matrice du dépistage et celle des tumeurs, avec leurs métriques."""
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.4))
+    for ax, titre, (vn, fp, fn, vp) in [(axes[0], "dépistage", (855, 95, 5, 45)),
+                                         (axes[1], "tumeurs (30 variables)", (90, 0, 2, 51))]:
+        cases = [[(vn, "VN", VERT), (fp, "FP", ROUGE)], [(fn, "FN", ROUGE), (vp, "VP", VERT)]]
+        for r in range(2):
+            for c in range(2):
+                n, nom, coul = cases[r][c]
+                ax.add_patch(Rectangle((c, 1 - r), 1, 1, fc=coul, alpha=0.14 if n else 0.05, ec="white", lw=3))
+                ax.text(c + 0.5, 1.58 - r, nom, ha="center", fontsize=10, color=DOUX)
+                ax.text(c + 0.5, 1.38 - r, f"{n}", ha="center", va="center", fontsize=18, color=coul)
+        ax.set_xlim(0, 2)
+        ax.set_ylim(0, 2)
+        ax.set_aspect("equal")
+        ax.set_xticks([0.5, 1.5], ["prédit négatif", "prédit positif"])
+        ax.set_yticks([1.5, 0.5], ["vrai négatif", "vrai positif"])
+        ax.tick_params(length=0)
+        ax.spines[:].set_visible(False)
+        ax.set_title(titre, fontsize=12, color=ENCRE)
+        total = vn + fp + fn + vp
+        pr, ra = vp / (vp + fp), vp / (vp + fn)
+        f1 = 2 * pr * ra / (pr + ra)
+        txt = f"exactitude {(vp + vn) / total:.3f}   précision {pr:.2f}\nrappel {ra:.3f}   F1 {f1:.3f}".replace(".", ",")
+        ax.text(1, -0.32, txt, ha="center", va="top", fontsize=10, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S17, "matrices-confusion.svg")
+
+
+def roc_precision_rappel():
+    """Cours 4 : courbes ROC et précision-rappel des modèles rayon + texture et texture seule."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import precision_recall_curve, roc_auc_score, roc_curve
+
+    X_tr, X_te, y_tr, y_te = _tumeurs()
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 4.6))
+    for cols, couleur, nom in [(["mean radius", "mean texture"], BLEU, "rayon et texture"),
+                               (["mean texture"], AMBRE, "texture seule")]:
+        p = LogisticRegression().fit(X_tr[cols], y_tr).predict_proba(X_te[cols])[:, 1]
+        fa, vp, _ = roc_curve(y_te, p)
+        auc = roc_auc_score(y_te, p)
+        g.plot(fa, vp, color=couleur, lw=2.3, label=f"{nom} (AUC {auc:.3f})".replace(".", ","))
+        pr, ra, _ = precision_recall_curve(y_te, p)
+        d.plot(ra, pr, color=couleur, lw=2.3, label=nom)
+        if couleur == BLEU:
+            yv = np.asarray(y_te)
+            for s, dx in [(0.9, 0.04), (0.5, 0.04), (0.1, 0.04)]:
+                pred = p >= s
+                x, yy = np.mean(pred[yv == 0]), np.mean(pred[yv == 1])
+                g.plot([x], [yy], "o", color=ENCRE, ms=6)
+                g.text(x + dx, yy - 0.06, f"seuil {s}".replace(".", ","), fontsize=9, color=ENCRE, bbox=BOITE)
+    g.plot([0, 1], [0, 1], color=DOUX, ls="--", lw=1.2, label="hasard")
+    d.axhline(np.mean(y_te), color=DOUX, ls="--", lw=1.2, label="hasard")
+    g.set_xlabel("taux de fausses alertes")
+    g.set_ylabel("taux de vrais positifs (rappel)")
+    d.set_xlabel("rappel")
+    d.set_ylabel("précision")
+    g.set_title("courbe ROC", fontsize=12, color=ENCRE)
+    d.set_title("courbe précision-rappel", fontsize=12, color=ENCRE)
+    for ax in (g, d):
+        ax.set_xlim(-0.02, 1.02)
+        ax.set_ylim(0, 1.04)
+        ax.grid(True, color=GRILLE, lw=0.8)
+        ax.legend(frameon=False, fontsize=9, loc="lower right" if ax is g else "lower left")
+    fig.tight_layout()
+    enregistrer(fig, S17, "roc-precision-rappel.svg")
+
+
+def desequilibre():
+    """Cours 5 : précision et rappel des fraudes selon le remède, sur les transactions simulées."""
+    from sklearn.datasets import make_classification
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import precision_score, recall_score
+    from sklearn.model_selection import train_test_split
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    X, y = make_classification(n_samples=20000, n_features=10, n_informative=4, weights=[0.98],
+                               flip_y=0.005, class_sep=2.0, random_state=1)
+    X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+    base = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_tr, y_tr)
+    pond = make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced")).fit(X_tr, y_tr)
+    p = base.predict_proba(X_te)[:, 1]
+    lignes = [("toujours « normal »", np.zeros_like(y_te)), ("logistique, seuil 0,5", base.predict(X_te)),
+              ("seuil abaissé à 0,212", (p >= 0.212).astype(int)), ("classes pondérées", pond.predict(X_te))]
+    fig, ax = plt.subplots(figsize=(8.4, 3.6))
+    for k, (nom, pred) in enumerate(lignes):
+        ra = recall_score(y_te, pred)
+        pr = precision_score(y_te, pred, zero_division=0)
+        yk = len(lignes) - 1 - k
+        ax.barh(yk + 0.18, ra, height=0.34, color=AMBRE, label="rappel" if k == 0 else None)
+        ax.barh(yk - 0.18, pr, height=0.34, color=BLEU, label="précision" if k == 0 else None)
+        ax.text(ra + 0.01, yk + 0.18, f"{ra:.2f}".replace(".", ","), va="center", fontsize=9, color=ENCRE)
+        ax.text(pr + 0.01, yk - 0.18, f"{pr:.2f}".replace(".", ","), va="center", fontsize=9, color=ENCRE)
+    ax.set_yticks(range(len(lignes)), [n for n, _ in lignes][::-1])
+    ax.set_xlim(0, 1.08)
+    ax.set_xlabel("sur les 111 fraudes du test")
+    ax.grid(True, axis="x", color=GRILLE, lw=0.8)
+    ax.set_axisbelow(True)
+    ax.legend(frameon=False, loc="upper right", fontsize=10)
+    fig.tight_layout()
+    enregistrer(fig, S17, "desequilibre.svg")
+
+
+# ---------------------------------------------------------------- semaine 18
+S18 = "bloc-2/semaine-18"
+
+
+def _zones(ax, modele, X, y, couleurs, clairs, pas=200, marge=0.5):
+    from matplotlib.colors import ListedColormap
+
+    x0, x1 = X[:, 0].min() - marge, X[:, 0].max() + marge
+    y0, y1 = X[:, 1].min() - marge, X[:, 1].max() + marge
+    gx, gy = np.meshgrid(np.linspace(x0, x1, pas), np.linspace(y0, y1, pas))
+    z = modele.predict(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
+    zones = ax.contourf(gx, gy, z, levels=np.arange(len(clairs) + 1) - 0.5, cmap=ListedColormap(clairs))
+    zones.set_rasterized(True)  # contours très détaillés : en image, le fichier reste léger
+    for k, c in enumerate(couleurs):
+        ax.plot(X[y == k, 0], X[y == k, 1], "o", color=c, ms=4.5, mew=0.6, mec="white")
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+
+
+def knn_frontieres():
+    """Cours 1 : zones de décision des k plus proches voisins sur deux variables des vins."""
+    from sklearn.datasets import load_wine
+    from sklearn.neighbors import KNeighborsClassifier
+    from sklearn.preprocessing import StandardScaler
+
+    d = load_wine()
+    X = StandardScaler().fit_transform(d.data[:, [0, 6]])  # alcool, flavonoïdes
+    y = d.target
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.9), sharey=True)
+    for ax, k in zip(axes, [1, 15, 60]):
+        m = KNeighborsClassifier(k).fit(X, y)
+        _zones(ax, m, X, y, [BLEU, AMBRE, VERT], [BLEU_CLAIR, AMBRE_CLAIR, "#dcefe4"], pas=150)
+        ax.set_title(f"k = {k}", fontsize=12, color=ENCRE)
+        ax.set_xlabel("alcool (standardisé)")
+    axes[0].set_ylabel("flavonoïdes (standardisés)")
+    fig.tight_layout()
+    enregistrer(fig, S18, "knn-frontieres.svg")
+
+
+def naif_gaussien():
+    """Cours 2 : lois normales estimées par GaussianNB pour le taux d'alcool des trois cépages."""
+    from scipy.stats import norm
+    from sklearn.datasets import load_wine
+    from sklearn.naive_bayes import GaussianNB
+
+    d = load_wine()
+    x = d.data[:, 0]
+    g = GaussianNB().fit(x.reshape(-1, 1), d.target)
+    grille = np.linspace(10.8, 15.2, 300)
+    fig, ax = plt.subplots(figsize=(8, 3.8))
+    for k, c in enumerate([BLEU, AMBRE, VERT]):
+        ax.hist(x[d.target == k], bins=np.arange(10.8, 15.3, 0.2), density=True, color=c, alpha=0.22)
+        mu, sd = g.theta_[k, 0], np.sqrt(g.var_[k, 0])
+        ax.plot(grille, norm.pdf(grille, mu, sd), color=c, lw=2.4, label=f"cépage {k} : moyenne {mu:.2f}".replace(".", ","))
+    ax.set_xlabel("taux d'alcool (%)")
+    ax.set_ylabel("densité")
+    ax.legend(frameon=False, fontsize=10)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S18, "naif-gaussien.svg")
+
+
+def _bande(ax, svm, x0, x1):
+    w, b = svm.coef_[0], svm.intercept_[0]
+    xs = np.array([x0, x1])
+    for niveau, style in [(0, "-"), (-1, "--"), (1, "--")]:
+        ax.plot(xs, (niveau - b - w[0] * xs) / w[1], color=ENCRE, lw=2 if niveau == 0 else 1.2, ls=style)
+    sv = svm.support_vectors_
+    ax.plot(sv[:, 0], sv[:, 1], "o", ms=12, mfc="none", mec=ENCRE, mew=1.3)
+
+
+def marge_maximale():
+    """Cours 3 : plusieurs séparatrices possibles, puis celle de la SVM avec sa marge."""
+    from sklearn.svm import SVC
+
+    X = np.array([[0, 0], [1, 0], [1, 1], [0.2, 1.4], [3, 3], [4, 4], [5, 3], [4.2, 2.4]])
+    y = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 4.4), sharey=True)
+    for ax in (g, d):
+        ax.plot(X[y == 0, 0], X[y == 0, 1], "o", color=BLEU, ms=8)
+        ax.plot(X[y == 1, 0], X[y == 1, 1], "o", color=AMBRE, ms=8)
+        ax.set_xlim(-1, 6)
+        ax.set_ylim(-1, 5)
+        ax.set_aspect("equal")
+        ax.grid(True, color=GRILLE, lw=0.8)
+    xs = np.array([-1, 6])
+    for pente, orig, c in [(-0.4, 2.6, DOUX), (-2.5, 6.4, DOUX), (-1, 4, DOUX)]:
+        g.plot(xs, pente * xs + orig, color=c, lw=1.6)
+    g.set_title("plusieurs frontières possibles", fontsize=12, color=ENCRE)
+    svm = SVC(kernel="linear", C=1e6).fit(X, y)
+    _bande(d, svm, -1, 6)
+    d.add_patch(FancyArrowPatch((2.5, -0.5), (4.5, 1.5), arrowstyle="<|-|>", mutation_scale=12, color=VERT, lw=1.6))
+    d.text(3.75, 0.2, "marge", fontsize=11, color=VERT, bbox=BOITE)
+    d.set_title("la SVM : marge maximale", fontsize=12, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S18, "marge-maximale.svg")
+
+
+def svm_c():
+    """Cours 3 : marge souple selon C sur 80 points."""
+    from sklearn.datasets import make_blobs
+    from sklearn.svm import SVC
+
+    X, y = make_blobs(n_samples=80, centers=[[-1.5, -1], [1.5, 1]], cluster_std=1.0, random_state=3)
+    fig, axes = plt.subplots(1, 4, figsize=(12, 3.6), sharey=True)
+    for ax, C in zip(axes, [0.01, 0.1, 1, 100]):
+        svm = SVC(kernel="linear", C=C).fit(X, y)
+        ax.plot(X[y == 0, 0], X[y == 0, 1], "o", color=BLEU, ms=4)
+        ax.plot(X[y == 1, 0], X[y == 1, 1], "o", color=AMBRE, ms=4)
+        _bande(ax, svm, -5, 5)
+        ax.set_xlim(-4.5, 4.5)
+        ax.set_ylim(-4, 4)
+        ax.set_aspect("equal")
+        ax.set_title(f"C = {C}   ·   {svm.n_support_.sum()} vecteurs".replace(".", ","), fontsize=10, color=ENCRE)
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S18, "svm-c.svg")
+
+
+def plongement_cercles():
+    """Cours 4 : les cercles, puis la hauteur x1² + x2² qui les sépare."""
+    from sklearn.datasets import make_circles
+
+    X, y = make_circles(n_samples=300, noise=0.08, factor=0.5, random_state=0)
+    X, y = X[::2], y[::2]  # un point sur deux suffit à voir la forme, et allège le fichier
+    r2 = (X**2).sum(1)
+    fig = plt.figure(figsize=(10.5, 4.4))
+    g = fig.add_subplot(1, 2, 1)
+    g.plot(X[y == 0, 0], X[y == 0, 1], "o", color=BLEU, ms=4)
+    g.plot(X[y == 1, 0], X[y == 1, 1], "o", color=AMBRE, ms=4)
+    g.set_aspect("equal")
+    g.set_xlabel("x₁")
+    g.set_ylabel("x₂")
+    g.grid(True, color=GRILLE, lw=0.8)
+    d = fig.add_subplot(1, 2, 2, projection="3d")
+    for k, c in [(0, BLEU), (1, AMBRE)]:
+        d.scatter(X[y == k, 0], X[y == k, 1], r2[y == k], color=c, s=8, depthshade=False, rasterized=True)
+    gx, gy = np.meshgrid(np.linspace(-1.2, 1.2, 2), np.linspace(-1.2, 1.2, 2))
+    d.plot_surface(gx, gy, np.full_like(gx, 0.5), color=VERT, alpha=0.25)
+    d.set_xlabel("x₁")
+    d.set_ylabel("x₂")
+    d.set_zlabel("x₁² + x₂²")
+    d.view_init(elev=14, azim=-60)
+    fig.tight_layout()
+    enregistrer(fig, S18, "plongement-cercles.svg")
+
+
+def svm_rbf_gamma():
+    """Cours 4 : zones de décision d'une SVM gaussienne sur les demi-lunes selon gamma."""
+    from sklearn.datasets import make_moons
+    from sklearn.model_selection import train_test_split
+    from sklearn.svm import SVC
+
+    X, y = make_moons(n_samples=400, noise=0.3, random_state=0)
+    X_tr, _, y_tr, _ = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.6), sharey=True)
+    for ax, gm in zip(axes, [0.1, 1, 100]):
+        m = SVC(gamma=gm, C=1).fit(X_tr, y_tr)
+        # modèle entraîné sur les 280 points ; on n'en dessine qu'un sur trois pour garder un fichier léger
+        _zones(ax, m, X_tr[::3], y_tr[::3], [BLEU, AMBRE], [BLEU_CLAIR, AMBRE_CLAIR], pas=110, marge=0.4)
+        ax.set_title(f"γ = {gm}".replace(".", ","), fontsize=12, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S18, "svm-rbf-gamma.svg")
+
+
+# ---------------------------------------------------------------- semaine 19
+S19 = "bloc-2/semaine-19"
+
+
+def arbre_decoupage():
+    """Cours 1 : un arbre de profondeur 2 sur deux variables des tumeurs, et son découpage en rectangles."""
+    from sklearn.datasets import load_breast_cancer
+    from sklearn.model_selection import train_test_split
+    from sklearn.tree import DecisionTreeClassifier
+
+    d = load_breast_cancer()
+    X, y = d.data[:, [7, 20]], 1 - d.target  # concavités moyennes, rayon maximal
+    X_tr, _, y_tr, _ = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+    t = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X_tr, y_tr).tree_
+    noms = ["concavités moyennes", "rayon maximal"]
+    fig, (g, dr) = plt.subplots(1, 2, figsize=(11, 4.6), gridspec_kw={"width_ratios": [1.05, 1]})
+    g.axis("off")
+    g.set_xlim(0, 1)
+    g.set_ylim(0, 1)
+    pos = {0: (0.5, 0.85), 1: (0.25, 0.5), 4: (0.75, 0.5)}
+
+    def boite(x, yy, texte_, couleur):
+        g.text(x, yy, texte_, ha="center", va="center", fontsize=9.5, color=ENCRE,
+               bbox=dict(boxstyle="round,pad=0.4", fc=couleur, ec=DOUX, lw=0.8))
+
+    for noeud, (x, yy) in pos.items():
+        boite(x, yy, f"{noms[t.feature[noeud]]}\n≤ {t.threshold[noeud]:.3g} ?".replace(".", ","), "white")
+    feuilles = {2: (0.12, 0.13), 3: (0.38, 0.13), 5: (0.62, 0.13), 6: (0.88, 0.13)}
+    for f, (x, yy) in feuilles.items():
+        b, m = t.value[f][0] * t.n_node_samples[f]
+        classe = "maligne" if m > b else "bénigne"
+        boite(x, yy, f"{classe}\n{int(round(b))} B · {int(round(m))} M", AMBRE_CLAIR if m > b else BLEU_CLAIR)
+    for parent, enfants in {0: (1, 4), 1: (2, 3), 4: (5, 6)}.items():
+        x0, y0 = pos[parent]
+        for k, e in enumerate(enfants):
+            x1, y1 = pos.get(e, feuilles.get(e))
+            g.annotate("", xy=(x1, y1 + 0.07), xytext=(x0, y0 - 0.07), arrowprops=dict(arrowstyle="-|>", color=DOUX, lw=1))
+            g.text((x0 + x1) / 2 + (-0.04 if k == 0 else 0.04), (y0 + y1) / 2, "oui" if k == 0 else "non", fontsize=8.5, color=DOUX, ha="center")
+    dr.plot(X_tr[y_tr == 0, 0], X_tr[y_tr == 0, 1], "o", color=BLEU, ms=3.5, mew=0)
+    dr.plot(X_tr[y_tr == 1, 0], X_tr[y_tr == 1, 1], "o", color=AMBRE, ms=3.5, mew=0)
+    s0, s1, s4 = t.threshold[0], t.threshold[1], t.threshold[4]
+    xm, xM, ym, yM = 0, X_tr[:, 0].max() * 1.03, X_tr[:, 1].min() * 0.95, X_tr[:, 1].max() * 1.03
+    rects = [((xm, ym), s0 - xm, s1 - ym, t.feature[1]), ((xm, s1), s0 - xm, yM - s1, t.feature[1])]
+    dr.axvline(s0, color=ENCRE, lw=1.8)
+    if t.feature[1] == 1:
+        dr.plot([xm, s0], [s1, s1], color=ENCRE, lw=1.4)
+    else:
+        dr.plot([s1, s1], [ym, yM], color=ENCRE, lw=1.4)
+    if t.feature[4] == 1:
+        dr.plot([s0, xM], [s4, s4], color=ENCRE, lw=1.4)
+    else:
+        dr.plot([s4, s4], [ym, yM], color=ENCRE, lw=1.4)
+    dr.set_xlim(xm, xM)
+    dr.set_ylim(ym, yM)
+    dr.set_xlabel(noms[0])
+    dr.set_ylabel(noms[1])
+    dr.grid(True, color=GRILLE, lw=0.8)
+    del rects
+    fig.tight_layout()
+    enregistrer(fig, S19, "arbre-decoupage.svg")
+
+
+def foret_frontieres():
+    """Cours 2 : zones de décision d'un arbre, d'un bagging et d'une forêt sur des demi-lunes bruitées."""
+    from sklearn.datasets import make_moons
+    from sklearn.ensemble import BaggingClassifier, RandomForestClassifier
+    from sklearn.tree import DecisionTreeClassifier
+
+    X, y = make_moons(n_samples=300, noise=0.3, random_state=1)
+    modeles = [("un arbre", DecisionTreeClassifier(random_state=0)),
+               ("bagging (200 arbres)", BaggingClassifier(DecisionTreeClassifier(), n_estimators=200, random_state=0)),
+               ("forêt aléatoire (200 arbres)", RandomForestClassifier(n_estimators=200, random_state=0))]
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.5), sharey=True)
+    for ax, (nom, m) in zip(axes, modeles):
+        m.fit(X, y)
+        _zones(ax, m, X[::2], y[::2], [BLEU, AMBRE], [BLEU_CLAIR, AMBRE_CLAIR], pas=120, marge=0.4)
+        ax.set_title(nom, fontsize=11, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S19, "foret-frontieres.svg")
+
+
+def boosting_etapes():
+    """Cours 3 : prédictions du gradient boosting après 1, 10 et 100 arbres, et courbes d'erreur."""
+    from sklearn.ensemble import GradientBoostingRegressor
+    from sklearn.model_selection import train_test_split
+
+    rng = np.random.default_rng(0)
+    x = np.sort(rng.uniform(0, 6, 300))
+    y = np.sin(x) + 0.3 * rng.normal(size=300)
+    X_tr, X_te, y_tr, y_te = train_test_split(x.reshape(-1, 1), y, test_size=0.3, random_state=0)
+    gb = GradientBoostingRegressor(learning_rate=0.1, n_estimators=200, max_depth=2, random_state=0).fit(X_tr, y_tr)
+    grille = np.linspace(0, 6, 400).reshape(-1, 1)
+    etapes = list(gb.staged_predict(grille))
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10.5, 4))
+    g.plot(X_tr[:, 0], y_tr, "o", color=DOUX, ms=3, mew=0, alpha=0.6)
+    for k, c in [(1, ROUGE), (10, AMBRE), (100, BLEU)]:
+        g.plot(grille[:, 0], etapes[k - 1], color=c, lw=2.2, label=f"{k} arbre{'s' if k > 1 else ''}")
+    g.set_xlabel("x")
+    g.set_ylabel("y")
+    g.legend(frameon=False, fontsize=10)
+    g.grid(True, color=GRILLE, lw=0.8)
+    rmse = lambda X_, y_: [np.sqrt(np.mean((y_ - p) ** 2)) for p in gb.staged_predict(X_)]
+    e_tr, e_te = rmse(X_tr, y_tr), rmse(X_te, y_te)
+    n = np.arange(1, 201)
+    d.plot(n, e_tr, color=VERT, lw=2.2, label="entraînement")
+    d.plot(n, e_te, color=AMBRE, lw=2.2, label="test")
+    k = int(np.argmin(e_te))
+    d.plot([k + 1], [e_te[k]], "o", color=ENCRE, ms=6)
+    d.annotate(f"minimum : {k + 1} arbres", (k + 1, e_te[k]), xytext=(k + 30, e_te[k] + 0.12), fontsize=9.5, color=ENCRE,
+               arrowprops=dict(arrowstyle="-|>", color=DOUX, lw=1))
+    d.set_xlabel("nombre d'arbres")
+    d.set_ylabel("RMSE")
+    d.legend(frameon=False, fontsize=10)
+    d.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S19, "boosting-etapes.svg")
+
+
+def _credits():
+    import pandas as pd
+
+    rng = np.random.default_rng(0)
+    n = 30000
+    age = rng.integers(20, 70, n)
+    contrat = rng.choice(["CDI", "CDD", "indépendant", "sans emploi"], n, p=[0.6, 0.2, 0.12, 0.08])
+    revenu = np.round(rng.lognormal(np.log(2200), 0.45, n) * np.where(contrat == "sans emploi", 0.45, 1.0))
+    montant = np.round(rng.lognormal(np.log(12000), 0.8, n), -2)
+    duree = rng.choice([12, 24, 36, 48, 60, 84], n)
+    incidents = rng.poisson(0.3, n)
+    anciennete = np.round(np.minimum(rng.exponential(6, n), age - 18), 1)
+    region = rng.choice([f"R{k}" for k in range(1, 9)], n)
+    endettement = montant / duree * 1.05 / revenu
+    z = (-3.2 + 6.0 * np.maximum(endettement - 0.33, 0) + 0.9 * incidents - 0.06 * np.minimum(anciennete, 10)
+         + np.select([contrat == "CDD", contrat == "indépendant", contrat == "sans emploi"], [0.5, 0.4, 1.3], 0)
+         + 0.02 * np.abs(age - 40) + 0.6 * (incidents > 0) * (contrat != "CDI") + 0.2 * (region == "R3"))
+    defaut = rng.binomial(1, 1 / (1 + np.exp(-z)))
+    credits = pd.DataFrame({"age": age, "revenu": revenu.astype(float), "montant": montant, "duree": duree,
+                            "incidents": incidents, "anciennete": anciennete,
+                            "contrat": pd.Categorical(contrat), "region": pd.Categorical(region)})
+    credits.loc[rng.random(n) < 0.06, "revenu"] = np.nan
+    return credits, defaut
+
+
+def xgb_arret_importance():
+    """Cours 4 : AUC de validation selon le nombre d'arbres, et importance par gain."""
+    import pandas as pd
+    import xgboost as xgb
+    from sklearn.model_selection import train_test_split
+
+    credits, defaut = _credits()
+    X_tr, _, y_tr, _ = train_test_split(credits, defaut, test_size=0.2, random_state=0, stratify=defaut)
+    X_fit, X_val, y_fit, y_val = train_test_split(X_tr, y_tr, test_size=0.2, random_state=0, stratify=y_tr)
+    sans = xgb.XGBClassifier(n_estimators=2000, learning_rate=0.05, max_depth=4, enable_categorical=True,
+                             tree_method="hist", eval_metric="auc", random_state=0)
+    sans.fit(X_fit, y_fit, eval_set=[(X_fit, y_fit), (X_val, y_val)], verbose=False)
+    r = sans.evals_result()
+    avec = xgb.XGBClassifier(n_estimators=2000, learning_rate=0.05, max_depth=4, subsample=0.8, colsample_bytree=0.8,
+                             enable_categorical=True, tree_method="hist", early_stopping_rounds=50, eval_metric="auc", random_state=0)
+    avec.fit(X_fit, y_fit, eval_set=[(X_val, y_val)], verbose=False)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10.5, 4), gridspec_kw={"width_ratios": [1.3, 1]})
+    n = np.arange(1, 2001)
+    g.plot(n, r["validation_0"]["auc"], color=VERT, lw=2, label="entraînement")
+    g.plot(n, r["validation_1"]["auc"], color=AMBRE, lw=2, label="validation")
+    k = int(np.argmax(r["validation_1"]["auc"]))
+    g.axvline(k + 1, color=ENCRE, lw=1.2, ls="--")
+    g.text(k + 40, 0.80, f"meilleur : {k + 1} arbres", fontsize=9.5, color=ENCRE, bbox=BOITE)
+    g.set_xscale("log")
+    g.set_ylim(0.78, 1.0)
+    g.set_yticks([0.8, 0.85, 0.9, 0.95, 1.0])
+    g.set_xlabel("nombre d'arbres (échelle logarithmique)")
+    g.set_ylabel("AUC")
+    g.legend(frameon=False, fontsize=10, loc="upper left")
+    g.grid(True, color=GRILLE, lw=0.8)
+    imp = pd.Series(avec.get_booster().get_score(importance_type="gain"))
+    imp = (imp / imp.sum()).sort_values()
+    d.barh(range(len(imp)), imp.values, color=BLEU)
+    d.set_yticks(range(len(imp)), imp.index)
+    for i, v in enumerate(imp.values):
+        d.text(v + 0.005, i, f"{100 * v:.0f} %", va="center", fontsize=9, color=ENCRE)
+    d.set_xlim(0, imp.max() * 1.25)
+    d.set_xlabel("part du gain total")
+    d.grid(True, axis="x", color=GRILLE, lw=0.8)
+    d.set_axisbelow(True)
+    fig.tight_layout()
+    enregistrer(fig, S19, "xgb-arret-importance.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -1937,5 +2777,10 @@ if __name__ == "__main__":
                    cibles_biais_variance, vraisemblance_clics, pertes, l1_l2,
                    ic_simulation, p_valeur, ab_test, bootstrap_medianes, beta_posterior,
                    convexe_non_convexe, taux_apprentissage, sgd_trajectoires, momentum, lagrange,
-                   entropie, perte_entropie_croisee, kl_deux_sens, information_mutuelle]:
+                   entropie, perte_entropie_croisee, kl_deux_sens, information_mutuelle,
+                   supervise_non_supervise, sur_sous_apprentissage, biais_variance, decoupage_temporel, validation_croisee,
+                   regression_lineaire_residus, regression_polynomiale, chemin_ridge, lasso,
+                   frontiere_logistique, softmax_chiffres, matrices_confusion, roc_precision_rappel, desequilibre,
+                   knn_frontieres, naif_gaussien, marge_maximale, svm_c, plongement_cercles, svm_rbf_gamma,
+                   arbre_decoupage, foret_frontieres, boosting_etapes, xgb_arret_importance]:
         figure()

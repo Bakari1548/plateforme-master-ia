@@ -504,6 +504,160 @@
       "duree": 72.5,
       "taille": 1062098,
       "sousTitres": "sous-titres/bloc-1__semaine-14__05-preparer-examen-bloc.vtt"
+    },
+    "bloc-2/semaine-15/01-types-apprentissage": {
+      "cle": "video/bloc-2/semaine-15/01-types-apprentissage-6bb42072.mp4",
+      "sha256": "6bb42072a29d1cce4f13f9fa248c76e884f63022f036cf8484b6e8c8aa86af3a",
+      "duree": 81.2,
+      "taille": 1166059,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__01-types-apprentissage.vtt"
+    },
+    "bloc-2/semaine-15/02-generalisation-sur-sous-apprentissage": {
+      "cle": "video/bloc-2/semaine-15/02-generalisation-sur-sous-apprentissage-e97bb53b.mp4",
+      "sha256": "e97bb53b7d0b7b5832c8bbea3968990947c28032ea14ff3ce4ba98acae03fd95",
+      "duree": 68.7,
+      "taille": 924134,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__02-generalisation-sur-sous-apprentissage.vtt"
+    },
+    "bloc-2/semaine-15/03-compromis-biais-variance": {
+      "cle": "video/bloc-2/semaine-15/03-compromis-biais-variance-3ccbf3ac.mp4",
+      "sha256": "3ccbf3ac83b19e26610b18bf4628430abcfe99fc68e744f92f1a2b33165ea8d0",
+      "duree": 71.9,
+      "taille": 956199,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__03-compromis-biais-variance.vtt"
+    },
+    "bloc-2/semaine-15/04-decouper-donnees-fuites": {
+      "cle": "video/bloc-2/semaine-15/04-decouper-donnees-fuites-196fcef1.mp4",
+      "sha256": "196fcef1a5274fb5f74a00be8357f6ae77afae8e818d1df5c937041c0f1b8146",
+      "duree": 79.7,
+      "taille": 1081265,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__04-decouper-donnees-fuites.vtt"
+    },
+    "bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn": {
+      "cle": "video/bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn-ce823ffc.mp4",
+      "sha256": "ce823ffc20dad458933ee0af1d94ed5b26b7b492668e651aed2a05ca38fe87ce",
+      "duree": 73.9,
+      "taille": 1007915,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__05-validation-croisee-flux-scikit-learn.vtt"
+    },
+    "bloc-2/semaine-16/01-regression-lineaire": {
+      "cle": "video/bloc-2/semaine-16/01-regression-lineaire-6eca112a.mp4",
+      "sha256": "6eca112a80f70776503b940b98d403e60c6272e0872ac8beab5013cfde9fdcd0",
+      "duree": 79.7,
+      "taille": 1077597,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__01-regression-lineaire.vtt"
+    },
+    "bloc-2/semaine-16/02-regression-polynomiale": {
+      "cle": "video/bloc-2/semaine-16/02-regression-polynomiale-9da05c6f.mp4",
+      "sha256": "9da05c6f05b3f143b9b77382e6bd7cd00d57e31aa72620dc0775fb9ccdf0cdd4",
+      "duree": 67.4,
+      "taille": 940606,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__02-regression-polynomiale.vtt"
+    },
+    "bloc-2/semaine-16/03-regression-ridge": {
+      "cle": "video/bloc-2/semaine-16/03-regression-ridge-03412949.mp4",
+      "sha256": "034129491b0afbde57f8b5bb182701100a3f3983351e0ecba2fd7173aba6deff",
+      "duree": 69.7,
+      "taille": 958414,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__03-regression-ridge.vtt"
+    },
+    "bloc-2/semaine-16/04-lasso-elastic-net": {
+      "cle": "video/bloc-2/semaine-16/04-lasso-elastic-net-b430f8c5.mp4",
+      "sha256": "b430f8c5ea2a244ccb7af6ab345d1bae15574d8aeb7f7a9c89d2f4d405aa79ef",
+      "duree": 67.2,
+      "taille": 927945,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__04-lasso-elastic-net.vtt"
+    },
+    "bloc-2/semaine-17/01-regression-logistique": {
+      "cle": "video/bloc-2/semaine-17/01-regression-logistique-05271e0d.mp4",
+      "sha256": "05271e0d2ee65ccf12ca61d30589e4bc58b01ace849eef1d26bcb725bfbd108b",
+      "duree": 71.6,
+      "taille": 947440,
+      "sousTitres": "sous-titres/bloc-2__semaine-17__01-regression-logistique.vtt"
+    },
+    "bloc-2/semaine-17/02-softmax-plusieurs-classes": {
+      "cle": "video/bloc-2/semaine-17/02-softmax-plusieurs-classes-85c6072a.mp4",
+      "sha256": "85c6072a7caabfb4f321325fbf45ad8b281215dfac2a21fb4eec33774c6d55de",
+      "duree": 57.1,
+      "taille": 770438,
+      "sousTitres": "sous-titres/bloc-2__semaine-17__02-softmax-plusieurs-classes.vtt"
+    },
+    "bloc-2/semaine-17/03-matrice-confusion-precision-rappel-f1": {
+      "cle": "video/bloc-2/semaine-17/03-matrice-confusion-precision-rappel-f1-6e367a1c.mp4",
+      "sha256": "6e367a1c13446b7bb781be0496f8d84598ad72c4bfeab39046567398582b1081",
+      "duree": 61.8,
+      "taille": 831699,
+      "sousTitres": "sous-titres/bloc-2__semaine-17__03-matrice-confusion-precision-rappel-f1.vtt"
+    },
+    "bloc-2/semaine-17/04-courbe-roc-auc-seuil": {
+      "cle": "video/bloc-2/semaine-17/04-courbe-roc-auc-seuil-9ebd8bf0.mp4",
+      "sha256": "9ebd8bf07d0e1744565b1592182882b28f3614d35e16b918258c33700716a67e",
+      "duree": 70.9,
+      "taille": 952976,
+      "sousTitres": "sous-titres/bloc-2__semaine-17__04-courbe-roc-auc-seuil.vtt"
+    },
+    "bloc-2/semaine-17/05-donnees-desequilibrees": {
+      "cle": "video/bloc-2/semaine-17/05-donnees-desequilibrees-e389b0f4.mp4",
+      "sha256": "e389b0f4b7555150d4eb1a3d647df3b3bbcc853f298be0a6ca61d806e5132ce7",
+      "duree": 70.0,
+      "taille": 985324,
+      "sousTitres": "sous-titres/bloc-2__semaine-17__05-donnees-desequilibrees.vtt"
+    },
+    "bloc-2/semaine-18/01-k-plus-proches-voisins": {
+      "cle": "video/bloc-2/semaine-18/01-k-plus-proches-voisins-67b9467f.mp4",
+      "sha256": "67b9467f00992e2b8e65f0a66eb0c603e3c148e661138dfb27869c88654bc6fb",
+      "duree": 77.8,
+      "taille": 1027535,
+      "sousTitres": "sous-titres/bloc-2__semaine-18__01-k-plus-proches-voisins.vtt"
+    },
+    "bloc-2/semaine-18/02-classifieur-bayesien-naif": {
+      "cle": "video/bloc-2/semaine-18/02-classifieur-bayesien-naif-c2ae805f.mp4",
+      "sha256": "c2ae805f415edc67cd88f174df32fae32b28000a78aa2196a51885e510955a39",
+      "duree": 72.6,
+      "taille": 957357,
+      "sousTitres": "sous-titres/bloc-2__semaine-18__02-classifieur-bayesien-naif.vtt"
+    },
+    "bloc-2/semaine-18/03-svm-marge-maximale": {
+      "cle": "video/bloc-2/semaine-18/03-svm-marge-maximale-a7b6513c.mp4",
+      "sha256": "a7b6513c78351d3d815a35735675f1d9d3e72b2a0b6f6dc02c63d97349685fd9",
+      "duree": 69.2,
+      "taille": 923520,
+      "sousTitres": "sous-titres/bloc-2__semaine-18__03-svm-marge-maximale.vtt"
+    },
+    "bloc-2/semaine-18/04-astuce-noyau": {
+      "cle": "video/bloc-2/semaine-18/04-astuce-noyau-79bf323c.mp4",
+      "sha256": "79bf323c78d5a1ce784ea93eb8ff5a1a62581f3816af009fc23e3bbc5ff81d50",
+      "duree": 75.1,
+      "taille": 1022145,
+      "sousTitres": "sous-titres/bloc-2__semaine-18__04-astuce-noyau.vtt"
+    },
+    "bloc-2/semaine-19/01-arbres-decision": {
+      "cle": "video/bloc-2/semaine-19/01-arbres-decision-84512fc4.mp4",
+      "sha256": "84512fc44125cb9f2e87fa3fbedd501ccc21a3bbdec542181e10a9eef2eb67cf",
+      "duree": 83.3,
+      "taille": 1152181,
+      "sousTitres": "sous-titres/bloc-2__semaine-19__01-arbres-decision.vtt"
+    },
+    "bloc-2/semaine-19/02-bagging-forets-aleatoires": {
+      "cle": "video/bloc-2/semaine-19/02-bagging-forets-aleatoires-66331d23.mp4",
+      "sha256": "66331d2335c16572ea97f5b963718091b66c42f4b7a6a746e73e2d9faa80ee68",
+      "duree": 67.7,
+      "taille": 963395,
+      "sousTitres": "sous-titres/bloc-2__semaine-19__02-bagging-forets-aleatoires.vtt"
+    },
+    "bloc-2/semaine-19/03-boosting": {
+      "cle": "video/bloc-2/semaine-19/03-boosting-501deaaa.mp4",
+      "sha256": "501deaaa478a69096f9faee25725496c5b329ddfb7a8ccd84e6cf61e1475cb34",
+      "duree": 74.3,
+      "taille": 997434,
+      "sousTitres": "sous-titres/bloc-2__semaine-19__03-boosting.vtt"
+    },
+    "bloc-2/semaine-19/04-xgboost-lightgbm-pratique": {
+      "cle": "video/bloc-2/semaine-19/04-xgboost-lightgbm-pratique-a6129f95.mp4",
+      "sha256": "a6129f95432dfdc18d1ecd39cbc43c84d9779bd2ae9bd2ff3eefe6f133a39f14",
+      "duree": 72.6,
+      "taille": 1069548,
+      "sousTitres": "sous-titres/bloc-2__semaine-19__04-xgboost-lightgbm-pratique.vtt"
     }
   }
 }

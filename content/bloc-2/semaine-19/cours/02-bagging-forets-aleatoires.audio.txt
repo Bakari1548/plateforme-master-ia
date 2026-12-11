@@ -1,0 +1,9 @@
+Un arbre seul est instable. Mais que se passe-t-il si l'on en fait voter des centaines ? Ce cours présente le bagging et les forêts aléatoires.
+
+L'idée vient de la statistique : moyenner des estimations bruitées réduit leur variance. Le bagging entraîne donc de nombreux arbres, chacun sur un échantillon bootstrap des données, puis les fait voter.
+
+La forêt aléatoire ajoute une seconde dose de hasard : à chaque question, chaque arbre ne regarde qu'une partie des variables, tirée au hasard. Les arbres sont un peu moins bons, mais beaucoup plus variés, et leur vote est meilleur.
+
+On verra aussi deux outils précieux : l'erreur hors sac, une validation gratuite, et l'importance des variables, avec ses pièges.
+
+À la fin du cours, vous saurez utiliser et régler une forêt aléatoire, l'un des modèles les plus fiables sans réglage. Bonne découverte !

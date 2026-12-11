@@ -1,0 +1,9 @@
+Cette semaine est consacrée à la prédiction d'un nombre : un prix, une durée, une consommation. On commence par le modèle le plus simple et le plus utilisé, la régression linéaire.
+
+L'idée : la prédiction est une somme pondérée des variables. Pour un logement, par exemple, une base de cinquante mille euros, plus trois mille euros par mètre carré, moins quatre mille euros par kilomètre d'éloignement du centre. Chaque coefficient se lit facilement : c'est ce que rapporte une unité de plus d'une variable, toutes les autres restant égales. Mais attention, un coefficient décrit une association dans les données, pas une cause.
+
+Vous apprendrez à mesurer la qualité d'un modèle de régression. L'erreur quadratique moyenne et sa racine, dans l'unité de la cible. L'erreur absolue moyenne, plus robuste aux grosses erreurs. Et le coefficient de détermination, qui compare le modèle à une prédiction constante égale à la moyenne.
+
+Enfin, vous apprendrez à lire les résidus, les erreurs du modèle. Sur la figure du cours, ils ressemblent à du bruit, sans forme particulière : c'est le signe d'un modèle adapté. Une courbe dans les résidus trahit une relation que le modèle a manquée.
+
+À la fin du cours, vous saurez entraîner, interpréter et évaluer une régression linéaire. Bonne découverte !

@@ -1,0 +1,7 @@
+Les forêts font voter des arbres indépendants. Le boosting fait l'inverse : il entraîne de petits arbres l'un après l'autre, chacun corrigeant les erreurs des précédents.
+
+On commencera par AdaBoost, qui donne plus de poids aux exemples mal classés. Puis on verra le gradient boosting, l'idée qui domine aujourd'hui les données tabulaires : chaque nouvel arbre apprend à prédire les résidus du modèle actuel. Et l'on reconnaîtra une vieille connaissance : c'est une descente de gradient, appliquée aux prédictions.
+
+On verra le rôle du taux d'apprentissage, et un danger que les forêts n'ont pas : avec trop d'arbres, le boosting surapprend. D'où l'arrêt précoce, qui s'arrête au bon moment.
+
+À la fin du cours, vous saurez comment fonctionne le boosting, quand le préférer aux forêts, et comment le régler. Bonne découverte !
