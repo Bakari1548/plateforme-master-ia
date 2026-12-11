@@ -1,0 +1,27 @@
+{
+  "bloc": 2,
+  "numero": 19,
+  "titre": "Arbres et méthodes d’ensemble",
+  "objectif": "Maîtriser les modèles les plus performants sur données tabulaires : arbres de décision, bagging et forêts aléatoires, boosting, XGBoost et LightGBM en pratique.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "MOOC « Machine learning in Python with scikit-learn » (Inria), modules 5 et 6 : arbres de décision et modèles d'ensemble",
+      "url": "https://inria.github.io/scikit-learn-mooc/",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Documentation XGBoost : « Introduction to Boosted Trees » (perte régularisée, pas de Newton, gain d'un découpage)",
+      "url": "https://xgboost.readthedocs.io/en/stable/tutorials/model.html",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Guide de scikit-learn : méthodes d'ensemble (bagging, forêts aléatoires, gradient boosting)",
+      "url": "https://scikit-learn.org/stable/modules/ensemble.html",
+      "type": "ARTICLE",
+      "langue": "en"
+    }
+  ]
+}

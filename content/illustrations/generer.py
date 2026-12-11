@@ -2577,6 +2577,193 @@ def svm_rbf_gamma():
     enregistrer(fig, S18, "svm-rbf-gamma.svg")
 
 
+# ---------------------------------------------------------------- semaine 19
+S19 = "bloc-2/semaine-19"
+
+
+def arbre_decoupage():
+    """Cours 1 : un arbre de profondeur 2 sur deux variables des tumeurs, et son découpage en rectangles."""
+    from sklearn.datasets import load_breast_cancer
+    from sklearn.model_selection import train_test_split
+    from sklearn.tree import DecisionTreeClassifier
+
+    d = load_breast_cancer()
+    X, y = d.data[:, [7, 20]], 1 - d.target  # concavités moyennes, rayon maximal
+    X_tr, _, y_tr, _ = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+    t = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X_tr, y_tr).tree_
+    noms = ["concavités moyennes", "rayon maximal"]
+    fig, (g, dr) = plt.subplots(1, 2, figsize=(11, 4.6), gridspec_kw={"width_ratios": [1.05, 1]})
+    g.axis("off")
+    g.set_xlim(0, 1)
+    g.set_ylim(0, 1)
+    pos = {0: (0.5, 0.85), 1: (0.25, 0.5), 4: (0.75, 0.5)}
+
+    def boite(x, yy, texte_, couleur):
+        g.text(x, yy, texte_, ha="center", va="center", fontsize=9.5, color=ENCRE,
+               bbox=dict(boxstyle="round,pad=0.4", fc=couleur, ec=DOUX, lw=0.8))
+
+    for noeud, (x, yy) in pos.items():
+        boite(x, yy, f"{noms[t.feature[noeud]]}\n≤ {t.threshold[noeud]:.3g} ?".replace(".", ","), "white")
+    feuilles = {2: (0.12, 0.13), 3: (0.38, 0.13), 5: (0.62, 0.13), 6: (0.88, 0.13)}
+    for f, (x, yy) in feuilles.items():
+        b, m = t.value[f][0] * t.n_node_samples[f]
+        classe = "maligne" if m > b else "bénigne"
+        boite(x, yy, f"{classe}\n{int(round(b))} B · {int(round(m))} M", AMBRE_CLAIR if m > b else BLEU_CLAIR)
+    for parent, enfants in {0: (1, 4), 1: (2, 3), 4: (5, 6)}.items():
+        x0, y0 = pos[parent]
+        for k, e in enumerate(enfants):
+            x1, y1 = pos.get(e, feuilles.get(e))
+            g.annotate("", xy=(x1, y1 + 0.07), xytext=(x0, y0 - 0.07), arrowprops=dict(arrowstyle="-|>", color=DOUX, lw=1))
+            g.text((x0 + x1) / 2 + (-0.04 if k == 0 else 0.04), (y0 + y1) / 2, "oui" if k == 0 else "non", fontsize=8.5, color=DOUX, ha="center")
+    dr.plot(X_tr[y_tr == 0, 0], X_tr[y_tr == 0, 1], "o", color=BLEU, ms=3.5, mew=0)
+    dr.plot(X_tr[y_tr == 1, 0], X_tr[y_tr == 1, 1], "o", color=AMBRE, ms=3.5, mew=0)
+    s0, s1, s4 = t.threshold[0], t.threshold[1], t.threshold[4]
+    xm, xM, ym, yM = 0, X_tr[:, 0].max() * 1.03, X_tr[:, 1].min() * 0.95, X_tr[:, 1].max() * 1.03
+    rects = [((xm, ym), s0 - xm, s1 - ym, t.feature[1]), ((xm, s1), s0 - xm, yM - s1, t.feature[1])]
+    dr.axvline(s0, color=ENCRE, lw=1.8)
+    if t.feature[1] == 1:
+        dr.plot([xm, s0], [s1, s1], color=ENCRE, lw=1.4)
+    else:
+        dr.plot([s1, s1], [ym, yM], color=ENCRE, lw=1.4)
+    if t.feature[4] == 1:
+        dr.plot([s0, xM], [s4, s4], color=ENCRE, lw=1.4)
+    else:
+        dr.plot([s4, s4], [ym, yM], color=ENCRE, lw=1.4)
+    dr.set_xlim(xm, xM)
+    dr.set_ylim(ym, yM)
+    dr.set_xlabel(noms[0])
+    dr.set_ylabel(noms[1])
+    dr.grid(True, color=GRILLE, lw=0.8)
+    del rects
+    fig.tight_layout()
+    enregistrer(fig, S19, "arbre-decoupage.svg")
+
+
+def foret_frontieres():
+    """Cours 2 : zones de décision d'un arbre, d'un bagging et d'une forêt sur des demi-lunes bruitées."""
+    from sklearn.datasets import make_moons
+    from sklearn.ensemble import BaggingClassifier, RandomForestClassifier
+    from sklearn.tree import DecisionTreeClassifier
+
+    X, y = make_moons(n_samples=300, noise=0.3, random_state=1)
+    modeles = [("un arbre", DecisionTreeClassifier(random_state=0)),
+               ("bagging (200 arbres)", BaggingClassifier(DecisionTreeClassifier(), n_estimators=200, random_state=0)),
+               ("forêt aléatoire (200 arbres)", RandomForestClassifier(n_estimators=200, random_state=0))]
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.5), sharey=True)
+    for ax, (nom, m) in zip(axes, modeles):
+        m.fit(X, y)
+        _zones(ax, m, X[::2], y[::2], [BLEU, AMBRE], [BLEU_CLAIR, AMBRE_CLAIR], pas=120, marge=0.4)
+        ax.set_title(nom, fontsize=11, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S19, "foret-frontieres.svg")
+
+
+def boosting_etapes():
+    """Cours 3 : prédictions du gradient boosting après 1, 10 et 100 arbres, et courbes d'erreur."""
+    from sklearn.ensemble import GradientBoostingRegressor
+    from sklearn.model_selection import train_test_split
+
+    rng = np.random.default_rng(0)
+    x = np.sort(rng.uniform(0, 6, 300))
+    y = np.sin(x) + 0.3 * rng.normal(size=300)
+    X_tr, X_te, y_tr, y_te = train_test_split(x.reshape(-1, 1), y, test_size=0.3, random_state=0)
+    gb = GradientBoostingRegressor(learning_rate=0.1, n_estimators=200, max_depth=2, random_state=0).fit(X_tr, y_tr)
+    grille = np.linspace(0, 6, 400).reshape(-1, 1)
+    etapes = list(gb.staged_predict(grille))
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10.5, 4))
+    g.plot(X_tr[:, 0], y_tr, "o", color=DOUX, ms=3, mew=0, alpha=0.6)
+    for k, c in [(1, ROUGE), (10, AMBRE), (100, BLEU)]:
+        g.plot(grille[:, 0], etapes[k - 1], color=c, lw=2.2, label=f"{k} arbre{'s' if k > 1 else ''}")
+    g.set_xlabel("x")
+    g.set_ylabel("y")
+    g.legend(frameon=False, fontsize=10)
+    g.grid(True, color=GRILLE, lw=0.8)
+    rmse = lambda X_, y_: [np.sqrt(np.mean((y_ - p) ** 2)) for p in gb.staged_predict(X_)]
+    e_tr, e_te = rmse(X_tr, y_tr), rmse(X_te, y_te)
+    n = np.arange(1, 201)
+    d.plot(n, e_tr, color=VERT, lw=2.2, label="entraînement")
+    d.plot(n, e_te, color=AMBRE, lw=2.2, label="test")
+    k = int(np.argmin(e_te))
+    d.plot([k + 1], [e_te[k]], "o", color=ENCRE, ms=6)
+    d.annotate(f"minimum : {k + 1} arbres", (k + 1, e_te[k]), xytext=(k + 30, e_te[k] + 0.12), fontsize=9.5, color=ENCRE,
+               arrowprops=dict(arrowstyle="-|>", color=DOUX, lw=1))
+    d.set_xlabel("nombre d'arbres")
+    d.set_ylabel("RMSE")
+    d.legend(frameon=False, fontsize=10)
+    d.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S19, "boosting-etapes.svg")
+
+
+def _credits():
+    import pandas as pd
+
+    rng = np.random.default_rng(0)
+    n = 30000
+    age = rng.integers(20, 70, n)
+    contrat = rng.choice(["CDI", "CDD", "indépendant", "sans emploi"], n, p=[0.6, 0.2, 0.12, 0.08])
+    revenu = np.round(rng.lognormal(np.log(2200), 0.45, n) * np.where(contrat == "sans emploi", 0.45, 1.0))
+    montant = np.round(rng.lognormal(np.log(12000), 0.8, n), -2)
+    duree = rng.choice([12, 24, 36, 48, 60, 84], n)
+    incidents = rng.poisson(0.3, n)
+    anciennete = np.round(np.minimum(rng.exponential(6, n), age - 18), 1)
+    region = rng.choice([f"R{k}" for k in range(1, 9)], n)
+    endettement = montant / duree * 1.05 / revenu
+    z = (-3.2 + 6.0 * np.maximum(endettement - 0.33, 0) + 0.9 * incidents - 0.06 * np.minimum(anciennete, 10)
+         + np.select([contrat == "CDD", contrat == "indépendant", contrat == "sans emploi"], [0.5, 0.4, 1.3], 0)
+         + 0.02 * np.abs(age - 40) + 0.6 * (incidents > 0) * (contrat != "CDI") + 0.2 * (region == "R3"))
+    defaut = rng.binomial(1, 1 / (1 + np.exp(-z)))
+    credits = pd.DataFrame({"age": age, "revenu": revenu.astype(float), "montant": montant, "duree": duree,
+                            "incidents": incidents, "anciennete": anciennete,
+                            "contrat": pd.Categorical(contrat), "region": pd.Categorical(region)})
+    credits.loc[rng.random(n) < 0.06, "revenu"] = np.nan
+    return credits, defaut
+
+
+def xgb_arret_importance():
+    """Cours 4 : AUC de validation selon le nombre d'arbres, et importance par gain."""
+    import pandas as pd
+    import xgboost as xgb
+    from sklearn.model_selection import train_test_split
+
+    credits, defaut = _credits()
+    X_tr, _, y_tr, _ = train_test_split(credits, defaut, test_size=0.2, random_state=0, stratify=defaut)
+    X_fit, X_val, y_fit, y_val = train_test_split(X_tr, y_tr, test_size=0.2, random_state=0, stratify=y_tr)
+    sans = xgb.XGBClassifier(n_estimators=2000, learning_rate=0.05, max_depth=4, enable_categorical=True,
+                             tree_method="hist", eval_metric="auc", random_state=0)
+    sans.fit(X_fit, y_fit, eval_set=[(X_fit, y_fit), (X_val, y_val)], verbose=False)
+    r = sans.evals_result()
+    avec = xgb.XGBClassifier(n_estimators=2000, learning_rate=0.05, max_depth=4, subsample=0.8, colsample_bytree=0.8,
+                             enable_categorical=True, tree_method="hist", early_stopping_rounds=50, eval_metric="auc", random_state=0)
+    avec.fit(X_fit, y_fit, eval_set=[(X_val, y_val)], verbose=False)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10.5, 4), gridspec_kw={"width_ratios": [1.3, 1]})
+    n = np.arange(1, 2001)
+    g.plot(n, r["validation_0"]["auc"], color=VERT, lw=2, label="entraînement")
+    g.plot(n, r["validation_1"]["auc"], color=AMBRE, lw=2, label="validation")
+    k = int(np.argmax(r["validation_1"]["auc"]))
+    g.axvline(k + 1, color=ENCRE, lw=1.2, ls="--")
+    g.text(k + 40, 0.80, f"meilleur : {k + 1} arbres", fontsize=9.5, color=ENCRE, bbox=BOITE)
+    g.set_xscale("log")
+    g.set_ylim(0.78, 1.0)
+    g.set_yticks([0.8, 0.85, 0.9, 0.95, 1.0])
+    g.set_xlabel("nombre d'arbres (échelle logarithmique)")
+    g.set_ylabel("AUC")
+    g.legend(frameon=False, fontsize=10, loc="upper left")
+    g.grid(True, color=GRILLE, lw=0.8)
+    imp = pd.Series(avec.get_booster().get_score(importance_type="gain"))
+    imp = (imp / imp.sum()).sort_values()
+    d.barh(range(len(imp)), imp.values, color=BLEU)
+    d.set_yticks(range(len(imp)), imp.index)
+    for i, v in enumerate(imp.values):
+        d.text(v + 0.005, i, f"{100 * v:.0f} %", va="center", fontsize=9, color=ENCRE)
+    d.set_xlim(0, imp.max() * 1.25)
+    d.set_xlabel("part du gain total")
+    d.grid(True, axis="x", color=GRILLE, lw=0.8)
+    d.set_axisbelow(True)
+    fig.tight_layout()
+    enregistrer(fig, S19, "xgb-arret-importance.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -2594,5 +2781,6 @@ if __name__ == "__main__":
                    supervise_non_supervise, sur_sous_apprentissage, biais_variance, decoupage_temporel, validation_croisee,
                    regression_lineaire_residus, regression_polynomiale, chemin_ridge, lasso,
                    frontiere_logistique, softmax_chiffres, matrices_confusion, roc_precision_rappel, desequilibre,
-                   knn_frontieres, naif_gaussien, marge_maximale, svm_c, plongement_cercles, svm_rbf_gamma]:
+                   knn_frontieres, naif_gaussien, marge_maximale, svm_c, plongement_cercles, svm_rbf_gamma,
+                   arbre_decoupage, foret_frontieres, boosting_etapes, xgb_arret_importance]:
         figure()
