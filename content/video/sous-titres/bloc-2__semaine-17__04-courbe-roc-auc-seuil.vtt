@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.213
+Un classifieur donne une probabilité ; c'est nous
+
+2
+00:00:03.313 --> 00:00:05.850
+qui décidons à partir de quand on agit.
+
+3
+00:00:06.533 --> 00:00:10.511
+Sur les tumeurs du sein, le même modèle peut ne rater presque
+
+4
+00:00:10.611 --> 00:00:15.458
+aucun cancer, ou ne déclencher aucune fausse alerte. Tout dépend du seuil.
+
+5
+00:00:16.133 --> 00:00:19.836
+En faisant varier le seuil, chaque valeur donne un point :
+
+6
+00:00:19.936 --> 00:00:23.836
+en abscisse, le taux de fausses alertes, en ordonnée, la part
+
+7
+00:00:23.936 --> 00:00:27.508
+des positifs détectés. Ces points forment la courbe ROC.
+
+8
+00:00:27.600 --> 00:00:30.449
+La diagonale, c'est le hasard ; le coin en haut
+
+9
+00:00:30.549 --> 00:00:34.152
+à gauche, la perfection. L'aire sous la courbe, l'AUC, vaut
+
+10
+00:00:34.252 --> 00:00:38.859
+ici zéro virgule quatre-vingt-dix-sept : c'est la probabilité qu'une tumeur
+
+11
+00:00:38.959 --> 00:00:42.500
+maligne reçoive un score plus élevé qu'une tumeur bénigne.
+
+12
+00:00:43.166 --> 00:00:47.532
+Si un cancer manqué coûte dix fois plus qu'un examen inutile, le
+
+13
+00:00:47.632 --> 00:00:52.138
+meilleur seuil tombe à zéro virgule quatorze. Sur le test, le coût
+
+14
+00:00:52.238 --> 00:00:55.766
+est divisé par deux et demi, sans toucher au modèle.
+
+15
+00:00:55.866 --> 00:00:58.666
+Et comme tout hyperparamètre, ce seuil se
+
+16
+00:00:58.766 --> 00:01:01.991
+choisit sur l'entraînement, jamais sur le test.
+
+17
+00:01:02.666 --> 00:01:06.337
+À retenir : évaluez le modèle avec l'AUC, puis réglez le
+
+18
+00:01:06.437 --> 00:01:10.041
+seuil selon le coût. Place au cours ! Bonne découverte.

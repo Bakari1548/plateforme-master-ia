@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.277
+Prédire une classe plutôt qu'un nombre : voici
+
+2
+00:00:03.377 --> 00:00:06.875
+la régression logistique, le classifieur de base.
+
+3
+00:00:07.566 --> 00:00:12.010
+On calcule d'abord une combinaison des variables, comme en régression
+
+4
+00:00:12.110 --> 00:00:16.028
+linéaire. Puis la fonction sigmoïde l'écrase entre zéro et un
+
+5
+00:00:16.128 --> 00:00:18.991
+: c'est la probabilité de la classe positive.
+
+6
+00:00:19.066 --> 00:00:22.515
+Au-dessus d'un demi, on prédit la classe positive. La
+
+7
+00:00:22.615 --> 00:00:26.131
+frontière entre les deux classes est donc l'endroit où
+
+8
+00:00:26.231 --> 00:00:28.541
+z s'annule : une droite, ou un plan.
+
+9
+00:00:29.233 --> 00:00:33.419
+Le modèle apprend en minimisant l'entropie croisée : elle punit
+
+10
+00:00:33.519 --> 00:00:37.433
+sévèrement une probabilité faible donnée à la vraie classe.
+
+11
+00:00:37.500 --> 00:00:41.000
+Chaque coefficient se lit comme un facteur sur la cote.
+
+12
+00:00:41.100 --> 00:00:44.273
+Sur les tumeurs du sein, un millimètre de rayon en
+
+13
+00:00:44.373 --> 00:00:48.725
+plus multiplie la cote de malignité par deux virgule soixante-seize.
+
+14
+00:00:49.400 --> 00:00:53.831
+Avec deux mesures, le modèle classe correctement plus de neuf tumeurs
+
+15
+00:00:53.931 --> 00:00:58.428
+sur dix ; avec les trente, presque quatre-vingt-dix-neuf pour cent. Et
+
+16
+00:00:58.528 --> 00:01:02.500
+le paramètre C règle la régularisation de la semaine dernière.
+
+17
+00:01:03.200 --> 00:01:06.958
+À retenir : une combinaison linéaire, une sigmoïde, et
+
+18
+00:01:07.058 --> 00:01:10.675
+des probabilités. Place au cours ! Bonne découverte.

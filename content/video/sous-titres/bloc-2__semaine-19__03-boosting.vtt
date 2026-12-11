@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.067
+De petits arbres, entraînés l'un après l'autre,
+
+2
+00:00:03.167 --> 00:00:06.100
+chacun corrigeant les erreurs des précédents.
+
+3
+00:00:06.766 --> 00:00:10.745
+Le gradient boosting part d'une prédiction simple, la moyenne.
+
+4
+00:00:10.845 --> 00:00:14.232
+Il calcule ce qu'elle n'explique pas, les résidus, et
+
+5
+00:00:14.332 --> 00:00:17.258
+entraîne un petit arbre à les prédire. Puis il
+
+6
+00:00:17.358 --> 00:00:20.416
+ajoute une fraction de cet arbre, et recommence.
+
+7
+00:00:20.500 --> 00:00:23.670
+Le résidu est exactement l'opposé du gradient de
+
+8
+00:00:23.770 --> 00:00:27.213
+l'erreur quadratique : le boosting fait une descente
+
+9
+00:00:27.313 --> 00:00:30.075
+de gradient, en déplaçant les prédictions.
+
+10
+00:00:30.766 --> 00:00:34.763
+Sur des données bruitées autour d'une sinusoïde, voici la
+
+11
+00:00:34.863 --> 00:00:38.141
+prédiction après un seul arbre : presque plate.
+
+12
+00:00:38.233 --> 00:00:41.908
+Après dix arbres, la forme générale apparaît.
+
+13
+00:00:42.000 --> 00:00:46.125
+Après cent arbres, la courbe suit bien la sinusoïde.
+
+14
+00:00:46.800 --> 00:00:50.695
+L'erreur d'entraînement baisse sans fin. L'erreur de test, elle,
+
+15
+00:00:50.795 --> 00:00:54.504
+atteint son minimum vers quarante-sept arbres, puis remonte :
+
+16
+00:00:54.604 --> 00:00:58.750
+contrairement aux forêts, le boosting surapprend avec trop d'arbres.
+
+17
+00:00:58.833 --> 00:01:02.631
+On choisit donc un petit taux d'apprentissage, et l'on arrête
+
+18
+00:01:02.731 --> 00:01:06.658
+l'ajout d'arbres quand l'erreur de validation cesse de baisser.
+
+19
+00:01:07.333 --> 00:01:09.684
+À retenir : corriger pas à pas, et
+
+20
+00:01:09.784 --> 00:01:13.433
+savoir s'arrêter. Place au cours ! Bonne découverte.
