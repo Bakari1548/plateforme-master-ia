@@ -1,0 +1,9 @@
+Quand deux classes peuvent être séparées par une droite, il en existe une infinité. Laquelle choisir ? Ce cours présente la réponse des machines à vecteurs de support, les SVM.
+
+Leur idée est de choisir la frontière qui passe le plus loin possible des deux classes : celle qui laisse la plus large bande vide entre elles. Cette bande s'appelle la marge, et la frontière ne dépend que des quelques points situés sur son bord, les vecteurs de support.
+
+On écrira ce problème comme une optimisation sous contraintes, une application directe des multiplicateurs de Lagrange. Puis on assouplira la marge, pour tolérer quelques points du mauvais côté, avec un réglage nommé C.
+
+On verra enfin que la SVM est très proche de la régression logistique : la même structure, une perte plus une pénalité, mais une perte différente, la perte charnière.
+
+À la fin du cours, vous saurez entraîner et régler une SVM linéaire. Bonne découverte !

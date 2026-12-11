@@ -2412,6 +2412,171 @@ def desequilibre():
     enregistrer(fig, S17, "desequilibre.svg")
 
 
+# ---------------------------------------------------------------- semaine 18
+S18 = "bloc-2/semaine-18"
+
+
+def _zones(ax, modele, X, y, couleurs, clairs, pas=200, marge=0.5):
+    from matplotlib.colors import ListedColormap
+
+    x0, x1 = X[:, 0].min() - marge, X[:, 0].max() + marge
+    y0, y1 = X[:, 1].min() - marge, X[:, 1].max() + marge
+    gx, gy = np.meshgrid(np.linspace(x0, x1, pas), np.linspace(y0, y1, pas))
+    z = modele.predict(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
+    zones = ax.contourf(gx, gy, z, levels=np.arange(len(clairs) + 1) - 0.5, cmap=ListedColormap(clairs))
+    zones.set_rasterized(True)  # contours très détaillés : en image, le fichier reste léger
+    for k, c in enumerate(couleurs):
+        ax.plot(X[y == k, 0], X[y == k, 1], "o", color=c, ms=4.5, mew=0.6, mec="white")
+    ax.set_xlim(x0, x1)
+    ax.set_ylim(y0, y1)
+
+
+def knn_frontieres():
+    """Cours 1 : zones de décision des k plus proches voisins sur deux variables des vins."""
+    from sklearn.datasets import load_wine
+    from sklearn.neighbors import KNeighborsClassifier
+    from sklearn.preprocessing import StandardScaler
+
+    d = load_wine()
+    X = StandardScaler().fit_transform(d.data[:, [0, 6]])  # alcool, flavonoïdes
+    y = d.target
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.9), sharey=True)
+    for ax, k in zip(axes, [1, 15, 60]):
+        m = KNeighborsClassifier(k).fit(X, y)
+        _zones(ax, m, X, y, [BLEU, AMBRE, VERT], [BLEU_CLAIR, AMBRE_CLAIR, "#dcefe4"], pas=150)
+        ax.set_title(f"k = {k}", fontsize=12, color=ENCRE)
+        ax.set_xlabel("alcool (standardisé)")
+    axes[0].set_ylabel("flavonoïdes (standardisés)")
+    fig.tight_layout()
+    enregistrer(fig, S18, "knn-frontieres.svg")
+
+
+def naif_gaussien():
+    """Cours 2 : lois normales estimées par GaussianNB pour le taux d'alcool des trois cépages."""
+    from scipy.stats import norm
+    from sklearn.datasets import load_wine
+    from sklearn.naive_bayes import GaussianNB
+
+    d = load_wine()
+    x = d.data[:, 0]
+    g = GaussianNB().fit(x.reshape(-1, 1), d.target)
+    grille = np.linspace(10.8, 15.2, 300)
+    fig, ax = plt.subplots(figsize=(8, 3.8))
+    for k, c in enumerate([BLEU, AMBRE, VERT]):
+        ax.hist(x[d.target == k], bins=np.arange(10.8, 15.3, 0.2), density=True, color=c, alpha=0.22)
+        mu, sd = g.theta_[k, 0], np.sqrt(g.var_[k, 0])
+        ax.plot(grille, norm.pdf(grille, mu, sd), color=c, lw=2.4, label=f"cépage {k} : moyenne {mu:.2f}".replace(".", ","))
+    ax.set_xlabel("taux d'alcool (%)")
+    ax.set_ylabel("densité")
+    ax.legend(frameon=False, fontsize=10)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S18, "naif-gaussien.svg")
+
+
+def _bande(ax, svm, x0, x1):
+    w, b = svm.coef_[0], svm.intercept_[0]
+    xs = np.array([x0, x1])
+    for niveau, style in [(0, "-"), (-1, "--"), (1, "--")]:
+        ax.plot(xs, (niveau - b - w[0] * xs) / w[1], color=ENCRE, lw=2 if niveau == 0 else 1.2, ls=style)
+    sv = svm.support_vectors_
+    ax.plot(sv[:, 0], sv[:, 1], "o", ms=12, mfc="none", mec=ENCRE, mew=1.3)
+
+
+def marge_maximale():
+    """Cours 3 : plusieurs séparatrices possibles, puis celle de la SVM avec sa marge."""
+    from sklearn.svm import SVC
+
+    X = np.array([[0, 0], [1, 0], [1, 1], [0.2, 1.4], [3, 3], [4, 4], [5, 3], [4.2, 2.4]])
+    y = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 4.4), sharey=True)
+    for ax in (g, d):
+        ax.plot(X[y == 0, 0], X[y == 0, 1], "o", color=BLEU, ms=8)
+        ax.plot(X[y == 1, 0], X[y == 1, 1], "o", color=AMBRE, ms=8)
+        ax.set_xlim(-1, 6)
+        ax.set_ylim(-1, 5)
+        ax.set_aspect("equal")
+        ax.grid(True, color=GRILLE, lw=0.8)
+    xs = np.array([-1, 6])
+    for pente, orig, c in [(-0.4, 2.6, DOUX), (-2.5, 6.4, DOUX), (-1, 4, DOUX)]:
+        g.plot(xs, pente * xs + orig, color=c, lw=1.6)
+    g.set_title("plusieurs frontières possibles", fontsize=12, color=ENCRE)
+    svm = SVC(kernel="linear", C=1e6).fit(X, y)
+    _bande(d, svm, -1, 6)
+    d.add_patch(FancyArrowPatch((2.5, -0.5), (4.5, 1.5), arrowstyle="<|-|>", mutation_scale=12, color=VERT, lw=1.6))
+    d.text(3.75, 0.2, "marge", fontsize=11, color=VERT, bbox=BOITE)
+    d.set_title("la SVM : marge maximale", fontsize=12, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S18, "marge-maximale.svg")
+
+
+def svm_c():
+    """Cours 3 : marge souple selon C sur 80 points."""
+    from sklearn.datasets import make_blobs
+    from sklearn.svm import SVC
+
+    X, y = make_blobs(n_samples=80, centers=[[-1.5, -1], [1.5, 1]], cluster_std=1.0, random_state=3)
+    fig, axes = plt.subplots(1, 4, figsize=(12, 3.6), sharey=True)
+    for ax, C in zip(axes, [0.01, 0.1, 1, 100]):
+        svm = SVC(kernel="linear", C=C).fit(X, y)
+        ax.plot(X[y == 0, 0], X[y == 0, 1], "o", color=BLEU, ms=4)
+        ax.plot(X[y == 1, 0], X[y == 1, 1], "o", color=AMBRE, ms=4)
+        _bande(ax, svm, -5, 5)
+        ax.set_xlim(-4.5, 4.5)
+        ax.set_ylim(-4, 4)
+        ax.set_aspect("equal")
+        ax.set_title(f"C = {C}   ·   {svm.n_support_.sum()} vecteurs".replace(".", ","), fontsize=10, color=ENCRE)
+        ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S18, "svm-c.svg")
+
+
+def plongement_cercles():
+    """Cours 4 : les cercles, puis la hauteur x1² + x2² qui les sépare."""
+    from sklearn.datasets import make_circles
+
+    X, y = make_circles(n_samples=300, noise=0.08, factor=0.5, random_state=0)
+    X, y = X[::2], y[::2]  # un point sur deux suffit à voir la forme, et allège le fichier
+    r2 = (X**2).sum(1)
+    fig = plt.figure(figsize=(10.5, 4.4))
+    g = fig.add_subplot(1, 2, 1)
+    g.plot(X[y == 0, 0], X[y == 0, 1], "o", color=BLEU, ms=4)
+    g.plot(X[y == 1, 0], X[y == 1, 1], "o", color=AMBRE, ms=4)
+    g.set_aspect("equal")
+    g.set_xlabel("x₁")
+    g.set_ylabel("x₂")
+    g.grid(True, color=GRILLE, lw=0.8)
+    d = fig.add_subplot(1, 2, 2, projection="3d")
+    for k, c in [(0, BLEU), (1, AMBRE)]:
+        d.scatter(X[y == k, 0], X[y == k, 1], r2[y == k], color=c, s=8, depthshade=False, rasterized=True)
+    gx, gy = np.meshgrid(np.linspace(-1.2, 1.2, 2), np.linspace(-1.2, 1.2, 2))
+    d.plot_surface(gx, gy, np.full_like(gx, 0.5), color=VERT, alpha=0.25)
+    d.set_xlabel("x₁")
+    d.set_ylabel("x₂")
+    d.set_zlabel("x₁² + x₂²")
+    d.view_init(elev=14, azim=-60)
+    fig.tight_layout()
+    enregistrer(fig, S18, "plongement-cercles.svg")
+
+
+def svm_rbf_gamma():
+    """Cours 4 : zones de décision d'une SVM gaussienne sur les demi-lunes selon gamma."""
+    from sklearn.datasets import make_moons
+    from sklearn.model_selection import train_test_split
+    from sklearn.svm import SVC
+
+    X, y = make_moons(n_samples=400, noise=0.3, random_state=0)
+    X_tr, _, y_tr, _ = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.6), sharey=True)
+    for ax, gm in zip(axes, [0.1, 1, 100]):
+        m = SVC(gamma=gm, C=1).fit(X_tr, y_tr)
+        # modèle entraîné sur les 280 points ; on n'en dessine qu'un sur trois pour garder un fichier léger
+        _zones(ax, m, X_tr[::3], y_tr[::3], [BLEU, AMBRE], [BLEU_CLAIR, AMBRE_CLAIR], pas=110, marge=0.4)
+        ax.set_title(f"γ = {gm}".replace(".", ","), fontsize=12, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S18, "svm-rbf-gamma.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -2428,5 +2593,6 @@ if __name__ == "__main__":
                    entropie, perte_entropie_croisee, kl_deux_sens, information_mutuelle,
                    supervise_non_supervise, sur_sous_apprentissage, biais_variance, decoupage_temporel, validation_croisee,
                    regression_lineaire_residus, regression_polynomiale, chemin_ridge, lasso,
-                   frontiere_logistique, softmax_chiffres, matrices_confusion, roc_precision_rappel, desequilibre]:
+                   frontiere_logistique, softmax_chiffres, matrices_confusion, roc_precision_rappel, desequilibre,
+                   knn_frontieres, naif_gaussien, marge_maximale, svm_c, plongement_cercles, svm_rbf_gamma]:
         figure()
