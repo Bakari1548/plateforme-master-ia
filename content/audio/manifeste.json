@@ -386,6 +386,26 @@
       "cle": "audio/bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn-df465304.mp3",
       "sha256": "df465304d8243d5ccdeec63eb2de17f3813b940e0378beaa97f444df149d5a89",
       "duree": 70.0
+    },
+    "bloc-2/semaine-16/01-regression-lineaire": {
+      "cle": "audio/bloc-2/semaine-16/01-regression-lineaire-f7bb0c7e.mp3",
+      "sha256": "f7bb0c7e91b073b3ca8486243d8dcd2373d4c4342a8d3bf40896a3a1f74819ea",
+      "duree": 79.4
+    },
+    "bloc-2/semaine-16/02-regression-polynomiale": {
+      "cle": "audio/bloc-2/semaine-16/02-regression-polynomiale-61ccd3f4.mp3",
+      "sha256": "61ccd3f469c17c88d77b29b3846add14ce939f11a2df9466f466562187011e26",
+      "duree": 75.1
+    },
+    "bloc-2/semaine-16/03-regression-ridge": {
+      "cle": "audio/bloc-2/semaine-16/03-regression-ridge-63c299ba.mp3",
+      "sha256": "63c299baee7cc23ac08d2cc4816e2945c7e0f966ffeb223ad3e522c00e3a0b0b",
+      "duree": 79.0
+    },
+    "bloc-2/semaine-16/04-lasso-elastic-net": {
+      "cle": "audio/bloc-2/semaine-16/04-lasso-elastic-net-4a9445a9.mp3",
+      "sha256": "4a9445a9b75fc9942d9b9392bd8d74d43f2c12c2c3a90ce50ca9a8dca0a63b1a",
+      "duree": 76.9
     }
   },
   "vitesse": "0.9"
