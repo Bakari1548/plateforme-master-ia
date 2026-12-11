@@ -406,6 +406,31 @@
       "cle": "audio/bloc-2/semaine-16/04-lasso-elastic-net-4a9445a9.mp3",
       "sha256": "4a9445a9b75fc9942d9b9392bd8d74d43f2c12c2c3a90ce50ca9a8dca0a63b1a",
       "duree": 76.9
+    },
+    "bloc-2/semaine-17/01-regression-logistique": {
+      "cle": "audio/bloc-2/semaine-17/01-regression-logistique-a0844dfa.mp3",
+      "sha256": "a0844dfa879c445432c622d007acc14e122f16bd7a9db1cd7becd24e209b729e",
+      "duree": 61.4
+    },
+    "bloc-2/semaine-17/02-softmax-plusieurs-classes": {
+      "cle": "audio/bloc-2/semaine-17/02-softmax-plusieurs-classes-748704bf.mp3",
+      "sha256": "748704bf90af4f9ea5822febab5f4c3ba4201dc7802916e805405d5ff4a46aee",
+      "duree": 54.6
+    },
+    "bloc-2/semaine-17/03-matrice-confusion-precision-rappel-f1": {
+      "cle": "audio/bloc-2/semaine-17/03-matrice-confusion-precision-rappel-f1-af6e6af0.mp3",
+      "sha256": "af6e6af0b24fd57c2e09bd120f66ad2f3397a1f39abdc1fb88c48c5e2099eebf",
+      "duree": 59.2
+    },
+    "bloc-2/semaine-17/04-courbe-roc-auc-seuil": {
+      "cle": "audio/bloc-2/semaine-17/04-courbe-roc-auc-seuil-c33549f7.mp3",
+      "sha256": "c33549f7d3f7daae7142827e460e0ed98f1a2c765f26f70e5014de061455b856",
+      "duree": 58.4
+    },
+    "bloc-2/semaine-17/05-donnees-desequilibrees": {
+      "cle": "audio/bloc-2/semaine-17/05-donnees-desequilibrees-11bf4f61.mp3",
+      "sha256": "11bf4f6153816d894ad06eb7288cca176e9547b21309b2a6340c74bcb2b17c86",
+      "duree": 53.9
     }
   },
   "vitesse": "0.9"
