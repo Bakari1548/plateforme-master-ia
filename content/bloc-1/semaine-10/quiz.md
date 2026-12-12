@@ -198,3 +198,34 @@ Combien de personnes faut-il interroger, au minimum, pour estimer une proportion
 ### Explication
 
 Il faut $1{,}96\sqrt{\dfrac{0{,}25}{n}} \leq 0{,}02$, soit $n \geq \left(\dfrac{1{,}96}{0{,}02}\right)^2 \times 0{,}25 = 2\,401$.
+
+## Question 14
+
+Type : numérique
+Thème : Les inégalités de concentration
+Difficulté : moyen
+Réponse : 0,271
+Tolérance : 0,005
+
+On lance 100 fois une pièce équilibrée. Que vaut la borne de Hoeffding $2e^{-2n\varepsilon^2}$ sur la probabilité que la fréquence de pile s'écarte de 0,5 d'au moins $\varepsilon = 0{,}1$ ?
+
+### Explication
+
+$2e^{-2 \times 100 \times 0{,}01} = 2e^{-2} \approx 0{,}271$. La vraie probabilité vaut environ 0,057 : la borne est sûre, mais large pour un petit écart.
+
+## Question 15
+
+Type : choix unique
+Thème : Les inégalités de concentration
+Difficulté : difficile
+
+Avec Hoeffding et la borne de l'union, combien d'exemples de test faut-il, en ordre de grandeur, pour estimer à la fois l'exactitude de $K$ modèles avec la même précision ?
+
+- [ ] $K$ fois plus que pour un seul modèle.
+- [ ] $\sqrt{K}$ fois plus.
+- [x] Un nombre qui augmente seulement comme $\ln K$.
+- [ ] Autant que pour un seul modèle.
+
+### Explication
+
+Il faut $n \geq \dfrac{\ln(2K/\delta)}{2\varepsilon^2}$ : le nombre de modèles n'intervient que par son logarithme.
