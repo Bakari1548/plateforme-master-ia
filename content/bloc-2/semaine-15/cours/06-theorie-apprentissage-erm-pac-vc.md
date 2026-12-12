@@ -44,7 +44,7 @@ En fixant ce membre de droite à $\delta$ : **avec une probabilité d'au moins $
 
 $$R(h) \leq \hat{R}_n(h) + \sqrt{\frac{\ln(2|\mathcal{H}|/\delta)}{2n}}$$
 
-C'est une **borne de généralisation**. Elle vaut en particulier pour $\hat{h}$, quel que soit le choix fait sur les données. On en déduit aussi que l'ERM est presque aussi bon que le meilleur modèle de la classe, $h^_$ : $R(\hat{h}) \leq R(h^_) + 2\varepsilon$ (car $R(\hat{h}) \leq \hat{R}_n(\hat{h}) + \varepsilon \leq \hat{R}_n(h^_) + \varepsilon \leq R(h^_) + 2\varepsilon$).
+C'est une **borne de généralisation**. Elle vaut en particulier pour $\hat{h}$, quel que soit le choix fait sur les données. On en déduit aussi que l'ERM est presque aussi bon que le meilleur modèle de la classe, $h^_$ : $R(\hat{h}) \leq R(h^_) + 2\varepsilon$ (car $R(\hat{h}) \leq \hat{R}_n(\hat{h}) + \varepsilon \leq \hat{R}*n(h^*) + \varepsilon \leq R(h^_) + 2\varepsilon$).
 
 Trois leçons :
 
