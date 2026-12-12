@@ -22,6 +22,18 @@
       "url": "https://mml-book.github.io/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Philippe Besse — Pratique de la modélisation statistique (estimation, vraisemblance, modèles linéaires), PDF",
+      "url": "https://www.math.univ-toulouse.fr/~besse/pub/modlin.pdf",
+      "type": "BOOK",
+      "langue": "fr"
+    },
+    {
+      "titre": "Chloé-Agathe Azencott (Mines Paris-PSL) — Introduction au Machine Learning, PDF gratuit de la 2e édition",
+      "url": "https://cazencott.info/index.php/pages/Introduction-au-Machine-Learning",
+      "type": "BOOK",
+      "langue": "fr"
     }
   ]
 }

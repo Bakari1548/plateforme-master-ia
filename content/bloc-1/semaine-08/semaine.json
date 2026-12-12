@@ -22,6 +22,18 @@
       "url": "https://mml-book.github.io/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Petersen et Pedersen (DTU) — The Matrix Cookbook, formulaire de calcul matriciel",
+      "url": "https://www2.compute.dtu.dk/pubdb/pubs/3274-full.html",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Baydin et al. — Automatic Differentiation in Machine Learning : a Survey (JMLR, 2018)",
+      "url": "https://arxiv.org/abs/1502.05767",
+      "type": "ARTICLE",
+      "langue": "en"
     }
   ]
 }

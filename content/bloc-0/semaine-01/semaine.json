@@ -22,6 +22,18 @@
       "url": "https://mml-book.github.io/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Exo7 (Université de Lille) — Cours et exercices corrigés de première année, avec vidéos",
+      "url": "https://exo7.emath.fr/un.html",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Exo7 — Analyse, cours de première année (dérivées, développements limités, intégrales), PDF",
+      "url": "https://exo7.emath.fr/cours/livre-analyse-1.pdf",
+      "type": "BOOK",
+      "langue": "fr"
     }
   ]
 }

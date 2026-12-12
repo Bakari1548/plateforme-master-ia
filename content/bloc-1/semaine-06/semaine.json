@@ -22,6 +22,24 @@
       "url": "https://mml-book.github.io/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Bibmath — Réduction des endomorphismes, exercices corrigés",
+      "url": "https://www.bibmath.net/ressources/index.php?action=affiche&quoi=bde%2Falgebrelineaire%2Freduction&type=fexo",
+      "type": "ARTICLE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Philippe Besse (INSA Toulouse, Wikistat) — polycopiés de statistique exploratoire, dont l'ACP",
+      "url": "https://www.math.univ-toulouse.fr/~besse/enseignement.html",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Gabriel Peyré (CNRS, ENS) — Mathematical Foundations of Data Sciences, chapitre « Basics of machine learning » (ACP)",
+      "url": "https://mathematical-tours.github.io/book-sources/chapters-pdf/machine-learning.pdf",
+      "type": "BOOK",
+      "langue": "en"
     }
   ]
 }

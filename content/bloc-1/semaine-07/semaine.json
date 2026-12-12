@@ -22,6 +22,18 @@
       "url": "https://mml-book.github.io/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Exo7 — sources des cours, dont « Fonctions de plusieurs variables »",
+      "url": "https://github.com/exo7math/cours-exo7",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Gabriel Peyré — Mathematical Foundations of Data Sciences, livre en ligne",
+      "url": "https://mathematical-tours.github.io/book/",
+      "type": "BOOK",
+      "langue": "en"
     }
   ]
 }

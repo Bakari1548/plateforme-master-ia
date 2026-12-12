@@ -22,6 +22,12 @@
       "url": "https://mml-book.github.io/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Boyd et Vandenberghe — Introduction to Applied Linear Algebra : Vectors, Matrices, and Least Squares, PDF gratuit",
+      "url": "https://web.stanford.edu/~boyd/vmls/",
+      "type": "BOOK",
+      "langue": "en"
     }
   ]
 }

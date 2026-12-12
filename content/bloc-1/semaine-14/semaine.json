@@ -22,6 +22,18 @@
       "url": "https://mml-book.github.io/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Raphaël Lachièze-Rey (Université Paris Cité) — Introduction à la théorie de l'information, polycopié",
+      "url": "https://helios2.mi.parisdescartes.fr/~rlachiez/enseignement/ThInfo/MoncoursThinfo2024.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Olivier Rioul (Télécom Paris) — This is IT : A Primer on Shannon's Entropy and Information (Séminaire Poincaré)",
+      "url": "https://seminaire-poincare.pages.math.cnrs.fr/rioul.pdf",
+      "type": "ARTICLE",
+      "langue": "en"
     }
   ]
 }

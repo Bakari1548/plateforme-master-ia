@@ -22,6 +22,18 @@
       "url": "https://www.statlearning.com/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Wikistat — Apprentissage statistique avec scikit-learn (régression, Ridge, Lasso), calepin exécutable",
+      "url": "https://github.com/wikistat/Intro-Python/blob/master/Cal5-PythonSklearnApprent.ipynb",
+      "type": "TOOL",
+      "langue": "fr"
+    },
+    {
+      "titre": "Hastie, Tibshirani et Friedman — The Elements of Statistical Learning, chapitre 3 (Ridge, Lasso), PDF gratuit",
+      "url": "https://web.stanford.edu/~hastie/Papers/ESLII.pdf",
+      "type": "BOOK",
+      "langue": "en"
     }
   ]
 }

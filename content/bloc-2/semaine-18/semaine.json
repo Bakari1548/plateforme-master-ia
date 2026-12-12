@@ -22,6 +22,18 @@
       "url": "https://www.statlearning.com/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Cnam, RCP209 (Ferecatu et Crucianu) — Méthodes à noyaux et SVM non linéaires, transparents",
+      "url": "https://cedric.cnam.fr/vertigo/Cours/ml2/docs/coursMethodesNoyaux-1x2.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Francis Bach — Learning Theory from First Principles, chapitre sur les méthodes à noyaux (RKHS, représentant)",
+      "url": "https://www.di.ens.fr/~fbach/ltfp_book.pdf",
+      "type": "BOOK",
+      "langue": "en"
     }
   ]
 }

@@ -22,6 +22,18 @@
       "url": "https://projects.iq.harvard.edu/stat110/home",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Kevin Murphy — Probabilistic Machine Learning : An Introduction, chapitres 2 et 3 (loi normale multivariée), PDF gratuit",
+      "url": "https://probml.github.io/pml-book/book1.html",
+      "type": "BOOK",
+      "langue": "en"
+    },
+    {
+      "titre": "Francis Bach (Inria, ENS) — Learning Theory from First Principles (MIT Press, 2024), PDF gratuit",
+      "url": "https://www.di.ens.fr/~fbach/ltfp_book.pdf",
+      "type": "BOOK",
+      "langue": "en"
     }
   ]
 }
