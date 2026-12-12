@@ -232,6 +232,13 @@
       "taille": 1144531,
       "sousTitres": "sous-titres/bloc-1__semaine-06__05-approximation-rang-faible.vtt"
     },
+    "bloc-1/semaine-06/06-de-la-svd-a-l-acp": {
+      "cle": "video/bloc-1/semaine-06/06-de-la-svd-a-l-acp-d536cd6b.mp4",
+      "sha256": "d536cd6b59a7bf82e3dde4b30af741fd3d013911f112f15bcebd12a3aed07ae0",
+      "duree": 70.9,
+      "taille": 1049277,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__06-de-la-svd-a-l-acp.vtt"
+    },
     "bloc-1/semaine-07/01-derivees-taylor": {
       "cle": "video/bloc-1/semaine-07/01-derivees-taylor-31c62124.mp4",
       "sha256": "31c6212498309a8ebea49c4e183d64bf7f551926bd0461c91e283557379eacd4",
@@ -372,6 +379,13 @@
       "taille": 1387521,
       "sousTitres": "sous-titres/bloc-1__semaine-10__05-theoreme-central-limite.vtt"
     },
+    "bloc-1/semaine-10/06-inegalites-concentration": {
+      "cle": "video/bloc-1/semaine-10/06-inegalites-concentration-3aa4c01d.mp4",
+      "sha256": "3aa4c01dcebba5950f0600ac46742340bbf6480fb7affea8e85d5c6aea71b752",
+      "duree": 69.8,
+      "taille": 933913,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__06-inegalites-concentration.vtt"
+    },
     "bloc-1/semaine-11/01-estimateurs-biais-variance": {
       "cle": "video/bloc-1/semaine-11/01-estimateurs-biais-variance-f3ae5648.mp4",
       "sha256": "f3ae5648c4b00a66671907a2cb2641a9e09ec9f8796f036a12df7f8fd9831822",
@@ -470,6 +484,13 @@
       "taille": 1136887,
       "sousTitres": "sous-titres/bloc-1__semaine-13__05-contraintes-lagrange.vtt"
     },
+    "bloc-1/semaine-13/06-dualite-kkt": {
+      "cle": "video/bloc-1/semaine-13/06-dualite-kkt-59dc3db7.mp4",
+      "sha256": "59dc3db784f3cc2dca07a82276da6ad0e7d58ecf9695d247cdaba93439ad7d90",
+      "duree": 70.5,
+      "taille": 992971,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__06-dualite-kkt.vtt"
+    },
     "bloc-1/semaine-14/01-entropie": {
       "cle": "video/bloc-1/semaine-14/01-entropie-adfaec5a.mp4",
       "sha256": "adfaec5a8f8de9c4bf095b5c9087552069f564b4bd9071bf6445a1acd9938fcf",
@@ -505,6 +526,13 @@
       "taille": 1062098,
       "sousTitres": "sous-titres/bloc-1__semaine-14__05-preparer-examen-bloc.vtt"
     },
+    "bloc-1/semaine-14/06-examen-blanc-corrige": {
+      "cle": "video/bloc-1/semaine-14/06-examen-blanc-corrige-30834d47.mp4",
+      "sha256": "30834d4760a68b239151de634097e50c1c994ff92f8e9e46b1a390878cc386b2",
+      "duree": 40.9,
+      "taille": 605400,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__06-examen-blanc-corrige.vtt"
+    },
     "bloc-2/semaine-15/01-types-apprentissage": {
       "cle": "video/bloc-2/semaine-15/01-types-apprentissage-6bb42072.mp4",
       "sha256": "6bb42072a29d1cce4f13f9fa248c76e884f63022f036cf8484b6e8c8aa86af3a",
@@ -539,6 +567,13 @@
       "duree": 73.9,
       "taille": 1007915,
       "sousTitres": "sous-titres/bloc-2__semaine-15__05-validation-croisee-flux-scikit-learn.vtt"
+    },
+    "bloc-2/semaine-15/06-theorie-apprentissage-erm-pac-vc": {
+      "cle": "video/bloc-2/semaine-15/06-theorie-apprentissage-erm-pac-vc-840d0193.mp4",
+      "sha256": "840d0193d9dd01057f95f70ad700f92a3eb298fa79aafa728e04c89adab7f676",
+      "duree": 81.8,
+      "taille": 1094803,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__06-theorie-apprentissage-erm-pac-vc.vtt"
     },
     "bloc-2/semaine-16/01-regression-lineaire": {
       "cle": "video/bloc-2/semaine-16/01-regression-lineaire-6eca112a.mp4",
@@ -630,6 +665,13 @@
       "duree": 75.1,
       "taille": 1022145,
       "sousTitres": "sous-titres/bloc-2__semaine-18__04-astuce-noyau.vtt"
+    },
+    "bloc-2/semaine-18/05-noyaux-rkhs-representant": {
+      "cle": "video/bloc-2/semaine-18/05-noyaux-rkhs-representant-ddb782e2.mp4",
+      "sha256": "ddb782e2df1eca70dd069d26f23d761730cd3602ad05ffcbcb3e39c01dc5c759",
+      "duree": 73.0,
+      "taille": 1030537,
+      "sousTitres": "sous-titres/bloc-2__semaine-18__05-noyaux-rkhs-representant.vtt"
     },
     "bloc-2/semaine-19/01-arbres-decision": {
       "cle": "video/bloc-2/semaine-19/01-arbres-decision-84512fc4.mp4",
