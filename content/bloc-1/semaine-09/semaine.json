@@ -22,6 +22,18 @@
       "url": "https://projects.iq.harvard.edu/stat110/home",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Science4All (Lê Nguyên Hoang) — série de vidéos sur le bayésianisme",
+      "url": "https://www.youtube.com/playlist?list=PLtzmb84AoqRQkc4f38dueiPf8YUegsg8n",
+      "type": "VIDEO",
+      "langue": "fr"
+    },
+    {
+      "titre": "Bastien Mallein — Rappels de probabilités, notes de cours",
+      "url": "https://math.univ-toulouse.fr/~bmallein/enseignement/2020/coursRappelProbas.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
     }
   ]
 }

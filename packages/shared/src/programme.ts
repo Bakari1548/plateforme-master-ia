@@ -120,6 +120,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
           'Matrices symétriques et formes quadratiques',
           'La décomposition en valeurs singulières',
           'Approximation de rang faible',
+          'De la SVD à l’ACP',
         ],
       },
       {
@@ -169,6 +170,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
           'Covariance, corrélation et loi normale multivariée',
           'La loi des grands nombres',
           'Le théorème central limite',
+          'Les inégalités de concentration',
         ],
       },
       {
@@ -205,6 +207,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
           'Gradient stochastique et mini-lots',
           'Momentum et Adam',
           'Contraintes et multiplicateurs de Lagrange',
+          'Dualité et conditions KKT',
         ],
       },
       {
@@ -217,6 +220,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
           'La divergence de Kullback-Leibler',
           'L’information mutuelle',
           'Préparer l’examen du bloc',
+          'Examen blanc corrigé',
         ],
       },
     ],
@@ -238,6 +242,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
           'Le compromis biais-variance',
           'Découper les données et éviter les fuites',
           'Validation croisée et flux scikit-learn',
+          'Théorie de l’apprentissage : ERM, PAC et dimension VC',
         ],
       },
       {
@@ -272,6 +277,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
           'Le classifieur bayésien naïf',
           'SVM et marge maximale',
           'L’astuce du noyau',
+          'Noyaux, RKHS et théorème du représentant',
         ],
       },
       {
@@ -290,8 +296,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
         title: 'Apprentissage non supervisé',
         objective: 'Trouver une structure dans des données sans étiquettes.',
         lessons: [
-          'K-means',
-          'Clustering hiérarchique et DBSCAN',
+          'K-means, clustering hiérarchique et DBSCAN',
           'Mélanges gaussiens et algorithme EM',
           'L’ACP en pratique',
           't-SNE et UMAP',
@@ -299,20 +304,21 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
       },
       {
         number: 21,
-        title: 'Préparation, réglage et interprétabilité',
-        objective: 'Passer d’un modèle qui marche à un modèle propre, réglé et explicable.',
+        title: 'Préparation, réglage, interprétation et reproductibilité',
+        objective:
+          'Passer d’un modèle qui marche à un modèle propre, réglé, explicable et reproductible.',
         lessons: [
-          'Encodage et normalisation',
-          'Créer et sélectionner des variables',
-          'Les pipelines',
+          'Préparer les données : encodage, variables et pipelines',
           'La recherche d’hyperparamètres',
-          'Interpréter un modèle avec SHAP',
+          'Interpréter un modèle et se méfier des causes',
+          'Une expérience reproductible',
         ],
       },
       {
         number: 22,
         title: 'Projet ML (1/2)',
-        objective: 'Mener un projet réel, idéalement sur des données africaines (Zindi).',
+        objective:
+          'Mener un projet réel sur des données africaines (Zindi, données ouvertes du Sénégal).',
         lessons: [
           'Cadrer un problème et choisir une métrique',
           'Explorer et préparer les données',
@@ -327,6 +333,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
           'Analyser les erreurs et interpréter',
           'Rédiger un rapport technique',
           'Préparer l’examen et la présentation',
+          'Examen blanc corrigé',
         ],
       },
     ],
@@ -345,8 +352,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
         objective: 'Coder un réseau complet en NumPy et comprendre comment il apprend.',
         lessons: [
           'Du neurone au perceptron multicouche',
-          'Les fonctions d’activation',
-          'Les fonctions de perte',
+          'Fonctions d’activation et de perte',
           'La propagation avant',
           'La rétropropagation',
         ],
@@ -369,9 +375,8 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
         lessons: [
           'L’initialisation des poids',
           'Optimiseurs et planification du taux d’apprentissage',
-          'La normalisation par lot',
-          'Dropout, weight decay et arrêt précoce',
-          'Suivre ses expériences',
+          'Normalisation, dropout et weight decay',
+          'Suivre ses expériences et fixer les graines',
         ],
       },
       {
@@ -397,13 +402,13 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
       },
       {
         number: 29,
-        title: 'Données séquentielles',
-        objective: 'Traiter du texte et des séries.',
+        title: 'Séquences et séries temporelles',
+        objective: 'Traiter des séries temporelles et du texte.',
         lessons: [
+          'Séries temporelles et validation dans le temps',
+          'Modèles autorégressifs et ARIMA',
           'Les embeddings de mots',
-          'Les réseaux récurrents',
-          'LSTM et GRU',
-          'Classer des séquences',
+          'Réseaux récurrents, LSTM et GRU',
         ],
       },
       {
@@ -413,8 +418,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
         lessons: [
           'Le mécanisme d’attention',
           'La self-attention',
-          'Attention multi-têtes et encodage positionnel',
-          'Le bloc Transformer',
+          'Multi-têtes, encodage positionnel et bloc Transformer',
           'Construire un mini-GPT',
         ],
       },
@@ -425,50 +429,52 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
         lessons: [
           'Documenter et publier un projet de deep learning',
           'Réviser la rétropropagation et l’attention',
+          'Examen blanc corrigé',
         ],
       },
     ],
   },
   {
     number: 4,
-    title: 'IA symbolique',
+    title: 'Raisonnement et modèles probabilistes',
     objective:
-      'Connaître la recherche, les jeux, les contraintes, la logique et les réseaux bayésiens.',
+      'Résoudre des problèmes par la recherche et la logique, puis raisonner sous incertitude avec les modèles probabilistes.',
     validation: 'Examen de bilan',
     hasProject: false,
     weeks: [
       {
         number: 32,
-        title: 'Recherche dans un espace d’états',
-        objective: 'Résoudre des problèmes de planification et d’optimisation combinatoire.',
+        title: 'Recherche, jeux, contraintes et logique',
+        objective:
+          'Résoudre des problèmes par la recherche et savoir quand une méthode symbolique bat un modèle appris.',
         lessons: [
-          'Agents et espaces d’états',
-          'La recherche non informée',
-          'A* et heuristiques admissibles',
-          'La recherche locale',
+          'Recherche non informée et A*',
+          'Jeux : minimax et élagage alpha-bêta',
+          'Satisfaction de contraintes',
+          'Logique propositionnelle et inférence',
         ],
       },
       {
         number: 33,
-        title: 'Jeux et satisfaction de contraintes',
-        objective: 'Programmer des adversaires et des solveurs.',
+        title: 'Modèles graphiques probabilistes',
+        objective: 'Représenter et raisonner sur des variables incertaines et dépendantes.',
         lessons: [
-          'Minimax',
-          'L’élagage alpha-bêta',
-          'La recherche arborescente Monte-Carlo',
-          'Contraintes et backtracking',
+          'Les réseaux bayésiens',
+          'Indépendances et inférence exacte',
+          'Les chaînes de Markov cachées',
+          'Variables latentes et algorithme EM',
         ],
       },
       {
         number: 34,
-        title: 'Logique et raisonnement incertain',
-        objective: 'Savoir quand une méthode symbolique bat un modèle appris, et valider le bloc.',
+        title: 'Inférence bayésienne approchée',
+        objective:
+          'Approcher une loi a posteriori quand le calcul exact est impossible, et valider le bloc.',
         lessons: [
-          'La logique propositionnelle',
-          'Logique du premier ordre et inférence',
-          'Systèmes à règles et planification',
-          'Les réseaux bayésiens',
-          'Symbolique ou appris : choisir',
+          'Échantillonner une loi a posteriori',
+          'Metropolis-Hastings et Gibbs',
+          'L’inférence variationnelle et l’ELBO',
+          'Examen blanc corrigé',
         ],
       },
     ],
@@ -477,7 +483,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
     number: 5,
     title: 'Modules avancés',
     objective:
-      'Découvrir NLP et LLM, vision, apprentissage par renforcement et modèles génératifs, puis choisir sa spécialité.',
+      'Découvrir NLP et LLM, vision, graphes, apprentissage par renforcement et modèles génératifs, puis choisir sa spécialité.',
     validation: 'Examen de bilan et choix de spécialité',
     hasProject: false,
     weeks: [
@@ -500,8 +506,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
           'Le pré-entraînement',
           'Fine-tuning par instructions et alignement',
           'LoRA',
-          'Évaluer un LLM',
-          'Hallucinations et limites',
+          'Évaluer un LLM et ses limites',
         ],
       },
       {
@@ -538,41 +543,42 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
       },
       {
         number: 40,
-        title: 'Bases du renforcement',
-        objective: 'Formaliser un agent qui apprend par récompense.',
+        title: 'Apprentissage sur graphes',
+        objective: 'Apprendre sur des données relationnelles : réseaux sociaux, molécules, routes.',
         lessons: [
-          'Le processus de décision markovien',
-          'Politique et fonction de valeur',
-          'Les équations de Bellman',
-          'La programmation dynamique',
+          'Les graphes et leurs représentations',
+          'Le passage de messages',
+          'GCN et GAT',
+          'Les graphes en pratique avec PyTorch Geometric',
         ],
       },
       {
         number: 41,
-        title: 'Apprendre par l’expérience',
-        objective: 'Apprendre sans connaître le modèle de l’environnement.',
+        title: 'Bases du renforcement',
+        objective:
+          'Formaliser un agent qui apprend par récompense, avec ou sans modèle de l’environnement.',
         lessons: [
-          'Les méthodes de Monte-Carlo',
-          'Les différences temporelles',
-          'Q-learning et SARSA',
-          'Exploration et exploitation',
+          'Bandits et dilemme exploration-exploitation',
+          'Processus de décision markovien et équations de Bellman',
+          'La programmation dynamique',
+          'Différences temporelles et Q-learning',
         ],
       },
       {
         number: 42,
         title: 'Renforcement profond',
-        objective: 'Entraîner un agent sur un environnement réel.',
+        objective: 'Entraîner un agent sur un environnement réel, et aligner un modèle de langage.',
         lessons: [
           'Deep Q-Network',
-          'Le gradient de politique',
-          'Acteur-critique et PPO',
-          'Stable-Baselines3 en pratique',
+          'Gradient de politique et acteur-critique',
+          'PPO avec Stable-Baselines3',
+          'Le RLHF : aligner un modèle de langage',
         ],
       },
       {
         number: 43,
         title: 'Autoencodeurs variationnels et GAN',
-        objective: 'Générer de nouvelles données.',
+        objective: 'Générer de nouvelles données, en s’appuyant sur l’ELBO du bloc 4.',
         lessons: [
           'Les autoencodeurs',
           'Les autoencodeurs variationnels',
@@ -589,6 +595,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
           'Le principe de la diffusion',
           'La génération guidée par le texte',
           'Choisir sa spécialité',
+          'Examen blanc corrigé',
         ],
       },
     ],
@@ -603,11 +610,11 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
     weeks: [
       {
         number: 45,
-        title: 'MLOps',
-        objective: 'Mettre un modèle en production et le maintenir.',
+        title: 'MLOps et recherche reproductible',
+        objective:
+          'Mettre un modèle en production, le maintenir et rendre ses résultats reproductibles.',
         lessons: [
-          'Suivre ses expériences avec MLflow',
-          'Versionner les données avec DVC',
+          'Suivre ses expériences et versionner les données',
           'Une API de prédiction avec FastAPI',
           'Docker et intégration continue',
           'Surveillance et dérive des données',
@@ -615,24 +622,23 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
       },
       {
         number: 46,
-        title: 'IA responsable',
-        objective: 'Concevoir des systèmes justes, explicables et conformes.',
+        title: 'IA responsable et réglementation',
+        objective: 'Concevoir des systèmes justes, explicables et conformes au droit.',
         lessons: [
           'Biais et équité',
-          'L’explicabilité',
-          'Les données personnelles',
-          'Le cadre réglementaire',
-          'L’impact environnemental',
+          'Données personnelles : loi sénégalaise et RGPD',
+          'Le règlement européen sur l’IA',
+          'Explicabilité et impact environnemental',
         ],
       },
       {
         number: 47,
         title: 'Projet final : cadrage et état de l’art',
-        objective: 'Poser un sujet de recherche appliquée.',
+        objective: 'Poser un sujet de recherche appliquée et rédiger sa revue de littérature.',
         lessons: [
           'Définir une problématique et un critère de réussite',
           'Trouver et lire des articles',
-          'Rédiger un état de l’art',
+          'Rédiger une revue de littérature',
         ],
       },
       {
@@ -650,7 +656,7 @@ export const PROGRAMME: readonly ProgrammeBlock[] = [
       {
         number: 50,
         title: 'Projet final : mémoire et soutenance',
-        objective: 'Livrer un travail de niveau master et un portfolio pour candidater.',
+        objective: 'Livrer un mémoire abouti et un portfolio pour candidater.',
         lessons: ['Rédiger le mémoire', 'Préparer la soutenance et le portfolio'],
       },
     ],

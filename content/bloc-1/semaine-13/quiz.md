@@ -203,3 +203,33 @@ Au point optimal d'un problème sous la contrainte $g(x, y) = 0$ :
 ### Explication
 
 Au point optimal, la contrainte est tangente à une ligne de niveau de $f$ ; les deux gradients, perpendiculaires à la même courbe, sont parallèles : $\nabla f = \lambda\,\nabla g$.
+
+## Question 14
+
+Type : choix unique
+Thème : Dualité et conditions KKT
+Difficulté : moyen
+
+À l'optimum d'un problème sous contraintes, une contrainte d'inégalité est inactive (strictement respectée). Que vaut son multiplicateur ?
+
+- [x] 0
+- [ ] 1
+- [ ] Il est strictement positif.
+- [ ] On ne peut rien dire.
+
+### Explication
+
+C'est la complémentarité : $\lambda_i\,g_i(\vec{x}^_) = 0$. Si $g_i(\vec{x}^_) < 0$, alors $\lambda_i = 0$ : desserrer une contrainte qui ne gêne pas ne change rien à l'optimum.
+
+## Question 15
+
+Type : vrai ou faux
+Thème : Dualité et conditions KKT
+Difficulté : moyen
+Réponse : vrai
+
+Pour tout $\lambda \geq 0$, la valeur de la fonction duale $d(\lambda)$ est inférieure ou égale à la valeur optimale du problème de minimisation de départ.
+
+### Explication
+
+C'est la dualité faible : pour un point admissible, $\lambda_i g_i \leq 0$, donc le lagrangien est sous $f$, et son minimum aussi. Pour un problème convexe, la meilleure borne est atteinte : c'est la dualité forte.

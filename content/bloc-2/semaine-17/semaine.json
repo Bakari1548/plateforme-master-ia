@@ -22,6 +22,18 @@
       "url": "https://inria.github.io/scikit-learn-mooc/",
       "type": "COURSE",
       "langue": "fr"
+    },
+    {
+      "titre": "Wikistat — Régression logistique ou modèle binomial, polycopié",
+      "url": "https://www.math.univ-toulouse.fr/~besse/Wikistat/pdf/st-m-app-rlogit.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Laurent Rouvière (Université Rennes 2) — Régression logistique, polycopié",
+      "url": "https://lrouviere.github.io/doc_cours/poly_logistique.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
     }
   ]
 }

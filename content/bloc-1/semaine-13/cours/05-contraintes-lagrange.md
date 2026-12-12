@@ -91,7 +91,7 @@ Les **conditions de Karush-Kuhn-Tucker** (KKT) formalisent ce raisonnement pour 
 
 - **La régularisation.** Minimiser la perte sous la contrainte $\|w\|^2 \leq t$ est équivalent à minimiser la perte plus $\lambda\|w\|^2$ : c'est la régression ridge, et $\lambda$ est exactement le multiplicateur de Lagrange de la contrainte. La figure L1-L2 de la semaine 11 montrait ce point de tangence entre les lignes de niveau de la perte et la boule de la contrainte.
 - **Les probabilités.** Une loi $(p_1, \ldots, p_k)$ doit vérifier $\sum p_i = 1$. Maximiser l'entropie (semaine 14) sous cette seule contrainte donne la loi uniforme ; en ajoutant une contrainte sur la moyenne de scores, on obtient la forme du **softmax**.
-- **Les machines à vecteurs de support** (bloc 3) cherchent la frontière qui sépare deux classes avec la plus grande marge, sous la contrainte que chaque point soit du bon côté. Les multiplicateurs de Lagrange y désignent les points qui comptent : les « vecteurs de support ».
+- **Les machines à vecteurs de support** (semaine 18) cherchent la frontière qui sépare deux classes avec la plus grande marge, sous la contrainte que chaque point soit du bon côté. Les multiplicateurs de Lagrange y désignent les points qui comptent : les « vecteurs de support ».
 
 > **À vous (2).** On maximise $-\sum p_i \ln p_i$ sous la contrainte $p_1 + p_2 + p_3 = 1$. En écrivant la condition de Lagrange pour chaque $p_i$, montrez que tous les $p_i$ sont égaux.
 

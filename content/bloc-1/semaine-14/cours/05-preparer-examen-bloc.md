@@ -70,10 +70,10 @@ La recherche en sciences de l'apprentissage est très claire sur ce qui marche, 
 | 3    | Refaire les quiz des semaines 11 à 14 ; noter les questions manquées                                       | 1 h    |
 | 4    | Retravailler les notions manquées : relire la section du cours, puis refaire les « À vous » correspondants | 1 h 30 |
 | 5    | Construire sa fiche de synthèse (voir ci-dessous), de mémoire, puis la compléter avec les cours            | 1 h    |
-| 6    | Faire les séries mélangées des semaines 9 à 14 et les exercices de ce cours, sans notes                    | 1 h 30 |
+| 6    | Faire l'examen blanc corrigé (cours suivant) en 3 heures, sans notes, puis se corriger avec le barème      | 3 h 30 |
 | 7    | Repos léger, puis l'examen                                                                                 | 1 h    |
 
-Adaptez ce plan à votre rythme, mais gardez ses principes : commencer par se tester, consacrer son temps aux points faibles, finir par du mélangé.
+Adaptez ce plan à votre rythme, mais gardez ses principes : commencer par se tester, consacrer son temps aux points faibles, finir par du mélangé. Les séries mélangées des semaines 9 à 14 et les exercices de ce cours restent un bon entraînement complémentaire.
 
 ## Construire sa fiche de synthèse
 

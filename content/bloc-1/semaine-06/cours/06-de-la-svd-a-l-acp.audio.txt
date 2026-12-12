@@ -1,0 +1,9 @@
+Au cours précédent, vous avez appris à calculer une analyse en composantes principales. Ce cours explique pourquoi elle marche, et comment la lire.
+
+On montrera d'abord que la première composante est la direction dans laquelle les données s'étalent le plus : la variance des projections est une forme quadratique, et son maximum est atteint par le premier vecteur propre de la matrice de covariance.
+
+Puis on découvrira un beau résultat : chercher la direction de variance maximale, et chercher le sous-espace qui représente le mieux les données, c'est le même problème. L'erreur commise est exactement la somme des valeurs propres que l'on jette.
+
+Enfin, on apprendra à lire une ACP sur cent soixante-dix-huit vins décrits par treize mesures chimiques : les poids des variables, le cercle des corrélations, et la carte des vins, où les trois cépages se séparent sans que l'ACP les connaisse. On verra aussi les pièges, à commencer par l'oubli de la standardisation.
+
+À la fin du cours, vous saurez expliquer, interpréter et utiliser correctement une ACP. Bonne découverte !

@@ -22,6 +22,24 @@
       "url": "https://www.statlearning.com/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Chloé-Agathe Azencott (Mines Paris-PSL) — Introduction au Machine Learning, PDF gratuit de la 2e édition",
+      "url": "https://cazencott.info/index.php/pages/Introduction-au-Machine-Learning",
+      "type": "BOOK",
+      "langue": "fr"
+    },
+    {
+      "titre": "Philippe Besse (Wikistat) — Apprentissage statistique, polycopié",
+      "url": "https://www.math.univ-toulouse.fr/~besse/pub/Appren_stat.pdf",
+      "type": "BOOK",
+      "langue": "fr"
+    },
+    {
+      "titre": "Francis Bach — Learning Theory from First Principles, chapitres 2 à 4 (risque, ERM, bornes de généralisation)",
+      "url": "https://www.di.ens.fr/~fbach/ltfp_book.pdf",
+      "type": "BOOK",
+      "langue": "en"
     }
   ]
 }

@@ -1,0 +1,9 @@
+Ce dernier cours du bloc est un peu particulier : c'est un examen blanc, au format d'une épreuve écrite de première année de master.
+
+Trois heures, cinq problèmes, vingt points : un problème d'algèbre linéaire, avec les moindres carrés et une analyse en composantes principales ; un de calcul différentiel ; un de probabilités et d'estimation ; un d'optimisation sous contraintes ; et un de théorie de l'information.
+
+L'examen du bloc sur la plateforme est un questionnaire. Cet examen blanc, lui, vous entraîne à rédiger un raisonnement complet, sans aide et en temps limité, ce que demandent les épreuves écrites et les entretiens techniques.
+
+Faites-le d'une traite, sur papier. Puis ouvrez les corrections détaillées, problème par problème, notez-vous avec le barème, et reprenez les semaines où vous avez perdu le plus de points.
+
+Bon courage !

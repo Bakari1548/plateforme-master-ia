@@ -193,3 +193,34 @@ Pourquoi place-t-on le `StandardScaler` dans un pipeline avec le modèle, plutô
 ### Explication
 
 Le pipeline entier est réentraîné sur chaque pli : la préparation ne profite jamais des données de validation, ce qui évite les fuites.
+
+## Question 13
+
+Type : choix unique
+Thème : Théorie de l’apprentissage : ERM, PAC et dimension VC
+Difficulté : moyen
+
+Avec une classe finie de modèles, comment évolue l'écart garanti entre risque réel et risque empirique quand on multiplie par 4 le nombre d'exemples d'entraînement ?
+
+- [ ] Il est divisé par 4.
+- [x] Il est divisé par 2.
+- [ ] Il ne change pas.
+- [ ] Il est multiplié par 2.
+
+### Explication
+
+La borne vaut $\sqrt{\ln(2|\mathcal{H}|/\delta)/(2n)}$ : elle décroît comme $1/\sqrt{n}$.
+
+## Question 14
+
+Type : numérique
+Thème : Théorie de l’apprentissage : ERM, PAC et dimension VC
+Difficulté : moyen
+Réponse : 4
+Tolérance : 0
+
+Quelle est la dimension VC des classifieurs linéaires (un hyperplan et un biais) dans $\mathbb{R}^3$ ?
+
+### Explication
+
+Dans $\mathbb{R}^d$, les classifieurs linéaires pulvérisent $d + 1$ points en position générale, mais jamais $d + 2$ : ici $3 + 1 = 4$, autant que de paramètres.

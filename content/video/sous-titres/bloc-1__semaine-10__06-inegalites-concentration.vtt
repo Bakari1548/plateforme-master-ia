@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.870
+Une exactitude mesurée sur mille exemples peut-elle se
+
+2
+00:00:03.970 --> 00:00:06.150
+tromper ? De combien, au plus ?
+
+3
+00:00:06.833 --> 00:00:11.595
+L'inégalité de Markov borne la queue d'une variable positive par sa
+
+4
+00:00:11.695 --> 00:00:16.458
+moyenne. Tchebychev utilise la variance, et décroît comme un sur n.
+
+5
+00:00:16.533 --> 00:00:19.968
+Pour des variables bornées, comme une bonne ou une mauvaise
+
+6
+00:00:20.068 --> 00:00:24.283
+réponse, Hoeffding fait bien mieux : la borne décroît exponentiellement.
+
+7
+00:00:24.966 --> 00:00:28.686
+Sur cent lancers d'une pièce, les deux bornes restent toujours
+
+8
+00:00:28.786 --> 00:00:32.690
+au-dessus de la vraie probabilité. Mais celle de Hoeffding plonge
+
+9
+00:00:32.790 --> 00:00:36.016
+comme elle, alors que celle de Tchebychev reste haute.
+
+10
+00:00:36.700 --> 00:00:40.114
+Retournée, l'inégalité donne le nombre d'exemples de test
+
+11
+00:00:40.214 --> 00:00:43.567
+nécessaires. Pour connaître une exactitude à deux points
+
+12
+00:00:43.667 --> 00:00:47.020
+près avec quatre-vingt-quinze pour cent de confiance, il
+
+13
+00:00:47.120 --> 00:00:49.425
+en faut environ quatre mille six cents.
+
+14
+00:00:49.500 --> 00:00:53.102
+Et pour comparer dix modèles à la fois, la borne de l'union
+
+15
+00:00:53.202 --> 00:00:57.432
+demande seulement un peu plus : le nombre de modèles n'intervient que
+
+16
+00:00:57.532 --> 00:01:01.825
+par son logarithme. C'est l'idée clé de la théorie de l'apprentissage.
+
+17
+00:01:02.500 --> 00:01:05.442
+À retenir : des garanties, pas seulement des
+
+18
+00:01:05.542 --> 00:01:08.900
+approximations. Place au cours ! Bonne découverte.

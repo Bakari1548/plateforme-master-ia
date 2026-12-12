@@ -22,6 +22,18 @@
       "url": "https://mml-book.github.io/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Boyd et Vandenberghe — Convex Optimization (chapitre 5 : dualité et KKT), PDF gratuit",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "type": "BOOK",
+      "langue": "en"
+    },
+    {
+      "titre": "Francis Bach (Inria, ENS) — Learning Theory from First Principles (MIT Press, 2024), PDF gratuit",
+      "url": "https://www.di.ens.fr/~fbach/ltfp_book.pdf",
+      "type": "BOOK",
+      "langue": "en"
     }
   ]
 }

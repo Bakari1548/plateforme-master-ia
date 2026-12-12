@@ -22,6 +22,18 @@
       "url": "https://allendowney.github.io/ThinkBayes2/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Gelman et al. — Bayesian Data Analysis, 3e édition, PDF gratuit",
+      "url": "https://sites.stat.columbia.edu/gelman/book/",
+      "type": "BOOK",
+      "langue": "en"
+    },
+    {
+      "titre": "Science4All — épisodes sur les p-valeurs et l'inférence bayésienne (série « bayésianisme »)",
+      "url": "https://www.youtube.com/playlist?list=PLtzmb84AoqRQkc4f38dueiPf8YUegsg8n",
+      "type": "VIDEO",
+      "langue": "fr"
     }
   ]
 }

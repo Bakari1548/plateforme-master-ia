@@ -167,6 +167,11 @@
       "sha256": "b17665ee5e1cf148d818628bd76d278bf9891ad9870d6dd35fdeb2a316f17c98",
       "duree": 83.0
     },
+    "bloc-1/semaine-06/06-de-la-svd-a-l-acp": {
+      "cle": "audio/bloc-1/semaine-06/06-de-la-svd-a-l-acp-03ddf37c.mp3",
+      "sha256": "03ddf37ce37295c42868afabbade09fe49700d99394d8fa1ee78119ffc2afe8c",
+      "duree": 66.2
+    },
     "bloc-1/semaine-07/01-derivees-taylor": {
       "cle": "audio/bloc-1/semaine-07/01-derivees-taylor-ce47cf0e.mp3",
       "sha256": "ce47cf0ebae8760fb1f8f01a964caf0e431615c2ecddc2ce9f77c9f2d93b7c68",
@@ -267,6 +272,11 @@
       "sha256": "f595327e0e34bdc116220390760113781cc70c6bc3d1024b928e9c56a0a78812",
       "duree": 79.7
     },
+    "bloc-1/semaine-10/06-inegalites-concentration": {
+      "cle": "audio/bloc-1/semaine-10/06-inegalites-concentration-86304486.mp3",
+      "sha256": "863044861021dc3ef135319a27e9dbaabe05079f5234eb3826a9a22cd8dc3ead",
+      "duree": 62.0
+    },
     "bloc-1/semaine-11/01-estimateurs-biais-variance": {
       "cle": "audio/bloc-1/semaine-11/01-estimateurs-biais-variance-ec87fef1.mp3",
       "sha256": "ec87fef1a6f55008e109db45068c93bfd6cd031186bdeec11e69cad3b3525d34",
@@ -337,6 +347,11 @@
       "sha256": "e92c3e66a6dab830b75ca35ab364c15605c5249b7a5ef27042ed13ac9fe14435",
       "duree": 71.3
     },
+    "bloc-1/semaine-13/06-dualite-kkt": {
+      "cle": "audio/bloc-1/semaine-13/06-dualite-kkt-02fb4326.mp3",
+      "sha256": "02fb4326f9577495232be0787856e89b1cee3a7cc4dd9053b6dba3adf2c7cce2",
+      "duree": 70.8
+    },
     "bloc-1/semaine-14/01-entropie": {
       "cle": "audio/bloc-1/semaine-14/01-entropie-c2e172e6.mp3",
       "sha256": "c2e172e6de6e45c5e037d42e2d314128237f7478cb0bc8b89a2e0ffcc2b7e424",
@@ -362,6 +377,11 @@
       "sha256": "76d33c1385962fec1bffd3254adb191d71572b67242ac53b55d5a36e8a3928ee",
       "duree": 73.4
     },
+    "bloc-1/semaine-14/06-examen-blanc-corrige": {
+      "cle": "audio/bloc-1/semaine-14/06-examen-blanc-corrige-e92bcd8d.mp3",
+      "sha256": "e92bcd8d4eda820a3b6123215de43cf38e436ccf64f97ad9f45fd3b823e90c5f",
+      "duree": 55.0
+    },
     "bloc-2/semaine-15/01-types-apprentissage": {
       "cle": "audio/bloc-2/semaine-15/01-types-apprentissage-7d531b78.mp3",
       "sha256": "7d531b78a25e44c8b84687afb22f07596f8465eba4f323532329da6c7d1fc282",
@@ -386,6 +406,11 @@
       "cle": "audio/bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn-df465304.mp3",
       "sha256": "df465304d8243d5ccdeec63eb2de17f3813b940e0378beaa97f444df149d5a89",
       "duree": 70.0
+    },
+    "bloc-2/semaine-15/06-theorie-apprentissage-erm-pac-vc": {
+      "cle": "audio/bloc-2/semaine-15/06-theorie-apprentissage-erm-pac-vc-fea95416.mp3",
+      "sha256": "fea95416e40dcebeed0898702518e7f3f96bbba8488460d918085df599703f99",
+      "duree": 75.1
     },
     "bloc-2/semaine-16/01-regression-lineaire": {
       "cle": "audio/bloc-2/semaine-16/01-regression-lineaire-f7bb0c7e.mp3",
@@ -451,6 +476,11 @@
       "cle": "audio/bloc-2/semaine-18/04-astuce-noyau-2abbde06.mp3",
       "sha256": "2abbde067122f9128e976234244219f98dacf0a614094fe9d8d8d93e2ca9dcf5",
       "duree": 60.0
+    },
+    "bloc-2/semaine-18/05-noyaux-rkhs-representant": {
+      "cle": "audio/bloc-2/semaine-18/05-noyaux-rkhs-representant-85dbf921.mp3",
+      "sha256": "85dbf921dd4c08b269c0948c75252c0fdfed511fd05205359724ff5761464671",
+      "duree": 69.2
     },
     "bloc-2/semaine-19/01-arbres-decision": {
       "cle": "audio/bloc-2/semaine-19/01-arbres-decision-6c9c1d1c.mp3",

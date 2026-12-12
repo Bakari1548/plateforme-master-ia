@@ -1,0 +1,9 @@
+Au cours précédent, vous avez découvert les multiplicateurs de Lagrange pour des contraintes d'égalité. Ce cours donne l'outil complet, pour des contraintes d'inégalité : les conditions de Karush, Kuhn et Tucker, et la dualité.
+
+Les conditions KKT disent à quoi ressemble un optimum sous contraintes. La plus parlante est la complémentarité : une contrainte qui ne gêne pas a un multiplicateur nul ; une contrainte qui gêne a un multiplicateur positif, qui mesure son prix.
+
+Puis on construira la fonction duale : en minimisant le lagrangien sans contrainte, on obtient une borne inférieure de l'optimum, pour chaque valeur des multiplicateurs. Pour un problème convexe, la meilleure de ces bornes atteint exactement l'optimum.
+
+Enfin, on verra pourquoi tout cela compte en IA : le dual des machines à vecteurs de support ne fait intervenir que des produits scalaires, ce qui ouvre la porte aux noyaux, et seuls quelques points y gardent un multiplicateur non nul, les vecteurs de support.
+
+À la fin du cours, vous saurez écrire et vérifier les conditions KKT, et construire un problème dual. Bonne découverte !

@@ -190,3 +190,33 @@ Une SVM à noyau gaussien a 100 % d'exactitude sur l'entraînement, 80 % en vali
 ### Explication
 
 Un grand $\gamma$ rend l'influence de chaque point très locale : le modèle encercle chaque exemple et surapprend. Diminuer $\gamma$ lisse la frontière ; on règle $\gamma$ et $C$ ensemble par validation croisée.
+
+## Question 13
+
+Type : choix unique
+Thème : Noyaux, RKHS et théorème du représentant
+Difficulté : moyen
+
+Que garantit le théorème du représentant pour un problème « perte sur les données + $\lambda\|f\|^2$ » dans un RKHS ?
+
+- [ ] Que la solution est une fonction linéaire.
+- [x] Que la solution est une combinaison des $K(\vec{x}_i, \cdot)$ centrées sur les exemples d'entraînement.
+- [ ] Que la solution passe exactement par tous les points.
+- [ ] Que le problème n'a pas de solution en dimension infinie.
+
+### Explication
+
+La solution s'écrit $f^* = \sum_i \alpha_i K(\vec{x}_i, \cdot)$ : un problème en dimension infinie devient un problème à $n$ inconnues.
+
+## Question 14
+
+Type : vrai ou faux
+Thème : Noyaux, RKHS et théorème du représentant
+Difficulté : moyen
+Réponse : faux
+
+La fonction $K(x, z) = -(x - z)^2$ est un noyau défini positif.
+
+### Explication
+
+Sa matrice de Gram a des valeurs propres négatives (par exemple pour les points 0, 1 et 2) : elle n'est pas semi-définie positive, donc ce n'est pas un noyau.

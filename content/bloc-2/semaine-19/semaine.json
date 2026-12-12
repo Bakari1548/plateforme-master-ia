@@ -22,6 +22,24 @@
       "url": "https://scikit-learn.org/stable/modules/ensemble.html",
       "type": "ARTICLE",
       "langue": "en"
+    },
+    {
+      "titre": "Wikistat — Agrégation de modèles : bagging, forêts aléatoires, boosting, polycopié",
+      "url": "https://www.math.univ-toulouse.fr/~besse/Wikistat/pdf/st-m-app-agreg.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Cnam, RCP209 (Marin Ferecatu) — Méthodes d'agrégation, transparents",
+      "url": "https://cedric.cnam.fr/vertigo/cours/ml2/docs/coursForetsAleatoires-1x2.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Hastie, Tibshirani et Friedman — The Elements of Statistical Learning, chapitres 10, 15 et 16 (boosting, forêts), PDF gratuit",
+      "url": "https://web.stanford.edu/~hastie/Papers/ESLII.pdf",
+      "type": "BOOK",
+      "langue": "en"
     }
   ]
 }

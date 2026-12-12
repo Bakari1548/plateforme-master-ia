@@ -22,6 +22,18 @@
       "url": "https://mml-book.github.io/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Exo7 — Systèmes linéaires et pivot de Gauss, cours PDF avec vidéos",
+      "url": "https://exo7.emath.fr/cours/ch_syslin.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Arnaud Bodin (Université de Lille) — Rang d'une famille de vecteurs, vidéo",
+      "url": "https://pod.univ-lille.fr/exo7/video/2755-matrices-et-applications-lineaires-partie-1-rang-dune-famille-de-vecteurs/",
+      "type": "VIDEO",
+      "langue": "fr"
     }
   ]
 }
