@@ -204,3 +204,34 @@ Les carrés des valeurs singulières d'un jeu de données centré valent 50, 30,
 ### Explication
 
 Le total vaut 100. Les parts cumulées valent 50 %, 80 %, puis 90 % avec la troisième composante.
+
+## Question 14
+
+Type : numérique
+Thème : De la SVD à l’ACP
+Difficulté : moyen
+Réponse : 5
+Tolérance : 0
+
+Une matrice de covariance $2 \times 2$ a pour valeurs propres 8 et 2. On projette les données sur la direction unitaire $\vec{v} = \tfrac{1}{\sqrt{2}}(\vec{e}_1 + \vec{e}_2)$, où $\vec{e}_1$ et $\vec{e}_2$ sont ses vecteurs propres. Quelle est la variance des projections ?
+
+### Explication
+
+$\vec{v}^T S\vec{v} = \sum_i \lambda_i c_i^2 = \tfrac{1}{2} \times 8 + \tfrac{1}{2} \times 2 = 5$, entre la plus petite et la plus grande valeur propre.
+
+## Question 15
+
+Type : choix unique
+Thème : De la SVD à l’ACP
+Difficulté : moyen
+
+On garde les 3 premières composantes d'une ACP dont les valeurs propres valent 6, 3, 2, 1 et 0,5. Que vaut l'erreur de reconstruction moyenne ?
+
+- [ ] 0
+- [ ] 0,5
+- [x] 1,5
+- [ ] 11
+
+### Explication
+
+L'erreur de reconstruction est la somme des valeurs propres jetées : $1 + 0{,}5 = 1{,}5$. Maximiser la variance conservée et minimiser l'erreur sont le même problème.

@@ -2764,6 +2764,189 @@ def xgb_arret_importance():
     enregistrer(fig, S19, "xgb-arret-importance.svg")
 
 
+# ---------------------------------------------------------------- audit du programme (déc. 2026)
+def acp_vins():
+    """Semaine 6, cours 6 : carte des vins et cercle des corrélations."""
+    from sklearn.datasets import load_wine
+    from sklearn.decomposition import PCA
+    from sklearn.preprocessing import StandardScaler
+
+    d = load_wine()
+    Z = StandardScaler().fit_transform(d.data)
+    acp = PCA(n_components=2).fit(Z)
+    signe = np.sign([acp.components_[0][6], acp.components_[1][9]])
+    P = acp.transform(Z) * signe
+    comp = acp.components_ * signe[:, None]
+    corr = comp.T * np.sqrt(acp.explained_variance_)
+    fig, (g, dr) = plt.subplots(1, 2, figsize=(10.5, 4.8))
+    for k, c in enumerate([BLEU, AMBRE, VERT]):
+        g.plot(P[d.target == k, 0], P[d.target == k, 1], "o", color=c, ms=4.5, mew=0, label=f"cépage {k}")
+    g.axhline(0, color=GRILLE, lw=1)
+    g.axvline(0, color=GRILLE, lw=1)
+    r = acp.explained_variance_ratio_
+    g.set_xlabel(f"composante 1 ({100 * r[0]:.1f} %)".replace(".", ","))
+    g.set_ylabel(f"composante 2 ({100 * r[1]:.1f} %)".replace(".", ","))
+    g.legend(frameon=False, fontsize=9.5)
+    noms = {6: ("flavonoïdes", 0, -0.09), 5: ("phénols totaux", 0, 0.1), 11: ("OD280/OD315", 0, -0.08),
+            8: ("proanthocyanidines", 0.02, -0.05), 7: ("phénols non flav.", 0, 0.09),
+            9: ("intensité couleur", 0, 0.08), 0: ("alcool", 0.03, 0.05), 12: ("proline", 0.04, 0.03)}
+    t = np.linspace(0, 2 * np.pi, 200)
+    dr.plot(np.cos(t), np.sin(t), color=DOUX, lw=1)
+    dr.axhline(0, color=GRILLE, lw=1)
+    dr.axvline(0, color=GRILLE, lw=1)
+    for j in range(13):
+        principal = j in noms
+        dr.annotate("", xy=corr[j], xytext=(0, 0),
+                    arrowprops=dict(arrowstyle="-|>", color=BLEU if principal else DOUX, lw=1.4 if principal else 0.8))
+        if principal:
+            nom, dx, dy = noms[j]
+            dr.text(corr[j, 0] + dx + (0.03 if corr[j, 0] >= 0 else -0.03), corr[j, 1] + dy, nom, fontsize=8.5,
+                    color=ENCRE, ha="left" if corr[j, 0] >= 0 else "right", va="center")
+    dr.set_xlim(-1.25, 1.25)
+    dr.set_ylim(-1.15, 1.15)
+    dr.set_aspect("equal")
+    dr.set_xlabel("corrélation avec la composante 1")
+    dr.set_ylabel("corrélation avec la composante 2")
+    fig.tight_layout()
+    enregistrer(fig, S6, "acp-vins.svg")
+
+
+def concentration():
+    """Semaine 10, cours 6 : probabilité exacte d'écart et bornes de Tchebychev et de Hoeffding."""
+    from scipy.stats import binom
+
+    n = 100
+    eps = np.linspace(0.02, 0.3, 120)
+    exacte = [binom.cdf(np.floor(n * (0.5 - e) + 1e-9), n, 0.5) + binom.sf(np.ceil(n * (0.5 + e) - 1e-9) - 1, n, 0.5) for e in eps]
+    tcheb = np.minimum(0.25 / (n * eps**2), 1)
+    hoef = np.minimum(2 * np.exp(-2 * n * eps**2), 1)
+    fig, ax = plt.subplots(figsize=(7.6, 4.4))
+    ax.step(eps, exacte, where="mid", color=ENCRE, lw=2, label="probabilité exacte")
+    ax.plot(eps, hoef, color=BLEU, lw=2.4, label="borne de Hoeffding")
+    ax.plot(eps, tcheb, color=AMBRE, lw=2.4, label="borne de Tchebychev")
+    ax.set_yscale("log")
+    ax.set_ylim(1e-9, 1.5)
+    ax.set_xlabel("écart ε de la fréquence de pile à 0,5 (100 lancers)")
+    ax.set_ylabel("probabilité (échelle logarithmique)")
+    ax.legend(frameon=False, fontsize=10)
+    ax.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S10, "concentration.svg")
+
+
+def dualite():
+    """Semaine 13, cours 6 : géométrie KKT et fonction duale de « min x² + y² sous x + y >= 2 »."""
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    xs = np.linspace(-0.5, 2.5, 300)
+    gx, gy = np.meshgrid(xs, xs)
+    g.contour(gx, gy, gx**2 + gy**2, levels=[0.5, 1, 2, 3, 4.5, 6.5], colors=[DOUX], linewidths=1)
+    g.fill_between(xs, 2 - xs, 2.5, color=VERT, alpha=0.12)
+    g.plot(xs, 2 - xs, color=VERT, lw=2)
+    g.text(1.75, 1.95, "zone permise\nx + y ≥ 2", fontsize=9.5, color=ENCRE, ha="center")
+    g.plot([1], [1], "o", color=ENCRE, ms=7)
+    g.annotate("", xy=(1.45, 1.45), xytext=(1, 1), arrowprops=dict(arrowstyle="-|>", color=AMBRE, lw=2))
+    g.text(1.5, 1.32, "∇f", color=AMBRE, fontsize=11)
+    g.annotate("", xy=(0.6, 0.6), xytext=(1, 1), arrowprops=dict(arrowstyle="-|>", color=BLEU, lw=2))
+    g.text(0.42, 0.72, "∇g", color=BLEU, fontsize=11)
+    g.text(1.05, 0.82, "(1, 1)", fontsize=9.5, color=ENCRE)
+    g.set_xlim(-0.5, 2.5)
+    g.set_ylim(-0.5, 2.5)
+    g.set_aspect("equal")
+    g.set_xlabel("x")
+    g.set_ylabel("y")
+    lam = np.linspace(0, 4, 300)
+    d.plot(lam, 2 * lam - lam**2 / 2, color=BLEU, lw=2.4, label="fonction duale d(λ)")
+    d.axhline(2, color=AMBRE, lw=1.6, ls="--", label="valeur optimale = 2")
+    d.plot([2], [2], "o", color=ENCRE, ms=7)
+    d.text(2.08, 1.72, "λ* = 2", fontsize=10, color=ENCRE)
+    d.set_ylim(-0.2, 2.6)
+    d.set_xlabel("λ")
+    d.legend(frameon=False, fontsize=10, loc="lower center")
+    d.grid(True, color=GRILLE, lw=0.8)
+    fig.tight_layout()
+    enregistrer(fig, S13, "dualite.svg")
+
+
+def dimension_vc():
+    """Semaine 15, cours 6 : les droites pulvérisent 3 points, pas 4."""
+    from itertools import product
+
+    from sklearn.svm import SVC
+
+    pts = np.array([[0.0, 0.0], [1.0, 0.0], [0.4, 0.9]])
+    fig = plt.figure(figsize=(11, 4.4))
+    grille = fig.add_gridspec(2, 6, width_ratios=[1, 1, 1, 1, 0.25, 2.2])
+    for k, etiq in enumerate(product([0, 1], repeat=3)):
+        ax = fig.add_subplot(grille[k // 4, k % 4])
+        etiq = np.array(etiq)
+        for p, e in zip(pts, etiq):
+            ax.plot(*p, "o", color=AMBRE if e else BLEU, ms=8)
+        if 0 < etiq.sum() < 3:
+            svm = SVC(kernel="linear", C=1e6).fit(pts, etiq)
+            w, b = svm.coef_[0], svm.intercept_[0]
+            xs = np.linspace(-0.4, 1.4, 2)
+            if abs(w[1]) > 1e-9:
+                ax.plot(xs, -(w[0] * xs + b) / w[1], color=ENCRE, lw=1.3)
+            else:
+                ax.axvline(-b / w[0], color=ENCRE, lw=1.3)
+        ax.set_xlim(-0.4, 1.4)
+        ax.set_ylim(-0.4, 1.3)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_aspect("equal")
+    ax = fig.add_subplot(grille[:, 5])
+    carre = np.array([[0, 0], [1, 1], [0, 1], [1, 0]])
+    for p, e in zip(carre, [1, 1, 0, 0]):
+        ax.plot(*p, "o", color=AMBRE if e else BLEU, ms=12)
+    ax.text(0.5, -0.38, "aucune droite ne sépare\nces deux couleurs", ha="center", fontsize=10, color=ENCRE)
+    ax.set_xlim(-0.4, 1.4)
+    ax.set_ylim(-0.6, 1.4)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_aspect("equal")
+    fig.text(0.33, 0.97, "3 points : les 8 étiquetages sont réalisables", ha="center", fontsize=11, color=ENCRE)
+    fig.text(0.82, 0.97, "4 points : impossible", ha="center", fontsize=11, color=ENCRE)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    enregistrer(fig, S15, "dimension-vc.svg")
+
+
+def ridge_noyau():
+    """Semaine 18, cours 5 : régression ridge à noyau selon lambda et gamma, et décomposition en bosses."""
+    from sklearn.kernel_ridge import KernelRidge
+    from sklearn.model_selection import train_test_split
+
+    rng = np.random.default_rng(0)
+    x = np.sort(rng.uniform(0, 6, 300))
+    y = np.sin(x) + 0.3 * rng.normal(size=300)
+    X_tr, _, y_tr, _ = train_test_split(x.reshape(-1, 1), y, test_size=0.3, random_state=0)
+    grille = np.linspace(0, 6, 400).reshape(-1, 1)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    g.plot(X_tr[:, 0], y_tr, "o", color=DOUX, ms=3, mew=0, alpha=0.6)
+    for (lam, gm), c, nom in [((10, 1), AMBRE, "λ = 10 : trop régularisé"), ((0.1, 1), BLEU, "λ = 0,1, γ = 1"),
+                              ((1e-4, 30), ROUGE, "λ = 0,0001, γ = 30 : suit le bruit")]:
+        m = KernelRidge(kernel="rbf", gamma=gm, alpha=lam).fit(X_tr, y_tr)
+        g.plot(grille[:, 0], m.predict(grille), color=c, lw=2 if c != ROUGE else 1.2, label=nom)
+    g.set_xlabel("x")
+    g.set_ylabel("y")
+    g.set_ylim(-2.2, 2.2)
+    g.legend(frameon=False, fontsize=9, loc="lower left")
+    g.grid(True, color=GRILLE, lw=0.8)
+    ordre = np.argsort(X_tr[:, 0])
+    petit = ordre[::18]                                   # 12 exemples, pour voir chaque bosse
+    m = KernelRidge(kernel="rbf", gamma=1, alpha=0.1).fit(X_tr[petit], y_tr[petit])
+    alpha = m.dual_coef_.ravel()
+    for a_i, x_i in zip(alpha, X_tr[petit, 0]):
+        d.plot(grille[:, 0], a_i * np.exp(-((grille[:, 0] - x_i) ** 2)), color=DOUX, lw=1)
+    d.plot(X_tr[petit, 0], y_tr[petit], "o", color=ENCRE, ms=4)
+    d.plot(grille[:, 0], m.predict(grille), color=BLEU, lw=2.4, label="f = Σ αᵢ K(xᵢ, ·)")
+    d.set_xlabel("x")
+    d.legend(frameon=False, fontsize=10, loc="lower left")
+    d.grid(True, color=GRILLE, lw=0.8)
+    d.set_title("12 exemples : leurs bosses αᵢ K(xᵢ, ·) et leur somme", fontsize=10.5, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S18, "ridge-noyau.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -2782,5 +2965,10 @@ if __name__ == "__main__":
                    regression_lineaire_residus, regression_polynomiale, chemin_ridge, lasso,
                    frontiere_logistique, softmax_chiffres, matrices_confusion, roc_precision_rappel, desequilibre,
                    knn_frontieres, naif_gaussien, marge_maximale, svm_c, plongement_cercles, svm_rbf_gamma,
-                   arbre_decoupage, foret_frontieres, boosting_etapes, xgb_arret_importance]:
+                   arbre_decoupage, foret_frontieres, boosting_etapes, xgb_arret_importance,
+                   acp_vins,
+                   concentration,
+                   dualite,
+                   dimension_vc,
+                   ridge_noyau]:
         figure()
