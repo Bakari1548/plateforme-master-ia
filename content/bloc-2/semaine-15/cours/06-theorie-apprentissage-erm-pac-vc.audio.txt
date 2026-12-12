@@ -1,0 +1,11 @@
+Pourquoi un modèle trop riche surapprend-il, et combien de données faut-il pour lui faire confiance ? Ce cours donne la réponse de la théorie de l'apprentissage statistique.
+
+On formalisera d'abord ce que fait un algorithme d'apprentissage : il choisit, dans une famille de modèles, celui qui commet le moins d'erreurs sur l'entraînement. C'est la minimisation du risque empirique.
+
+Puis, avec l'inégalité de Hoeffding et la borne de l'union, vues en semaine 10, on démontrera une borne de généralisation : avec une forte probabilité, l'erreur réelle ne dépasse pas l'erreur d'entraînement de plus d'un écart qui décroît comme un sur racine de n, et qui ne dépend que du logarithme du nombre de modèles.
+
+On découvrira la notion d'apprentissage PAC, probablement approximativement correct, puis la dimension de Vapnik et Chervonenkis, qui mesure la richesse d'une famille infinie de modèles. Les droites du plan, par exemple, ont une dimension VC égale à trois.
+
+Enfin, on verra ce que ces bornes expliquent, et ce qu'elles n'expliquent pas encore, comme le succès des très grands réseaux de neurones.
+
+À la fin du cours, vous saurez lire et démontrer une borne de généralisation. Bonne découverte !

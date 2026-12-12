@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="789.84pt" height="324.97pt" viewBox="0 0 789.84 324.97" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 324.97 
+L 789.84 324.97 
+L 789.84 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 10.8 160.27 
+L 120.69 160.27 
+L 120.69 56.48 
+L 10.8 56.48 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_1">
+    <defs>
+     <path id="m3087496308" d="M 0 4 
+C 1.06 4 2.07 3.57 2.82 2.82 
+C 3.57 2.07 4 1.06 4 0 
+C 4 -1.06 3.57 -2.07 2.82 -2.82 
+C 2.07 -3.57 1.06 -4 0 -4 
+C -1.06 -4 -2.07 -3.57 -2.82 -2.82 
+C -3.57 -2.07 -4 -1.06 -4 0 
+C -4 1.06 -3.57 2.07 -2.82 2.82 
+C -2.07 3.57 -1.06 4 0 4 
+z
+" style="stroke: #3d4edb"/>
+    </defs>
+    <g clip-path="url(#p446bf42d3f)">
+     <use xlink:href="#m3087496308" x="35.22" y="135.85" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_2">
+    <g clip-path="url(#p446bf42d3f)">
+     <use xlink:href="#m3087496308" x="96.27" y="135.85" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_3">
+    <g clip-path="url(#p446bf42d3f)">
+     <use xlink:href="#m3087496308" x="59.64" y="80.90" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 10.8 160.27 
+L 10.8 56.48 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 10.8 160.27 
+L 120.69 160.27 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 132.57 160.27 
+L 242.47 160.27 
+L 242.47 56.48 
+L 132.57 56.48 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4"/>
+   <g id="line2d_4">
+    <g clip-path="url(#pb1c8fd6980)">
+     <use xlink:href="#m3087496308" x="156.99" y="135.85" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_5">
+    <g clip-path="url(#pb1c8fd6980)">
+     <use xlink:href="#m3087496308" x="218.05" y="135.85" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_6">
+    <defs>
+     <path id="m51ffcf5b17" d="M 0 4 
+C 1.06 4 2.07 3.57 2.82 2.82 
+C 3.57 2.07 4 1.06 4 0 
+C 4 -1.06 3.57 -2.07 2.82 -2.82 
+C 2.07 -3.57 1.06 -4 0 -4 
+C -1.06 -4 -2.07 -3.57 -2.82 -2.82 
+C -3.57 -2.07 -4 -1.06 -4 0 
+C -4 1.06 -3.57 2.07 -2.82 2.82 
+C -2.07 3.57 -1.06 4 0 4 
+z
+" style="stroke: #c26a12"/>
+    </defs>
+    <g clip-path="url(#pb1c8fd6980)">
+     <use xlink:href="#m51ffcf5b17" x="181.42" y="80.90" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_7">
+    <path d="M 132.57 108.39 
+L 242.47 108.36 
+" clip-path="url(#pb1c8fd6980)" style="fill: none; stroke: #16181d; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 132.57 160.27 
+L 132.57 56.48 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 132.57 160.27 
+L 242.47 160.27 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_8">
+    <path d="M 254.35 160.27 
+L 364.25 160.27 
+L 364.25 56.48 
+L 254.35 56.48 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_5"/>
+   <g id="matplotlib.axis_6"/>
+   <g id="line2d_8">
+    <g clip-path="url(#p0a239a3c9f)">
+     <use xlink:href="#m3087496308" x="278.77" y="135.85" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_9">
+    <g clip-path="url(#p0a239a3c9f)">
+     <use xlink:href="#m51ffcf5b17" x="339.83" y="135.85" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_10">
+    <g clip-path="url(#p0a239a3c9f)">
+     <use xlink:href="#m3087496308" x="303.19" y="80.90" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_11">
+    <path d="M 254.35 259.39 
+L 364.25 12.29 
+" clip-path="url(#p0a239a3c9f)" style="fill: none; stroke: #16181d; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 254.35 160.27 
+L 254.35 56.48 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 254.35 160.27 
+L 364.25 160.27 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_11">
+    <path d="M 376.13 160.27 
+L 486.03 160.27 
+L 486.03 56.48 
+L 376.13 56.48 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_7"/>
+   <g id="matplotlib.axis_8"/>
+   <g id="line2d_12">
+    <g clip-path="url(#p72f5cedc71)">
+     <use xlink:href="#m3087496308" x="400.55" y="135.85" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_13">
+    <g clip-path="url(#p72f5cedc71)">
+     <use xlink:href="#m51ffcf5b17" x="461.60" y="135.85" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_14">
+    <g clip-path="url(#p72f5cedc71)">
+     <use xlink:href="#m51ffcf5b17" x="424.97" y="80.90" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 376.13 53.46 
+L 486.03 218.22 
+" clip-path="url(#p72f5cedc71)" style="fill: none; stroke: #16181d; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 376.13 160.27 
+L 376.13 56.48 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 376.13 160.27 
+L 486.03 160.27 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g id="patch_14">
+    <path d="M 10.8 303.23 
+L 120.69 303.23 
+L 120.69 199.43 
+L 10.8 199.43 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_9"/>
+   <g id="matplotlib.axis_10"/>
+   <g id="line2d_16">
+    <g clip-path="url(#pc2b03088e0)">
+     <use xlink:href="#m51ffcf5b17" x="35.22" y="278.80" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_17">
+    <g clip-path="url(#pc2b03088e0)">
+     <use xlink:href="#m3087496308" x="96.27" y="278.80" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_18">
+    <g clip-path="url(#pc2b03088e0)">
+     <use xlink:href="#m3087496308" x="59.64" y="223.85" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_19">
+    <path d="M 10.8 196.32 
+L 97.16 325.97 
+" clip-path="url(#pc2b03088e0)" style="fill: none; stroke: #16181d; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 10.8 303.23 
+L 10.8 199.43 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 10.8 303.23 
+L 120.69 303.23 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_6">
+   <g id="patch_17">
+    <path d="M 132.57 303.23 
+L 242.47 303.23 
+L 242.47 199.43 
+L 132.57 199.43 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_11"/>
+   <g id="matplotlib.axis_12"/>
+   <g id="line2d_20">
+    <g clip-path="url(#p5773bf96d0)">
+     <use xlink:href="#m51ffcf5b17" x="156.99" y="278.80" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <g clip-path="url(#p5773bf96d0)">
+     <use xlink:href="#m3087496308" x="218.05" y="278.80" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <g clip-path="url(#p5773bf96d0)">
+     <use xlink:href="#m51ffcf5b17" x="181.42" y="223.85" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <path d="M 166.59 325.97 
+L 242.47 155.04 
+" clip-path="url(#p5773bf96d0)" style="fill: none; stroke: #16181d; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 132.57 303.23 
+L 132.57 199.43 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 132.57 303.23 
+L 242.47 303.23 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_7">
+   <g id="patch_20">
+    <path d="M 254.35 303.23 
+L 364.25 303.23 
+L 364.25 199.43 
+L 254.35 199.43 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_13"/>
+   <g id="matplotlib.axis_14"/>
+   <g id="line2d_24">
+    <g clip-path="url(#p301dbb6126)">
+     <use xlink:href="#m51ffcf5b17" x="278.77" y="278.80" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <g clip-path="url(#p301dbb6126)">
+     <use xlink:href="#m51ffcf5b17" x="339.83" y="278.80" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_26">
+    <g clip-path="url(#p301dbb6126)">
+     <use xlink:href="#m3087496308" x="303.19" y="223.85" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_27">
+    <path d="M 254.35 251.31 
+L 364.25 251.34 
+" clip-path="url(#p301dbb6126)" style="fill: none; stroke: #16181d; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 254.35 303.23 
+L 254.35 199.43 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 254.35 303.23 
+L 364.25 303.23 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_8">
+   <g id="patch_23">
+    <path d="M 376.13 303.23 
+L 486.03 303.23 
+L 486.03 199.43 
+L 376.13 199.43 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_15"/>
+   <g id="matplotlib.axis_16"/>
+   <g id="line2d_28">
+    <g clip-path="url(#p6b4955e03a)">
+     <use xlink:href="#m51ffcf5b17" x="400.55" y="278.80" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_29">
+    <g clip-path="url(#p6b4955e03a)">
+     <use xlink:href="#m51ffcf5b17" x="461.60" y="278.80" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_30">
+    <g clip-path="url(#p6b4955e03a)">
+     <use xlink:href="#m51ffcf5b17" x="424.97" y="223.85" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="patch_24">
+    <path d="M 376.13 303.23 
+L 376.13 199.43 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 376.13 303.23 
+L 486.03 303.23 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_9">
+   <g id="patch_26">
+    <path d="M 537.26 314.17 
+L 779.04 314.17 
+L 779.04 45.53 
+L 537.26 45.53 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_17"/>
+   <g id="matplotlib.axis_18"/>
+   <g id="line2d_31">
+    <defs>
+     <path id="mb59af19d31" d="M 0 6 
+C 1.59 6 3.11 5.36 4.24 4.24 
+C 5.36 3.11 6 1.59 6 0 
+C 6 -1.59 5.36 -3.11 4.24 -4.24 
+C 3.11 -5.36 1.59 -6 0 -6 
+C -1.59 -6 -3.11 -5.36 -4.24 -4.24 
+C -5.36 -3.11 -6 -1.59 -6 0 
+C -6 1.59 -5.36 3.11 -4.24 4.24 
+C -3.11 5.36 -1.59 6 0 6 
+z
+" style="stroke: #c26a12"/>
+    </defs>
+    <g clip-path="url(#p3927c49246)">
+     <use xlink:href="#mb59af19d31" x="590.99" y="233.58" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_32">
+    <g clip-path="url(#p3927c49246)">
+     <use xlink:href="#mb59af19d31" x="725.31" y="99.26" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_33">
+    <defs>
+     <path id="mafbc0dc428" d="M 0 6 
+C 1.59 6 3.11 5.36 4.24 4.24 
+C 5.36 3.11 6 1.59 6 0 
+C 6 -1.59 5.36 -3.11 4.24 -4.24 
+C 3.11 -5.36 1.59 -6 0 -6 
+C -1.59 -6 -3.11 -5.36 -4.24 -4.24 
+C -5.36 -3.11 -6 -1.59 -6 0 
+C -6 1.59 -5.36 3.11 -4.24 4.24 
+C -3.11 5.36 -1.59 6 0 6 
+z
+" style="stroke: #3d4edb"/>
+    </defs>
+    <g clip-path="url(#p3927c49246)">
+     <use xlink:href="#mafbc0dc428" x="590.99" y="99.26" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="line2d_34">
+    <g clip-path="url(#p3927c49246)">
+     <use xlink:href="#mafbc0dc428" x="725.31" y="233.58" style="fill: #3d4edb; stroke: #3d4edb"/>
+    </g>
+   </g>
+   <g id="patch_27">
+    <path d="M 537.26 314.17 
+L 537.26 45.53 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 537.26 314.17 
+L 779.04 314.17 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(600.86 272.52)">aucune droite ne sépare</text>
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(614.85 284.62)">ces deux couleurs</text>
+   </g>
+  </g>
+  <g id="text_2">
+   <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="260.28" y="21.45" transform="rotate(-0 260.28 21.45)">3 points : les 8 étiquetages sont réalisables</text>
+  </g>
+  <g id="text_3">
+   <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="648.36" y="21.45" transform="rotate(-0 648.36 21.45)">4 points : impossible</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p446bf42d3f">
+   <rect x="10.8" y="56.48" width="109.89" height="103.79"/>
+  </clipPath>
+  <clipPath id="pb1c8fd6980">
+   <rect x="132.57" y="56.48" width="109.89" height="103.79"/>
+  </clipPath>
+  <clipPath id="p0a239a3c9f">
+   <rect x="254.35" y="56.48" width="109.89" height="103.79"/>
+  </clipPath>
+  <clipPath id="p72f5cedc71">
+   <rect x="376.13" y="56.48" width="109.89" height="103.79"/>
+  </clipPath>
+  <clipPath id="pc2b03088e0">
+   <rect x="10.8" y="199.43" width="109.89" height="103.79"/>
+  </clipPath>
+  <clipPath id="p5773bf96d0">
+   <rect x="132.57" y="199.43" width="109.89" height="103.79"/>
+  </clipPath>
+  <clipPath id="p301dbb6126">
+   <rect x="254.35" y="199.43" width="109.89" height="103.79"/>
+  </clipPath>
+  <clipPath id="p6b4955e03a">
+   <rect x="376.13" y="199.43" width="109.89" height="103.79"/>
+  </clipPath>
+  <clipPath id="p3927c49246">
+   <rect x="537.26" y="45.53" width="241.77" height="268.63"/>
+  </clipPath>
+ </defs>
+</svg>
