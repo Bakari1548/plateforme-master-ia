@@ -1,0 +1,7 @@
+Et si chaque groupe de données était une loi normale, et le groupe de chaque exemple, une variable cachée ? C'est l'idée des mélanges gaussiens.
+
+Le problème : la vraisemblance d'un mélange n'a pas de maximum en formule fermée. Pourtant, si l'on connaissait le groupe de chaque exemple, tout serait simple. L'algorithme EM exploite cette remarque. Il alterne deux étapes : deviner, pour chaque exemple, la probabilité qu'il vienne de chaque groupe, puis réestimer chaque groupe avec ces probabilités. La vraisemblance monte à chaque tour.
+
+On déroulera EM à la main sur six points, puis on verra ce que le mélange apporte par rapport aux K-means : des affectations souples, des groupes en forme d'ellipses, et une densité qui permet de repérer des cas atypiques. On choisira enfin le nombre de composantes avec le critère BIC.
+
+À la fin du cours, vous saurez ajuster, régler et interpréter un mélange gaussien. Bonne découverte !
