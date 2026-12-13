@@ -12,7 +12,7 @@ BLOCS = [
     "Maths pour l'IA",
     "Apprentissage automatique",
     "Deep learning",
-    "IA symbolique",
+    "Raisonnement probabiliste",
     "Modules avancés",
     "MLOps et projet final",
 ]
