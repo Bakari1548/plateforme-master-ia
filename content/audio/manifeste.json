@@ -501,6 +501,26 @@
       "cle": "audio/bloc-2/semaine-19/04-xgboost-lightgbm-pratique-4cc930b0.mp3",
       "sha256": "4cc930b0cb780637b48e30825f705d2a02245f5ba7617319dc58a1507da17714",
       "duree": 55.7
+    },
+    "bloc-2/semaine-20/01-kmeans-hierarchique-dbscan": {
+      "cle": "audio/bloc-2/semaine-20/01-kmeans-hierarchique-dbscan-49809fdb.mp3",
+      "sha256": "49809fdb6c2c6ca05ee96985d54f45fde2916f9ac83188da021b30be491954ff",
+      "duree": 53.3
+    },
+    "bloc-2/semaine-20/02-melanges-gaussiens-em": {
+      "cle": "audio/bloc-2/semaine-20/02-melanges-gaussiens-em-319ad57b.mp3",
+      "sha256": "319ad57b56f76f39a2368123f8be119044ae12f1c7b69b478444e7d70b35c5b8",
+      "duree": 56.0
+    },
+    "bloc-2/semaine-20/03-acp-en-pratique": {
+      "cle": "audio/bloc-2/semaine-20/03-acp-en-pratique-f2dc479d.mp3",
+      "sha256": "f2dc479dec6179025be49dfbc99264c6c4299f7b79ef2b65c6437e4b2c44651e",
+      "duree": 53.0
+    },
+    "bloc-2/semaine-20/04-tsne-et-umap": {
+      "cle": "audio/bloc-2/semaine-20/04-tsne-et-umap-2d03dc25.mp3",
+      "sha256": "2d03dc252ebeaf11159a84fc5cdf88a99b48888e89830f90efcf25edce203f23",
+      "duree": 56.1
     }
   },
   "vitesse": "0.9"
