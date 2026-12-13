@@ -1,0 +1,45 @@
+{
+  "bloc": 2,
+  "numero": 20,
+  "titre": "Apprentissage non supervisé",
+  "objectif": "Trouver une structure dans des données sans étiquettes : regrouper avec les K-means, le clustering hiérarchique, DBSCAN et les mélanges gaussiens (algorithme EM), réduire la dimension avec l’ACP, et visualiser avec t-SNE et UMAP.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Wikistat (INSA Toulouse) — Classification non supervisée : distances, classification hiérarchique, K-means, polycopié",
+      "url": "https://www.math.univ-toulouse.fr/~besse/Wikistat/pdf/st-m-explo-classif.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Université Paris Dauphine-PSL, M1 — Apprentissage non supervisé : k-moyennes et classification ascendante hiérarchique, transparents",
+      "url": "https://www.ceremade.dauphine.fr/%7Eroche/AppStatM1/apprentissage_cours_apprentissage_nonsupervise.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Chloé-Agathe Azencott (Mines Paris-PSL) — Introduction au Machine Learning, chapitres sur la réduction de dimension et le clustering, PDF gratuit",
+      "url": "https://cazencott.info/index.php/pages/Introduction-au-Machine-Learning",
+      "type": "BOOK",
+      "langue": "fr"
+    },
+    {
+      "titre": "Guide de scikit-learn : clustering (K-means, hiérarchique, DBSCAN, HDBSCAN) et évaluation des groupes",
+      "url": "https://scikit-learn.org/stable/modules/clustering.html",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Wattenberg, Viégas et Johnson — How to Use t-SNE Effectively (Distill, 2016), article interactif",
+      "url": "https://distill.pub/2016/misread-tsne/",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Documentation d'UMAP : « How to Use UMAP » et réglage des paramètres",
+      "url": "https://umap-learn.readthedocs.io/en/latest/basic_usage.html",
+      "type": "TOOL",
+      "langue": "en"
+    }
+  ]
+}

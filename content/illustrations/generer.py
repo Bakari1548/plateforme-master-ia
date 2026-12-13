@@ -2947,6 +2947,169 @@ def ridge_noyau():
     enregistrer(fig, S18, "ridge-noyau.svg")
 
 
+S20 = "bloc-2/semaine-20"
+
+
+def clustering_lunes():
+    """Semaine 20, cours 1 : K-means, Ward et DBSCAN sur deux lunes ; silhouette des vins."""
+    from sklearn.cluster import DBSCAN, AgglomerativeClustering, KMeans
+    from sklearn.datasets import load_wine, make_moons
+    from sklearn.metrics import adjusted_rand_score, silhouette_score
+    from sklearn.preprocessing import StandardScaler
+
+    X, y = make_moons(300, noise=0.06, random_state=0)
+    modeles = [
+        ("K-means (K = 2)", KMeans(2, n_init=10, random_state=0).fit_predict(X)),
+        ("hiérarchique, Ward", AgglomerativeClustering(2).fit_predict(X)),
+        ("DBSCAN (ε = 0,2)", DBSCAN(eps=0.2, min_samples=5).fit_predict(X)),
+    ]
+    fig, axes = plt.subplots(1, 4, figsize=(14, 3.6), gridspec_kw={"width_ratios": [1, 1, 1, 1.15]})
+    for ax, (nom, lab) in zip(axes[:3], modeles):
+        for k, c in zip([0, 1, -1], [BLEU, AMBRE, DOUX]):
+            ax.plot(X[lab == k, 0], X[lab == k, 1], "o", color=c, ms=3.5, mew=0)
+        ari = adjusted_rand_score(y, lab)
+        ax.set_title(f"{nom}\nRand ajusté : {ari:.2f}".replace(".", ","), fontsize=10.5, color=ENCRE)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_aspect("equal")
+    Z = StandardScaler().fit_transform(load_wine().data)
+    Ks = range(2, 7)
+    sil = [silhouette_score(Z, KMeans(K, n_init=10, random_state=0).fit_predict(Z)) for K in Ks]
+    ine = [KMeans(K, n_init=10, random_state=0).fit(Z).inertia_ for K in Ks]
+    g = axes[3]
+    g.plot(list(Ks), sil, "o-", color=BLEU, lw=2)
+    g.set_xlabel("nombre de groupes K")
+    g.set_ylabel("silhouette moyenne", color=BLEU)
+    g.set_xticks(list(Ks))
+    g.annotate("maximum : K = 3", (3, sil[1]), xytext=(3.25, sil[1] - 0.002), fontsize=9.5, color=BLEU)
+    d = g.twinx()
+    d.plot(list(Ks), ine, "s--", color=AMBRE, lw=1.5, ms=4)
+    d.set_ylabel("inertie", color=AMBRE)
+    d.spines["right"].set_visible(True)
+    g.set_title("vins standardisés", fontsize=10.5, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S20, "clustering-lunes.svg")
+
+
+def em_melange():
+    """Semaine 20, cours 2 : EM sur six points ; K-means contre mélange sur deux nuages allongés."""
+    from sklearn.cluster import KMeans
+    from sklearn.mixture import GaussianMixture
+
+    def normale(x, m, s):
+        return np.exp(-((x - m) ** 2) / (2 * s * s)) / (s * np.sqrt(2 * np.pi))
+
+    xs = np.array([1, 2, 3, 7, 8, 9])
+    etats = [("départ", (0.5, 2.5, 2.0), (0.5, 6.5, 2.0), ":"),
+             ("itération 1", (0.471, 2.169, 1.356), (0.529, 7.525, 1.769), "--"),
+             ("itération 3", (0.5, 2.0, 0.816), (0.5, 8.0, 0.817), "-")]
+    fig, (g, dr) = plt.subplots(1, 2, figsize=(11, 4.2))
+    t = np.linspace(-1, 11, 400)
+    for nom, a, b, style in etats:
+        g.plot(t, a[0] * normale(t, a[1], a[2]), style, color=BLEU, lw=1.8)
+        g.plot(t, b[0] * normale(t, b[1], b[2]), style, color=AMBRE, lw=1.8, label=nom)
+    g.plot(xs, np.zeros(6), "o", color=ENCRE, ms=7, zorder=3)
+    g.legend(frameon=False, fontsize=9.5, title="composantes", title_fontsize=9.5)
+    g.set_xlabel("x")
+    g.set_ylabel("π · densité")
+    g.set_title("EM sur six points", fontsize=10.5, color=ENCRE)
+
+    rng = np.random.default_rng(0)
+    rot = np.array([[np.cos(0.5), -np.sin(0.5)], [np.sin(0.5), np.cos(0.5)]])
+    A = rng.normal(size=(200, 2)) * [2.5, 0.35] @ rot.T
+    B = rng.normal(size=(200, 2)) * [2.5, 0.35] @ rot.T + [-1.0, 1.8]
+    X = np.vstack([A, B])
+    km = KMeans(2, n_init=10, random_state=0).fit_predict(X)
+    gm = GaussianMixture(2, init_params="random_from_data", n_init=10, random_state=0).fit(X)
+    for k, (c, m) in enumerate([(BLEU, "o"), (AMBRE, "s")]):
+        dr.plot(X[km == k, 0], X[km == k, 1], m, color=c, ms=3, mew=0, alpha=0.55)
+    for mu, cov in zip(gm.means_, gm.covariances_):
+        val, vec = np.linalg.eigh(cov)
+        ang = np.linspace(0, 2 * np.pi, 200)
+        ell = (vec @ (np.sqrt(val)[:, None] * 2 * np.array([np.cos(ang), np.sin(ang)]))).T + mu
+        dr.plot(ell[:, 0], ell[:, 1], color=VERT, lw=2.2)
+    dr.plot([], [], color=VERT, lw=2.2, label="mélange gaussien (ellipses à 2 écarts-types)")
+    dr.plot([], [], "o", color=DOUX, ms=4, label="couleurs : groupes des K-means")
+    dr.legend(frameon=False, fontsize=9, loc="lower right")
+    dr.set_aspect("equal")
+    dr.set_xticks([])
+    dr.set_yticks([])
+    dr.set_title("deux nuages allongés", fontsize=10.5, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S20, "em-melange.svg")
+
+
+def acp_chiffres():
+    """Semaine 20, cours 3 : variance cumulée et reconstructions des chiffres."""
+    from sklearn.datasets import load_digits
+    from sklearn.decomposition import PCA
+    from sklearn.model_selection import train_test_split
+
+    d = load_digits()
+    X_tr, X_te, y_tr, y_te = train_test_split(d.data, d.target, test_size=0.25, random_state=0, stratify=d.target)
+    cumul = np.cumsum(PCA().fit(X_tr).explained_variance_ratio_)
+    fig = plt.figure(figsize=(12, 4.6))
+    g = fig.add_axes([0.06, 0.13, 0.36, 0.78])
+    g.plot(np.arange(1, 65), cumul, color=BLEU, lw=2.2)
+    for seuil in [0.8, 0.9, 0.95]:
+        k = int(np.searchsorted(cumul, seuil) + 1)
+        g.plot([k, k], [0, cumul[k - 1]], ":", color=AMBRE, lw=1.4)
+        g.plot(k, cumul[k - 1], "o", color=AMBRE, ms=6)
+        g.text(k + 1.2, cumul[k - 1] - 0.05, f"{int(seuil * 100)} % : {k}", color=AMBRE, fontsize=9.5, bbox=BOITE)
+    g.set_xlim(0, 64)
+    g.set_ylim(0, 1.02)
+    g.set_xlabel("nombre de composantes")
+    g.set_ylabel("variance expliquée cumulée")
+    g.grid(color=GRILLE, lw=0.6)
+
+    exemples = [np.where(y_te == c)[0][0] for c in [0, 2, 3, 5, 8]]
+    bruit = X_te + np.random.default_rng(0).normal(0, 4, X_te.shape)
+    acp13 = PCA(13).fit(X_tr)
+    lignes = [("original", X_te)]
+    for k in [2, 10, 40]:
+        p = PCA(k).fit(X_tr)
+        lignes.append((f"{k} composantes", p.inverse_transform(p.transform(X_te))))
+    lignes.append(("bruité", bruit))
+    lignes.append(("débruité (13)", acp13.inverse_transform(acp13.transform(bruit))))
+    for r, (nom, M) in enumerate(lignes):
+        for c, i in enumerate(exemples):
+            ax = fig.add_axes([0.55 + c * 0.075, 0.80 - r * 0.145, 0.07, 0.13])
+            ax.imshow(np.clip(M[i], 0, 16).reshape(8, 8), cmap="Greys", vmin=0, vmax=16, interpolation="nearest")
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for s in ax.spines.values():
+                s.set_visible(False)
+            if c == 0:
+                ax.text(-1.2, 3.5, nom, ha="right", va="center", fontsize=9.5, color=ENCRE)
+    enregistrer(fig, S20, "acp-chiffres.svg")
+
+
+def tsne_umap():
+    """Semaine 20, cours 4 : ACP, t-SNE et UMAP sur les chiffres (nécessite umap-learn)."""
+    import umap
+    from sklearn.datasets import load_digits
+    from sklearn.decomposition import PCA
+    from sklearn.manifold import TSNE
+
+    X, y = load_digits(return_X_y=True)
+    cartes = [("ACP", PCA(2).fit_transform(X)),
+              ("t-SNE (perplexité 30)", TSNE(2, perplexity=30, random_state=0).fit_transform(X)),
+              ("UMAP (15 voisins)", umap.UMAP(n_neighbors=15, random_state=0).fit_transform(X))]
+    couleurs = plt.get_cmap("tab10").colors
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4.4))
+    for ax, (nom, E) in zip(axes, cartes):
+        for c in range(10):
+            ax.scatter(E[y == c, 0], E[y == c, 1], s=4, color=couleurs[c], rasterized=True)
+            m = np.median(E[y == c], axis=0)
+            ax.text(m[0], m[1], str(c), fontsize=11, weight="bold", color=ENCRE, ha="center", va="center", bbox=BOITE)
+        ax.set_title(nom, fontsize=11, color=ENCRE)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    fig.tight_layout()
+    with plt.rc_context({"savefig.dpi": 72}):  # nuages de 1 797 points en image : fichier léger
+        enregistrer(fig, S20, "tsne-umap.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -2970,5 +3133,6 @@ if __name__ == "__main__":
                    concentration,
                    dualite,
                    dimension_vc,
-                   ridge_noyau]:
+                   ridge_noyau,
+                   clustering_lunes, em_melange, acp_chiffres, tsne_umap]:
         figure()

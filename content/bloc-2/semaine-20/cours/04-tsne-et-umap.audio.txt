@@ -1,0 +1,9 @@
+Comment dessiner en deux dimensions des données qui en ont soixante-quatre, ou dix mille ? C'est le rôle de t-SNE et d'UMAP, devenus les outils standard pour visualiser des images, des documents ou les représentations d'un réseau de neurones.
+
+Leur idée commune : ne pas chercher à préserver toutes les distances, mais faire en sorte que chaque point garde ses voisins proches. On verra comment t-SNE compare des similarités dans les données et dans la carte, ce que règle la perplexité, et ce qu'UMAP apporte de plus.
+
+On mesurera aussi la qualité d'une carte, en vérifiant que les voisins y sont de vrais voisins.
+
+Surtout, on apprendra à lire ces cartes : ni la taille des groupes, ni les distances entre eux ne sont fiables, et des îlots peuvent apparaître dans du simple bruit.
+
+À la fin du cours, vous saurez produire une carte, la régler et l'interpréter sans vous tromper. Bonne découverte !
