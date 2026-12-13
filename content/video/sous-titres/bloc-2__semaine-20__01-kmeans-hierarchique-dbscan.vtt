@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.925
+Des données sans étiquettes : peut-on y trouver des groupes ?
+
+2
+00:00:04.600 --> 00:00:07.493
+Les K-means fixent un nombre de groupes, ici
+
+3
+00:00:07.593 --> 00:00:10.350
+trois, et placent trois centres au hasard.
+
+4
+00:00:10.433 --> 00:00:13.559
+Chaque point rejoint le centre le plus proche, puis
+
+5
+00:00:13.659 --> 00:00:16.533
+chaque centre devient la moyenne de ses points.
+
+6
+00:00:16.633 --> 00:00:18.558
+On recommence.
+
+7
+00:00:18.633 --> 00:00:22.258
+Les groupes ne bougent plus : l'algorithme s'arrête.
+
+8
+00:00:22.333 --> 00:00:26.737
+Chaque étape fait baisser l'inertie intra-groupe. Mais le résultat
+
+9
+00:00:26.837 --> 00:00:29.808
+dépend du départ : on relance plusieurs fois.
+
+10
+00:00:30.500 --> 00:00:33.915
+Pour choisir le nombre de groupes, on regarde où l'inertie
+
+11
+00:00:34.015 --> 00:00:36.885
+cesse de baisser vite, et où la silhouette est la
+
+12
+00:00:36.985 --> 00:00:40.401
+plus haute. Sur les vins, les deux désignent trois groupes
+
+13
+00:00:40.501 --> 00:00:43.250
+: les trois cépages, retrouvés sans étiquettes.
+
+14
+00:00:43.933 --> 00:00:47.707
+Le clustering hiérarchique fusionne pas à pas les groupes les
+
+15
+00:00:47.807 --> 00:00:51.582
+plus proches. DBSCAN, lui, définit un groupe comme une région
+
+16
+00:00:51.682 --> 00:00:54.758
+dense, et classe les points isolés comme du bruit.
+
+17
+00:00:54.833 --> 00:00:58.791
+Sur deux croissants imbriqués, les K-means coupent tout droit.
+
+18
+00:00:58.891 --> 00:01:01.933
+DBSCAN suit la forme et les sépare parfaitement.
+
+19
+00:01:02.633 --> 00:01:05.165
+À retenir : chaque méthode a sa notion
+
+20
+00:01:05.265 --> 00:01:08.283
+de groupe. Place au cours ! Bonne découverte.

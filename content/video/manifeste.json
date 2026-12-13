@@ -2,10 +2,10 @@
   "baseUrl": "https://pub-9d82b23d00184577978a296622bbd404.r2.dev",
   "items": {
     "bloc-0/semaine-01/01-parcours-et-outils": {
-      "cle": "video/bloc-0/semaine-01/01-parcours-et-outils-05fb60d6.mp4",
-      "sha256": "05fb60d66d432f5160c18284a9b26d366c512fb59e8cf50ccb815aa79b11aeb7",
+      "cle": "video/bloc-0/semaine-01/01-parcours-et-outils-e13c53ce.mp4",
+      "sha256": "e13c53ce3947eaa58bbbed24c2ea4bec3442c29127d6a23cb36da403217e071a",
       "duree": 81.4,
-      "taille": 1296523,
+      "taille": 1300495,
       "sousTitres": "sous-titres/bloc-0__semaine-01__01-parcours-et-outils.vtt"
     },
     "bloc-0/semaine-01/02-test-de-diagnostic": {
@@ -700,6 +700,34 @@
       "duree": 72.6,
       "taille": 1069548,
       "sousTitres": "sous-titres/bloc-2__semaine-19__04-xgboost-lightgbm-pratique.vtt"
+    },
+    "bloc-2/semaine-20/01-kmeans-hierarchique-dbscan": {
+      "cle": "video/bloc-2/semaine-20/01-kmeans-hierarchique-dbscan-9783f9c9.mp4",
+      "sha256": "9783f9c9640b2a35e463605fa4f7322250197cc2c9c4bcf03dc82300fcb26cba",
+      "duree": 69.2,
+      "taille": 1003356,
+      "sousTitres": "sous-titres/bloc-2__semaine-20__01-kmeans-hierarchique-dbscan.vtt"
+    },
+    "bloc-2/semaine-20/02-melanges-gaussiens-em": {
+      "cle": "video/bloc-2/semaine-20/02-melanges-gaussiens-em-023fd8a3.mp4",
+      "sha256": "023fd8a3325ba7b0e9c4804543a9fb3cfe7233860ae4e1bc3f9697f8a773b014",
+      "duree": 69.5,
+      "taille": 995682,
+      "sousTitres": "sous-titres/bloc-2__semaine-20__02-melanges-gaussiens-em.vtt"
+    },
+    "bloc-2/semaine-20/03-acp-en-pratique": {
+      "cle": "video/bloc-2/semaine-20/03-acp-en-pratique-e5fd27bc.mp4",
+      "sha256": "e5fd27bc753b707a853cb64868060790e80941b2b3a25478dd38e606417b764c",
+      "duree": 68.9,
+      "taille": 947097,
+      "sousTitres": "sous-titres/bloc-2__semaine-20__03-acp-en-pratique.vtt"
+    },
+    "bloc-2/semaine-20/04-tsne-et-umap": {
+      "cle": "video/bloc-2/semaine-20/04-tsne-et-umap-0f405297.mp4",
+      "sha256": "0f40529756419bc5e2f697559b6d465ae24ab76d822d82876a57e737c3ed6115",
+      "duree": 68.8,
+      "taille": 946120,
+      "sousTitres": "sous-titres/bloc-2__semaine-20__04-tsne-et-umap.vtt"
     }
   }
 }

@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.461
+Comment dessiner en deux dimensions des
+
+2
+00:00:02.561 --> 00:00:04.825
+données qui en ont soixante-quatre ?
+
+3
+00:00:05.500 --> 00:00:09.377
+L'ACP préserve les grandes distances. t-SNE et UMAP font un
+
+4
+00:00:09.477 --> 00:00:13.355
+autre choix : chaque point doit garder ses voisins proches.
+
+5
+00:00:13.455 --> 00:00:17.400
+Les distances entre points éloignés, elles, sont sacrifiées.
+
+6
+00:00:18.100 --> 00:00:22.102
+t-SNE mesure les similarités avec une gaussienne dans les données,
+
+7
+00:00:22.202 --> 00:00:25.335
+dont la largeur est fixée par la perplexité, et avec
+
+8
+00:00:25.435 --> 00:00:28.567
+une loi de Student dans la carte. Ses queues lourdes
+
+9
+00:00:28.667 --> 00:00:31.800
+laissent de la place aux points modérément éloignés.
+
+10
+00:00:31.866 --> 00:00:35.483
+Puis il déplace les points de la carte pour rapprocher les
+
+11
+00:00:35.583 --> 00:00:40.226
+deux, en minimisant une divergence de Kullback-Leibler. UMAP part, lui, du
+
+12
+00:00:40.326 --> 00:00:43.366
+graphe des plus proches voisins, et va plus vite.
+
+13
+00:00:44.066 --> 00:00:47.594
+Sur les chiffres, t-SNE et UMAP gardent presque tous
+
+14
+00:00:47.694 --> 00:00:51.291
+les voisinages en deux dimensions. L'ACP en est loin.
+
+15
+00:00:51.366 --> 00:00:54.434
+Mais attention à la lecture : la taille d'un groupe
+
+16
+00:00:54.534 --> 00:00:57.787
+et les distances entre groupes ne sont pas fiables. Et
+
+17
+00:00:57.887 --> 00:01:01.141
+une carte peut montrer des îlots dans du simple bruit.
+
+18
+00:01:01.833 --> 00:01:04.338
+À retenir : de belles cartes, à lire
+
+19
+00:01:04.438 --> 00:01:07.883
+avec prudence. Place au cours ! Bonne découverte.
