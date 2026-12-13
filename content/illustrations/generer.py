@@ -3110,6 +3110,232 @@ def tsne_umap():
         enregistrer(fig, S20, "tsne-umap.svg")
 
 
+S21 = "bloc-2/semaine-21"
+
+
+def _annonces():
+    """Les 3 000 annonces de location simulées de la semaine 21 (même code que le cours 1)."""
+    import pandas as pd
+
+    rng = np.random.default_rng(21)
+    n = 3000
+    quartiers = [f"Q{k:02d}" for k in range(1, 41)]
+    niveau = dict(zip(quartiers, rng.normal(0, 0.35, 40)))           # effet du quartier (log)
+    mer = dict(zip(quartiers, rng.uniform(0.2, 12, 40)))             # distance à la mer (km)
+    poids = rng.dirichlet(np.full(40, 0.8))
+    q = rng.choice(quartiers, n, p=poids)
+    pieces = rng.choice([1, 2, 3, 4, 5, 6], n, p=[0.15, 0.3, 0.27, 0.16, 0.08, 0.04])
+    surface = np.round(pieces * rng.normal(22, 5, n) + rng.normal(10, 6, n)).clip(15, 400)
+    etage = rng.choice([0, 1, 2, 3, 4, 5, 6, 7, 8], n, p=[0.25, 0.2, 0.17, 0.13, 0.1, 0.06, 0.04, 0.03, 0.02])
+    ascenseur = np.where(etage >= 3, rng.random(n) < 0.6, rng.random(n) < 0.1).astype(int)
+    meuble = (rng.random(n) < 0.25).astype(int)
+    clim = (rng.random(n) < 0.45).astype(int)
+    mois = rng.integers(1, 13, n)
+    dist = np.array([mer[k] for k in q]) + rng.normal(0, 0.3, n).clip(-0.15, None)
+    log_loyer = (11.7 + np.array([niveau[k] for k in q]) + 0.85 * np.log(surface / 60)
+                 + 0.25 * meuble + 0.08 * clim - 0.025 * dist
+                 + np.where(etage >= 4, np.where(ascenseur == 1, 0.06, -0.12), 0)
+                 + 0.05 * np.cos(2 * np.pi * (mois - 1) / 12)          # annonces plus chères en janvier
+                 + rng.normal(0, 0.18, n))
+    annonces = pd.DataFrame({
+        "quartier": q, "surface": surface, "pieces": pieces, "etage": etage, "ascenseur": ascenseur,
+        "meuble": meuble, "climatisation": clim, "distance_mer": dist.round(2), "mois": mois,
+        "loyer": np.round(np.exp(log_loyer), -3),
+    })
+    # la surface manque plus souvent dans les petites annonces bon marché
+    p_manque = np.where(annonces["loyer"] < annonces["loyer"].quantile(0.3), 0.3, 0.06)
+    annonces.loc[rng.random(n) < p_manque, "surface"] = np.nan
+    annonces["annonceur"] = [f"A{k:04d}" for k in rng.integers(0, 1500, n)]   # identifiant de l'agence ou du particulier
+    return annonces
+
+
+def _boosting_annonces(**reglages):
+    from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    from sklearn.model_selection import KFold
+    from sklearn.pipeline import Pipeline
+    from sklearn.preprocessing import TargetEncoder
+
+    num = ["surface", "pieces", "etage", "ascenseur", "meuble", "climatisation", "distance_mer", "mois"]
+    p = Pipeline([
+        ("prep", ColumnTransformer([("num", "passthrough", num), ("q", TargetEncoder(cv=KFold(5, shuffle=True, random_state=0)), ["quartier"])])),
+        ("hgb", HistGradientBoostingRegressor(max_iter=300, random_state=0, **reglages)),
+    ])
+    return TransformedTargetRegressor(p, func=np.log, inverse_func=np.exp)
+
+
+def preparation_gains():
+    """Semaine 21, cours 1 : ce que rapporte chaque choix de préparation (valeurs calculées dans le cours)."""
+    etapes = [
+        ("prédire le loyer médian", 68988, DOUX),
+        ("Ridge, sans le quartier", 48854, BLEU),
+        ("+ quartier en one-hot", 32502, BLEU),
+        ("+ indicateur de surface manquante", 32177, BLEU),
+        ("+ cible en logarithme", 29792, BLEU),
+        ("+ log(surface), mois cyclique", 26606, BLEU),
+        ("gradient boosting (cible encodée, log)", 25999, AMBRE),
+    ]
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    y = np.arange(len(etapes))[::-1]
+    for yi, (nom, v, c) in zip(y, etapes):
+        ax.barh(yi, v, color=c, height=0.62)
+        ax.text(v + 800, yi, f"{v:,}".replace(",", " "), va="center", fontsize=10, color=ENCRE)
+    ax.set_yticks(y)
+    ax.set_yticklabels([e[0] for e in etapes], fontsize=10)
+    ax.set_xlabel("erreur absolue moyenne, validation croisée à 5 plis (FCFA)")
+    ax.set_xlim(0, 78000)
+    ax.grid(axis="x", color=GRILLE, lw=0.6)
+    fig.tight_layout()
+    enregistrer(fig, S21, "preparation-gains.svg")
+
+
+def recherche_hyperparametres():
+    """Semaine 21, cours 2 : grille contre hasard ; meilleur score selon le nombre d'essais (nécessite optuna)."""
+    import optuna
+    from scipy.stats import loguniform, randint
+    from sklearn.model_selection import KFold, RandomizedSearchCV, cross_val_score, train_test_split
+
+    optuna.logging.set_verbosity(optuna.logging.WARNING)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(12, 4.6), gridspec_kw={"width_ratios": [1, 1.25]})
+    grille = [(x, y) for x in (0.17, 0.5, 0.83) for y in (0.17, 0.5, 0.83)]
+    hasard = np.random.default_rng(1).uniform(0.05, 0.95, (9, 2))
+    f = lambda x: np.exp(-((x - 0.62) ** 2) / 0.01)  # noqa: E731
+    xs = np.linspace(0, 1, 200)
+    for decal, pts, coul, nom in [(0, grille, AMBRE, "grille : 3 valeurs"), (1.25, hasard, BLEU, "hasard : 9 valeurs")]:
+        for x, y in pts:
+            g.plot(decal + x, y, "o", color=coul, ms=7)
+            g.plot([decal + x, decal + x], [-0.12, -0.04], color=coul, lw=2.5)
+        g.add_patch(plt.Rectangle((decal, 0), 1, 1, fill=False, ec=DOUX))
+        g.plot(decal + xs, -0.45 + 0.3 * f(xs), color=VERT, lw=1.6)
+        g.text(decal + 0.5, 1.07, nom, ha="center", color=coul, fontsize=11)
+    g.text(1.125, -0.6, "hyperparamètre important →   (en vert : l'effet sur le score)", ha="center", fontsize=9.5, color=ENCRE)
+    g.text(-0.08, 0.5, "hyperparamètre\nsans effet", ha="right", va="center", fontsize=9.5, color=ENCRE)
+    g.set_xlim(-0.45, 2.35)
+    g.set_ylim(-0.7, 1.2)
+    g.axis("off")
+
+    a = _annonces()
+    X = a.drop(columns=["loyer", "annonceur"])
+    X_tr, X_te, y_tr, y_te = train_test_split(X, a["loyer"], test_size=0.25, random_state=0)
+    cv = KFold(5, shuffle=True, random_state=0)
+    P = "regressor__hgb__"
+    lois = {P + "learning_rate": loguniform(0.01, 0.5), P + "max_leaf_nodes": randint(4, 128),
+            P + "min_samples_leaf": randint(2, 150), P + "l2_regularization": loguniform(1e-4, 10)}
+    r = RandomizedSearchCV(_boosting_annonces(), lois, n_iter=60, cv=cv, scoring="neg_mean_absolute_error",
+                           random_state=0, n_jobs=2).fit(X_tr, y_tr)
+    alea = -r.cv_results_["mean_test_score"]
+
+    def objectif(essai):
+        m = _boosting_annonces(
+            learning_rate=essai.suggest_float("lr", 0.01, 0.5, log=True), max_leaf_nodes=essai.suggest_int("f", 4, 128),
+            min_samples_leaf=essai.suggest_int("m", 2, 150), l2_regularization=essai.suggest_float("l2", 1e-4, 10, log=True))
+        return -cross_val_score(m, X_tr, y_tr, cv=cv, scoring="neg_mean_absolute_error").mean()
+
+    etude = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=0))
+    etude.optimize(objectif, n_trials=60)
+    tpe = np.array([t.value for t in etude.trials])
+    k = np.arange(1, 61)
+    d.plot(k, np.minimum.accumulate(alea), color=BLEU, lw=2.2, label="recherche aléatoire")
+    d.plot(k, np.minimum.accumulate(tpe), color=VERT, lw=2.2, label="Optuna (TPE)")
+    d.axhline(27736, color=DOUX, ls=":", lw=1.5)
+    d.text(60, 27736 + 120, "réglages par défaut", ha="right", fontsize=9.5, color=ENCRE)
+    d.axhline(25384, color=AMBRE, ls="--", lw=1.5)
+    d.text(60, 25384 + 120, "meilleure grille (27 essais)", ha="right", fontsize=9.5, color=AMBRE)
+    d.set_xlabel("nombre d'essais")
+    d.set_ylabel("meilleure erreur de validation croisée (FCFA)")
+    d.set_ylim(25000, 30500)
+    d.legend(frameon=False, loc="upper right", bbox_to_anchor=(1, 0.9))
+    d.grid(color=GRILLE, lw=0.6)
+    fig.tight_layout()
+    enregistrer(fig, S21, "recherche-hyperparametres.svg")
+
+
+def dependance_partielle():
+    """Semaine 21, cours 3 : dépendance partielle (surface avec courbes ICE, mois, distance à la mer)."""
+    from sklearn.inspection import partial_dependence
+    from sklearn.model_selection import train_test_split
+
+    a = _annonces()
+    X = a.drop(columns=["loyer", "annonceur"]).astype({"mois": float})
+    X_tr, X_te, y_tr, y_te = train_test_split(X, a["loyer"], test_size=0.25, random_state=0)
+    m = _boosting_annonces(learning_rate=0.165, max_leaf_nodes=4, min_samples_leaf=40, l2_regularization=0.0005).fit(X_tr, y_tr)
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4))
+    surf = np.linspace(25, 160, 28)
+    res = partial_dependence(m, X_tr, ["surface"], custom_values={"surface": surf}, kind="both")
+    ice = res["individual"][0][np.random.default_rng(0).choice(len(X_tr), 60, replace=False)]
+    for c in ice:
+        axes[0].plot(surf, c / 1000, color=BLEU, alpha=0.12, lw=0.8)
+    axes[0].plot(surf, res["average"][0] / 1000, color=BLEU, lw=2.6)
+    axes[0].set_xlabel("surface (m²)")
+    axes[0].set_ylim(0, 600)
+    mois = np.arange(1, 13, dtype=float)
+    pm = partial_dependence(m, X_tr, ["mois"], custom_values={"mois": mois}, kind="average")["average"][0]
+    axes[1].plot(mois, pm / 1000, "o-", color=VERT, lw=2.2)
+    axes[1].set_xticks(range(1, 13))
+    axes[1].set_xlabel("mois de l'annonce")
+    dist = np.linspace(0.5, 12, 24)
+    pdist = partial_dependence(m, X_tr, ["distance_mer"], custom_values={"distance_mer": dist}, kind="average")["average"][0]
+    axes[2].plot(dist, pdist / 1000, color=AMBRE, lw=2.4, label="dépendance partielle du modèle")
+    vrai = pdist[0] * np.exp(-0.025 * (dist - dist[0]))
+    axes[2].plot(dist, vrai / 1000, ":", color=ENCRE, lw=2, label="vraie relation simulée (−2,5 % par km)")
+    axes[2].legend(frameon=False, fontsize=9, loc="lower left")
+    axes[2].set_xlabel("distance à la mer (km)")
+    axes[2].set_ylim(100, 180)
+    for ax in axes:
+        ax.set_ylabel("loyer prédit moyen (milliers de FCFA)")
+        ax.grid(color=GRILLE, lw=0.6)
+    fig.tight_layout()
+    enregistrer(fig, S21, "dependance-partielle.svg")
+
+
+def graines_appariees():
+    """Semaine 21, cours 4 : erreurs de test de deux modèles sur 10 graines de découpage."""
+    from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
+    from sklearn.impute import SimpleImputer
+    from sklearn.linear_model import RidgeCV
+    from sklearn.metrics import mean_absolute_error
+    from sklearn.model_selection import train_test_split
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+    a = _annonces()
+    X = a.drop(columns=["loyer", "annonceur"])
+    X["log_surface"] = np.log(X["surface"])
+    X["mois_cos"] = np.cos(2 * np.pi * (X["mois"] - 1) / 12)
+    X["mois_sin"] = np.sin(2 * np.pi * (X["mois"] - 1) / 12)
+    cols = ["log_surface", "pieces", "etage", "ascenseur", "meuble", "climatisation", "distance_mer", "mois_cos", "mois_sin"]
+
+    def ridge():
+        prep = ColumnTransformer([
+            ("num", make_pipeline(SimpleImputer(strategy="median", add_indicator=True), StandardScaler()), cols),
+            ("q", OneHotEncoder(handle_unknown="ignore"), ["quartier"]),
+        ])
+        return TransformedTargetRegressor(make_pipeline(prep, RidgeCV(alphas=np.logspace(-3, 3, 13))), func=np.log, inverse_func=np.exp)
+
+    res = []
+    for s in range(10):
+        X_tr, X_te, y_tr, y_te = train_test_split(X, a["loyer"], test_size=0.25, random_state=s)
+        b = _boosting_annonces(learning_rate=0.165, max_leaf_nodes=4, min_samples_leaf=40, l2_regularization=0.0005)
+        res.append((mean_absolute_error(y_te, b.fit(X_tr, y_tr).predict(X_te)),
+                    mean_absolute_error(y_te, ridge().fit(X_tr, y_tr).predict(X_te))))
+    res = np.array(res) / 1000
+    fig, ax = plt.subplots(figsize=(6.5, 4.6))
+    for u, v in res:
+        ax.plot([0, 1], [u, v], color=BLEU, lw=1.6, alpha=0.8)
+        ax.plot(0, u, "o", color=VERT, ms=7)
+        ax.plot(1, v, "o", color=AMBRE, ms=7)
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(["gradient boosting", "Ridge"], fontsize=11)
+    ax.set_xlim(-0.3, 1.3)
+    ax.set_ylabel("erreur de test (milliers de FCFA)")
+    d = res[:, 1] - res[:, 0]
+    ax.set_title(f"10 graines : la Ridge perd {int((d > 0).sum())} fois sur 10, de {d.mean():.1f} millier de FCFA en moyenne".replace(".", ","),
+                 fontsize=10.5, color=ENCRE)
+    ax.grid(axis="y", color=GRILLE, lw=0.6)
+    fig.tight_layout()
+    enregistrer(fig, S21, "graines-appariees.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -3134,5 +3360,6 @@ if __name__ == "__main__":
                    dualite,
                    dimension_vc,
                    ridge_noyau,
-                   clustering_lunes, em_melange, acp_chiffres, tsne_umap]:
+                   clustering_lunes, em_melange, acp_chiffres, tsne_umap,
+                   preparation_gains, recherche_hyperparametres, dependance_partielle, graines_appariees]:
         figure()

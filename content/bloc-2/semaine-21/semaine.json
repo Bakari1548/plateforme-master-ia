@@ -1,0 +1,45 @@
+{
+  "bloc": 2,
+  "numero": 21,
+  "titre": "Préparation, réglage, interprétation et reproductibilité",
+  "objectif": "Passer d’un modèle qui marche à un modèle propre, réglé, explicable et reproductible : encoder et construire les variables dans un pipeline sans fuite, régler les hyperparamètres avec un budget raisonnable, expliquer un modèle sans confondre association et cause, et rendre chaque résultat reproductible.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Lino Galiana et Romain Avouac (ENSAE, Insee) — Mise en production des projets de data science : bonnes pratiques, structure des projets, reproductibilité",
+      "url": "https://ensae-reproductibilite.github.io/website/",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Lino Galiana (ENSAE, Insee) — Python pour la data science, partie modélisation : préparation, pipelines, évaluation",
+      "url": "https://pythonds.linogaliana.fr/",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "scikit-learn — Pièges courants et bonnes pratiques : fuites de données, prétraitement, contrôle du hasard",
+      "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Bergstra et Bengio — Random Search for Hyper-Parameter Optimization (JMLR, 2012)",
+      "url": "https://jmlr.org/papers/v13/bergstra12a.html",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Documentation d'Optuna : optimisation bayésienne des hyperparamètres",
+      "url": "https://optuna.readthedocs.io/en/stable/",
+      "type": "TOOL",
+      "langue": "en"
+    },
+    {
+      "titre": "Christoph Molnar — Interpretable Machine Learning, livre en ligne gratuit (permutation, dépendance partielle, valeurs de Shapley et leurs limites)",
+      "url": "https://christophm.github.io/interpretable-ml-book/",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

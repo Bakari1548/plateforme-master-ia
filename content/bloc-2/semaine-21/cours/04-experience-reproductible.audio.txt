@@ -1,0 +1,9 @@
+« Ça marchait hier. » C'est la phrase la plus coûteuse d'un projet de machine learning. Ce cours vous apprend à l'éviter.
+
+Un résultat peut changer pour quatre raisons : le hasard, les données, le code et l'environnement. On verra comment fixer les graines, identifier les données par leur empreinte, noter le commit Git qui a produit un résultat, et figer les versions des bibliothèques.
+
+On verra aussi qu'un résultat parfaitement reproductible dépend encore de choix arbitraires, comme la graine du découpage. Il faut donc rapporter une moyenne et une variabilité, et comparer les modèles sur les mêmes découpages.
+
+Enfin, on tiendra un journal d'expériences, et l'on sauvegardera un modèle avec tout ce qu'il faut pour le réutiliser.
+
+À la fin du cours, vos résultats seront crédibles, parce que n'importe qui pourra les refaire. Bonne découverte !
