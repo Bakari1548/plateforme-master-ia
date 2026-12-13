@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.600
+« Ça marchait hier. » Comment éviter cette phrase ?
+
+2
+00:00:04.266 --> 00:00:07.694
+Un résultat peut changer pour quatre raisons : le hasard,
+
+3
+00:00:07.794 --> 00:00:11.407
+les données, le code et l'environnement. À chacune sa parade
+
+4
+00:00:11.507 --> 00:00:15.182
+: fixer les graines, noter l'empreinte des données, le commit
+
+5
+00:00:15.282 --> 00:00:18.091
+Git, et les versions exactes des bibliothèques.
+
+6
+00:00:18.766 --> 00:00:22.116
+Même reproductible, un résultat dépend de la graine du
+
+7
+00:00:22.216 --> 00:00:25.886
+découpage. Sur dix graines, l'erreur varie plus que l'écart
+
+8
+00:00:25.986 --> 00:00:29.272
+entre deux modèles. Mais en comparant les modèles sur
+
+9
+00:00:29.372 --> 00:00:32.466
+les mêmes découpages, la Ridge perd à chaque fois.
+
+10
+00:00:33.133 --> 00:00:35.701
+Enfin, tenez un journal : une ligne par
+
+11
+00:00:35.801 --> 00:00:38.643
+expérience, avec tout ce qu'il faut pour la
+
+12
+00:00:38.743 --> 00:00:43.158
+refaire. Et sauvegardez le pipeline complet, préparation comprise.
+
+13
+00:00:43.833 --> 00:00:47.004
+À retenir : un résultat qu'on ne sait pas refaire
+
+14
+00:00:47.104 --> 00:00:50.208
+ne vaut rien. Place au cours ! Bonne découverte.

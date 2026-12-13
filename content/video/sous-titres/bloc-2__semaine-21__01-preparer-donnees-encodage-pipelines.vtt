@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.368
+Avant de choisir un modèle, préparez bien vos données
+
+2
+00:00:03.468 --> 00:00:05.725
+: c'est souvent là que tout se joue.
+
+3
+00:00:06.400 --> 00:00:10.704
+Prenons trois mille annonces de location. Le quartier compte beaucoup,
+
+4
+00:00:10.804 --> 00:00:13.977
+mais c'est un texte. Encodé par un simple numéro, il
+
+5
+00:00:14.077 --> 00:00:17.563
+n'aide presque pas un modèle linéaire. En one-hot, ou par
+
+6
+00:00:17.663 --> 00:00:21.025
+le loyer moyen du quartier, l'erreur baisse d'un tiers.
+
+7
+00:00:21.100 --> 00:00:25.653
+Attention : calculer soi-même la moyenne de la cible par catégorie
+
+8
+00:00:25.753 --> 00:00:30.800
+est une fuite. Utilisez TargetEncoder, qui procède par ajustement croisé.
+
+9
+00:00:31.466 --> 00:00:36.525
+Ensuite, construisez des variables. Un indicateur pour les surfaces manquantes, car
+
+10
+00:00:36.625 --> 00:00:41.063
+elles manquent surtout dans les petites annonces. Le loyer en logarithme.
+
+11
+00:00:41.163 --> 00:00:44.295
+Le logarithme de la surface, et le mois placé sur un
+
+12
+00:00:44.395 --> 00:00:47.341
+cercle, pour que décembre soit voisin de janvier.
+
+13
+00:00:47.433 --> 00:00:49.799
+Bien préparée, la régression Ridge
+
+14
+00:00:49.899 --> 00:00:52.483
+rejoint presque le gradient boosting.
+
+15
+00:00:53.166 --> 00:00:56.337
+À retenir : de bonnes variables valent souvent un
+
+16
+00:00:56.437 --> 00:00:59.741
+meilleur modèle. Place au cours ! Bonne découverte.
