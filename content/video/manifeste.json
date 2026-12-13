@@ -728,6 +728,34 @@
       "duree": 68.8,
       "taille": 946120,
       "sousTitres": "sous-titres/bloc-2__semaine-20__04-tsne-et-umap.vtt"
+    },
+    "bloc-2/semaine-21/01-preparer-donnees-encodage-pipelines": {
+      "cle": "video/bloc-2/semaine-21/01-preparer-donnees-encodage-pipelines-0a4a9b4c.mp4",
+      "sha256": "0a4a9b4c13ea059c8f2fbccdca8eece91e68493420f56af3d838c4673eea609c",
+      "duree": 60.6,
+      "taille": 884068,
+      "sousTitres": "sous-titres/bloc-2__semaine-21__01-preparer-donnees-encodage-pipelines.vtt"
+    },
+    "bloc-2/semaine-21/02-recherche-hyperparametres": {
+      "cle": "video/bloc-2/semaine-21/02-recherche-hyperparametres-522414e4.mp4",
+      "sha256": "522414e4abcc6e6b252568d18d3ea56d85d4ad07c586e66e093b18205b76584b",
+      "duree": 55.9,
+      "taille": 778156,
+      "sousTitres": "sous-titres/bloc-2__semaine-21__02-recherche-hyperparametres.vtt"
+    },
+    "bloc-2/semaine-21/03-interpreter-modele-causes": {
+      "cle": "video/bloc-2/semaine-21/03-interpreter-modele-causes-cdd542bb.mp4",
+      "sha256": "cdd542bbdf0fd8ed1cf5be5290663f0217443ed2e13219b683a2870beb358014",
+      "duree": 68.7,
+      "taille": 953874,
+      "sousTitres": "sous-titres/bloc-2__semaine-21__03-interpreter-modele-causes.vtt"
+    },
+    "bloc-2/semaine-21/04-experience-reproductible": {
+      "cle": "video/bloc-2/semaine-21/04-experience-reproductible-b38da606.mp4",
+      "sha256": "b38da606a53d64450c27c96ba38b74bf1359a688f9a3fc51f8b6299c877d8ae8",
+      "duree": 51.1,
+      "taille": 732344,
+      "sousTitres": "sous-titres/bloc-2__semaine-21__04-experience-reproductible.vtt"
     }
   }
 }

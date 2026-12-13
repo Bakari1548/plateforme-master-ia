@@ -1,0 +1,7 @@
+Taux d'apprentissage, taille des arbres, régularisation : presque tous les modèles ont des réglages à choisir avant l'entraînement. Comment trouver les bons, sans y passer des jours ?
+
+Ce cours compare quatre stratégies sur les annonces de location : la recherche en grille, la recherche aléatoire, les divisions successives, qui éliminent tôt les mauvais réglages, et l'optimisation bayésienne avec la bibliothèque Optuna, qui apprend des essais passés. On verra pourquoi le hasard bat souvent la grille, et pourquoi on tire les taux à l'échelle logarithmique.
+
+On verra aussi un piège : le meilleur score de validation est toujours un peu optimiste. La validation croisée imbriquée permet d'estimer honnêtement la performance de toute la procédure.
+
+À la fin du cours, vous saurez régler un modèle avec un budget raisonnable, et sans vous mentir. Bonne découverte !
