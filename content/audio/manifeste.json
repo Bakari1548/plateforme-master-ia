@@ -656,6 +656,41 @@
       "cle": "audio/bloc-3/semaine-27/04-augmentation-donnees-ce9994e4.mp3",
       "sha256": "ce9994e458ae3fc8119937427a033b77731874af9d218d75ae5202aaa831d9cf",
       "duree": 47.7
+    },
+    "bloc-3/semaine-28/01-modeles-pre-entraines": {
+      "cle": "audio/bloc-3/semaine-28/01-modeles-pre-entraines-082ef212.mp3",
+      "sha256": "082ef21241891bfad9e66a96375326f6da1148a68018acca6c7679e84000fc16",
+      "duree": 48.6
+    },
+    "bloc-3/semaine-28/02-extraction-caracteristiques": {
+      "cle": "audio/bloc-3/semaine-28/02-extraction-caracteristiques-c51d3724.mp3",
+      "sha256": "c51d37245b14ffad3c278368496ae7e54c7d767886207cfdc474a5b8b4f1e81d",
+      "duree": 49.0
+    },
+    "bloc-3/semaine-28/03-fine-tuning": {
+      "cle": "audio/bloc-3/semaine-28/03-fine-tuning-32d04852.mp3",
+      "sha256": "32d048522ac5ad48c872b4c8824c77a7c74747292929e12485568414cc3ff94f",
+      "duree": 48.7
+    },
+    "bloc-3/semaine-29/01-series-temporelles-validation-temps": {
+      "cle": "audio/bloc-3/semaine-29/01-series-temporelles-validation-temps-84ff07b0.mp3",
+      "sha256": "84ff07b07804dd3212807626f423135003bd5c8f541a71d66fea4ad0b096c593",
+      "duree": 48.9
+    },
+    "bloc-3/semaine-29/02-modeles-autoregressifs-arima": {
+      "cle": "audio/bloc-3/semaine-29/02-modeles-autoregressifs-arima-e8ec8e1c.mp3",
+      "sha256": "e8ec8e1c40c8573e70eff00d4993c4623fadd7b4b1ef57d809234bdd6005b67c",
+      "duree": 50.0
+    },
+    "bloc-3/semaine-29/03-embeddings-mots": {
+      "cle": "audio/bloc-3/semaine-29/03-embeddings-mots-78a37444.mp3",
+      "sha256": "78a374440ff5079a72c1178214ca81e0b5507dcfd97dfcfb9c0a13f42235336e",
+      "duree": 48.2
+    },
+    "bloc-3/semaine-29/04-reseaux-recurrents-lstm-gru": {
+      "cle": "audio/bloc-3/semaine-29/04-reseaux-recurrents-lstm-gru-bbef35ec.mp3",
+      "sha256": "bbef35ec47df99358dbd1d289b2d856b5086cf3fe681cd22ab67e9ae9e514812",
+      "duree": 49.6
     }
   },
   "vitesse": "0.9"
