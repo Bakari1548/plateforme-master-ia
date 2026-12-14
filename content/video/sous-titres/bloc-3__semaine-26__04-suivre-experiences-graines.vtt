@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.050
+L'apprentissage profond est une science expérimentale.
+
+2
+00:00:04.733 --> 00:00:09.206
+Initialisation, ordre des lots, dropout, découpage, calculs sur GPU
+
+3
+00:00:09.306 --> 00:00:12.278
+: autant de sources de hasard. Avec les mêmes
+
+4
+00:00:12.378 --> 00:00:16.783
+graines, sur processeur, on retrouve exactement les mêmes nombres.
+
+5
+00:00:17.466 --> 00:00:21.122
+Mais reproductible ne veut pas dire représentatif. Le même
+
+6
+00:00:21.222 --> 00:00:25.591
+réseau, avec dix graines, varie de quatre-vingt-dix-sept virgule huit
+
+7
+00:00:25.691 --> 00:00:29.542
+à quatre-vingt-dix-huit virgule sept pour cent. Un écart plus
+
+8
+00:00:29.642 --> 00:00:32.391
+petit ne se lit pas sur une seule exécution.
+
+9
+00:00:33.066 --> 00:00:37.496
+La méthode : journaliser chaque expérience, changer une variable à la
+
+10
+00:00:37.596 --> 00:00:42.749
+fois, comparer sur plusieurs graines avec des différences appariées, choisir sur
+
+11
+00:00:42.849 --> 00:00:45.966
+la validation, et mesurer le test une seule fois.
+
+12
+00:00:46.666 --> 00:00:49.624
+À retenir : distinguer un vrai progrès d'une
+
+13
+00:00:49.724 --> 00:00:52.891
+fluctuation. Place au cours ! Bonne découverte.

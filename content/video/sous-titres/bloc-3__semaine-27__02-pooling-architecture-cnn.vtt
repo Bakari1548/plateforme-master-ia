@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.650
+Une convolution seule ne fait pas un réseau : assemblons les pièces.
+
+2
+00:00:05.333 --> 00:00:09.608
+Le max pooling garde le maximum de chaque bloc de deux pixels
+
+3
+00:00:09.708 --> 00:00:13.983
+sur deux. Il divise la taille par deux, sans aucun paramètre.
+
+4
+00:00:14.666 --> 00:00:18.710
+Un réseau convolutif enchaîne convolutions et poolings : la taille
+
+5
+00:00:18.810 --> 00:00:22.477
+de l'image diminue pendant que le nombre de canaux augmente.
+
+6
+00:00:22.577 --> 00:00:25.491
+Puis des couches denses donnent les dix classes.
+
+7
+00:00:26.166 --> 00:00:30.513
+À taille égale, le réseau convolutif fait deux fois moins d'erreurs
+
+8
+00:00:30.613 --> 00:00:35.358
+que le perceptron multicouche. Il résiste mieux aux images décalées, sans
+
+9
+00:00:35.458 --> 00:00:39.141
+y être insensible : à trois pixels, lui aussi s'effondre.
+
+10
+00:00:39.833 --> 00:00:43.084
+À retenir : un CNN est conçu pour les images,
+
+11
+00:00:43.184 --> 00:00:46.733
+et ça se voit. Place au cours ! Bonne découverte.
