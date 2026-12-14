@@ -3335,6 +3335,165 @@ def graines_appariees():
     fig.tight_layout()
     enregistrer(fig, S21, "graines-appariees.svg")
 
+import os  # noqa: E402
+import pandas as pd  # noqa: E402
+
+
+S22 = "bloc-2/semaine-22"
+WPDX_CSV = os.environ.get("WPDX_CSV", "wpdx_enhanced.csv")  # fichier HDX « Water Point Data Exchange (SLE) », non versionné
+
+
+def _points_eau_2016():
+    """Inventaire 2016 préparé comme au cours 2 de la semaine 22 (nécessite le fichier HDX)."""
+    import pandas as pd
+
+    brut = pd.read_csv(WPDX_CSV, skiprows=[1], low_memory=False)
+    points = brut[(brut["dataset_title"] == "Ministry of Water Resources_Sierra Leone_2016")
+                  & brut["status_id"].isin(["Yes", "No"])].copy()
+    points["en_panne"] = (points["status_id"] == "No").astype(int)
+    points.loc[(points["install_year"] < 1950) | (points["install_year"] > 2016), "install_year"] = np.nan
+    return points.reset_index(drop=True)
+
+
+def _modeles_points_eau():
+    from sklearn.compose import ColumnTransformer
+    from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+    from sklearn.impute import SimpleImputer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
+
+    num = ["lat_deg", "lon_deg", "install_year", "local_population", "assigned_population",
+           "distance_to_primary", "distance_to_secondary", "distance_to_tertiary", "distance_to_city", "distance_to_town"]
+    cat = ["water_source_clean", "water_tech_clean", "management_clean", "installer",
+           "clean_adm1", "clean_adm2", "clean_adm3", "is_urban"]
+    logistique = make_pipeline(
+        ColumnTransformer([
+            ("num", make_pipeline(SimpleImputer(strategy="median", add_indicator=True), StandardScaler()), num),
+            ("cat", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=20), cat),
+        ]),
+        LogisticRegression(max_iter=3000),
+    )
+    ordinal = ColumnTransformer([("num", "passthrough", num),
+                                 ("cat", OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=-1), cat)])
+    foret = make_pipeline(ordinal, SimpleImputer(strategy="median"),
+                          RandomForestClassifier(n_estimators=300, min_samples_leaf=5, n_jobs=-1, random_state=0))
+    idx = list(range(len(num), len(num) + len(cat)))
+    boosting = make_pipeline(ordinal, HistGradientBoostingClassifier(categorical_features=idx, random_state=0))
+    return num, cat, {"logistique": logistique, "forêt": foret, "boosting": boosting}
+
+
+def gain_visites():
+    """Semaine 22, cours 1 : part des pannes trouvées selon la part de points visités."""
+    from sklearn.model_selection import StratifiedGroupKFold, cross_val_predict
+
+    p = _points_eau_2016()
+    num, cat, modeles = _modeles_points_eau()
+    X = p[num + cat].copy()
+    X[cat] = X[cat].astype(str)
+    y = p["en_panne"].to_numpy()
+    cv = StratifiedGroupKFold(5, shuffle=True, random_state=0)
+    score = cross_val_predict(modeles["logistique"], X, y, cv=cv, groups=p["clean_adm3"], method="predict_proba")[:, 1]
+    district = np.zeros(len(y))
+    for tr, te in cv.split(X, y, p["clean_adm3"]):
+        taux = pd.Series(y[tr]).groupby(p["clean_adm2"].to_numpy()[tr]).mean()
+        district[te] = p["clean_adm2"].iloc[te].map(taux).fillna(y[tr].mean()).to_numpy()
+    fig, ax = plt.subplots(figsize=(7.5, 4.8))
+    parts = np.arange(1, len(y) + 1) / len(y)
+    for s, nom, c in [(score, "régression logistique", BLEU), (district, "taux du district", AMBRE)]:
+        ordre = np.argsort(-s, kind="stable")
+        ax.plot(parts, np.cumsum(y[ordre]) / y.sum(), color=c, lw=2.2, label=nom)
+    ax.plot([0, 1], [0, 1], ":", color=DOUX, lw=1.8, label="hasard")
+    k = int(round(0.2 * len(y)))
+    r = y[np.argsort(-score, kind="stable")[:k]].sum() / y.sum()
+    ax.axvline(0.2, color=ENCRE, lw=1, ls="--")
+    ax.plot(0.2, r, "o", color=BLEU, ms=7)
+    ax.text(0.23, r - 0.13, f"20 % des points visités :\n{r * 100:.0f} % des pannes trouvées", fontsize=10, color=BLEU, bbox=BOITE)
+    ax.set_xlabel("part des points visités (du plus au moins risqué)")
+    ax.set_ylabel("part des pannes trouvées")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.legend(frameon=False, loc="lower right")
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.set_title("Inventaire 2016, validation par chefferie", fontsize=10.5, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S22, "gain-visites.svg")
+
+
+def pannes_exploration():
+    """Semaine 22, cours 2 : part de points en panne par district, gestionnaire, technologie et âge."""
+    p = _points_eau_2016()
+    moyenne = p["en_panne"].mean()
+    p["age"] = pd.cut(2016 - p["install_year"], [-1, 2, 5, 10, 20, 100],
+                      labels=["0-2 ans", "3-5 ans", "6-10 ans", "11-20 ans", "plus de 20 ans"])
+    noms_gestion = {"Community Management": "communautaire", "Private Operator/Delegated Management": "opérateur privé",
+                    "School Management": "école", "No Management": "aucun", "Direct Government Operation": "État",
+                    "Health Care Facility": "centre de santé", "Other Institutional Management": "autre institution"}
+    p["gestion"] = p["management_clean"].map(noms_gestion)
+    noms_tech = {"Hand Pump - India Mark": "pompe India Mark", "Public Tapstand": "borne-fontaine",
+                 "Hand Pump - Kardia": "pompe Kardia", "Hand Pump": "pompe (non précisée)", "Hydram Pump": "bélier hydraulique",
+                 "Hand Pump - PB Mark II": "pompe PB Mark II", "Hand Pump - Rope": "pompe à corde"}
+    p["tech"] = p["water_tech_clean"].map(noms_tech)
+    fig, axes = plt.subplots(1, 4, figsize=(16, 5.2), gridspec_kw={"width_ratios": [1.15, 1, 1, 0.8]})
+    for ax, col, titre in zip(axes, ["clean_adm2", "gestion", "tech", "age"], ["district", "gestionnaire", "technologie", "âge du point"]):
+        t = p.groupby(col, observed=True)["en_panne"].agg(["mean", "size"])
+        t = t[t["size"] >= 100]
+        if col != "age":
+            t = t.sort_values("mean")
+        ax.barh(range(len(t)), t["mean"] * 100, color=BLEU, height=0.65)
+        ax.set_yticks(range(len(t)))
+        ax.set_yticklabels(t.index, fontsize=9.5)
+        if col == "age":
+            ax.invert_yaxis()
+        ax.axvline(moyenne * 100, color=AMBRE, lw=1.6, ls="--")
+        ax.set_title(titre, fontsize=11, color=ENCRE)
+        ax.set_xlabel("% en panne")
+        ax.set_xlim(0, 55)
+        ax.grid(axis="x", color=GRILLE, lw=0.6)
+    axes[0].text(moyenne * 100 + 0.8, -0.9, "moyenne 27 %", color=AMBRE, fontsize=9)
+    fig.tight_layout()
+    enregistrer(fig, S22, "pannes-exploration.svg")
+
+
+def comparaison_schemas():
+    """Semaine 22, cours 3 : PR-AUC moyenne des références et des modèles selon le schéma de validation."""
+    from sklearn.metrics import average_precision_score
+    from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
+
+    p = _points_eau_2016()
+    num, cat, modeles = _modeles_points_eau()
+    X = p[num + cat].copy()
+    X[cat] = X[cat].astype(str)
+    y = p["en_panne"].to_numpy()
+    resultats = {}
+    for schema, cv, groupes in [("validation aléatoire", StratifiedKFold(5, shuffle=True, random_state=0), None),
+                                ("validation par chefferie", StratifiedGroupKFold(5, shuffle=True, random_state=0), p["clean_adm3"])]:
+        sc = {k: [] for k in ["hasard", "taux du district", "logistique", "forêt", "boosting"]}
+        for pli, (tr, te) in enumerate(cv.split(X, y, groupes)):
+            taux = pd.Series(y[tr]).groupby(p["clean_adm2"].to_numpy()[tr]).mean()
+            sc["hasard"].append(average_precision_score(y[te], np.random.default_rng(pli).random(len(te))))
+            sc["taux du district"].append(average_precision_score(y[te], p["clean_adm2"].iloc[te].map(taux).fillna(y[tr].mean())))
+            for nom, m in modeles.items():
+                sc[nom].append(average_precision_score(y[te], m.fit(X.iloc[tr], y[tr]).predict_proba(X.iloc[te])[:, 1]))
+        resultats[schema] = {k: (np.mean(v), np.std(v)) for k, v in sc.items()}
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True)
+    couleurs = [DOUX, AMBRE, BLEU, VERT, VERT]
+    for ax, (schema, r) in zip(axes, resultats.items()):
+        noms = list(r)
+        ax.bar(range(5), [r[n][0] for n in noms], yerr=[r[n][1] for n in noms], color=couleurs, capsize=4, width=0.65)
+        for i, n in enumerate(noms):
+            ax.text(i, r[n][0] + r[n][1] + 0.012, f"{r[n][0]:.2f}".replace(".", ","), ha="center", fontsize=10, color=ENCRE)
+        ax.axhline(y.mean(), color=ENCRE, ls=":", lw=1.4)
+        ax.set_xticks(range(5))
+        ax.set_xticklabels(noms, fontsize=10)
+        ax.set_title(schema, fontsize=11.5, color=ENCRE)
+        ax.set_ylim(0, 0.72)
+        ax.grid(axis="y", color=GRILLE, lw=0.6)
+    axes[0].set_ylabel("PR-AUC moyenne (5 plis, ± écart-type)")
+    axes[0].text(-0.45, y.mean() + 0.012, "proportion de pannes", ha="left", fontsize=9, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S22, "comparaison-schemas.svg")
+
 
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
@@ -3361,5 +3520,6 @@ if __name__ == "__main__":
                    dimension_vc,
                    ridge_noyau,
                    clustering_lunes, em_melange, acp_chiffres, tsne_umap,
-                   preparation_gains, recherche_hyperparametres, dependance_partielle, graines_appariees]:
+                   preparation_gains, recherche_hyperparametres, dependance_partielle, graines_appariees,
+                   gain_visites, pannes_exploration, comparaison_schemas]:
         figure()
