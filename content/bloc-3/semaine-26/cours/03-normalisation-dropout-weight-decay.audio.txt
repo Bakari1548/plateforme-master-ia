@@ -1,0 +1,7 @@
+Normalisation, dropout, pénalité des poids : presque tous les réseaux modernes en contiennent. Ce cours explique ce qu'ils font, et ce qu'ils ne font pas.
+
+La normalisation par lots recentre les activations à chaque couche : vous verrez qu'elle suffit à faire apprendre le réseau de dix couches que l'initialisation par défaut laissait au hasard. Le dropout éteint des neurones au hasard pendant l'entraînement, et la pénalité des poids les rétrécit, avec une subtilité pour Adam : il faut utiliser AdamW.
+
+On les mettra à l'épreuve sur un cas de surapprentissage, avec seulement deux cents images. Le résultat est instructif : elles aident peu, et six fois plus de données aident bien davantage.
+
+À la fin du cours, vous saurez choisir le bon remède, et mesurer s'il marche. Bonne découverte !

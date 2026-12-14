@@ -1,0 +1,7 @@
+L'apprentissage profond est une science expérimentale. Ce dernier cours de la semaine vous apprend à mener des expériences dont les conclusions tiennent.
+
+On listera toutes les sources de hasard d'un entraînement, et l'on verra comment les fixer avec des graines. Puis on entraînera dix fois le même réseau en ne changeant que la graine : l'exactitude varie de près d'un point. Un écart plus petit entre deux réglages ne se lit donc pas sur une seule exécution.
+
+On apprendra ensuite à journaliser chaque expérience, à comparer des réglages avec des différences appariées, et à organiser une série d'essais : une variable à la fois, des budgets égaux, la validation pour choisir et le test une seule fois.
+
+À la fin du cours, vous saurez distinguer un vrai progrès d'une fluctuation. Bonne découverte !
