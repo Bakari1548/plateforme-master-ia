@@ -556,6 +556,26 @@
       "cle": "audio/bloc-2/semaine-22/03-reference-comparer-modeles-58a023d8.mp3",
       "sha256": "58a023d8052b8d647c2fa32fb099d94148727f180d48bf53c18c479046ec4efe",
       "duree": 51.2
+    },
+    "bloc-2/semaine-23/01-analyser-erreurs-interpreter": {
+      "cle": "audio/bloc-2/semaine-23/01-analyser-erreurs-interpreter-000d06b6.mp3",
+      "sha256": "000d06b6c52af19ded75b3e888580ec82698db62e97835f67fbab1a26c7e5000",
+      "duree": 51.1
+    },
+    "bloc-2/semaine-23/02-rediger-rapport-technique": {
+      "cle": "audio/bloc-2/semaine-23/02-rediger-rapport-technique-e8e1db03.mp3",
+      "sha256": "e8e1db037f5df1a0a974360015030171f81f4fbee9d890ffacd5e8018eccb767",
+      "duree": 49.2
+    },
+    "bloc-2/semaine-23/03-preparer-examen-presentation": {
+      "cle": "audio/bloc-2/semaine-23/03-preparer-examen-presentation-868a91aa.mp3",
+      "sha256": "868a91aaff317557de9dbc9c958194dcda653751d05dd368deeeb0b27bdee9da",
+      "duree": 48.3
+    },
+    "bloc-2/semaine-23/04-examen-blanc-corrige": {
+      "cle": "audio/bloc-2/semaine-23/04-examen-blanc-corrige-c3746550.mp3",
+      "sha256": "c3746550834d401e27f9d41c74d3dfd89905447a68acb8d9a39bb62af596578b",
+      "duree": 56.8
     }
   },
   "vitesse": "0.9"

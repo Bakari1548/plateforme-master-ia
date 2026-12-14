@@ -3495,6 +3495,130 @@ def comparaison_schemas():
     enregistrer(fig, S22, "comparaison-schemas.svg")
 
 
+S23 = "bloc-2/semaine-23"
+
+
+def _scores_sans_position():
+    """Semaine 23 : prédictions hors pli (par chefferie) de la logistique sans latitude, longitude ni chefferie."""
+    from sklearn.model_selection import StratifiedGroupKFold, cross_val_predict
+    from sklearn.base import clone
+
+    p = _points_eau_2016()
+    num, cat, modeles = _modeles_points_eau()
+    num = [c for c in num if c not in ("lat_deg", "lon_deg")]
+    cat = [c for c in cat if c != "clean_adm3"]
+    modele = clone(modeles["logistique"]).set_params(columntransformer__transformers=[
+        ("num", modeles["logistique"][0].transformers[0][1], num),
+        ("cat", modeles["logistique"][0].transformers[1][1], cat)])
+    X = p[num + cat].copy()
+    X[cat] = X[cat].astype(str)
+    cv = StratifiedGroupKFold(5, shuffle=True, random_state=0)
+    p["score"] = cross_val_predict(modele, X, p["en_panne"], cv=cv, groups=p["clean_adm3"], method="predict_proba")[:, 1]
+    return p
+
+
+def equite_districts():
+    """Semaine 23, cours 1 : visites et pannes trouvées par district, selon la règle de répartition."""
+    p = _scores_sans_position()
+    k = int(round(0.2 * len(p)))
+    p["national"] = False
+    p.loc[p["score"].rank(ascending=False, method="first") <= k, "national"] = True
+    p["district"] = False
+    for _, idx in p.groupby("clean_adm2").groups.items():
+        sous = p.loc[idx]
+        kk = int(round(0.2 * len(sous)))
+        p.loc[sous["score"].rank(ascending=False, method="first").loc[lambda r: r <= kk].index, "district"] = True
+    t = p.groupby("clean_adm2").apply(lambda d: pd.Series({
+        "part": d["national"].mean() * 100,
+        "national": d.loc[d["national"], "en_panne"].sum() / d["en_panne"].sum() * 100,
+        "par_district": d.loc[d["district"], "en_panne"].sum() / d["en_panne"].sum() * 100,
+    })).sort_values("part")
+    fig, (g, d) = plt.subplots(1, 2, figsize=(13, 5.6), sharey=True)
+    y = np.arange(len(t))
+    g.barh(y, t["part"], color=BLEU, height=0.65)
+    g.axvline(20, color=AMBRE, lw=1.6, ls="--")
+    g.text(20.8, len(t) - 0.6, "20 % en moyenne", color=AMBRE, fontsize=9.5)
+    g.set_yticks(y)
+    g.set_yticklabels(t.index, fontsize=10)
+    g.set_xlabel("% des points du district visités")
+    g.set_title("règle nationale : où vont les visites", fontsize=11.5, color=ENCRE)
+    g.grid(axis="x", color=GRILLE, lw=0.6)
+    h = 0.38
+    d.barh(y + h / 2, t["national"], height=h, color=BLEU, label="règle nationale (34 % au total)")
+    d.barh(y - h / 2, t["par_district"], height=h, color=VERT, label="20 % par district (31 % au total)")
+    d.set_xlabel("% des pannes du district trouvées")
+    d.set_title("pannes trouvées dans chaque district", fontsize=11.5, color=ENCRE)
+    d.set_xlim(0, 75)
+    d.grid(axis="x", color=GRILLE, lw=0.6)
+    d.legend(loc="lower right", fontsize=9.5, frameon=False)
+    fig.tight_layout()
+    enregistrer(fig, S23, "equite-districts.svg")
+
+
+def plan_rapport():
+    """Semaine 23, cours 2 : le plan d'un rapport technique en pyramide inversée, et ses lecteurs."""
+    from matplotlib.patches import FancyBboxPatch
+
+    sections = ["résumé pour décideur", "question et contexte", "données, provenance et licence", "méthode",
+                "résultats avec incertitude", "limites et risques", "recommandations", "annexes et reproductibilité"]
+    lecteurs = [("décideur", 0, 1, AMBRE), ("technicien", 2, 6, BLEU), ("vous dans six mois", 7, 7, VERT)]
+    fig, ax = plt.subplots(figsize=(11, 6.2))
+    n = len(sections)
+    for i, s in enumerate(sections):
+        largeur = 7.6 - 0.62 * i
+        y = n - 1 - i
+        couleur = AMBRE if i <= 1 or i == 6 else (VERT if i == 7 else BLEU)
+        ax.add_patch(FancyBboxPatch((-largeur / 2, y - 0.38), largeur, 0.76, boxstyle="round,pad=0.02,rounding_size=0.12",
+                                    fc="white", ec=couleur, lw=1.8))
+        ax.text(0, y, f"{i + 1}. {s}", ha="center", va="center", fontsize=12, color=ENCRE)
+    for nom, debut, fin, couleur in lecteurs:
+        y1, y2 = n - 1 - debut + 0.35, n - 1 - fin - 0.35
+        ax.plot([4.6, 4.6], [y2, y1], color=couleur, lw=3, solid_capstyle="round")
+        ax.text(4.85, (y1 + y2) / 2, nom, va="center", fontsize=12, color=couleur)
+    ax.text(4.85, n - 1 - 6, "(et décideur)", va="center", fontsize=10, color=AMBRE)
+    ax.annotate("", xy=(-4.6, -0.4), xytext=(-4.6, n - 0.6),
+                arrowprops={"arrowstyle": "-|>", "color": DOUX, "lw": 1.6})
+    ax.text(-4.85, (n - 1) / 2, "du plus lu au plus détaillé", rotation=90, va="center", ha="center", fontsize=11, color=DOUX)
+    ax.set_xlim(-5.3, 7.4)
+    ax.set_ylim(-0.7, n - 0.3)
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S23, "plan-rapport.svg")
+
+
+def fil_rouge_bloc2():
+    """Semaine 23, cours 3 : la chaîne d'un projet d'apprentissage, semaine par semaine."""
+    from matplotlib.patches import FancyBboxPatch
+
+    etapes = [("cadrer la décision", "22"), ("découper sans fuite", "15"), ("choisir la métrique", "17"),
+              ("comparer\ndes modèles\nrégularisés", "16, 18, 19"), ("régler dans\nun pipeline", "21"),
+              ("interpréter sans\nconfondre causes", "21"), ("rapporter avec\nl'incertitude", "23")]
+    fig, ax = plt.subplots(figsize=(13, 4.4))
+    xs = np.arange(len(etapes)) * 1.85
+    for i, ((nom, sem), x) in enumerate(zip(etapes, xs)):
+        couleur = AMBRE if i in (0, 6) else BLEU
+        ax.add_patch(FancyBboxPatch((x - 0.8, 0.55), 1.6, 1.2, boxstyle="round,pad=0.02,rounding_size=0.12",
+                                    fc="white", ec=couleur, lw=1.8))
+        ax.text(x, 1.25, nom, ha="center", va="center", fontsize=10, color=ENCRE)
+        ax.text(x, 0.75, f"semaine {sem}" if "," not in sem else f"semaines {sem}", ha="center", va="center", fontsize=9, color=DOUX)
+        if i < len(etapes) - 1:
+            ax.annotate("", xy=(x + 1.03, 1.15), xytext=(x + 0.82, 1.15),
+                        arrowprops={"arrowstyle": "-|>", "color": DOUX, "lw": 1.4})
+    xe = xs[1]
+    ax.add_patch(FancyBboxPatch((xe - 0.8, -0.85), 1.6, 0.9, boxstyle="round,pad=0.02,rounding_size=0.12",
+                                fc="white", ec=VERT, lw=1.8))
+    ax.text(xe, -0.22, "explorer\nsans étiquettes", ha="center", va="center", fontsize=9.5, color=ENCRE)
+    ax.text(xe, -0.68, "semaine 20", ha="center", va="center", fontsize=9, color=DOUX)
+    ax.annotate("", xy=(xe, 0.53), xytext=(xe, 0.07), arrowprops={"arrowstyle": "-|>", "color": VERT, "lw": 1.4})
+    ax.text(xs[-1], 2.05, "un modèle ne vaut que par son évaluation honnête pour l'usage prévu",
+            ha="right", fontsize=11, color=AMBRE, style="italic")
+    ax.set_xlim(xs[0] - 1, xs[-1] + 1)
+    ax.set_ylim(-1, 2.35)
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S23, "fil-rouge-bloc2.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -3521,5 +3645,8 @@ if __name__ == "__main__":
                    ridge_noyau,
                    clustering_lunes, em_melange, acp_chiffres, tsne_umap,
                    preparation_gains, recherche_hyperparametres, dependance_partielle, graines_appariees,
-                   gain_visites, pannes_exploration, comparaison_schemas]:
+                   gain_visites, pannes_exploration, comparaison_schemas,
+                   equite_districts,
+                   plan_rapport,
+                   fil_rouge_bloc2]:
         figure()

@@ -777,6 +777,34 @@
       "duree": 53.8,
       "taille": 723906,
       "sousTitres": "sous-titres/bloc-2__semaine-22__03-reference-comparer-modeles.vtt"
+    },
+    "bloc-2/semaine-23/01-analyser-erreurs-interpreter": {
+      "cle": "video/bloc-2/semaine-23/01-analyser-erreurs-interpreter-76ffdd26.mp4",
+      "sha256": "76ffdd266d7dd7a39b5fa943bb76d8628f6c88c0bf4103ad0cb457747146cc2d",
+      "duree": 52.2,
+      "taille": 775568,
+      "sousTitres": "sous-titres/bloc-2__semaine-23__01-analyser-erreurs-interpreter.vtt"
+    },
+    "bloc-2/semaine-23/02-rediger-rapport-technique": {
+      "cle": "video/bloc-2/semaine-23/02-rediger-rapport-technique-2228481c.mp4",
+      "sha256": "2228481cc33f3e8545b31b1796cb56c7a31cba8fb3d5ecb2d87db4d960969fd5",
+      "duree": 51.9,
+      "taille": 718429,
+      "sousTitres": "sous-titres/bloc-2__semaine-23__02-rediger-rapport-technique.vtt"
+    },
+    "bloc-2/semaine-23/03-preparer-examen-presentation": {
+      "cle": "video/bloc-2/semaine-23/03-preparer-examen-presentation-88e1137f.mp4",
+      "sha256": "88e1137fe547efbc5ef06c8fb8346323af9d06be980d64183c97e8bf0583cdb0",
+      "duree": 51.9,
+      "taille": 719183,
+      "sousTitres": "sous-titres/bloc-2__semaine-23__03-preparer-examen-presentation.vtt"
+    },
+    "bloc-2/semaine-23/04-examen-blanc-corrige": {
+      "cle": "video/bloc-2/semaine-23/04-examen-blanc-corrige-36585bd6.mp4",
+      "sha256": "36585bd6a63f72326f2912206613f72843a903df86f4bb4a04b7ea20d1e222bd",
+      "duree": 46.0,
+      "taille": 644491,
+      "sousTitres": "sous-titres/bloc-2__semaine-23__04-examen-blanc-corrige.vtt"
     }
   }
 }
