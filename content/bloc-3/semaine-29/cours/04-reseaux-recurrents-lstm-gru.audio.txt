@@ -1,0 +1,7 @@
+Les réseaux récurrents lisent une séquence pas à pas, en gardant un état qui résume ce qu'ils ont vu. Ce cours présente le RNN simple, puis le LSTM et le GRU.
+
+On verra pourquoi le RNN simple oublie vite : son gradient s'évanouit le long de la séquence. On le mesurera, et l'on verra comment les portes du LSTM, en particulier la porte d'oubli bien initialisée, laissent passer l'information sur de longues distances.
+
+Puis on mettra un LSTM et un GRU à l'épreuve sur le prix du mil. Sans précaution, ils surapprennent et font moins bien que la prévision naïve. Avec l'arrêt précoce, ils la rejoignent, sans la battre.
+
+À la fin du cours, vous saurez construire un réseau récurrent dans PyTorch, et savoir quand il en vaut la peine. Bonne découverte !

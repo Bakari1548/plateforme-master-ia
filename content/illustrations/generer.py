@@ -4482,6 +4482,183 @@ def fine_tuning_comparaison():
     enregistrer(fig, S28, "fine-tuning-comparaison.svg")
 
 
+S29 = "bloc-3/semaine-29"
+WFP_CSV = os.environ.get("WFP_CSV", "wfp_food_prices_sen.csv")  # fichier HDX « Senegal - Food Prices » (PAM), non versionné
+
+
+def _mil_kaolack():
+    """Prix mensuel du mil au détail à Kaolack, préparé comme au cours 1 de la semaine 29 (nécessite le fichier HDX)."""
+    prix = pd.read_csv(WFP_CSV, skiprows=[1])
+    prix["date"] = pd.to_datetime(prix["date"])
+    mil = (prix[(prix["commodity"] == "Millet") & (prix["market"] == "Kaolack")]
+           .groupby("date")["price"].mean())
+    mil.index = mil.index.to_period("M")
+    return mil.reindex(pd.period_range(mil.index.min(), mil.index.max(), freq="M")).interpolate()
+
+
+def serie_mil_kaolack():
+    """Semaine 29, cours 1 : la série, avec la période de test (36 derniers mois)."""
+    serie = _mil_kaolack()
+    dates = serie.index.to_timestamp()
+    fig, ax = plt.subplots(figsize=(12, 4.6))
+    ax.axvspan(dates[-36], dates[-1], color=GRILLE, alpha=0.8, lw=0)
+    ax.text(dates[-18], 490, "test : 36 derniers mois", ha="center", fontsize=10, color=DOUX)
+    ax.plot(dates, serie.values, color=BLEU, lw=1.8)
+    sommet = serie.idxmax()
+    ax.annotate(f"{serie.max():.0f} FCFA ({sommet.strftime('%m/%Y')})", xy=(sommet.to_timestamp(), serie.max()),
+                xytext=(dates[120], 440), fontsize=10, color=ENCRE, arrowprops={"arrowstyle": "->", "color": DOUX})
+    ax.set_ylabel("prix du mil (FCFA/kg)")
+    ax.set_ylim(100, 520)
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.set_title("mil au détail, marché de Kaolack, chaque mois (PAM, HDX)", fontsize=11, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S29, "serie-mil-kaolack.svg")
+
+
+def validation_temporelle():
+    """Semaine 29, cours 1 : validation croisée aléatoire contre validation en avançant (5 plis)."""
+    from sklearn.model_selection import KFold, TimeSeriesSplit
+
+    n = 60
+    fig, axes = plt.subplots(2, 1, figsize=(11, 5.4))
+    for ax, titre, plis in [(axes[0], "validation croisée aléatoire (KFold mélangé)", KFold(5, shuffle=True, random_state=0).split(np.arange(n))),
+                            (axes[1], "validation en avançant (TimeSeriesSplit)", TimeSeriesSplit(5).split(np.arange(n)))]:
+        for k, (entr, val) in enumerate(plis):
+            role = np.full(n, -1)
+            role[entr], role[val] = 0, 1
+            debuts = np.flatnonzero(np.diff(np.r_[-2, role]) != 0)
+            for d, f in zip(debuts, np.r_[debuts[1:], n]):
+                if role[d] >= 0:
+                    ax.broken_barh([(d, f - d)], (k - 0.3, 0.6), color=AMBRE if role[d] else BLEU, alpha=1 if role[d] else 0.75, lw=0)
+        ax.set_yticks(range(5))
+        ax.set_yticklabels([f"pli {k + 1}" for k in range(5)], fontsize=9.5)
+        ax.invert_yaxis()
+        ax.set_xlim(0, n)
+        ax.set_xticks([])
+        ax.set_title(titre, fontsize=11, color=ENCRE, loc="left")
+        ax.spines["left"].set_visible(False)
+    axes[1].set_xlabel("temps (mois) →")
+    axes[0].bar([0], [0], color=BLEU, alpha=0.75, label="entraînement")
+    axes[0].bar([0], [0], color=AMBRE, label="validation")
+    axes[0].legend(fontsize=10, frameon=False, loc="upper right", bbox_to_anchor=(1, 1.32), ncol=2)
+    fig.tight_layout()
+    enregistrer(fig, S29, "validation-temporelle.svg")
+
+
+def acf_pacf():
+    """Semaine 29, cours 2 : ACF et PACF des prix et de leurs variations, sur les 202 mois d'entraînement."""
+    from statsmodels.tsa.stattools import acf, pacf
+
+    y = _mil_kaolack().to_numpy()[:-36]
+    retards = np.arange(1, 25)
+    fig, axes = plt.subplots(2, 2, figsize=(12, 6.2), sharex=True)
+    for ligne, (serie, nom) in enumerate([(y, "prix"), (np.diff(y), "variations mensuelles")]):
+        borne = 1.96 / np.sqrt(len(serie))
+        for col, (valeurs, titre) in enumerate([(acf(serie, nlags=24)[1:], "ACF"), (pacf(serie, nlags=24)[1:], "PACF")]):
+            ax = axes[ligne, col]
+            ax.axhspan(-borne, borne, color=GRILLE, alpha=0.9, lw=0)
+            ax.vlines(retards, 0, valeurs, color=BLEU if ligne == 0 else AMBRE, lw=2.2)
+            ax.plot(retards, valeurs, "o", color=BLEU if ligne == 0 else AMBRE, ms=4)
+            ax.axhline(0, color=DOUX, lw=0.8)
+            ax.set_ylim(-0.4, 1.05)
+            ax.set_title(f"{titre} des {nom}", fontsize=11, color=ENCRE)
+            ax.set_xticks([1, 6, 12, 18, 24])
+    for ax in axes[1]:
+        ax.set_xlabel("retard (mois)")
+    fig.text(0.5, 0.005, "bande grise : ± 1,96 / √n, zone où une autocorrélation n'est pas significative au seuil de 5 %",
+             ha="center", fontsize=9.5, color=DOUX)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    enregistrer(fig, S29, "acf-pacf.svg")
+
+
+def _corpus_cours():
+    """Phrases des cours des semaines 1 à 27 (fichiers .md), nettoyées comme au cours 3 de la semaine 29."""
+    import re
+    chemins = sorted(p for p in RACINE.glob("bloc-*/semaine-*/cours/*.md")
+                     if int(re.search(r"semaine-(\d+)", str(p)).group(1)) <= 27)
+    mot = re.compile(r"[a-zàâäçéèêëîïôöùûüÿœæ]+(?:-[a-zàâäçéèêëîïôöùûüÿœæ]+)*")
+    for p in chemins:
+        t = p.read_text(encoding="utf-8")
+        t = re.sub(r"```.*?```", " ", t, flags=re.S)
+        t = re.sub(r"\$\$.*?\$\$", " ", t, flags=re.S)
+        t = re.sub(r"\$[^$\n]*\$", " ", t)
+        t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", t)
+        t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+        t = re.sub(r"`[^`]*`", " ", t).replace("’", "'").lower()
+        for ligne in re.split(r"[.!?;:\n]+", t):
+            mots = mot.findall(ligne)
+            if len(mots) >= 3:
+                yield mots
+
+
+def embeddings_carte():
+    """Semaine 29, cours 3 : 40 mots du vocabulaire, projetés par ACP de leurs embeddings word2vec."""
+    from gensim.models import Word2Vec
+    from sklearn.decomposition import PCA
+
+    phrases = list(_corpus_cours())
+    modele = Word2Vec(phrases, vector_size=100, window=5, min_count=5, sg=1, epochs=20, seed=0, workers=1)
+    themes = [("optimisation", BLEU, THEMES_S29[0]), ("algèbre linéaire", VERT, THEMES_S29[1]),
+              ("probabilités et estimation", AMBRE, THEMES_S29[2]), ("vision", ROUGE, THEMES_S29[3])]
+    mots = [m for _, _, liste in themes for m in liste if m in modele.wv]
+    xy = PCA(2, random_state=0).fit_transform(np.array([modele.wv[m] for m in mots]))
+    position = dict(zip(mots, xy))
+    fig, ax = plt.subplots(figsize=(10, 7))
+    for nom, couleur, liste in themes:
+        pts = np.array([position[m] for m in liste if m in position])
+        ax.scatter(pts[:, 0], pts[:, 1], color=couleur, s=28, label=nom)
+        for m in liste:
+            if m in position:
+                decalage = (-6, 3) if m in ("adam", "valeurs") else (4, 3)
+                ax.annotate(m, position[m], xytext=decalage, textcoords="offset points", fontsize=9.5, color=couleur,
+                            ha="right" if decalage[0] < 0 else "left")
+    ax.set_xlabel("première composante principale")
+    ax.set_ylabel("deuxième composante principale")
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.legend(fontsize=10, frameon=False, loc="best")
+    ax.set_title(f"word2vec (skip-gram, dimension 100) entraîné sur les cours des semaines 1 à 27 ; {len(mots)} mots",
+                 fontsize=10, color=DOUX)
+    fig.tight_layout()
+    enregistrer(fig, S29, "embeddings-carte.svg")
+
+
+THEMES_S29 = [
+    ["gradient", "descente", "stochastique", "taux", "momentum", "adam", "pas", "convergence", "minimum", "optimiseur"],
+    ["matrice", "vecteur", "valeurs", "propres", "colonnes", "lignes", "déterminant", "base", "rang", "orthogonale"],
+    ["probabilité", "vraisemblance", "estimateur", "loi", "variance", "espérance", "bayes", "intervalle", "hypothèse", "aléatoire"],
+    ["convolution", "pooling", "canaux", "filtre", "filtres", "pixels", "image", "images", "cnn", "resnet"],
+]
+
+
+def rnn_deplie():
+    """Semaine 29, cours 4 : une cellule récurrente, puis la même dépliée sur quatre pas."""
+    fig, ax = plt.subplots(figsize=(13, 4.6))
+    _boite(ax, 0.8, 1.6, 1.3, 0.9, "cellule\nRNN", BLEU)
+    ax.annotate("", xy=(0.55, 2.08), xytext=(1.05, 2.08),
+                arrowprops={"arrowstyle": "-|>", "color": BLEU, "lw": 1.6, "connectionstyle": "arc3,rad=1.6"})
+    ax.text(0.8, 2.75, "état h", ha="center", fontsize=10, color=BLEU)
+    ax.annotate("", xy=(0.8, 1.13), xytext=(0.8, 0.45), arrowprops={"arrowstyle": "-|>", "color": DOUX, "lw": 1.5})
+    ax.text(0.8, 0.25, "x_t", ha="center", fontsize=11, color=ENCRE)
+    ax.text(2.25, 1.6, "=", fontsize=26, color=DOUX, va="center", ha="center")
+    xs = 3.6 + np.arange(4) * 2.3
+    for k, x in enumerate(xs):
+        _boite(ax, x, 1.6, 1.3, 0.9, "cellule", BLEU)
+        ax.annotate("", xy=(x, 1.13), xytext=(x, 0.45), arrowprops={"arrowstyle": "-|>", "color": DOUX, "lw": 1.5})
+        ax.text(x, 0.25, f"x{k + 1}", ha="center", fontsize=11, color=ENCRE)
+        depart = x - 2.3 + 0.67 if k else x - 1.0
+        ax.annotate("", xy=(x - 0.67, 1.6), xytext=(depart, 1.6), arrowprops={"arrowstyle": "-|>", "color": BLEU, "lw": 1.6})
+        ax.text(x - 0.95 if k else x - 0.83, 1.72, f"h{k}", ha="center", fontsize=10, color=BLEU)
+    ax.annotate("", xy=(xs[-1] + 1.35, 1.6), xytext=(xs[-1] + 0.67, 1.6),
+                arrowprops={"arrowstyle": "-|>", "color": BLEU, "lw": 1.6})
+    ax.text(xs[-1] + 1.45, 1.6, "h4 → prédiction", fontsize=10.5, color=VERT, va="center")
+    ax.text(xs[0] - 0.7, 2.75, "mêmes poids W_x, W_h, b à chaque pas", fontsize=10.5, color=DOUX)
+    ax.set_xlim(0, xs[-1] + 3.3)
+    ax.set_ylim(0, 3.1)
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S29, "rnn-deplie.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -4516,5 +4693,6 @@ if __name__ == "__main__":
                    tenseurs_dimensions, graphe_calcul, optimiseurs, boucle_validation,
                    initialisation_profondeur, test_plage_taux, planifications, regularisation, variabilite_graines,
                    convolution_filtres, architecture_cnn, degradation_resnet, augmentation,
-                   principe_transfert, extraction_courbe, fine_tuning_comparaison]:
+                   principe_transfert, extraction_courbe, fine_tuning_comparaison,
+                   serie_mil_kaolack, validation_temporelle, acf_pacf, embeddings_carte, rnn_deplie]:
         figure()

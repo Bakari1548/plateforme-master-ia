@@ -1,0 +1,7 @@
+Pour qu'un réseau traite du texte, il faut transformer les mots en nombres. Ce cours présente les embeddings : un vecteur par mot, appris de façon à ce que des mots de sens proche aient des vecteurs proches.
+
+On partira de l'idée simple qu'un mot se définit par ses voisins. On entraînera word2vec sur un corpus que vous connaissez bien : les textes de ce parcours. Vous verrez que, sans qu'on le lui dise, le modèle rapproche ridge et lasso, ou précision et rappel.
+
+On mesurera la similarité cosinus, on testera une analogie, et l'on verra comment utiliser ces vecteurs comme première couche d'un réseau, avec nn point Embedding de PyTorch.
+
+À la fin du cours, vous saurez entraîner, explorer et réutiliser des embeddings de mots. Bonne découverte !
