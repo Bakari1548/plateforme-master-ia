@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.875
+Et si l'on laissait aussi apprendre le corps du réseau ?
+
+2
+00:00:04.566 --> 00:00:07.771
+Le fine-tuning entraîne aussi le corps. Le risque
+
+3
+00:00:07.871 --> 00:00:11.076
+est d'abîmer ses filtres, surtout au début, quand
+
+4
+00:00:11.176 --> 00:00:14.516
+la tête est aléatoire. Trois réglages le protègent.
+
+5
+00:00:15.200 --> 00:00:19.185
+Avec dix images par chiffre, l'extraction fait au moins aussi
+
+6
+00:00:19.285 --> 00:00:23.337
+bien. Avec cent, le fine-tuning à taux différents la rattrape.
+
+7
+00:00:23.437 --> 00:00:25.950
+Un seul grand taux est le moins stable.
+
+8
+00:00:26.633 --> 00:00:29.189
+La règle pratique : peu de données ou une
+
+9
+00:00:29.289 --> 00:00:32.622
+cible proche, extraction ; beaucoup de données et une
+
+10
+00:00:32.722 --> 00:00:36.833
+cible éloignée, fine-tuning. Et toujours comparer à l'extraction.
+
+11
+00:00:37.500 --> 00:00:41.016
+À retenir : un fine-tuning bien réglé, c'est d'abord
+
+12
+00:00:41.116 --> 00:00:44.425
+un petit taux. Place au cours ! Bonne découverte.

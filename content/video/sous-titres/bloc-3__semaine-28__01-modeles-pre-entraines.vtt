@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.775
+Pourquoi repartir de zéro quand un réseau a déjà appris à voir ?
+
+2
+00:00:05.466 --> 00:00:08.947
+Un réseau entraîné sur une grande tâche source a appris
+
+3
+00:00:09.047 --> 00:00:12.332
+des bords, des traits et des formes. On réutilise ce
+
+4
+00:00:12.432 --> 00:00:15.391
+corps sur une tâche cible, avec peu d'exemples.
+
+5
+00:00:16.066 --> 00:00:18.821
+On les trouve dans torchvision, timm ou sur
+
+6
+00:00:18.921 --> 00:00:22.075
+Hugging Face. Une règle : appliquer exactement le
+
+7
+00:00:22.175 --> 00:00:26.191
+prétraitement de l'entraînement d'origine, et lire la licence.
+
+8
+00:00:26.866 --> 00:00:31.369
+Sur notre expérience, avec deux images par chiffre, le transfert gagne
+
+9
+00:00:31.469 --> 00:00:35.116
+six points. Avec cent, l'écart n'est plus que d'un point.
+
+10
+00:00:35.800 --> 00:00:39.287
+À retenir : un modèle pré-entraîné est un excellent
+
+11
+00:00:39.387 --> 00:00:42.875
+point de départ. Place au cours ! Bonne découverte.
