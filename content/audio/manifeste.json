@@ -616,6 +616,46 @@
       "cle": "audio/bloc-3/semaine-25/04-dataset-dataloader-boucle-1c4f3c19.mp3",
       "sha256": "1c4f3c19469b43f1c0f167eff2fcdafa33d474834d196fee0860a725310084d3",
       "duree": 45.0
+    },
+    "bloc-3/semaine-26/01-initialisation-poids": {
+      "cle": "audio/bloc-3/semaine-26/01-initialisation-poids-9797e044.mp3",
+      "sha256": "9797e0441d7a0f85365a5e1a8142ab2b66f0c639d906e92d3d2359b58efb2cc6",
+      "duree": 50.2
+    },
+    "bloc-3/semaine-26/02-optimiseurs-planification-taux": {
+      "cle": "audio/bloc-3/semaine-26/02-optimiseurs-planification-taux-b5fa65ef.mp3",
+      "sha256": "b5fa65ef0f375716a961689896cd7ec170d316c864f8e4753130493f458da1e1",
+      "duree": 48.3
+    },
+    "bloc-3/semaine-26/03-normalisation-dropout-weight-decay": {
+      "cle": "audio/bloc-3/semaine-26/03-normalisation-dropout-weight-decay-a93625ab.mp3",
+      "sha256": "a93625ab6b36f269752679b635dfcfe85c5d0e99c56a963aee792a8d9fb98a3c",
+      "duree": 48.9
+    },
+    "bloc-3/semaine-26/04-suivre-experiences-graines": {
+      "cle": "audio/bloc-3/semaine-26/04-suivre-experiences-graines-8d4b938f.mp3",
+      "sha256": "8d4b938f3d27ce4eb89961ee45d6f58b05a8f7983a6f714021624bc61fda4721",
+      "duree": 49.8
+    },
+    "bloc-3/semaine-27/01-convolution": {
+      "cle": "audio/bloc-3/semaine-27/01-convolution-c3375ede.mp3",
+      "sha256": "c3375edef54b2c4b7381c414e5764208945c63db52c5b8d0152254f6449d2c62",
+      "duree": 49.2
+    },
+    "bloc-3/semaine-27/02-pooling-architecture-cnn": {
+      "cle": "audio/bloc-3/semaine-27/02-pooling-architecture-cnn-200f15e6.mp3",
+      "sha256": "200f15e61ae237264bdd7c6f8879fd09be1d995a68e0fd55266209462c07081a",
+      "duree": 48.3
+    },
+    "bloc-3/semaine-27/03-lenet-resnet": {
+      "cle": "audio/bloc-3/semaine-27/03-lenet-resnet-9bc1a560.mp3",
+      "sha256": "9bc1a5605adad89966425659623b1f122ac1026139ee45df1c6433be9206f93a",
+      "duree": 50.8
+    },
+    "bloc-3/semaine-27/04-augmentation-donnees": {
+      "cle": "audio/bloc-3/semaine-27/04-augmentation-donnees-ce9994e4.mp3",
+      "sha256": "ce9994e458ae3fc8119937427a033b77731874af9d218d75ae5202aaa831d9cf",
+      "duree": 47.7
     }
   },
   "vitesse": "0.9"
