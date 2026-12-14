@@ -1,0 +1,9 @@
+Ce dernier cours du bloc 2 est un examen blanc, au format d'une épreuve écrite d'apprentissage automatique en première année de master.
+
+Trois heures, cinq problèmes, vingt points : un problème sur la généralisation et la régularisation ; un sur la classification et ses métriques ; un sur les arbres, les ensembles et les noyaux ; un sur l'apprentissage non supervisé ; et un sur la méthodologie d'un projet, avec des fuites, un schéma de validation et une question de causalité.
+
+L'examen du bloc sur la plateforme est un questionnaire. Cet examen blanc, lui, vous entraîne à rédiger un raisonnement complet et à justifier vos choix de méthode, sans aide et en temps limité.
+
+Faites-le d'une traite, sur papier. Puis ouvrez les corrections détaillées, problème par problème, notez-vous avec le barème, et reprenez les semaines où vous avez perdu le plus de points.
+
+Bon courage !

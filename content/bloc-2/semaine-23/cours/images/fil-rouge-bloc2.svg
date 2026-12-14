@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="933.84pt" height="314.64pt" viewBox="0 0 933.84 314.64" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 314.64 
+L 933.84 314.64 
+L 933.84 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 31.69 170.00 
+L 129.18 170.00 
+Q 137.53 170.00 137.53 159.50 
+L 137.53 72.03 
+Q 137.53 61.53 129.18 61.53 
+L 31.69 61.53 
+Q 23.33 61.53 23.33 72.03 
+L 23.33 159.50 
+Q 23.33 170.00 31.69 170.00 
+z
+" clip-path="url(#p0f132d38b5)" style="fill: #ffffff; stroke: #c26a12; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 160.51 170.00 
+L 258.01 170.00 
+Q 266.36 170.00 266.36 159.50 
+L 266.36 72.03 
+Q 266.36 61.53 258.01 61.53 
+L 160.51 61.53 
+Q 152.16 61.53 152.16 72.03 
+L 152.16 159.50 
+Q 152.16 170.00 160.51 170.00 
+z
+" clip-path="url(#p0f132d38b5)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 289.34 170.00 
+L 386.83 170.00 
+Q 395.19 170.00 395.19 159.50 
+L 395.19 72.03 
+Q 395.19 61.53 386.83 61.53 
+L 289.34 61.53 
+Q 280.99 61.53 280.99 72.03 
+L 280.99 159.50 
+Q 280.99 170.00 289.34 170.00 
+z
+" clip-path="url(#p0f132d38b5)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 418.17 170.00 
+L 515.66 170.00 
+Q 524.02 170.00 524.02 159.50 
+L 524.02 72.03 
+Q 524.02 61.53 515.66 61.53 
+L 418.17 61.53 
+Q 409.81 61.53 409.81 72.03 
+L 409.81 159.50 
+Q 409.81 170.00 418.17 170.00 
+z
+" clip-path="url(#p0f132d38b5)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 547.00 170.00 
+L 644.49 170.00 
+Q 652.84 170.00 652.84 159.50 
+L 652.84 72.03 
+Q 652.84 61.53 644.49 61.53 
+L 547.00 61.53 
+Q 538.64 61.53 538.64 72.03 
+L 538.64 159.50 
+Q 538.64 170.00 547.00 170.00 
+z
+" clip-path="url(#p0f132d38b5)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 675.82 170.00 
+L 773.32 170.00 
+Q 781.67 170.00 781.67 159.50 
+L 781.67 72.03 
+Q 781.67 61.53 773.32 61.53 
+L 675.82 61.53 
+Q 667.47 61.53 667.47 72.03 
+L 667.47 159.50 
+Q 667.47 170.00 675.82 170.00 
+z
+" clip-path="url(#p0f132d38b5)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 804.65 170.00 
+L 902.14 170.00 
+Q 910.50 170.00 910.50 159.50 
+L 910.50 72.03 
+Q 910.50 61.53 902.14 61.53 
+L 804.65 61.53 
+Q 796.30 61.53 796.30 72.03 
+L 796.30 159.50 
+Q 796.30 170.00 804.65 170.00 
+z
+" clip-path="url(#p0f132d38b5)" style="fill: #ffffff; stroke: #c26a12; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 160.51 292.46 
+L 258.01 292.46 
+Q 266.36 292.46 266.36 281.97 
+L 266.36 220.73 
+Q 266.36 210.24 258.01 210.24 
+L 160.51 210.24 
+Q 152.16 210.24 152.16 220.73 
+L 152.16 281.97 
+Q 152.16 292.46 160.51 292.46 
+z
+" clip-path="url(#p0f132d38b5)" style="fill: #ffffff; stroke: #1f7a4d; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="80.43" y="110.65" transform="rotate(-0 80.43 110.65)">cadrer la décision</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="80.43" y="154.03" transform="rotate(-0 80.43 154.03)">semaine 22</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 139.54 115.76 
+Q 144.85 115.76 148.59 115.76 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 144.19 113.56 
+L 148.59 115.76 
+L 144.19 117.96 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="209.26" y="110.65" transform="rotate(-0 209.26 110.65)">découper sans fuite</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="209.26" y="154.03" transform="rotate(-0 209.26 154.03)">semaine 15</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 268.36 115.76 
+Q 273.67 115.76 277.42 115.76 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 273.02 113.56 
+L 277.42 115.76 
+L 273.02 117.96 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="338.09" y="110.65" transform="rotate(-0 338.09 110.65)">choisir la métrique</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="338.09" y="154.03" transform="rotate(-0 338.09 154.03)">semaine 17</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 397.19 115.76 
+Q 402.50 115.76 406.25 115.76 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 401.85 113.56 
+L 406.25 115.76 
+L 401.85 117.96 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(444.17 98.56)">comparer</text>
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(436.77 110.65)">des modèles</text>
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(440.80 122.75)">régularisés</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="466.92" y="154.03" transform="rotate(-0 466.92 154.03)">semaines 16, 18, 19</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 526.02 115.76 
+Q 531.33 115.76 535.08 115.76 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 530.68 113.56 
+L 535.08 115.76 
+L 530.68 117.96 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(569.09 104.60)">régler dans</text>
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(569.89 116.70)">un pipeline</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="595.74" y="154.03" transform="rotate(-0 595.74 154.03)">semaine 21</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 654.85 115.76 
+Q 660.16 115.76 663.90 115.76 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 659.50 113.56 
+L 663.90 115.76 
+L 659.50 117.96 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(687.34 104.60)">interpréter sans</text>
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(682.06 116.70)">confondre causes</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="724.57" y="154.03" transform="rotate(-0 724.57 154.03)">semaine 21</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 783.68 115.76 
+Q 788.99 115.76 792.73 115.76 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 788.33 113.56 
+L 792.73 115.76 
+L 788.33 117.96 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(818.62 104.60)">rapporter avec</text>
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(825.38 116.70)">l'incertitude</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="853.40" y="154.03" transform="rotate(-0 853.40 154.03)">semaine 23</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(190.83 233.31)">explorer</text>
+    <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(175.25 244.81)">sans étiquettes</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="209.26" y="279.12" transform="rotate(-0 209.26 279.12)">semaine 20</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 209.26 208.24 
+Q 209.26 190.12 209.26 173.57 
+" style="fill: none; stroke: #1f7a4d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 207.06 177.97 
+L 209.26 173.57 
+L 211.46 177.97 
+z
+" style="fill: #1f7a4d; stroke: #1f7a4d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_17">
+    <text style="font-style: italic; font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #c26a12" x="853.40" y="37.04" transform="rotate(-0 853.40 37.04)">un modèle ne vaut que par son évaluation honnête pour l'usage prévu</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p0f132d38b5">
+   <rect x="10.8" y="10.8" width="912.24" height="293.04"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,45 @@
+{
+  "bloc": 2,
+  "numero": 23,
+  "titre": "Projet ML (2/2) et bilan du bloc",
+  "objectif": "Terminer le projet des points d’eau : analyser les erreurs, interpréter sans confondre association et cause, rédiger le rapport et le défendre sans notes ; puis préparer l’examen du bloc avec un examen blanc corrigé.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Water Point Data Exchange sur HDX — jeu « Water Point Data Exchange (SLE) » et conditions de la licence CC BY-SA",
+      "url": "https://data.humdata.org/organization/water-point-data-exchange",
+      "type": "TOOL",
+      "langue": "en"
+    },
+    {
+      "titre": "Mitchell et al. — Model Cards for Model Reporting (FAT* 2019) : la fiche de modèle",
+      "url": "https://arxiv.org/abs/1810.03993",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Gebru et al. — Datasheets for Datasets (Communications of the ACM, 2021) : la fiche de données",
+      "url": "https://arxiv.org/abs/1803.09010",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Christoph Molnar — Interpretable Machine Learning, livre en accès libre (permutation, dépendance partielle, limites)",
+      "url": "https://christophm.github.io/interpretable-ml-book/",
+      "type": "BOOK",
+      "langue": "en"
+    },
+    {
+      "titre": "Agence nationale de la statistique et de la démographie (ANSD) — Enquête démographique et de santé continue, pour les ordres de grandeur du jeu synthétique",
+      "url": "https://www.ansd.sn/",
+      "type": "OTHER",
+      "langue": "fr"
+    },
+    {
+      "titre": "Lino Galiana (ENSAE, Insee) — Python pour la data science : communiquer des résultats et reproductibilité, en français",
+      "url": "https://pythonds.linogaliana.fr/",
+      "type": "COURSE",
+      "langue": "fr"
+    }
+  ]
+}

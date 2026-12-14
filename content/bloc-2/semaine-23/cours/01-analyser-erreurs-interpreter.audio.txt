@@ -1,0 +1,7 @@
+Un score global cache toujours des disparités. Ce cours ouvre la deuxième semaine du projet des points d'eau : on regarde où le modèle se trompe, et pour qui.
+
+On analysera ses erreurs district par district. Vous verrez qu'il classe presque au hasard dans certains districts, et qu'il concentre les visites sur quelques-uns. On décrira ensuite les pannes qu'il manque : des pompes ordinaires, que rien dans l'inventaire ne distingue.
+
+On interprétera le modèle avec ses coefficients, la permutation et la dépendance partielle, et l'on s'en servira pour l'améliorer. Enfin, sur un jeu de données synthétique dont on connaît la vérité, on verra pourquoi une association n'est pas un effet.
+
+À la fin du cours, vous saurez analyser les erreurs d'un modèle et rendre visibles les choix qu'elles posent. Bonne découverte !
