@@ -1,0 +1,7 @@
+Cette semaine, on apprend à ne pas repartir de zéro : c'est le transfer learning. Tout commence avec les modèles pré-entraînés.
+
+Un réseau entraîné sur des millions d'images a appris, dans ses premières couches, des bords, des textures et des formes qui servent pour bien d'autres tâches. On verra où trouver ces modèles, avec torchvision, timm et Hugging Face, et comment les charger avec le bon prétraitement.
+
+Puis on fera l'expérience nous-mêmes : un réseau entraîné sur les chiffres manuscrits de MNIST, réutilisé sur d'autres chiffres, plus petits et plus flous. Avec deux images par chiffre seulement, il gagne six points sur un réseau entraîné de zéro.
+
+À la fin du cours, vous saurez choisir et charger un modèle pré-entraîné, en pensant à sa licence et à ses biais. Bonne découverte !

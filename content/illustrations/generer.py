@@ -4399,6 +4399,89 @@ def augmentation():
     enregistrer(fig, S27, "augmentation.svg")
 
 
+S28 = "bloc-3/semaine-28"
+
+
+def _s28_outils():
+    """Semaine 28 : source MNIST, cible « chiffres 8 × 8 de scikit-learn », méthodes de transfert des cours."""
+    import runpy
+
+    return runpy.run_path(str(Path(__file__).resolve().parent / "s28_outils.py"))
+
+
+def principe_transfert():
+    """Semaine 28, cours 1 : le corps est recopié de la source vers la cible ; la tête est remplacée."""
+    o = _s28_outils()
+    fig, ax = plt.subplots(figsize=(12.5, 5.4))
+    for ligne, (y, titre, donnees, tete, couleur_tete, X) in enumerate([
+            (3.2, "tâche source", "3 500 chiffres MNIST", "tête source\n10 classes", DOUX, o["Xtr_t"]),
+            (0.8, "tâche cible", "quelques chiffres 8 × 8\n(scikit-learn)", "nouvelle tête\n10 classes", AMBRE, o["Xc_pool"])]):
+        ax.text(-0.4, y + 1.05, titre, fontsize=12, color=ENCRE, fontweight="bold")
+        for k in range(3):
+            ax.imshow(X[k, 0].numpy(), cmap="gray_r", extent=(k * 0.75, k * 0.75 + 0.65, y - 0.33, y + 0.32))
+        ax.text(1.05, y - 0.62, donnees, ha="center", va="top", fontsize=10, color=DOUX)
+        _boite(ax, 4.6, y, 2.4, 1.0, "corps\n(convolutions)" + ("\ngelé ou ajusté" if ligne else ""), BLEU, 10.5)
+        _boite(ax, 7.6, y, 2.0, 1.0, tete, couleur_tete, 10.5)
+        for x0, x1 in [(2.3, 3.35), (5.85, 6.55)]:
+            ax.annotate("", xy=(x1, y), xytext=(x0, y), arrowprops={"arrowstyle": "-|>", "color": DOUX, "lw": 1.5})
+    ax.annotate("", xy=(4.6, 1.35), xytext=(4.6, 2.65),
+                arrowprops={"arrowstyle": "-|>", "color": BLEU, "lw": 2, "linestyle": "--"})
+    ax.text(4.75, 2.0, "poids recopiés", fontsize=10.5, color=BLEU, va="center")
+    ax.text(8.75, 0.8, "remplacée,\nentraînée sur la cible", fontsize=10, color=AMBRE, va="center")
+    ax.set_xlim(-0.5, 10.6)
+    ax.set_ylim(-0.3, 4.5)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S28, "principe-transfert.svg")
+
+
+def extraction_courbe():
+    """Semaine 28, cours 2 : exactitude de test selon le nombre d'images par chiffre (5 tirages)."""
+    o = _s28_outils()
+    tailles = [2, 5, 10, 25, 100]
+    fig, ax = plt.subplots(figsize=(9, 5))
+    for nom, etiquette, couleur, marque in [("de zéro", "réseau entraîné de zéro", DOUX, "o--"),
+                                            ("extraction", "corps gelé, nouvelle tête", BLEU, "s-"),
+                                            ("logistique", "corps gelé, régression logistique", VERT, "^-")]:
+        r = np.array([[o["methode"](nom, n, g, 1000 if n == 100 else 300) for g in range(5)] for n in tailles]) * 100
+        ax.errorbar(tailles, r.mean(1), yerr=r.std(1, ddof=1), fmt=marque, color=couleur, lw=2, capsize=3, label=etiquette)
+    ax.set_xscale("log")
+    ax.set_xticks(tailles)
+    ax.set_xticklabels([str(n) for n in tailles])
+    ax.set_xlabel("images étiquetées par chiffre (échelle logarithmique)")
+    ax.set_ylabel("exactitude de test (%)")
+    ax.set_ylim(60, 100)
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.legend(fontsize=10, frameon=False, loc="lower right")
+    ax.set_title("moyenne et écart-type sur 5 tirages ; 300 pas (1 000 pour 100 images)", fontsize=10, color=DOUX)
+    fig.tight_layout()
+    enregistrer(fig, S28, "extraction-courbe.svg")
+
+
+def fine_tuning_comparaison():
+    """Semaine 28, cours 3 : cinq méthodes, avec 10 et 100 images par chiffre (5 tirages)."""
+    o = _s28_outils()
+    methodes = [("de zéro", "de zéro", DOUX), ("extraction", "extraction", BLEU), ("tout à 1e-3", "tout à 1e-3", ROUGE),
+                ("discriminatif", "corps 1e-4\ntête 1e-3", VERT), ("progressif", "dégel\nprogressif", AMBRE)]
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.8))
+    for ax, n, pas, bas in [(axes[0], 10, 300, 80), (axes[1], 100, 1000, 94)]:
+        for i, (nom, etiquette, couleur) in enumerate(methodes):
+            r = np.array([o["methode"](nom, n, g, pas) for g in range(5)]) * 100
+            ax.errorbar(i, r.mean(), yerr=r.std(ddof=1), fmt="o", color=couleur, ms=9, capsize=5, lw=2)
+            ax.text(i + 0.12, r.mean(), f"{r.mean():.1f}".replace(".", ","), va="center", fontsize=10, color=couleur)
+        ax.set_xticks(range(len(methodes)))
+        ax.set_xticklabels([m[1] for m in methodes], fontsize=9.5)
+        ax.set_ylim(bas, 100)
+        ax.set_ylabel("exactitude de test (%)")
+        ax.set_title(f"{n} images par chiffre ({pas:,} pas)".replace(",", " "), fontsize=11, color=ENCRE)
+        ax.set_xlim(-0.5, len(methodes) - 0.3)
+        ax.grid(axis="y", color=GRILLE, lw=0.6)
+    fig.text(0.5, 0.01, "point : moyenne sur 5 tirages des images d'entraînement ; barre : écart-type", ha="center", fontsize=9.5, color=DOUX)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    enregistrer(fig, S28, "fine-tuning-comparaison.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -4432,5 +4515,6 @@ if __name__ == "__main__":
                    xor_couche_cachee, activations, propagation_avant, retropropagation, courbes_apprentissage,
                    tenseurs_dimensions, graphe_calcul, optimiseurs, boucle_validation,
                    initialisation_profondeur, test_plage_taux, planifications, regularisation, variabilite_graines,
-                   convolution_filtres, architecture_cnn, degradation_resnet, augmentation]:
+                   convolution_filtres, architecture_cnn, degradation_resnet, augmentation,
+                   principe_transfert, extraction_courbe, fine_tuning_comparaison]:
         figure()
