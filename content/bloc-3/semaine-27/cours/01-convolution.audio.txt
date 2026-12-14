@@ -1,0 +1,7 @@
+Cette semaine, on apprend à traiter des images, avec les réseaux convolutifs. Tout repose sur une opération : la convolution.
+
+Une couche dense ignore la structure d'une image : elle ne sait pas que deux pixels voisins sont liés, et doit réapprendre un motif à chaque position. La convolution fait glisser un petit filtre sur l'image et calcule, à chaque position, un produit scalaire. On la calculera à la main, et vous verrez un filtre détecter les bords d'une forme.
+
+On apprendra à prévoir la taille de sortie selon le remplissage et le pas, à compter les paramètres d'une couche avec plusieurs canaux, et l'on verra pourquoi connexions locales et poids partagés conviennent si bien aux images.
+
+À la fin du cours, vous saurez lire et construire une couche convolutive. Bonne découverte !

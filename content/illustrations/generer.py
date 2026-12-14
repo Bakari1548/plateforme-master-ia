@@ -4017,6 +4017,388 @@ def boucle_validation():
     enregistrer(fig, S25, "boucle-validation.svg")
 
 
+S26 = "bloc-3/semaine-26"
+
+
+def _s26_outils():
+    """Semaine 26 : données (pixels entre 0 et 1), réseau profond paramétrable et boucle d'entraînement."""
+    import torch
+    from torch import nn
+
+    torch.set_num_threads(2)
+    Xtr, Xte, ytr, yte = _chiffres()
+    T = lambda a: torch.tensor(a, dtype=torch.float32)
+    Xtr_t, Xte_t, ytr_t, yte_t = T(Xtr), T(Xte), torch.tensor(ytr), torch.tensor(yte)
+
+    def profond(prof=10, larg=64, act=nn.ReLU, init=None, bn=False, dropout=0.0):
+        couches, d = [], 64
+        for _ in range(prof):
+            couches.append(nn.Linear(d, larg))
+            if bn:
+                couches.append(nn.BatchNorm1d(larg))
+            couches.append(act())
+            if dropout:
+                couches.append(nn.Dropout(dropout))
+            d = larg
+        couches.append(nn.Linear(d, 10))
+        m = nn.Sequential(*couches)
+        if init is not None:
+            for c in m:
+                if isinstance(c, nn.Linear):
+                    init(c.weight)
+                    nn.init.zeros_(c.bias)
+        return m
+
+    def entrainer(m, Xa, ya, ep=20, opt=None, sched=None, graine=0, par_pas=False):
+        g = torch.Generator().manual_seed(graine)
+        f = nn.CrossEntropyLoss()
+        hist = []
+        for _ in range(ep):
+            m.train()
+            perm = torch.randperm(len(Xa), generator=g)
+            for i in range(0, len(perm), 32):
+                j = perm[i:i + 32]
+                opt.zero_grad()
+                f(m(Xa[j]), ya[j]).backward()
+                opt.step()
+                if sched is not None and par_pas:
+                    sched.step()
+            if sched is not None and not par_pas:
+                sched.step()
+            m.eval()
+            with torch.no_grad():
+                hist.append((f(m(Xa), ya).item(), (m(Xa).argmax(1) == ya).float().mean().item(),
+                             f(m(Xte_t), yte_t).item(), (m(Xte_t).argmax(1) == yte_t).float().mean().item()))
+        return np.array(hist)
+
+    he = lambda w: nn.init.kaiming_normal_(w, nonlinearity="relu")
+    return torch, nn, Xtr_t, ytr_t, profond, entrainer, he
+
+
+def initialisation_profondeur():
+    """Semaine 26, cours 1 : écart-type des activations par couche et exactitude, selon l'initialisation."""
+    torch, nn, Xtr_t, ytr_t, profond, entrainer, he = _s26_outils()
+    variantes = [("N(0 ; 0,01²)", lambda w: nn.init.normal_(w, 0, 0.01), DOUX),
+                 ("défaut de PyTorch", None, AMBRE), ("He", he, BLEU),
+                 ("N(0 ; 1)", lambda w: nn.init.normal_(w, 0, 1), "#b23a48")]
+    fig, (g, d) = plt.subplots(1, 2, figsize=(13, 4.8))
+    for nom, init, couleur in variantes:
+        torch.manual_seed(0)
+        m = profond(init=init)
+        ecarts, h = [], Xtr_t
+        with torch.no_grad():
+            for c in m:
+                h = c(h)
+                if isinstance(c, nn.ReLU):
+                    ecarts.append(h.std().item())
+        g.semilogy(np.arange(1, 11), ecarts, "o-", color=couleur, lw=2, label=nom)
+        hist = entrainer(m, Xtr_t, ytr_t, opt=torch.optim.SGD(m.parameters(), lr=0.05))
+        d.plot(np.arange(1, 21), hist[:, 3] * 100, color=couleur, lw=2.2, label=nom)
+    g.set_xlabel("couche cachée")
+    g.set_ylabel("écart-type des activations")
+    g.set_title("à l'initialisation, 10 couches ReLU", fontsize=12, color=ENCRE)
+    d.set_xlabel("époque")
+    d.set_ylabel("exactitude de test (%)")
+    d.set_ylim(0, 100)
+    d.set_title("après entraînement (SGD, η = 0,05)", fontsize=12, color=ENCRE)
+    for ax in (g, d):
+        ax.grid(color=GRILLE, lw=0.6)
+    g.legend(fontsize=9.5, frameon=False, loc="lower left")
+    d.legend(fontsize=9.5, frameon=False, loc="center right")
+    fig.tight_layout()
+    enregistrer(fig, S26, "initialisation-profondeur.svg")
+
+
+def test_plage_taux():
+    """Semaine 26, cours 2 : test de plage du taux d'apprentissage (6 couches, He, SGD avec momentum)."""
+    torch, nn, Xtr_t, ytr_t, profond, entrainer, he = _s26_outils()
+    torch.manual_seed(0)
+    m = profond(prof=6, init=he)
+    opt = torch.optim.SGD(m.parameters(), lr=1e-4, momentum=0.9)
+    f = nn.CrossEntropyLoss()
+    g = torch.Generator().manual_seed(0)
+    taux = np.geomspace(1e-4, 10, 200)
+    pertes = []
+    for lr in taux:
+        for pg in opt.param_groups:
+            pg["lr"] = lr
+        j = torch.randint(0, len(Xtr_t), (32,), generator=g)
+        opt.zero_grad()
+        perte = f(m(Xtr_t[j]), ytr_t[j])
+        perte.backward()
+        opt.step()
+        pertes.append(perte.item())
+    pertes = np.array(pertes)
+    lisse = np.convolve(np.nan_to_num(pertes, nan=50), np.ones(10) / 10, mode="valid")
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    ax.semilogx(taux, np.clip(pertes, None, 6), color=DOUX, lw=1, alpha=0.6, label="perte du lot")
+    ax.semilogx(taux[9:], np.clip(lisse, None, 6), color=BLEU, lw=2.2, label="perte lissée (10 lots)")
+    ax.axvspan(0.01, 0.03, color=VERT, alpha=0.15)
+    ax.text(0.017, 5.3, "taux\nrecommandés", ha="center", fontsize=9.5, color=VERT)
+    ax.axvline(taux[9:][np.argmin(lisse)], color=BLEU, lw=1, ls=":")
+    ax.set_ylim(0, 6)
+    ax.set_xlabel("taux d'apprentissage η (échelle logarithmique)")
+    ax.set_ylabel("perte d'entraînement")
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.legend(fontsize=10, frameon=False, loc="upper left")
+    fig.tight_layout()
+    enregistrer(fig, S26, "test-plage-taux.svg")
+
+
+def planifications():
+    """Semaine 26, cours 2 : exactitude de test et taux d'apprentissage pour quatre planifications."""
+    torch, nn, Xtr_t, ytr_t, profond, entrainer, he = _s26_outils()
+    E, pas = 40, int(np.ceil(len(Xtr_t) / 32))
+    noms = [("constant", BLEU), ("paliers", AMBRE), ("cosinus", VERT), ("échauffement + cosinus", "#b23a48")]
+    fig, (h_ax, b_ax) = plt.subplots(2, 1, figsize=(9, 7), gridspec_kw={"height_ratios": [1.4, 1]}, sharex=True)
+    for nom, couleur in noms:
+        torch.manual_seed(0)
+        m = profond(prof=6, init=he)
+        opt = torch.optim.SGD(m.parameters(), lr=0.02, momentum=0.9)
+        sched, par_pas = None, False
+        if nom == "paliers":
+            sched = torch.optim.lr_scheduler.StepLR(opt, step_size=15, gamma=0.1)
+        elif nom == "cosinus":
+            sched, par_pas = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=E * pas), True
+        elif nom != "constant":
+            w = 2 * pas
+            sched = torch.optim.lr_scheduler.SequentialLR(
+                opt, [torch.optim.lr_scheduler.LinearLR(opt, start_factor=0.01, total_iters=w),
+                      torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=E * pas - w)], milestones=[w])
+            par_pas = True
+        hist = entrainer(m, Xtr_t, ytr_t, ep=E, opt=opt, sched=sched, graine=0, par_pas=par_pas)
+        h_ax.plot(np.arange(1, E + 1), hist[:, 3] * 100, color=couleur, lw=2, label=nom)
+        t = np.arange(E * pas) / pas
+        if nom == "constant":
+            lr = np.full_like(t, 0.02)
+        elif nom == "paliers":
+            lr = 0.02 * 0.1 ** np.floor(t / 15)
+        elif nom == "cosinus":
+            lr = 0.01 * (1 + np.cos(np.pi * np.arange(E * pas) / (E * pas)))
+        else:
+            k = np.arange(E * pas)
+            w = 2 * pas
+            lr = np.where(k < w, 0.02 * (0.01 + 0.99 * k / w), 0.01 * (1 + np.cos(np.pi * (k - w) / (E * pas - w))))
+        b_ax.plot(t, lr, color=couleur, lw=2)
+    h_ax.set_ylim(90, 100)
+    h_ax.set_ylabel("exactitude de test (%)")
+    h_ax.legend(fontsize=9.5, frameon=False, loc="lower right")
+    b_ax.set_ylabel("taux η")
+    b_ax.set_yticks([0, 0.005, 0.01, 0.015, 0.02])
+    b_ax.set_yticklabels(["0", "0,005", "0,01", "0,015", "0,02"])
+    b_ax.set_xlabel("époque")
+    for ax in (h_ax, b_ax):
+        ax.grid(color=GRILLE, lw=0.6)
+    fig.tight_layout()
+    enregistrer(fig, S26, "planifications.svg")
+
+
+def _s26_regularisations(graines=(0,)):
+    """Semaine 26, cours 3 : 200 images, réseau 64 → 256 → 256 → 10, Adam, 300 époques."""
+    torch, nn, Xtr_t, ytr_t, profond, entrainer, he = _s26_outils()
+    idx = np.sort(np.random.default_rng(0).choice(len(Xtr_t), 200, replace=False))
+    Xs, ys = Xtr_t[idx], ytr_t[idx]
+    variantes = {"aucune": dict(), "dropout 0,5": dict(dropout=0.5), "weight decay 0,1": dict(wd=0.1),
+                 "normalisation par lots": dict(bn=True), "dropout + weight decay": dict(dropout=0.5, wd=0.1)}
+    resultats = {}
+    for nom, r in variantes.items():
+        resultats[nom] = []
+        for gr in graines:
+            torch.manual_seed(gr)
+            m = profond(prof=2, larg=256, init=he, bn=r.get("bn", False), dropout=r.get("dropout", 0.0))
+            opt = (torch.optim.AdamW(m.parameters(), lr=1e-3, weight_decay=r["wd"]) if "wd" in r
+                   else torch.optim.Adam(m.parameters(), lr=1e-3))
+            resultats[nom].append(entrainer(m, Xs, ys, ep=300, opt=opt, graine=gr))
+    return resultats
+
+
+def regularisation():
+    """Semaine 26, cours 3 : pertes d'entraînement et de test sur 200 images, selon la régularisation."""
+    resultats = _s26_regularisations()
+    couleurs = [DOUX, BLEU, AMBRE, VERT, "#b23a48"]
+    fig, (g, d) = plt.subplots(1, 2, figsize=(13, 4.8))
+    for (nom, hist), c in zip(resultats.items(), couleurs):
+        h = hist[0]
+        e = np.arange(1, len(h) + 1)
+        g.semilogy(e, h[:, 0], color=c, lw=1.8, label=nom)
+        d.plot(e, h[:, 2], color=c, lw=1.8, label=nom)
+    g.set_title("perte d'entraînement (échelle logarithmique)", fontsize=12, color=ENCRE)
+    d.set_title("perte de test", fontsize=12, color=ENCRE)
+    d.set_ylim(0.15, 0.6)
+    for ax in (g, d):
+        ax.set_xlabel("époque")
+        ax.grid(color=GRILLE, lw=0.6)
+    d.legend(fontsize=9.5, frameon=False, loc="upper right")
+    fig.tight_layout()
+    enregistrer(fig, S26, "regularisation.svg")
+
+
+def variabilite_graines():
+    """Semaine 26, cours 4 : dix graines du même réseau, et régularisations sur cinq graines."""
+    torch, nn, Xtr_t, ytr_t, profond, entrainer, he = _s26_outils()
+    exactitudes = []
+    for gr in range(10):
+        torch.manual_seed(gr)
+        m = profond(prof=2, larg=256, init=he)
+        exactitudes.append(entrainer(m, Xtr_t, ytr_t, ep=50, opt=torch.optim.Adam(m.parameters(), lr=1e-3), graine=gr)[-1, 3] * 100)
+    exactitudes = np.array(exactitudes)
+    regs = _s26_regularisations(graines=range(5))
+    fig, (g, d) = plt.subplots(1, 2, figsize=(13, 4.6), gridspec_kw={"width_ratios": [1, 1.4]})
+    moy, et = exactitudes.mean(), exactitudes.std(ddof=1)
+    g.axvspan(moy - et, moy + et, color=GRILLE, alpha=0.7)
+    g.axvline(moy, color=BLEU, lw=1.5)
+    g.scatter(exactitudes, np.zeros(10) + np.linspace(-0.15, 0.15, 10), color=BLEU, s=60, zorder=3)
+    for x, k in zip(exactitudes, range(10)):
+        g.annotate(str(k), (x, np.linspace(-0.15, 0.15, 10)[k]), xytext=(4, 2), textcoords="offset points", fontsize=8, color=DOUX)
+    g.text(moy, 0.33, f"moyenne {moy:.2f} %".replace(".", ","), ha="center", fontsize=10, color=BLEU)
+    g.set_ylim(-0.4, 0.45)
+    g.set_yticks([])
+    g.set_xlabel("exactitude de test (%)")
+    g.set_title("même réseau, 10 graines", fontsize=12, color=ENCRE)
+    noms = list(regs)
+    for i, nom in enumerate(noms):
+        acc = np.array([h[-1, 3] * 100 for h in regs[nom]])
+        d.scatter(acc, np.full(5, i), color=AMBRE, s=45, zorder=3)
+        d.scatter([acc.mean()], [i], marker="|", s=500, color=ENCRE, zorder=4)
+    d.set_yticks(range(len(noms)))
+    d.set_yticklabels(noms)
+    d.invert_yaxis()
+    d.set_xlabel("exactitude de test (%), 200 images d'entraînement")
+    d.set_title("régularisations, 5 graines (trait : moyenne)", fontsize=12, color=ENCRE)
+    for ax in (g, d):
+        ax.grid(axis="x", color=GRILLE, lw=0.6)
+    fig.tight_layout()
+    enregistrer(fig, S26, "variabilite-graines.svg")
+
+
+S27 = "bloc-3/semaine-27"
+
+
+def _s27_outils():
+    """Semaine 27 : 5 000 images MNIST fournies avec mlxtend, modèles et boucle d'entraînement du cours."""
+    import runpy
+
+    return runpy.run_path(str(Path(__file__).resolve().parent / "s27_outils.py"))
+
+
+def convolution_filtres():
+    """Semaine 27, cours 1 : un chiffre et ses cartes de caractéristiques pour deux filtres de bords."""
+    import torch
+    import torch.nn.functional as F
+
+    o = _s27_outils()
+    Xte_t, yte_t = o["Xte_t"], o["yte_t"]
+    image = Xte_t[int((yte_t == 7).nonzero()[0])]
+    verticaux = torch.tensor([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]], dtype=torch.float32)
+    filtres = torch.stack([verticaux, verticaux.T]).unsqueeze(1)
+    cartes = F.conv2d(image.unsqueeze(0), filtres, padding=1)[0]
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.9))
+    axes[0].imshow(image[0], cmap="gray")
+    axes[0].set_title("image (28 × 28)", fontsize=11, color=ENCRE)
+    for ax, carte, titre in zip(axes[1:], cartes, ["filtre de bords verticaux", "filtre de bords horizontaux"]):
+        m = float(carte.abs().max())
+        ax.imshow(carte, cmap="RdBu_r", vmin=-m, vmax=m)
+        ax.set_title(titre, fontsize=11, color=ENCRE)
+    for ax in axes:
+        ax.axis("off")
+    fig.text(0.5, 0.02, "rouge : l'intensité augmente (de gauche à droite, ou de haut en bas) · bleu : elle diminue",
+             ha="center", fontsize=9.5, color=DOUX)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    enregistrer(fig, S27, "convolution-filtres.svg")
+
+
+def architecture_cnn():
+    """Semaine 27, cours 2 : le CNN du cours, bloc par bloc, avec les formes."""
+    from matplotlib.patches import FancyBboxPatch
+
+    fig, ax = plt.subplots(figsize=(13, 4.4))
+    blocs = [("image", "1 × 28 × 28", 0.25, 2.8, DOUX), ("conv 3 × 3\n+ ReLU", "16 × 28 × 28", 0.6, 2.8, BLEU),
+             ("max pooling", "16 × 14 × 14", 0.6, 1.4, BLEU), ("conv 3 × 3\n+ ReLU", "32 × 14 × 14", 1.0, 1.4, BLEU),
+             ("max pooling", "32 × 7 × 7", 1.0, 0.7, BLEU), ("aplatir", "1 568", 0.2, 3.0, DOUX),
+             ("dense\n+ ReLU", "64", 0.2, 1.2, AMBRE), ("dense", "10", 0.2, 0.6, VERT)]
+    x = 0
+    for nom, forme, largeur, hauteur, couleur in blocs:
+        ax.add_patch(FancyBboxPatch((x, 1.6 - hauteur / 2), largeur, hauteur, boxstyle="round,pad=0.02,rounding_size=0.04",
+                                    fc="white", ec=couleur, lw=1.8))
+        ax.text(x + largeur / 2, 3.25, nom, ha="center", va="bottom", fontsize=10, color=ENCRE)
+        ax.text(x + largeur / 2, -0.15, forme, ha="center", va="top", fontsize=10, color=couleur)
+        x += largeur + 0.75
+    ax.text(0, -0.7, "forme de sortie de chaque étape (canaux × hauteur × largeur) ; 105 866 paramètres, dont 100 416 dans la première couche dense",
+            fontsize=10, color=DOUX)
+    ax.set_xlim(-0.2, x)
+    ax.set_ylim(-0.9, 3.9)
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S27, "architecture-cnn.svg")
+
+
+def degradation_resnet():
+    """Semaine 27, cours 3 : perte d'entraînement de réseaux simples et résiduels de 5 et 31 couches."""
+    import torch
+
+    o = _s27_outils()
+    rs = np.random.default_rng(0)
+    ytr = o["ytr_t"].numpy()
+    idx = np.sort(np.concatenate([rs.choice(np.where(ytr == c)[0], 100, replace=False) for c in range(10)]))
+    X1, y1 = o["Xtr_t"][idx], o["ytr_t"][idx]
+    fig, ax = plt.subplots(figsize=(9, 4.8))
+    for (nb, res), couleur, style in [((2, False), DOUX, "--"), ((2, True), VERT, "--"), ((15, False), AMBRE, "-"), ((15, True), BLEU, "-")]:
+        torch.manual_seed(0)
+        h = o["entrainer"](o["resnet_jouet"](nb, res), X1, y1, ep=15, graine=0)
+        ax.plot(np.arange(1, 16), h[:, 0], style, color=couleur, lw=2.2,
+                label=f"{1 + 2 * nb} couches, {'résiduel' if res else 'simple'}")
+    ax.set_xlabel("époque")
+    ax.set_ylabel("perte d'entraînement")
+    ax.set_ylim(0, 2.4)
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.legend(fontsize=10, frameon=False, loc="upper right")
+    fig.tight_layout()
+    enregistrer(fig, S27, "degradation-resnet.svg")
+
+
+def augmentation():
+    """Semaine 27, cours 4 : images augmentées, et exactitude en fonction du décalage du test."""
+    import torch
+
+    o = _s27_outils()
+    Xtr_t, ytr_t, Xte_t, yte_t = o["Xtr_t"], o["ytr_t"], o["Xte_t"], o["yte_t"]
+    fig = plt.figure(figsize=(13, 4.6))
+    grille = fig.add_gridspec(3, 8, width_ratios=[1] * 5 + [0.3, 2.2, 2.2])
+    g = torch.Generator().manual_seed(3)
+    for col in range(5):
+        image = Xtr_t[col:col + 1]
+        variantes = [image, o["augmenter"](image, g), o["augmenter"](image, g)]
+        for ligne, v in enumerate(variantes):
+            ax = fig.add_subplot(grille[ligne, col])
+            ax.imshow(v[0, 0], cmap="gray_r")
+            ax.set_xticks([])
+            ax.set_yticks([])
+            if col == 0:
+                ax.set_ylabel(["original", "variante", "variante"][ligne], fontsize=9, color=DOUX)
+    rs = np.random.default_rng(1)
+    ytr = ytr_t.numpy()
+    idx = np.sort(np.concatenate([rs.choice(np.where(ytr == c)[0], 50, replace=False) for c in range(10)]))
+    ax = fig.add_subplot(grille[:, 6:])
+    decalages = [0, 1, 2, 3, 4]
+    for nom, transformation, couleur in [("sans augmentation", None, AMBRE), ("avec augmentation", o["augmenter"], BLEU)]:
+        torch.manual_seed(0)
+        m = o["cnn"]()
+        o["entrainer"](m, Xtr_t[idx], ytr_t[idx], ep=30, graine=0, transform=transformation)
+        m.eval()
+        with torch.no_grad():
+            acc = [(m(o["decaler"](Xte_t, d, 0)).argmax(1) == yte_t).float().mean().item() * 100 for d in decalages]
+        ax.plot(decalages, acc, "o-", color=couleur, lw=2.2, label=nom)
+    ax.set_xlabel("décalage des images de test (pixels)")
+    ax.set_ylabel("exactitude de test (%)")
+    ax.set_ylim(30, 100)
+    ax.set_xticks(decalages)
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.legend(fontsize=10, frameon=False, loc="lower left")
+    ax.set_title("CNN entraîné sur 500 images", fontsize=11, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S27, "augmentation.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -4048,5 +4430,7 @@ if __name__ == "__main__":
                    plan_rapport,
                    fil_rouge_bloc2,
                    xor_couche_cachee, activations, propagation_avant, retropropagation, courbes_apprentissage,
-                   tenseurs_dimensions, graphe_calcul, optimiseurs, boucle_validation]:
+                   tenseurs_dimensions, graphe_calcul, optimiseurs, boucle_validation,
+                   initialisation_profondeur, test_plage_taux, planifications, regularisation, variabilite_graines,
+                   convolution_filtres, architecture_cnn, degradation_resnet, augmentation]:
         figure()
