@@ -861,6 +861,62 @@
       "duree": 51.4,
       "taille": 711637,
       "sousTitres": "sous-titres/bloc-3__semaine-25__04-dataset-dataloader-boucle.vtt"
+    },
+    "bloc-3/semaine-26/01-initialisation-poids": {
+      "cle": "video/bloc-3/semaine-26/01-initialisation-poids-046d4344.mp4",
+      "sha256": "046d43446d4c8bab0adc1eabd4bdf6c989c79458b0cf1eb252deff74ab1b5c01",
+      "duree": 48.9,
+      "taille": 682457,
+      "sousTitres": "sous-titres/bloc-3__semaine-26__01-initialisation-poids.vtt"
+    },
+    "bloc-3/semaine-26/02-optimiseurs-planification-taux": {
+      "cle": "video/bloc-3/semaine-26/02-optimiseurs-planification-taux-e2b0ad31.mp4",
+      "sha256": "e2b0ad31703de798dd264764f2a491e0034c063c6491b8f49290452d0be8fbec",
+      "duree": 51.3,
+      "taille": 734864,
+      "sousTitres": "sous-titres/bloc-3__semaine-26__02-optimiseurs-planification-taux.vtt"
+    },
+    "bloc-3/semaine-26/03-normalisation-dropout-weight-decay": {
+      "cle": "video/bloc-3/semaine-26/03-normalisation-dropout-weight-decay-3ecd27d6.mp4",
+      "sha256": "3ecd27d6bd0a4a1063cc7a26662db96f00c1b76de7c5c87bcd65df5ecbde0b28",
+      "duree": 50.0,
+      "taille": 728258,
+      "sousTitres": "sous-titres/bloc-3__semaine-26__03-normalisation-dropout-weight-decay.vtt"
+    },
+    "bloc-3/semaine-26/04-suivre-experiences-graines": {
+      "cle": "video/bloc-3/semaine-26/04-suivre-experiences-graines-02de832a.mp4",
+      "sha256": "02de832a17c162ca8c5f40b222943da1f7a176e0e4623bdf0943188faa1e61a6",
+      "duree": 53.8,
+      "taille": 707695,
+      "sousTitres": "sous-titres/bloc-3__semaine-26__04-suivre-experiences-graines.vtt"
+    },
+    "bloc-3/semaine-27/01-convolution": {
+      "cle": "video/bloc-3/semaine-27/01-convolution-6d366e16.mp4",
+      "sha256": "6d366e16929b320e21f003c9fba0c5a9caa678beaceba932346274e498f3aa2e",
+      "duree": 53.4,
+      "taille": 683104,
+      "sousTitres": "sous-titres/bloc-3__semaine-27__01-convolution.vtt"
+    },
+    "bloc-3/semaine-27/02-pooling-architecture-cnn": {
+      "cle": "video/bloc-3/semaine-27/02-pooling-architecture-cnn-cf3c58f9.mp4",
+      "sha256": "cf3c58f9a47bf1c3f93d16400b7eb81bfb29923df6037264c78f66a706f1308e",
+      "duree": 47.6,
+      "taille": 682679,
+      "sousTitres": "sous-titres/bloc-3__semaine-27__02-pooling-architecture-cnn.vtt"
+    },
+    "bloc-3/semaine-27/03-lenet-resnet": {
+      "cle": "video/bloc-3/semaine-27/03-lenet-resnet-c0484444.mp4",
+      "sha256": "c04844448ebf021d763648b64a5cd9952f80e5380e6530c775c24790a3489379",
+      "duree": 49.2,
+      "taille": 708262,
+      "sousTitres": "sous-titres/bloc-3__semaine-27__03-lenet-resnet.vtt"
+    },
+    "bloc-3/semaine-27/04-augmentation-donnees": {
+      "cle": "video/bloc-3/semaine-27/04-augmentation-donnees-fc50330a.mp4",
+      "sha256": "fc50330ad635f906319017efc039b45cdb309f7893af0a86b2fad8987d27bef3",
+      "duree": 45.9,
+      "taille": 643733,
+      "sousTitres": "sous-titres/bloc-3__semaine-27__04-augmentation-donnees.vtt"
     }
   }
 }
