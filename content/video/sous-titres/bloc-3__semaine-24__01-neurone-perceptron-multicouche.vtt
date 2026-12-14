@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.825
+Bienvenue dans le bloc 3 : tout commence par le neurone artificiel.
+
+2
+00:00:05.500 --> 00:00:08.945
+Un neurone calcule une combinaison linéaire de ses
+
+3
+00:00:09.045 --> 00:00:12.917
+entrées, puis applique une activation. Avec la sigmoïde,
+
+4
+00:00:13.017 --> 00:00:15.825
+c'est la régression logistique du bloc 2.
+
+5
+00:00:16.500 --> 00:00:20.115
+Mais un seul neurone trace une frontière droite. Pour le
+
+6
+00:00:20.215 --> 00:00:23.963
+ou exclusif, aucune droite ne sépare les deux classes. Une
+
+7
+00:00:24.063 --> 00:00:28.475
+couche cachée transforme l'espace, et le problème devient séparable.
+
+8
+00:00:29.166 --> 00:00:32.140
+Notre réseau de la semaine reconnaît des chiffres
+
+9
+00:00:32.240 --> 00:00:36.468
+manuscrits : soixante-quatre pixels, trente-deux neurones cachés, dix
+
+10
+00:00:36.568 --> 00:00:39.416
+sorties. Deux mille quatre cent dix paramètres.
+
+11
+00:00:40.100 --> 00:00:42.929
+À retenir : un réseau de neurones empile des
+
+12
+00:00:43.029 --> 00:00:46.325
+couches simples. Place au cours ! Bonne découverte.

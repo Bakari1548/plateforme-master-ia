@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.025
+Cette semaine, on passe à PyTorch. Son objet de base : le tenseur.
+
+2
+00:00:05.700 --> 00:00:09.005
+Un tenseur est un tableau à plusieurs dimensions : un
+
+3
+00:00:09.105 --> 00:00:12.732
+nombre, un vecteur, une matrice, un lot d'images. C'est un
+
+4
+00:00:12.832 --> 00:00:16.009
+tableau NumPy, avec deux pouvoirs de plus : il peut
+
+5
+00:00:16.109 --> 00:00:19.800
+vivre sur une carte graphique, et il calcule ses gradients.
+
+6
+00:00:20.500 --> 00:00:24.021
+Première source d'erreurs : les types. Les réseaux
+
+7
+00:00:24.121 --> 00:00:27.787
+travaillent en float32, les classes en entiers. Mais
+
+8
+00:00:27.887 --> 00:00:32.350
+NumPy produit du float64 : convertissez toujours explicitement.
+
+9
+00:00:33.033 --> 00:00:36.617
+Un GPU fait la même opération sur beaucoup de nombres à
+
+10
+00:00:36.717 --> 00:00:40.503
+la fois : idéal pour multiplier des matrices. Règle d'or :
+
+11
+00:00:40.603 --> 00:00:45.058
+tous les tenseurs d'une opération doivent être sur le même appareil.
+
+12
+00:00:45.733 --> 00:00:49.380
+À retenir : surveillez la forme, le type et l'appareil
+
+13
+00:00:49.480 --> 00:00:53.058
+de chaque tenseur. Place au cours ! Bonne découverte.

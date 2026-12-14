@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.025
+Avec autograd, PyTorch calcule les gradients pour vous.
+
+2
+00:00:04.700 --> 00:00:10.171
+On marque un tenseur avec requires grad. PyTorch enregistre chaque opération dans
+
+3
+00:00:10.271 --> 00:00:14.779
+un graphe. backward parcourt ce graphe à l'envers, avec la règle de
+
+4
+00:00:14.879 --> 00:00:18.700
+la chaîne, et dépose la dérivée dans grad : ici quatorze.
+
+5
+00:00:19.400 --> 00:00:23.660
+Sur le réseau de la semaine dernière, autograd retrouve exactement
+
+6
+00:00:23.760 --> 00:00:27.887
+vos gradients, aux arrondis près. Ce n'est pas une approximation
+
+7
+00:00:27.987 --> 00:00:30.200
+: c'est la même règle de la chaîne.
+
+8
+00:00:30.866 --> 00:00:34.747
+Trois pièges. Les gradients s'accumulent : il faut les remettre à
+
+9
+00:00:34.847 --> 00:00:38.115
+zéro à chaque pas. backward part d'une perte qui est un
+
+10
+00:00:38.215 --> 00:00:42.341
+seul nombre. Et en évaluation, on suspend l'enregistrement du graphe.
+
+11
+00:00:43.033 --> 00:00:45.307
+À retenir : on n'écrit plus que la
+
+12
+00:00:45.407 --> 00:00:49.008
+propagation avant. Place au cours ! Bonne découverte.

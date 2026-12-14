@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.550
+Tous les modèles PyTorch sont des nn.Module.
+
+2
+00:00:04.233 --> 00:00:08.420
+Le réseau des chiffres tient en trois lignes : deux couches linéaires
+
+3
+00:00:08.520 --> 00:00:12.894
+et une activation. Deux mille quatre cent dix paramètres. Il renvoie des
+
+4
+00:00:12.994 --> 00:00:17.058
+logits : la perte d'entropie croisée applique elle-même la softmax.
+
+5
+00:00:17.733 --> 00:00:20.929
+Le pas d'entraînement tient en cinq lignes, dans
+
+6
+00:00:21.029 --> 00:00:23.813
+cet ordre : remettre les gradients à zéro,
+
+7
+00:00:23.913 --> 00:00:27.658
+propagation avant, perte, rétropropagation, mise à jour.
+
+8
+00:00:28.333 --> 00:00:33.124
+SGD, momentum, Adam : avec le bon taux d'apprentissage, tous arrivent au
+
+9
+00:00:33.224 --> 00:00:36.996
+même niveau. Adam au taux par défaut est même ici le plus
+
+10
+00:00:37.096 --> 00:00:40.733
+lent. Le taux compte plus que le choix de l'optimiseur.
+
+11
+00:00:41.400 --> 00:00:43.976
+À retenir : cinq lignes, dans le bon
+
+12
+00:00:44.076 --> 00:00:47.025
+ordre. Place au cours ! Bonne découverte.
