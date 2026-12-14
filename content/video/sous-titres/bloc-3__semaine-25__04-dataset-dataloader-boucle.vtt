@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.950
+Dernière étape : la boucle d'entraînement complète.
+
+2
+00:00:04.633 --> 00:00:07.845
+Un Dataset sait combien il a d'exemples et renvoie
+
+3
+00:00:07.945 --> 00:00:11.157
+l'exemple numéro i. Un DataLoader en fait des lots
+
+4
+00:00:11.257 --> 00:00:14.933
+mélangés, qui nourrissent le modèle un pas après l'autre.
+
+5
+00:00:15.633 --> 00:00:19.594
+À chaque époque : le mode entraînement et un pas par lot, puis
+
+6
+00:00:19.694 --> 00:00:24.571
+le mode évaluation et la validation, sans enregistrer de graphe. On garde le
+
+7
+00:00:24.671 --> 00:00:28.108
+meilleur modèle. Et le test, une seule fois, à la fin.
+
+8
+00:00:28.800 --> 00:00:32.032
+La perte d'entraînement tend vers zéro, mais la perte
+
+9
+00:00:32.132 --> 00:00:35.742
+de validation remonte après l'époque vingt-trois : c'est le
+
+10
+00:00:35.842 --> 00:00:39.326
+surapprentissage. On garde le modèle de cette époque, qui
+
+11
+00:00:39.426 --> 00:00:43.225
+atteint quatre-vingt-seize virgule cinq pour cent sur le test.
+
+12
+00:00:43.900 --> 00:00:47.001
+À retenir : cette boucle servira pour tous les
+
+13
+00:00:47.101 --> 00:00:50.550
+modèles du bloc. Place au cours ! Bonne découverte.

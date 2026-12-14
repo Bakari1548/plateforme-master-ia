@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.625
+Voici le cœur de l'apprentissage profond : la rétropropagation.
+
+2
+00:00:05.300 --> 00:00:08.868
+La rétropropagation applique la règle de la chaîne de la
+
+3
+00:00:08.968 --> 00:00:12.340
+perte vers l'entrée. On part du gradient de sortie, p
+
+4
+00:00:12.440 --> 00:00:16.140
+moins y, et l'on remonte couche par couche, en réutilisant
+
+5
+00:00:16.240 --> 00:00:19.350
+les valeurs gardées pendant la propagation avant.
+
+6
+00:00:20.033 --> 00:00:23.769
+Une erreur dans ces formules ne produit aucun message. On les
+
+7
+00:00:23.869 --> 00:00:28.108
+vérifie donc avec des différences finies : ici, l'erreur relative est
+
+8
+00:00:28.208 --> 00:00:32.258
+de l'ordre de dix puissance moins neuf. Les gradients sont justes.
+
+9
+00:00:32.933 --> 00:00:36.306
+Par descente de gradient stochastique, le réseau passe
+
+10
+00:00:36.406 --> 00:00:40.229
+de soixante-trois à quatre-vingt-dix-sept pour cent en trente
+
+11
+00:00:40.329 --> 00:00:43.831
+époques. Exactement comme la régression logistique : sur
+
+12
+00:00:43.931 --> 00:00:46.983
+ce petit problème, la référence simple suffisait.
+
+13
+00:00:47.666 --> 00:00:50.721
+À retenir : vous avez codé un réseau complet,
+
+14
+00:00:50.821 --> 00:00:54.366
+sans boîte noire. Place au cours ! Bonne découverte.

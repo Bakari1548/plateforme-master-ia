@@ -1,0 +1,7 @@
+Cette semaine, on passe à PyTorch, le framework le plus utilisé en recherche et très présent dans l'industrie. On commence par son objet de base : le tenseur.
+
+Un tenseur est un tableau à plusieurs dimensions, comme ceux de NumPy, avec deux pouvoirs de plus : il peut vivre sur une carte graphique, et il sait calculer ses gradients. On apprendra à le créer, à suivre sa forme et son type, et à passer de NumPy à PyTorch sans mauvaise surprise.
+
+On verra aussi pourquoi un GPU accélère tant l'apprentissage profond, comment y placer ses calculs, et pourquoi il ne sert à rien pour un tout petit réseau.
+
+À la fin du cours, vous saurez éviter les deux erreurs les plus courantes : les types incompatibles, et les tenseurs sur des appareils différents. Bonne découverte !

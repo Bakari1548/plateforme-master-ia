@@ -805,6 +805,62 @@
       "duree": 46.0,
       "taille": 644491,
       "sousTitres": "sous-titres/bloc-2__semaine-23__04-examen-blanc-corrige.vtt"
+    },
+    "bloc-3/semaine-24/01-neurone-perceptron-multicouche": {
+      "cle": "video/bloc-3/semaine-24/01-neurone-perceptron-multicouche-c3a811b5.mp4",
+      "sha256": "c3a811b5ee0ff2916b2034b2709b149162d4f3046cef61d0063dd161b4351c93",
+      "duree": 47.2,
+      "taille": 610612,
+      "sousTitres": "sous-titres/bloc-3__semaine-24__01-neurone-perceptron-multicouche.vtt"
+    },
+    "bloc-3/semaine-24/02-fonctions-activation-perte": {
+      "cle": "video/bloc-3/semaine-24/02-fonctions-activation-perte-9790512f.mp4",
+      "sha256": "9790512f9e692ce722250900d72467bc7adde095c9737956cf0e7829b6225db3",
+      "duree": 50.5,
+      "taille": 714755,
+      "sousTitres": "sous-titres/bloc-3__semaine-24__02-fonctions-activation-perte.vtt"
+    },
+    "bloc-3/semaine-24/03-propagation-avant": {
+      "cle": "video/bloc-3/semaine-24/03-propagation-avant-6065f843.mp4",
+      "sha256": "6065f843e79a242d6315619b1299ff2d4074fe7880e46d580f595d1f6cf479d7",
+      "duree": 54.0,
+      "taille": 720845,
+      "sousTitres": "sous-titres/bloc-3__semaine-24__03-propagation-avant.vtt"
+    },
+    "bloc-3/semaine-24/04-retropropagation": {
+      "cle": "video/bloc-3/semaine-24/04-retropropagation-13bb0960.mp4",
+      "sha256": "13bb0960f4abb09819cfa1946cbeb8a3ce4322e4ee1df0d4798b06b1972a02dc",
+      "duree": 55.3,
+      "taille": 710829,
+      "sousTitres": "sous-titres/bloc-3__semaine-24__04-retropropagation.vtt"
+    },
+    "bloc-3/semaine-25/01-tenseurs-gpu": {
+      "cle": "video/bloc-3/semaine-25/01-tenseurs-gpu-daa77d3c.mp4",
+      "sha256": "daa77d3cba4c4b984cf50a9aeef62c7191ccbf693fe24abfce1ecce61fa0f385",
+      "duree": 53.9,
+      "taille": 766126,
+      "sousTitres": "sous-titres/bloc-3__semaine-25__01-tenseurs-gpu.vtt"
+    },
+    "bloc-3/semaine-25/02-autograd": {
+      "cle": "video/bloc-3/semaine-25/02-autograd-ce3ccc41.mp4",
+      "sha256": "ce3ccc4134c71603a3219df4d028256b0f44a5526d6de453f5943aa9508d96bd",
+      "duree": 49.9,
+      "taille": 649485,
+      "sousTitres": "sous-titres/bloc-3__semaine-25__02-autograd.vtt"
+    },
+    "bloc-3/semaine-25/03-nn-module-optimiseurs": {
+      "cle": "video/bloc-3/semaine-25/03-nn-module-optimiseurs-cae286f7.mp4",
+      "sha256": "cae286f76249cfb05adb6b5a9fac2616640262e9da47cd8d449d4840c8fb11ea",
+      "duree": 47.9,
+      "taille": 669967,
+      "sousTitres": "sous-titres/bloc-3__semaine-25__03-nn-module-optimiseurs.vtt"
+    },
+    "bloc-3/semaine-25/04-dataset-dataloader-boucle": {
+      "cle": "video/bloc-3/semaine-25/04-dataset-dataloader-boucle-8dd72443.mp4",
+      "sha256": "8dd724435128228b9a00d8f544e370ee584bd4e01357b2562c8d575ed4d1a8f5",
+      "duree": 51.4,
+      "taille": 711637,
+      "sousTitres": "sous-titres/bloc-3__semaine-25__04-dataset-dataloader-boucle.vtt"
     }
   }
 }

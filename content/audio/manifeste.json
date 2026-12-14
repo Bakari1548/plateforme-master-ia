@@ -576,6 +576,46 @@
       "cle": "audio/bloc-2/semaine-23/04-examen-blanc-corrige-c3746550.mp3",
       "sha256": "c3746550834d401e27f9d41c74d3dfd89905447a68acb8d9a39bb62af596578b",
       "duree": 56.8
+    },
+    "bloc-3/semaine-24/01-neurone-perceptron-multicouche": {
+      "cle": "audio/bloc-3/semaine-24/01-neurone-perceptron-multicouche-d6c45fa0.mp3",
+      "sha256": "d6c45fa0bad6ebb53eb7d12e091546cf1745ecc751d676fa2539e7c2ef18cea6",
+      "duree": 51.2
+    },
+    "bloc-3/semaine-24/02-fonctions-activation-perte": {
+      "cle": "audio/bloc-3/semaine-24/02-fonctions-activation-perte-4d1862b9.mp3",
+      "sha256": "4d1862b9a04e810ac19452d977ebb4a3842a4e658fb6bc5fe8f9d64785d4e47d",
+      "duree": 47.5
+    },
+    "bloc-3/semaine-24/03-propagation-avant": {
+      "cle": "audio/bloc-3/semaine-24/03-propagation-avant-8606b9cc.mp3",
+      "sha256": "8606b9cc4ddc28573ccad26f14f3036c87891f7735c797a8b1b7790ad9d07485",
+      "duree": 47.0
+    },
+    "bloc-3/semaine-24/04-retropropagation": {
+      "cle": "audio/bloc-3/semaine-24/04-retropropagation-77141d59.mp3",
+      "sha256": "77141d59c5f2c4aef3b51b349cf9d777bc9cdc18a15f2ce564d5fe4caee067dc",
+      "duree": 46.8
+    },
+    "bloc-3/semaine-25/01-tenseurs-gpu": {
+      "cle": "audio/bloc-3/semaine-25/01-tenseurs-gpu-92c4aa30.mp3",
+      "sha256": "92c4aa302d587dafaee6c7491426372259758562fa3d6d3179c305898db43d27",
+      "duree": 49.4
+    },
+    "bloc-3/semaine-25/02-autograd": {
+      "cle": "audio/bloc-3/semaine-25/02-autograd-6ec7c255.mp3",
+      "sha256": "6ec7c25555e30bf1b6b88d01e6474de941dc9974959f76da01e36d7ef1ea2f64",
+      "duree": 43.0
+    },
+    "bloc-3/semaine-25/03-nn-module-optimiseurs": {
+      "cle": "audio/bloc-3/semaine-25/03-nn-module-optimiseurs-cb3317d4.mp3",
+      "sha256": "cb3317d4584b5c21160580fbc4925ca13bc38915515b0468d5bfa63200a806df",
+      "duree": 47.5
+    },
+    "bloc-3/semaine-25/04-dataset-dataloader-boucle": {
+      "cle": "audio/bloc-3/semaine-25/04-dataset-dataloader-boucle-1c4f3c19.mp3",
+      "sha256": "1c4f3c19469b43f1c0f167eff2fcdafa33d474834d196fee0860a725310084d3",
+      "duree": 45.0
     }
   },
   "vitesse": "0.9"
