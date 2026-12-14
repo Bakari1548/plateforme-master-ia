@@ -541,6 +541,21 @@
       "cle": "audio/bloc-2/semaine-21/04-experience-reproductible-f78f3c4b.mp3",
       "sha256": "f78f3c4b4b88d146ab5fa15341bfd5d38114aeb1d9a83dc42f62a1f1ffbfd71e",
       "duree": 53.3
+    },
+    "bloc-2/semaine-22/01-cadrer-probleme-metrique": {
+      "cle": "audio/bloc-2/semaine-22/01-cadrer-probleme-metrique-60561d83.mp3",
+      "sha256": "60561d836ab53411c3af44dde52f3fb7b89b1d24ce6d65b736ed944c7bbbf2ab",
+      "duree": 52.4
+    },
+    "bloc-2/semaine-22/02-explorer-preparer-donnees": {
+      "cle": "audio/bloc-2/semaine-22/02-explorer-preparer-donnees-adb78f69.mp3",
+      "sha256": "adb78f696f0ed5ee36e7371acd8c5d5b8b232a3e10ee0056f4deb053a46d5685",
+      "duree": 53.3
+    },
+    "bloc-2/semaine-22/03-reference-comparer-modeles": {
+      "cle": "audio/bloc-2/semaine-22/03-reference-comparer-modeles-58a023d8.mp3",
+      "sha256": "58a023d8052b8d647c2fa32fb099d94148727f180d48bf53c18c479046ec4efe",
+      "duree": 51.2
     }
   },
   "vitesse": "0.9"
