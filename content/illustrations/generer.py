@@ -3619,6 +3619,404 @@ def fil_rouge_bloc2():
     enregistrer(fig, S23, "fil-rouge-bloc2.svg")
 
 
+S24 = "bloc-3/semaine-24"
+
+
+def _chiffres():
+    """Semaine 24 : chiffres manuscrits, pixels entre 0 et 1, 30 % pour le test."""
+    from sklearn.datasets import load_digits
+    from sklearn.model_selection import train_test_split
+
+    X, y = load_digits(return_X_y=True)
+    return train_test_split(X / 16.0, y, test_size=0.3, stratify=y, random_state=0)
+
+
+def _softmax(z):
+    z = z - z.max(axis=1, keepdims=True)
+    e = np.exp(z)
+    return e / e.sum(axis=1, keepdims=True)
+
+
+def _mlp_numpy(activation="relu", eta=0.1, epoques=30, graine=0):
+    """Le réseau 64 → 32 → 10 du cours, entraîné en NumPy ; renvoie l'historique par époque."""
+    Xtr, Xte, ytr, yte = _chiffres()
+    fonctions = {"relu": (lambda z: np.maximum(z, 0), lambda z, h: (z > 0).astype(float)),
+                 "tanh": (np.tanh, lambda z, h: 1 - h ** 2),
+                 "sigmoide": (lambda z: 1 / (1 + np.exp(-z)), lambda z, h: h * (1 - h))}
+    f, df = fonctions[activation]
+    rng = np.random.default_rng(graine)
+    p = {"W1": rng.normal(0, np.sqrt((2 if activation == "relu" else 1) / 64), (64, 32)), "b1": np.zeros(32),
+         "W2": rng.normal(0, np.sqrt(1 / 32), (32, 10)), "b2": np.zeros(10)}
+
+    def avant(X):
+        z1 = X @ p["W1"] + p["b1"]
+        h = f(z1)
+        return z1, h, _softmax(h @ p["W2"] + p["b2"])
+
+    def perte(P, y):
+        return -np.log(P[np.arange(len(y)), y]).mean()
+
+    historique = []
+    for _ in range(epoques):
+        ordre = rng.permutation(len(Xtr))
+        for i in range(0, len(ordre), 32):
+            j = ordre[i:i + 32]
+            z1, h, P = avant(Xtr[j])
+            d2 = P.copy()
+            d2[np.arange(len(j)), ytr[j]] -= 1
+            d2 /= len(j)
+            d1 = (d2 @ p["W2"].T) * df(z1, h)
+            p["W2"] -= eta * h.T @ d2
+            p["b2"] -= eta * d2.sum(0)
+            p["W1"] -= eta * Xtr[j].T @ d1
+            p["b1"] -= eta * d1.sum(0)
+        Ptr, Pte = avant(Xtr)[2], avant(Xte)[2]
+        historique.append((perte(Ptr, ytr), (Ptr.argmax(1) == ytr).mean(), perte(Pte, yte), (Pte.argmax(1) == yte).mean()))
+    return np.array(historique)
+
+
+def xor_couche_cachee():
+    """Semaine 24, cours 1 : le XOR dans le plan d'entrée, puis après la couche cachée ReLU."""
+    X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+    y = np.array([0, 1, 1, 0])
+    H = np.maximum(X @ np.array([[1, 1], [1, 1.0]]) + np.array([0, -1.0]), 0)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(10, 4.6))
+    for ax, pts, titre, noms in [(g, X, "plan d'entrée $(x_1, x_2)$", ("$x_1$", "$x_2$")),
+                                  (d, H, "après la couche cachée $(h_1, h_2)$", ("$h_1$", "$h_2$"))]:
+        for classe, couleur, marque in [(0, BLEU, "o"), (1, AMBRE, "s")]:
+            sel = y == classe
+            ax.scatter(pts[sel, 0], pts[sel, 1], s=180, color=couleur, marker=marque, zorder=3,
+                       label=f"XOR = {classe}", edgecolor="white", linewidth=1.5)
+        ax.set_title(titre, fontsize=12, color=ENCRE)
+        ax.set_xlabel(noms[0])
+        ax.set_ylabel(noms[1])
+        ax.grid(color=GRILLE, lw=0.6)
+        ax.set_aspect("equal")
+    g.set_xlim(-0.4, 1.4)
+    g.set_ylim(-0.4, 1.4)
+    for (a, b), t in zip(X, ["(0, 0)", "(0, 1)", "(1, 0)", "(1, 1)"]):
+        g.annotate(t, (a, b), xytext=(10, 10), textcoords="offset points", fontsize=10, color=DOUX)
+    g.text(0.5, -0.32, "aucune droite ne sépare les deux classes", ha="center", fontsize=10, color=DOUX)
+    d.set_xlim(-0.4, 2.5)
+    d.set_ylim(-0.4, 1.5)
+    xs = np.linspace(-0.4, 2.5, 10)
+    d.plot(xs, (xs - 0.5) / 2, color=VERT, lw=2, ls="--")
+    d.annotate("(0, 1) et (1, 0)\nconfondus en (1, 0)", (1.03, -0.03), xytext=(1.35, -0.3), fontsize=9.5, color=DOUX,
+               arrowprops={"arrowstyle": "->", "color": DOUX})
+    d.text(0.9, 1.3, "droite séparatrice : $h_1 - 2h_2 = 0{,}5$", ha="center", fontsize=9.5, color=VERT)
+    d.legend(loc="upper left", fontsize=9.5, frameon=False, bbox_to_anchor=(0, 0.88))
+    fig.tight_layout()
+    enregistrer(fig, S24, "xor-couche-cachee.svg")
+
+
+def activations():
+    """Semaine 24, cours 2 : activations, dérivées, et exactitude de test selon l'activation."""
+    z = np.linspace(-4, 4, 400)
+    s = 1 / (1 + np.exp(-z))
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+    courbes = [("sigmoïde", s, s * (1 - s), AMBRE), ("tanh", np.tanh(z), 1 - np.tanh(z) ** 2, VERT),
+               ("ReLU", np.maximum(z, 0), (z > 0).astype(float), BLEU)]
+    for nom, f, df, c in courbes:
+        axes[0].plot(z, f, color=c, lw=2.2, label=nom)
+        axes[1].plot(z, df, color=c, lw=2.2, label=nom)
+    axes[0].set_ylim(-1.2, 3)
+    axes[0].set_title("activations", fontsize=12, color=ENCRE)
+    axes[1].set_title("dérivées", fontsize=12, color=ENCRE)
+    axes[1].axhline(0.25, color=AMBRE, lw=1, ls=":")
+    axes[1].text(-3.9, 0.29, "0,25 : maximum de la sigmoïde", fontsize=9.5, color=AMBRE)
+    for ax in axes[:2]:
+        ax.set_xlabel("$z$")
+        ax.grid(color=GRILLE, lw=0.6)
+        ax.legend(fontsize=9.5, frameon=False, loc="upper left")
+    for nom, act, c in [("ReLU", "relu", BLEU), ("tanh", "tanh", VERT), ("sigmoïde", "sigmoide", AMBRE)]:
+        h = _mlp_numpy(act)
+        axes[2].plot(np.arange(1, 31), h[:, 3] * 100, color=c, lw=2.2, label=nom)
+    axes[2].set_title("exactitude de test, même réseau", fontsize=12, color=ENCRE)
+    axes[2].set_xlabel("époque")
+    axes[2].set_ylabel("%")
+    axes[2].set_ylim(20, 100)
+    axes[2].grid(color=GRILLE, lw=0.6)
+    axes[2].legend(fontsize=9.5, frameon=False, loc="lower right")
+    fig.tight_layout()
+    enregistrer(fig, S24, "activations.svg")
+
+
+def _boite(ax, x, y, l, h, texte_, couleur, taille=11):
+    from matplotlib.patches import FancyBboxPatch
+
+    ax.add_patch(FancyBboxPatch((x - l / 2, y - h / 2), l, h, boxstyle="round,pad=0.02,rounding_size=0.1",
+                                fc="white", ec=couleur, lw=1.8))
+    ax.text(x, y, texte_, ha="center", va="center", fontsize=taille, color=ENCRE)
+
+
+def propagation_avant():
+    """Semaine 24, cours 3 : schéma de la propagation avant d'un lot, avec les formes."""
+    fig, ax = plt.subplots(figsize=(13, 3.6))
+    etapes = [("image 8 × 8\naplatie", "(32, 64)", DOUX), ("64 → 32\nlinéaire + ReLU", "(32, 32)", BLEU),
+              ("32 → 10\nlinéaire", "(32, 10)", BLEU), ("softmax\nligne par ligne", "(32, 10)", VERT),
+              ("perte\nmoyenne", "un nombre", AMBRE)]
+    xs = np.arange(len(etapes)) * 2.6
+    for (t, forme, c), x in zip(etapes, xs):
+        _boite(ax, x, 1, 2.0, 1.1, t, c)
+        ax.text(x, 0.15, forme, ha="center", fontsize=11, color=c)
+    for x in xs[:-1]:
+        ax.annotate("", xy=(x + 1.55, 1), xytext=(x + 1.05, 1), arrowprops={"arrowstyle": "-|>", "color": DOUX, "lw": 1.5})
+    ax.text(xs[0] - 1, 1.75, "sous chaque étape : la forme du tableau pour un lot de 32 images", fontsize=10.5, color=DOUX)
+    ax.set_xlim(xs[0] - 1.2, xs[-1] + 1.2)
+    ax.set_ylim(-0.1, 1.95)
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S24, "propagation-avant.svg")
+
+
+def retropropagation():
+    """Semaine 24, cours 4 : la propagation avant et la rétropropagation, avec les valeurs réutilisées."""
+    fig, ax = plt.subplots(figsize=(13, 4.8))
+    avant = ["$X$", "$Z_1 = XW_1 + b_1$", "$H = \\mathrm{ReLU}(Z_1)$", "$Z_2 = HW_2 + b_2$", "$P = \\mathrm{softmax}(Z_2)$", "$L$"]
+    arriere = ["$\\delta_{W_1} = X^\\top\\delta_{Z_1}$", "$\\delta_{Z_1} = \\delta_H \\odot \\mathbf{1}[Z_1 > 0]$",
+               "$\\delta_H = \\delta_{Z_2}W_2^\\top$", "$\\delta_{W_2} = H^\\top\\delta_{Z_2}$", "$\\delta_{Z_2} = (P - Y)/n$"]
+    xs = np.arange(6) * 2.25
+    for x, t in zip(xs, avant):
+        _boite(ax, x, 2.2, 1.8, 0.8, t, BLEU, 10.5)
+    for x in xs[:-1]:
+        ax.annotate("", xy=(x + 1.33, 2.2), xytext=(x + 0.92, 2.2), arrowprops={"arrowstyle": "-|>", "color": BLEU, "lw": 1.5})
+    xa = xs[:5] + 1.125
+    for x, t in zip(xa, arriere):
+        _boite(ax, x, 0.4, 1.95, 0.8, t, AMBRE, 9.5)
+    for x in xa[1:]:
+        ax.annotate("", xy=(x - 1.28, 0.4), xytext=(x - 0.98, 0.4), arrowprops={"arrowstyle": "-|>", "color": AMBRE, "lw": 1.5})
+    ax.annotate("", xy=(xa[-1] + 0.6, 0.82), xytext=(xs[-1], 1.78), arrowprops={"arrowstyle": "-|>", "color": AMBRE, "lw": 1.5})
+    for xsrc, xdst in [(xs[0], xa[0]), (xs[1], xa[1]), (xs[2], xa[3])]:
+        ax.annotate("", xy=(xdst, 0.82), xytext=(xsrc, 1.78),
+                    arrowprops={"arrowstyle": "->", "color": DOUX, "lw": 1, "ls": ":"})
+    ax.text(xs[0] - 1, 2.95, "propagation avant : on garde X, Z₁, H", fontsize=11, color=BLEU)
+    ax.text(xs[0] - 1, -0.45, "rétropropagation : de la perte vers l'entrée, en réutilisant les valeurs gardées (pointillés)",
+            fontsize=11, color=AMBRE)
+    ax.set_xlim(xs[0] - 1.2, xs[-1] + 1.2)
+    ax.set_ylim(-0.7, 3.2)
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S24, "retropropagation.svg")
+
+
+def courbes_apprentissage():
+    """Semaine 24, cours 4 : pertes et exactitude du réseau NumPy, comparées à la régression logistique."""
+    from sklearn.linear_model import LogisticRegression
+
+    Xtr, Xte, ytr, yte = _chiffres()
+    reference = LogisticRegression(max_iter=5000).fit(Xtr, ytr).score(Xte, yte)
+    h = _mlp_numpy_cours()
+    e = np.arange(1, len(h) + 1)
+    fig, (g, d) = plt.subplots(1, 2, figsize=(12, 4.6))
+    g.plot(e, h[:, 0], color=BLEU, lw=2.2, label="entraînement")
+    g.plot(e, h[:, 2], color=AMBRE, lw=2.2, label="test")
+    g.set_title("perte (entropie croisée)", fontsize=12, color=ENCRE)
+    d.plot(e, h[:, 3] * 100, color=AMBRE, lw=2.2, label="réseau, test")
+    d.axhline(reference * 100, color=VERT, lw=1.6, ls="--")
+    d.text(30, reference * 100 + 0.6, f"régression logistique : {reference * 100:.1f} %".replace(".", ","),
+           ha="right", fontsize=10, color=VERT)
+    d.set_ylim(60, 100)
+    d.set_title("exactitude de test (%)", fontsize=12, color=ENCRE)
+    for ax in (g, d):
+        ax.set_xlabel("époque")
+        ax.grid(color=GRILLE, lw=0.6)
+        ax.legend(fontsize=10, frameon=False, loc="center right")
+    fig.tight_layout()
+    enregistrer(fig, S24, "courbes-apprentissage.svg")
+
+
+def _mlp_numpy_cours(eta=0.1, epoques=30, graine=0):
+    """Exactement le code du cours 4 (initialiser, propagation_avant, retropropagation, entrainer)."""
+    Xtr, Xte, ytr, yte = _chiffres()
+    rng = np.random.default_rng(graine)
+    p = {"W1": rng.normal(0, np.sqrt(2 / 64), (64, 32)), "b1": np.zeros(32),
+         "W2": rng.normal(0, np.sqrt(1 / 32), (32, 10)), "b2": np.zeros(10)}
+
+    def avant(X):
+        Z1 = X @ p["W1"] + p["b1"]
+        H = np.maximum(Z1, 0)
+        return _softmax(H @ p["W2"] + p["b2"]), Z1, H
+
+    def perte(P, y):
+        return -np.log(P[np.arange(len(y)), y]).mean()
+
+    rng = np.random.default_rng(graine)
+    historique = []
+    for _ in range(epoques):
+        ordre = rng.permutation(len(Xtr))
+        for i in range(0, len(ordre), 32):
+            j = ordre[i:i + 32]
+            P, Z1, H = avant(Xtr[j])
+            d2 = P.copy()
+            d2[np.arange(len(j)), ytr[j]] -= 1
+            d2 /= len(j)
+            d1 = (d2 @ p["W2"].T) * (Z1 > 0)
+            p["W2"] -= eta * H.T @ d2
+            p["b2"] -= eta * d2.sum(0)
+            p["W1"] -= eta * Xtr[j].T @ d1
+            p["b1"] -= eta * d1.sum(0)
+        Ptr, Pte = avant(Xtr)[0], avant(Xte)[0]
+        historique.append((perte(Ptr, ytr), (Ptr.argmax(1) == ytr).mean(), perte(Pte, yte), (Pte.argmax(1) == yte).mean()))
+    return np.array(historique)
+
+
+S25 = "bloc-3/semaine-25"
+
+
+def tenseurs_dimensions():
+    """Semaine 25, cours 1 : un nombre, un vecteur, une matrice, un tenseur à 4 dimensions."""
+    from matplotlib.patches import Rectangle
+
+    fig, ax = plt.subplots(figsize=(13, 3.8))
+
+    def grille(x0, y0, nl, nc, t, couleur, decalage=(0, 0)):
+        for i in range(nl):
+            for j in range(nc):
+                ax.add_patch(Rectangle((x0 + j * t + decalage[0], y0 - (i + 1) * t + decalage[1]), t, t,
+                                       fc="white", ec=couleur, lw=1))
+
+    ax.add_patch(Rectangle((0, 1.0), 0.4, 0.4, fc="white", ec=BLEU, lw=1.6))
+    ax.text(0.2, 1.2, "7", ha="center", va="center", fontsize=12, color=ENCRE)
+    grille(1.3, 1.6, 1, 8, 0.22, BLEU)
+    ax.text(2.2, 1.6, "…", fontsize=12, color=DOUX)
+    grille(3.6, 2.2, 6, 8, 0.22, BLEU)
+    ax.text(4.5, 0.8, "⋮", fontsize=12, color=DOUX)
+    for k in range(4):
+        grille(6.6, 2.3, 4, 4, 0.22, [BLEU, VERT, AMBRE, DOUX][k], decalage=(k * 0.35, -k * 0.25))
+    titres = [(0.2, "un nombre", "forme ()"), (2.2, "un vecteur : 64 pixels", "forme (64,)"),
+              (4.5, "un lot de 32 images aplaties", "forme (32, 64)"),
+              (7.5, "un lot de 32 images en couleur", "forme (32, 3, 28, 28)")]
+    for x, t1, t2 in titres:
+        ax.text(x, -0.2, t1, ha="center", fontsize=10.5, color=ENCRE)
+        ax.text(x, -0.55, t2, ha="center", fontsize=10.5, color=BLEU, family="monospace")
+    ax.text(7.5, 2.55, "lot × canaux × hauteur × largeur", ha="center", fontsize=9.5, color=DOUX)
+    ax.set_xlim(-0.4, 9.3)
+    ax.set_ylim(-0.8, 2.8)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S25, "tenseurs-dimensions.svg")
+
+
+def graphe_calcul():
+    """Semaine 25, cours 2 : le graphe de calcul de L = (w·x − 2)² et la rétropropagation d'autograd."""
+    fig, ax = plt.subplots(figsize=(13, 4.4))
+    noeuds = [("$w = (1, -2)$\n$x = (3, 1)$", 0), ("$u = w \\cdot x$\n$= 1$", 2.6), ("$v = u - 2$\n$= -1$", 5.2),
+              ("$L = v^2$\n$= 1$", 7.8)]
+    for t, x in noeuds:
+        _boite(ax, x, 2.2, 2.0, 1.0, t, BLEU, 11)
+    for x in [0, 2.6, 5.2]:
+        ax.annotate("", xy=(x + 1.55, 2.2), xytext=(x + 1.05, 2.2), arrowprops={"arrowstyle": "-|>", "color": BLEU, "lw": 1.5})
+    grads = [("$\\nabla_w L = \\frac{\\partial L}{\\partial u}\\, x$\n$= (-6, -2)$", 0),
+             ("$\\frac{\\partial L}{\\partial u} = \\frac{\\partial L}{\\partial v} \\times 1$\n$= -2$", 2.6),
+             ("$\\frac{\\partial L}{\\partial v} = 2v$\n$= -2$", 5.2), ("$\\frac{\\partial L}{\\partial L} = 1$", 7.8)]
+    for t, x in grads:
+        _boite(ax, x, 0.4, 2.2, 1.1, t, AMBRE, 11)
+    for x in [2.6, 5.2, 7.8]:
+        ax.annotate("", xy=(x - 1.65, 0.4), xytext=(x - 1.15, 0.4), arrowprops={"arrowstyle": "-|>", "color": AMBRE, "lw": 1.5})
+    ax.text(-1, 3.05, "propagation avant : PyTorch enregistre chaque opération (grad_fn)", fontsize=11, color=BLEU)
+    ax.text(-1, -0.55, "L.backward() : règle de la chaîne de droite à gauche ; le résultat va dans w.grad", fontsize=11, color=AMBRE)
+    ax.set_xlim(-1.2, 9)
+    ax.set_ylim(-0.8, 3.3)
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S25, "graphe-calcul.svg")
+
+
+def _donnees_torch():
+    import torch
+
+    Xtr, Xte, ytr, yte = _chiffres()
+    return (torch.tensor(Xtr, dtype=torch.float32), torch.tensor(Xte, dtype=torch.float32),
+            torch.tensor(ytr), torch.tensor(yte))
+
+
+def optimiseurs():
+    """Semaine 25, cours 3 : exactitude de test du même réseau avec quatre réglages d'optimisation."""
+    import torch
+    from torch import nn
+    from torch.utils.data import DataLoader, TensorDataset
+
+    Xtr, Xte, ytr, yte = _donnees_torch()
+    reglages = [("SGD, η = 0,1", lambda p: torch.optim.SGD(p, lr=0.1), BLEU),
+                ("SGD + momentum 0,9, η = 0,01", lambda p: torch.optim.SGD(p, lr=0.01, momentum=0.9), VERT),
+                ("Adam, η = 0,001", lambda p: torch.optim.Adam(p, lr=1e-3), DOUX),
+                ("Adam, η = 0,01", lambda p: torch.optim.Adam(p, lr=1e-2), AMBRE)]
+    fig, ax = plt.subplots(figsize=(9, 5))
+    for nom, fabrique, couleur in reglages:
+        torch.manual_seed(0)
+        modele = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 10))
+        opt = fabrique(modele.parameters())
+        chargeur = DataLoader(TensorDataset(Xtr, ytr), batch_size=32, shuffle=True,
+                              generator=torch.Generator().manual_seed(0))
+        perte_fn = nn.CrossEntropyLoss()
+        exactitudes = []
+        for _ in range(30):
+            for xb, yb in chargeur:
+                opt.zero_grad()
+                perte_fn(modele(xb), yb).backward()
+                opt.step()
+            with torch.no_grad():
+                exactitudes.append((modele(Xte).argmax(1) == yte).float().mean().item() * 100)
+        ax.plot(np.arange(1, 31), exactitudes, color=couleur, lw=2.2, label=nom)
+    ax.set_xlabel("époque")
+    ax.set_ylabel("exactitude de test (%)")
+    ax.set_ylim(30, 100)
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.legend(fontsize=10, frameon=False, loc="lower right")
+    fig.tight_layout()
+    enregistrer(fig, S25, "optimiseurs.svg")
+
+
+def boucle_validation():
+    """Semaine 25, cours 4 : pertes d'entraînement et de validation, et la meilleure époque."""
+    import torch
+    from torch import nn
+    from torch.utils.data import DataLoader, TensorDataset, random_split
+
+    Xtr, _, ytr, _ = _donnees_torch()
+    entr, val = random_split(TensorDataset(Xtr, ytr), [1005, 252], generator=torch.Generator().manual_seed(0))
+    torch.manual_seed(0)
+    modele = nn.Sequential(nn.Linear(64, 32), nn.ReLU(), nn.Linear(32, 10))
+    opt = torch.optim.Adam(modele.parameters(), lr=1e-2)
+    perte_fn = nn.CrossEntropyLoss()
+    charge_entr = DataLoader(entr, batch_size=32, shuffle=True, generator=torch.Generator().manual_seed(0))
+    charge_val = DataLoader(val, batch_size=256)
+    pertes_e, pertes_v = [], []
+    for _ in range(50):
+        modele.train()
+        total, n = 0.0, 0
+        for xb, yb in charge_entr:
+            opt.zero_grad()
+            perte = perte_fn(modele(xb), yb)
+            perte.backward()
+            opt.step()
+            total += perte.item() * len(yb)
+            n += len(yb)
+        modele.eval()
+        with torch.no_grad():
+            pv = sum(perte_fn(modele(xb), yb).item() * len(yb) for xb, yb in charge_val) / 252
+        pertes_e.append(total / n)
+        pertes_v.append(pv)
+    e = np.arange(1, 51)
+    meilleure = int(np.argmin(pertes_v)) + 1
+    fig, ax = plt.subplots(figsize=(9, 5))
+    ax.plot(e, pertes_e, color=BLEU, lw=2.2, label="entraînement")
+    ax.plot(e, pertes_v, color=AMBRE, lw=2.2, label="validation")
+    ax.axvspan(meilleure, 50, color=GRILLE, alpha=0.5)
+    ax.scatter([meilleure], [min(pertes_v)], color=AMBRE, s=70, zorder=3)
+    ax.annotate(f"minimum : époque {meilleure}", (meilleure, min(pertes_v)), xytext=(meilleure + 2, 0.45),
+                fontsize=10, color=AMBRE, arrowprops={"arrowstyle": "->", "color": AMBRE})
+    ax.text(48, 0.55, "surapprentissage", ha="right", fontsize=10, color=DOUX)
+    ax.set_ylim(0, 0.9)
+    ax.set_xlabel("époque")
+    ax.set_ylabel("perte (entropie croisée)")
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.legend(fontsize=10, frameon=False, loc="upper right")
+    fig.tight_layout()
+    enregistrer(fig, S25, "boucle-validation.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -3648,5 +4046,7 @@ if __name__ == "__main__":
                    gain_visites, pannes_exploration, comparaison_schemas,
                    equite_districts,
                    plan_rapport,
-                   fil_rouge_bloc2]:
+                   fil_rouge_bloc2,
+                   xor_couche_cachee, activations, propagation_avant, retropropagation, courbes_apprentissage,
+                   tenseurs_dimensions, graphe_calcul, optimiseurs, boucle_validation]:
         figure()

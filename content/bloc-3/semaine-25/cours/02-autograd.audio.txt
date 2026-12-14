@@ -1,0 +1,7 @@
+En semaine 24, vous avez écrit chaque formule de gradient à la main. Avec autograd, PyTorch le fait pour vous.
+
+Ce cours montre comment PyTorch enregistre un graphe de calcul pendant la propagation avant, puis le parcourt à l'envers avec la règle de la chaîne. Vous vérifierez qu'il retrouve exactement les gradients de votre réseau NumPy.
+
+On verra aussi les trois pièges classiques : les gradients qui s'accumulent, la perte qui doit être un nombre, et les calculs qu'il ne faut pas enregistrer. Enfin, on réécrira la descente de gradient en quelques lignes, sans une seule formule de gradient.
+
+À la fin du cours, vous n'écrirez plus que la propagation avant. Bonne découverte !

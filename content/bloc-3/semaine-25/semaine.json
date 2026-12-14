@@ -1,0 +1,45 @@
+{
+  "bloc": 3,
+  "numero": 25,
+  "titre": "PyTorch",
+  "objectif": "Refaire en PyTorch le réseau de la semaine 24 : manipuler des tenseurs sur processeur ou sur GPU, laisser autograd calculer les gradients, décrire le modèle avec nn.Module, l’entraîner avec un optimiseur, et écrire une boucle d’entraînement complète avec validation et arrêt précoce.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "PyTorch — Learn the Basics : tutoriel officiel (tenseurs, données, modèles, autograd, optimisation, sauvegarde)",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/intro.html",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "PyTorch — Datasets & DataLoaders : tutoriel officiel",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "Zhang, Lipton, Li et Smola — Dive into Deep Learning, livre interactif en accès libre, avec du code PyTorch",
+      "url": "https://d2l.ai/",
+      "type": "BOOK",
+      "langue": "en"
+    },
+    {
+      "titre": "François Fleuret (Université de Genève) — Deep Learning : cours complet en PyTorch, transparents et vidéos",
+      "url": "https://fleuret.org/dlc/",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "Andrej Karpathy — The spelled-out intro to neural networks and backpropagation: building micrograd (vidéo)",
+      "url": "https://www.youtube.com/watch?v=VMj-3S1tku0",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "Paszke et al. — PyTorch: An Imperative Style, High-Performance Deep Learning Library (NeurIPS 2019)",
+      "url": "https://arxiv.org/abs/1912.01703",
+      "type": "ARTICLE",
+      "langue": "en"
+    }
+  ]
+}
