@@ -756,6 +756,27 @@
       "duree": 51.1,
       "taille": 732344,
       "sousTitres": "sous-titres/bloc-2__semaine-21__04-experience-reproductible.vtt"
+    },
+    "bloc-2/semaine-22/01-cadrer-probleme-metrique": {
+      "cle": "video/bloc-2/semaine-22/01-cadrer-probleme-metrique-efc02475.mp4",
+      "sha256": "efc0247573a7597e6e2576bf8f8f2741e3c247419ac3a645aa3476df374d3892",
+      "duree": 68.6,
+      "taille": 967342,
+      "sousTitres": "sous-titres/bloc-2__semaine-22__01-cadrer-probleme-metrique.vtt"
+    },
+    "bloc-2/semaine-22/02-explorer-preparer-donnees": {
+      "cle": "video/bloc-2/semaine-22/02-explorer-preparer-donnees-472a49b5.mp4",
+      "sha256": "472a49b579589a0cbecc82db572829366f91b9684404d5c6339e81b2b86d06f3",
+      "duree": 55.2,
+      "taille": 797345,
+      "sousTitres": "sous-titres/bloc-2__semaine-22__02-explorer-preparer-donnees.vtt"
+    },
+    "bloc-2/semaine-22/03-reference-comparer-modeles": {
+      "cle": "video/bloc-2/semaine-22/03-reference-comparer-modeles-4e555e6e.mp4",
+      "sha256": "4e555e6e1c16b2d22b893250a86c62aee6bd0bc935b13b46166cee87da37333b",
+      "duree": 53.8,
+      "taille": 723906,
+      "sousTitres": "sous-titres/bloc-2__semaine-22__03-reference-comparer-modeles.vtt"
     }
   }
 }
