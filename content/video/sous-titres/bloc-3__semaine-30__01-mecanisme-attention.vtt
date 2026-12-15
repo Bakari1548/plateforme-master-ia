@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.950
+Et si le réseau pouvait regarder à nouveau la séquence ?
+
+2
+00:00:04.633 --> 00:00:08.446
+L'attention compare une requête à toutes les clés, transforme
+
+3
+00:00:08.546 --> 00:00:11.268
+les scores en poids par une softmax, et rend
+
+4
+00:00:11.368 --> 00:00:14.283
+une moyenne des valeurs pondérée par ces poids.
+
+5
+00:00:14.966 --> 00:00:18.719
+Sur une tâche de mémoire, retrouver le chiffre associé à une
+
+6
+00:00:18.819 --> 00:00:22.636
+lettre, le réseau récurrent seul échoue de plus en plus quand
+
+7
+00:00:22.736 --> 00:00:27.066
+la séquence s'allonge. Avec l'attention, il réussit à tous les coups.
+
+8
+00:00:27.733 --> 00:00:30.459
+On peut lire les poids : presque tout le poids
+
+9
+00:00:30.559 --> 00:00:33.777
+tombe sur la bonne position, alors que personne ne l'a
+
+10
+00:00:33.877 --> 00:00:37.833
+indiqué au réseau. Mais une carte d'attention n'explique pas tout.
+
+11
+00:00:38.500 --> 00:00:41.958
+À retenir : l'attention, c'est une recherche douce
+
+12
+00:00:42.058 --> 00:00:45.375
+et dérivable. Place au cours ! Bonne découverte.

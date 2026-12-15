@@ -4659,6 +4659,135 @@ def rnn_deplie():
     enregistrer(fig, S29, "rnn-deplie.svg")
 
 
+S30 = "bloc-3/semaine-30"
+
+
+def _s30_outils():
+    """Semaine 30 : tâche de mémoire et mini-GPT des cours."""
+    import runpy
+
+    return runpy.run_path(str(Path(__file__).resolve().parent / "s30_outils.py"))
+
+
+def attention_rappel():
+    """Semaine 30, cours 1 : GRU seul contre GRU avec attention (3 graines), et les poids d'une séquence."""
+    import torch
+
+    o = _s30_outils()
+    tailles = [5, 10, 20]
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(13, 4.8), gridspec_kw={"width_ratios": [1, 1.5]})
+    for attention, nom, couleur, marque in [(False, "GRU seul", DOUX, "o--"), (True, "GRU avec attention", BLEU, "s-")]:
+        r = np.array([[o["rappel"](K, attention, g)[0] for g in range(3)] for K in tailles]) * 100
+        ax.plot(tailles, r.mean(1), marque, color=couleur, lw=2, ms=7, label=nom)
+        for K, v in zip(tailles, r.mean(1)):
+            ax.annotate(f"{v:.1f} %".replace(".", ","), (K, v), xytext=(6, 6), textcoords="offset points", fontsize=9.5, color=couleur)
+    ax.axhline(10, color=AMBRE, lw=1.2, ls=":")
+    ax.text(20, 12, "hasard : 10 %", ha="right", fontsize=9.5, color=AMBRE)
+    ax.set_xticks(tailles)
+    ax.set_xlabel("nombre de paires (lettre, chiffre) dans la séquence")
+    ax.set_ylabel("exactitude de test (%)")
+    ax.set_ylim(0, 108)
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.legend(fontsize=10, frameon=False, loc="center right")
+    ax.set_title("3 000 pas, moyenne sur 3 graines", fontsize=10, color=DOUX)
+    _, m = o["rappel"](10, True, 0)
+    x, y = o["lot_rappel"](1, 10, torch.Generator().manual_seed(7))
+    with torch.no_grad():
+        sortie, a = m(x, poids=True)
+    lettres = "abcdefghijklmnopqrst"
+    noms = [lettres[int(t)] if t < 20 else str(int(t) - 20) for t in x[0, :-1]]
+    ax2.bar(range(20), a[0].numpy(), color=[BLEU if i % 2 else DOUX for i in range(20)])
+    ax2.set_xticks(range(20))
+    ax2.set_xticklabels(noms, fontsize=10)
+    ax2.set_ylabel("poids d'attention")
+    ax2.set_ylim(0, 1.05)
+    ax2.grid(axis="y", color=GRILLE, lw=0.6)
+    question = lettres[int(x[0, -1])]
+    ax2.set_title(f"10 paires, question « {question} ? » : réponse {int(y[0])}, prédiction {int(sortie.argmax())}",
+                  fontsize=10.5, color=ENCRE)
+    ax2.set_xlabel("la séquence lue (lettre, chiffre, lettre, chiffre…)")
+    fig.tight_layout()
+    enregistrer(fig, S30, "attention-rappel.svg")
+
+
+def self_attention_matrice():
+    """Semaine 30, cours 2 : les poids de self-attention de l'exemple à trois mots, sans et avec masque causal."""
+    X = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])
+    scores = X @ X.T / np.sqrt(2)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.4))
+    for ax, causal, titre in [(axes[0], False, "sans masque"), (axes[1], True, "avec le masque causal")]:
+        s = np.where(np.triu(np.ones((3, 3)), 1).astype(bool), -np.inf, scores) if causal else scores
+        poids = np.exp(s - s.max(1, keepdims=True))
+        poids /= poids.sum(1, keepdims=True)
+        ax.imshow(poids, cmap="Blues", vmin=0, vmax=1)
+        for i in range(3):
+            for j in range(3):
+                ax.text(j, i, f"{poids[i, j]:.2f}".replace(".", ","), ha="center", va="center", fontsize=12,
+                        color="white" if poids[i, j] > 0.55 else ENCRE)
+        ax.set_xticks(range(3))
+        ax.set_xticklabels(["mot 1", "mot 2", "mot 3"])
+        ax.set_yticks(range(3))
+        ax.set_yticklabels(["mot 1", "mot 2", "mot 3"])
+        ax.set_xlabel("position regardée (clé)")
+        ax.set_ylabel("position qui regarde (requête)")
+        ax.set_title(titre, fontsize=11, color=ENCRE)
+    fig.tight_layout()
+    enregistrer(fig, S30, "self-attention-matrice.svg")
+
+
+def bloc_transformer():
+    """Semaine 30, cours 3 : un bloc Transformer (normalisation avant chaque sous-couche)."""
+    fig, ax = plt.subplots(figsize=(7.5, 8.4))
+    etages = [(0.6, "entrée x (une ligne par position)", DOUX), (2.0, "normalisation (LayerNorm)", VERT),
+              (3.2, "attention multi-têtes", BLEU), (5.0, "normalisation (LayerNorm)", VERT),
+              (6.2, "réseau dense par position\nd → 4d → d", AMBRE), (7.9, "sortie : même forme que l'entrée", DOUX)]
+    for y, texte, couleur in etages:
+        _boite(ax, 3.0, y, 3.6, 0.75, texte, couleur, 10.5)
+    plus = [4.1, 7.0]
+    fleches = [(0.98, 1.62), (2.38, 2.82), (3.58, plus[0] - 0.2), (plus[0] + 0.2, 4.62), (5.38, 5.82),
+               (6.58, plus[1] - 0.2), (plus[1] + 0.2, 7.52)]
+    for y0, y1 in fleches:
+        ax.annotate("", xy=(3.0, y1), xytext=(3.0, y0), arrowprops={"arrowstyle": "-|>", "color": DOUX, "lw": 1.5})
+    for depart, y_plus in [(1.3, plus[0]), (4.4, plus[1])]:
+        ax.plot([3.0, 5.4, 5.4], [depart, depart, y_plus], color=ROUGE, lw=1.6)
+        ax.annotate("", xy=(3.2, y_plus), xytext=(5.4, y_plus), arrowprops={"arrowstyle": "-|>", "color": ROUGE, "lw": 1.6})
+        ax.add_patch(plt.Circle((3.0, y_plus), 0.2, fill=False, color=ROUGE, lw=1.6))
+        ax.text(3.0, y_plus, "+", ha="center", va="center", fontsize=14, color=ROUGE)
+        ax.text(5.55, (depart + y_plus) / 2, "connexion\nrésiduelle", fontsize=9.5, color=ROUGE, va="center")
+    ax.text(0.35, 4.3, "× N blocs", fontsize=13, color=ENCRE, rotation=90, va="center")
+    ax.plot([0.75, 0.75], [1.5, 7.2], color=DOUX, lw=1)
+    ax.set_xlim(0, 7)
+    ax.set_ylim(0, 8.5)
+    ax.axis("off")
+    fig.tight_layout()
+    enregistrer(fig, S30, "bloc-transformer.svg")
+
+
+def minigpt_courbe():
+    """Semaine 30, cours 4 : pertes du mini-GPT (entraînement, validation) et références unigramme, bigramme."""
+    o = _s30_outils()
+    _, hist = o["minigpt_entraine"]()
+    uni, bi = o["references"]()
+    pas, entr, val = (np.array(c) for c in zip(*hist))
+    fig, ax = plt.subplots(figsize=(10, 5))
+    ax.plot(pas, entr, "o-", color=BLEU, lw=2, ms=4, label="mini-GPT, entraînement (semaines 1 à 27)")
+    ax.plot(pas, val, "s-", color=AMBRE, lw=2, ms=4, label="mini-GPT, validation (semaines 28 et 29)")
+    for niveau, nom in [(uni, "unigramme"), (bi, "bigramme")]:
+        ax.axhline(niveau, color=DOUX, lw=1.2, ls="--")
+        ax.text(pas[-1], niveau + 0.05, f"{nom} : {niveau:.2f}".replace(".", ","), ha="right", fontsize=10, color=DOUX)
+    ax.annotate(f"{val[-1]:.2f}".replace(".", ","), (pas[-1], val[-1]), xytext=(0, 8), textcoords="offset points",
+                ha="center", fontsize=10, color=AMBRE)
+    ax.annotate(f"{entr[-1]:.2f}".replace(".", ","), (pas[-1], entr[-1]), xytext=(0, -16), textcoords="offset points",
+                ha="center", fontsize=10, color=BLEU)
+    ax.set_xlabel("pas d'entraînement")
+    ax.set_ylabel("entropie croisée par caractère (nats)")
+    ax.set_ylim(0.5, 3.6)
+    ax.grid(color=GRILLE, lw=0.6)
+    ax.legend(fontsize=10, frameon=False, loc="upper right", bbox_to_anchor=(1, 0.86))
+    fig.tight_layout()
+    enregistrer(fig, S30, "minigpt-courbe.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -4694,5 +4823,6 @@ if __name__ == "__main__":
                    initialisation_profondeur, test_plage_taux, planifications, regularisation, variabilite_graines,
                    convolution_filtres, architecture_cnn, degradation_resnet, augmentation,
                    principe_transfert, extraction_courbe, fine_tuning_comparaison,
-                   serie_mil_kaolack, validation_temporelle, acf_pacf, embeddings_carte, rnn_deplie]:
+                   serie_mil_kaolack, validation_temporelle, acf_pacf, embeddings_carte, rnn_deplie,
+                   attention_rappel, self_attention_matrice, bloc_transformer, minigpt_courbe]:
         figure()

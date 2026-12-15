@@ -1,0 +1,45 @@
+{
+  "bloc": 3,
+  "numero": 30,
+  "titre": "Attention et Transformers",
+  "objectif": "Comprendre l’architecture de tous les grands modèles actuels : le mécanisme d’attention, la self-attention et son masque causal, l’attention multi-têtes, l’encodage positionnel et le bloc Transformer, jusqu’à écrire, entraîner et évaluer un mini-GPT dans PyTorch.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Vaswani et al. — Attention Is All You Need (NeurIPS 2017) : l’article du Transformer",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Bahdanau, Cho et Bengio — Neural Machine Translation by Jointly Learning to Align and Translate (2014) : l’attention en traduction",
+      "url": "https://arxiv.org/abs/1409.0473",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Jay Alammar — The Illustrated Transformer : le Transformer expliqué avec des schémas",
+      "url": "https://jalammar.github.io/illustrated-transformer/",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Andrej Karpathy — Let’s build GPT: from scratch, in code, spelled out (vidéo, 2 h) : un mini-GPT pas à pas",
+      "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "Zhang, Lipton, Li et Smola — Dive into Deep Learning, chapitre 11 (attention et Transformers), en accès libre",
+      "url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/index.html",
+      "type": "BOOK",
+      "langue": "en"
+    },
+    {
+      "titre": "PyTorch — nn.MultiheadAttention, nn.TransformerEncoderLayer et F.scaled_dot_product_attention",
+      "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html",
+      "type": "TOOL",
+      "langue": "en"
+    }
+  ]
+}

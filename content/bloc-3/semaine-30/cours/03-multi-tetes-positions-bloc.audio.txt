@@ -1,0 +1,7 @@
+Ce cours assemble les pièces d'un bloc Transformer, la brique empilée des dizaines de fois dans GPT ou BERT.
+
+D'abord, l'attention multi-têtes : plusieurs attentions en parallèle, pour regarder plusieurs choses à la fois. Ensuite, un problème surprenant : la self-attention ne voit pas l'ordre des mots. On le mesurera : sans encodage positionnel, un Transformer reste au hasard sur une tâche qui dépend de l'ordre ; avec, il dépasse quatre-vingts pour cent.
+
+Enfin, on construira le bloc complet, avec un réseau dense, des connexions résiduelles et des normalisations, et l'on comptera ses paramètres.
+
+Bonne découverte !
