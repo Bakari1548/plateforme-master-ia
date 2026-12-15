@@ -691,6 +691,26 @@
       "cle": "audio/bloc-3/semaine-29/04-reseaux-recurrents-lstm-gru-bbef35ec.mp3",
       "sha256": "bbef35ec47df99358dbd1d289b2d856b5086cf3fe681cd22ab67e9ae9e514812",
       "duree": 49.6
+    },
+    "bloc-3/semaine-30/01-mecanisme-attention": {
+      "cle": "audio/bloc-3/semaine-30/01-mecanisme-attention-dcc830e0.mp3",
+      "sha256": "dcc830e0cffd3b0f2d779f3b281fa8c0fa33f9ce72e6db1f2a4ea5acd220d969",
+      "duree": 44.4
+    },
+    "bloc-3/semaine-30/02-self-attention": {
+      "cle": "audio/bloc-3/semaine-30/02-self-attention-6cd1405e.mp3",
+      "sha256": "6cd1405ea9737d8cb0afa075c540c11adb9b91c2e04097e9d68345897ba982e0",
+      "duree": 44.2
+    },
+    "bloc-3/semaine-30/03-multi-tetes-positions-bloc": {
+      "cle": "audio/bloc-3/semaine-30/03-multi-tetes-positions-bloc-d0e40197.mp3",
+      "sha256": "d0e40197a45c67b6ea80ea06009e2919c823e4f2d28ccf8421b198ef645e06bb",
+      "duree": 39.9
+    },
+    "bloc-3/semaine-30/04-construire-mini-gpt": {
+      "cle": "audio/bloc-3/semaine-30/04-construire-mini-gpt-c2c01127.mp3",
+      "sha256": "c2c011271766b884b0a950204fc2f13847b5ec614aeafc8608132710cbfaa1c4",
+      "duree": 45.7
     }
   },
   "vitesse": "0.9"
