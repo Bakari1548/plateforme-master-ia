@@ -994,6 +994,27 @@
       "duree": 45.4,
       "taille": 625498,
       "sousTitres": "sous-titres/bloc-3__semaine-30__04-construire-mini-gpt.vtt"
+    },
+    "bloc-3/semaine-31/01-documenter-publier-projet": {
+      "cle": "video/bloc-3/semaine-31/01-documenter-publier-projet-b37ae7ef.mp4",
+      "sha256": "b37ae7efc0336e5e268fe54aafa4e816eba1cc2f1bdc3bd705fbe46cb8fa4c0f",
+      "duree": 45.8,
+      "taille": 674610,
+      "sousTitres": "sous-titres/bloc-3__semaine-31__01-documenter-publier-projet.vtt"
+    },
+    "bloc-3/semaine-31/02-reviser-retropropagation-attention": {
+      "cle": "video/bloc-3/semaine-31/02-reviser-retropropagation-attention-e5cedc6c.mp4",
+      "sha256": "e5cedc6c6ce7b1b9a1efd5b9a5c5054f3a03f0d50c02e7f3929d412f74a07fd6",
+      "duree": 43.1,
+      "taille": 591697,
+      "sousTitres": "sous-titres/bloc-3__semaine-31__02-reviser-retropropagation-attention.vtt"
+    },
+    "bloc-3/semaine-31/03-examen-blanc-corrige": {
+      "cle": "video/bloc-3/semaine-31/03-examen-blanc-corrige-e743792f.mp4",
+      "sha256": "e743792f70571e9c063a2e45dffffc4136c912cd946d38a72ac1b8832901ad2f",
+      "duree": 30.6,
+      "taille": 430460,
+      "sousTitres": "sous-titres/bloc-3__semaine-31__03-examen-blanc-corrige.vtt"
     }
   }
 }

@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.675
+Un projet que personne ne peut vérifier n'existe pas vraiment.
+
+2
+00:00:05.366 --> 00:00:09.842
+Le mini-projet : reconnaître l'intention d'une demande bancaire écrite
+
+3
+00:00:09.942 --> 00:00:12.848
+en wolof. Et d'abord, auditer les données : le
+
+4
+00:00:12.948 --> 00:00:16.966
+grand découpage contient près de deux mille étiquettes fausses.
+
+5
+00:00:17.666 --> 00:00:20.701
+Avec quatre mille phrases, la référence classique
+
+6
+00:00:20.801 --> 00:00:23.389
+bat le Transformer entraîné de zéro. C'est
+
+7
+00:00:23.489 --> 00:00:26.716
+le pré-entraînement qui rend les Transformers forts.
+
+8
+00:00:27.400 --> 00:00:31.076
+Un dépôt publié contient le code qui produit chaque chiffre,
+
+9
+00:00:31.176 --> 00:00:34.537
+une fiche de modèle, une fiche de données, et, pourquoi
+
+10
+00:00:34.637 --> 00:00:38.125
+pas, une démonstration qui montre quand le modèle hésite.
+
+11
+00:00:38.800 --> 00:00:41.052
+À retenir : un bon projet est un
+
+12
+00:00:41.152 --> 00:00:44.950
+projet vérifiable. Place au cours ! Bonne découverte.
