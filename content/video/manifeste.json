@@ -966,6 +966,34 @@
       "duree": 41.6,
       "taille": 613604,
       "sousTitres": "sous-titres/bloc-3__semaine-29__04-reseaux-recurrents-lstm-gru.vtt"
+    },
+    "bloc-3/semaine-30/01-mecanisme-attention": {
+      "cle": "video/bloc-3/semaine-30/01-mecanisme-attention-10a136dc.mp4",
+      "sha256": "10a136dcfad16bd20d853884e8cc24753451f76997d860396ca454fbda908c96",
+      "duree": 46.3,
+      "taille": 661994,
+      "sousTitres": "sous-titres/bloc-3__semaine-30__01-mecanisme-attention.vtt"
+    },
+    "bloc-3/semaine-30/02-self-attention": {
+      "cle": "video/bloc-3/semaine-30/02-self-attention-4e789b3c.mp4",
+      "sha256": "4e789b3c9620927a7c63eea07d77d56cecc0300fefc4b2f5252c5eaf37aecdce",
+      "duree": 46.2,
+      "taille": 650723,
+      "sousTitres": "sous-titres/bloc-3__semaine-30__02-self-attention.vtt"
+    },
+    "bloc-3/semaine-30/03-multi-tetes-positions-bloc": {
+      "cle": "video/bloc-3/semaine-30/03-multi-tetes-positions-bloc-61879a36.mp4",
+      "sha256": "61879a36683f17e4eb7d0d2de11c943934a462f93f88fee999b6c0f72caeca45",
+      "duree": 45.4,
+      "taille": 666699,
+      "sousTitres": "sous-titres/bloc-3__semaine-30__03-multi-tetes-positions-bloc.vtt"
+    },
+    "bloc-3/semaine-30/04-construire-mini-gpt": {
+      "cle": "video/bloc-3/semaine-30/04-construire-mini-gpt-0b041df9.mp4",
+      "sha256": "0b041df928e762e3d93d362f8c6f320eb3f48decf6d445a1084950e6403c9d1a",
+      "duree": 45.4,
+      "taille": 625498,
+      "sousTitres": "sous-titres/bloc-3__semaine-30__04-construire-mini-gpt.vtt"
     }
   }
 }
