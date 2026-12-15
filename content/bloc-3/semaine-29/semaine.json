@@ -1,0 +1,51 @@
+{
+  "bloc": 3,
+  "numero": 29,
+  "titre": "Séquences et séries temporelles",
+  "objectif": "Traiter des données ordonnées : valider une prévision sans utiliser le futur et la comparer à des références naïves, ajuster des modèles autorégressifs et ARIMA, représenter des mots par des embeddings, et construire des réseaux récurrents (RNN, LSTM, GRU) en jugeant honnêtement ce qu’ils apportent.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Programme alimentaire mondial — Senegal - Food Prices, sur Humanitarian Data Exchange (licence CC BY-IGO) : les prix du mil utilisés dans les cours",
+      "url": "https://data.humdata.org/dataset/wfp-food-prices-for-senegal",
+      "type": "TOOL",
+      "langue": "en"
+    },
+    {
+      "titre": "Hyndman et Athanasopoulos — Forecasting: Principles and Practice (3e édition), en accès libre : références, validation, ARIMA",
+      "url": "https://otexts.com/fpp3/",
+      "type": "BOOK",
+      "langue": "en"
+    },
+    {
+      "titre": "statsmodels — Time Series Analysis (tsa) : ARIMA, SARIMAX, ACF, PACF et test ADF",
+      "url": "https://www.statsmodels.org/stable/tsa.html",
+      "type": "TOOL",
+      "langue": "en"
+    },
+    {
+      "titre": "Mikolov, Chen, Corrado et Dean — Efficient Estimation of Word Representations in Vector Space (2013) : word2vec",
+      "url": "https://arxiv.org/abs/1301.3781",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Hochreiter et Schmidhuber — Long Short-Term Memory (Neural Computation, 1997)",
+      "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Christopher Olah — Understanding LSTM Networks : les portes du LSTM expliquées avec des schémas",
+      "url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Zhang, Lipton, Li et Smola — Dive into Deep Learning, chapitres 9 et 10 (réseaux récurrents, LSTM et GRU), en accès libre",
+      "url": "https://d2l.ai/chapter_recurrent-neural-networks/index.html",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

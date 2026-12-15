@@ -1,0 +1,7 @@
+Les modèles autorégressifs prévoient une valeur à partir des valeurs passées de la série. C'est la famille ARIMA, outil classique des statisticiens.
+
+On apprendra à tester la stationnarité, à différencier une série, et à lire les autocorrélations simples et partielles pour choisir les ordres d'un modèle. On ajustera un AR un, puis des ARIMA et un SARIMA saisonnier avec la bibliothèque statsmodels.
+
+Puis on les mettra à l'épreuve sur trois ans de prix du mil, en prévision glissante. Le résultat est une leçon d'humilité : les meilleurs modèles égalent à peine la prévision naïve, parce que le prix se comporte presque comme une marche aléatoire.
+
+À la fin du cours, vous saurez ajuster un ARIMA et juger s'il apporte vraiment quelque chose. Bonne découverte !

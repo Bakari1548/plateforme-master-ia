@@ -1,0 +1,45 @@
+{
+  "bloc": 3,
+  "numero": 28,
+  "titre": "Transfer learning",
+  "objectif": "Obtenir un bon modèle avec peu de données en réutilisant un réseau pré-entraîné : trouver et charger un modèle avec le bon prétraitement, s’en servir comme extracteur de caractéristiques, puis l’affiner par fine-tuning avec de petits taux d’apprentissage, en comparant honnêtement chaque méthode à un réseau entraîné de zéro.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Yosinski, Clune, Bengio et Lipson — How transferable are features in deep neural networks? (NeurIPS 2014) : généralité des couches et transfert",
+      "url": "https://arxiv.org/abs/1411.1792",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Stanford CS231n — Transfer Learning : extraction de caractéristiques et fine-tuning, quand utiliser l’un ou l’autre",
+      "url": "https://cs231n.github.io/transfer-learning/",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "PyTorch — torchvision.models : modèles pré-entraînés, poids et prétraitement associé",
+      "url": "https://docs.pytorch.org/vision/stable/models.html",
+      "type": "TOOL",
+      "langue": "en"
+    },
+    {
+      "titre": "timm (PyTorch Image Models) — des centaines de modèles de vision pré-entraînés, sur le Hub de Hugging Face",
+      "url": "https://huggingface.co/docs/timm/index",
+      "type": "TOOL",
+      "langue": "en"
+    },
+    {
+      "titre": "Hugging Face — Hub de modèles : fiches de modèles, licences et données d’entraînement",
+      "url": "https://huggingface.co/docs/hub/models",
+      "type": "TOOL",
+      "langue": "en"
+    },
+    {
+      "titre": "Zhang, Lipton, Li et Smola — Dive into Deep Learning, section 14.2 (fine-tuning), en accès libre",
+      "url": "https://d2l.ai/chapter_computer-vision/fine-tuning.html",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

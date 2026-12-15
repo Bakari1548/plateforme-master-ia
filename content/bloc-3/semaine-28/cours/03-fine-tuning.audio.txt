@@ -1,0 +1,7 @@
+Après l'extraction de caractéristiques, on va plus loin : le fine-tuning, qui laisse aussi apprendre le corps du réseau pré-entraîné.
+
+L'idée est d'adapter ses filtres à la nouvelle tâche. Le risque est de détruire ce qu'il a appris, surtout au début, quand la nouvelle tête est encore aléatoire. On verra les trois réglages qui protègent le corps : un petit taux d'apprentissage pour lui, des taux différents pour le corps et la tête, et le dégel progressif.
+
+Puis on comparera honnêtement, sur cinq tirages. Avec peu d'images, l'extraction fait au moins aussi bien. Avec plus d'images, le fine-tuning bien réglé la rattrape, alors qu'un seul grand taux d'apprentissage est le plus instable.
+
+À la fin du cours, vous saurez choisir entre extraction et fine-tuning. Bonne découverte !

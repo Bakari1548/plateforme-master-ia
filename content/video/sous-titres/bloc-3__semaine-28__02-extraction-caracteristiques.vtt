@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.825
+Garder le corps, changer la tête.
+
+2
+00:00:03.500 --> 00:00:05.801
+On gèle le corps : ses poids ne bougent
+
+3
+00:00:05.901 --> 00:00:08.941
+plus. Il transforme chaque image en mille cinq cent
+
+4
+00:00:09.041 --> 00:00:13.375
+soixante-huit caractéristiques, et l'on n'entraîne que la nouvelle tête.
+
+5
+00:00:14.066 --> 00:00:17.550
+Avec dix images par chiffre, on passe de quatre-vingt-six
+
+6
+00:00:17.650 --> 00:00:21.699
+à quatre-vingt-dix pour cent. Une simple régression logistique sur
+
+7
+00:00:21.799 --> 00:00:24.591
+les caractéristiques fait encore un peu mieux.
+
+8
+00:00:25.266 --> 00:00:29.199
+Plus une couche est proche de la fin, plus elle est spécialisée.
+
+9
+00:00:29.299 --> 00:00:32.791
+Si la cible est éloignée de la source, on coupe plus tôt.
+
+10
+00:00:33.466 --> 00:00:36.713
+À retenir : l'extraction est rapide, stable et
+
+11
+00:00:36.813 --> 00:00:40.641
+souvent suffisante. Place au cours ! Bonne découverte.

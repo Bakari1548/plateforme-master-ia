@@ -917,6 +917,55 @@
       "duree": 45.9,
       "taille": 643733,
       "sousTitres": "sous-titres/bloc-3__semaine-27__04-augmentation-donnees.vtt"
+    },
+    "bloc-3/semaine-28/01-modeles-pre-entraines": {
+      "cle": "video/bloc-3/semaine-28/01-modeles-pre-entraines-8c75fb87.mp4",
+      "sha256": "8c75fb879a838dc46ec9584cb2ae2d2399337cdf2b5d80e1ccf3f510b6d26803",
+      "duree": 43.8,
+      "taille": 667972,
+      "sousTitres": "sous-titres/bloc-3__semaine-28__01-modeles-pre-entraines.vtt"
+    },
+    "bloc-3/semaine-28/02-extraction-caracteristiques": {
+      "cle": "video/bloc-3/semaine-28/02-extraction-caracteristiques-87439df1.mp4",
+      "sha256": "87439df1680f26457193e0b2e43b484feeaa602dccb1b77fef033dd2962fbb41",
+      "duree": 41.5,
+      "taille": 609173,
+      "sousTitres": "sous-titres/bloc-3__semaine-28__02-extraction-caracteristiques.vtt"
+    },
+    "bloc-3/semaine-28/03-fine-tuning": {
+      "cle": "video/bloc-3/semaine-28/03-fine-tuning-db7d793a.mp4",
+      "sha256": "db7d793a5d064a0ac02c66839c0f5f083db2c44f198b7d69a28b7f793fc05449",
+      "duree": 45.3,
+      "taille": 654915,
+      "sousTitres": "sous-titres/bloc-3__semaine-28__03-fine-tuning.vtt"
+    },
+    "bloc-3/semaine-29/01-series-temporelles-validation-temps": {
+      "cle": "video/bloc-3/semaine-29/01-series-temporelles-validation-temps-7e0e8c5b.mp4",
+      "sha256": "7e0e8c5be8b7cc1e65c85705e50486bc46e2ca8c1dc220feb3bd5a393a124bdb",
+      "duree": 47.9,
+      "taille": 704195,
+      "sousTitres": "sous-titres/bloc-3__semaine-29__01-series-temporelles-validation-temps.vtt"
+    },
+    "bloc-3/semaine-29/02-modeles-autoregressifs-arima": {
+      "cle": "video/bloc-3/semaine-29/02-modeles-autoregressifs-arima-fbcaf0ec.mp4",
+      "sha256": "fbcaf0ec44d09258ea7084bd2b002645059a5a804b566615a800916ef3cf09d4",
+      "duree": 46.6,
+      "taille": 663558,
+      "sousTitres": "sous-titres/bloc-3__semaine-29__02-modeles-autoregressifs-arima.vtt"
+    },
+    "bloc-3/semaine-29/03-embeddings-mots": {
+      "cle": "video/bloc-3/semaine-29/03-embeddings-mots-a2c971df.mp4",
+      "sha256": "a2c971dfbfd5a432a9a06b47764661aa74e1d792e7aacea33abeb0ecf680d717",
+      "duree": 40.4,
+      "taille": 558801,
+      "sousTitres": "sous-titres/bloc-3__semaine-29__03-embeddings-mots.vtt"
+    },
+    "bloc-3/semaine-29/04-reseaux-recurrents-lstm-gru": {
+      "cle": "video/bloc-3/semaine-29/04-reseaux-recurrents-lstm-gru-12cce0dd.mp4",
+      "sha256": "12cce0dd1582cc011edb9ff860026ef7677c5d7ac62a69bcb7c428a4b92d6f71",
+      "duree": 41.6,
+      "taille": 613604,
+      "sousTitres": "sous-titres/bloc-3__semaine-29__04-reseaux-recurrents-lstm-gru.vtt"
     }
   }
 }
