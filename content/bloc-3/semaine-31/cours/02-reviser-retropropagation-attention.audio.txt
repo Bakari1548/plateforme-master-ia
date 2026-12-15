@@ -1,0 +1,9 @@
+Avant l'examen du bloc, on révise les deux idées qui le traversent : la rétropropagation et l'attention.
+
+D'abord, trois règles suffisent pour rétropropager à travers n'importe quel réseau : la couche linéaire, l'activation, et la softmax avec l'entropie croisée. On les refera à la main.
+
+Ensuite, on rétropropagera à travers une attention, avec la même méthode, et l'on verra pourquoi une softmax saturée bloque l'apprentissage, et pourquoi on divise les scores par la racine de la dimension.
+
+Enfin, un tableau de bord des expériences du bloc, avec une leçon commune : toujours une référence simple, et plusieurs graines.
+
+Bonne révision !

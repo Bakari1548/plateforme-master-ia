@@ -4788,6 +4788,67 @@ def minigpt_courbe():
     enregistrer(fig, S30, "minigpt-courbe.svg")
 
 
+S31 = "bloc-3/semaine-31"
+
+
+def softmax_saturation():
+    """Semaine 31, cours 2 : gradient de la sortie d'attention par rapport au score, selon l'écart entre deux scores."""
+    v1, v2 = 4.0, 2.0
+    ecarts = np.linspace(-8, 8, 400)
+    a1 = 1 / (1 + np.exp(-ecarts))
+    c = a1 * v1 + (1 - a1) * v2
+    grad = a1 * (v1 - c)
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(12, 4.4))
+    ax.plot(ecarts, a1, color=BLEU, lw=2, label="poids α₁")
+    ax.plot(ecarts, 1 - a1, color=AMBRE, lw=2, label="poids α₂")
+    ax.set_xlabel("écart des scores s₁ − s₂")
+    ax.set_ylabel("poids d'attention")
+    ax.legend(fontsize=10, frameon=False)
+    ax.grid(color=GRILLE, lw=0.6)
+    ax2.plot(ecarts, grad, color=VERT, lw=2)
+    for e, nom in [(1, "s = (1 ; 0)"), (5, "s = (5 ; 0)")]:
+        g = 1 / (1 + np.exp(-e))
+        y = g * (v1 - (g * v1 + (1 - g) * v2))
+        ax2.plot([e], [y], "o", color=ENCRE, ms=6)
+        ax2.annotate(f"{nom} : {y:.3f}".replace(".", ","), (e, y), xytext=(8, 6), textcoords="offset points", fontsize=10)
+    ax2.set_xlabel("écart des scores s₁ − s₂")
+    ax2.set_ylabel("∂c / ∂s₁")
+    ax2.set_title("valeurs v = (4 ; 2) : le gradient s'éteint quand la softmax sature", fontsize=10, color=DOUX)
+    ax2.grid(color=GRILLE, lw=0.6)
+    fig.tight_layout()
+    enregistrer(fig, S31, "softmax-saturation.svg")
+
+
+def projet_resultats():
+    """Semaine 31, cours 1 : F1 macro de quatre modèles sur WolBanking77 (découpage 5K), en wolof et en français."""
+    import runpy
+
+    o = runpy.run_path(str(Path(__file__).resolve().parent / "s31_outils.py"))
+    modeles = ["TF-IDF\ncaractères", "TF-IDF\nmots", "sac\nd'embeddings", "petit Transformer\nde zéro"]
+    fig, ax = plt.subplots(figsize=(11, 5))
+    for k, (col, nom, couleur) in enumerate([("input_wo", "wolof", BLEU), ("input_fr", "français", AMBRE)]):
+        valeurs = [[o["tfidf"](col)[1]], [o["tfidf"](col, "mots")[1]],
+                   [o["entrainer"](col, g, classe=o["Sac"])[0]["f1"] for g in range(3)],
+                   [o["entrainer"](col, g)[0]["f1"] for g in range(3)]]
+        for i, v in enumerate(valeurs):
+            x = i + (k - 0.5) * 0.36
+            v = np.array(v) * 100
+            ax.bar(x, v.mean(), width=0.34, color=couleur, alpha=0.85, label=nom if i == 0 else None)
+            if len(v) > 1:
+                ax.plot([x] * len(v), v, "o", color=ENCRE, ms=3.5)
+            ax.text(x, v.mean() + 1.2, f"{v.mean():.1f}".replace(".", ","), ha="center", fontsize=9.5, color=ENCRE)
+    ax.set_xticks(range(len(modeles)))
+    ax.set_xticklabels(modeles, fontsize=10)
+    ax.set_ylabel("F1 macro sur le test (%)")
+    ax.set_ylim(0, 100)
+    ax.grid(axis="y", color=GRILLE, lw=0.6)
+    ax.legend(fontsize=10, frameon=False, loc="upper right")
+    ax.set_title("WolBanking77, 4 000 phrases d'entraînement, 1 000 de test, 77 intentions ; points : 3 graines",
+                 fontsize=10, color=DOUX)
+    fig.tight_layout()
+    enregistrer(fig, S31, "projet-resultats.svg")
+
+
 if __name__ == "__main__":
     for figure in [tangente, aire, produit_matriciel, lignes_de_niveau, conditionnelle, moyenne_mediane,
                    axes_numpy, broadcasting, operations_vecteurs, espace_engendre, changement_de_base, sous_espaces,
@@ -4824,5 +4885,6 @@ if __name__ == "__main__":
                    convolution_filtres, architecture_cnn, degradation_resnet, augmentation,
                    principe_transfert, extraction_courbe, fine_tuning_comparaison,
                    serie_mil_kaolack, validation_temporelle, acf_pacf, embeddings_carte, rnn_deplie,
-                   attention_rappel, self_attention_matrice, bloc_transformer, minigpt_courbe]:
+                   attention_rappel, self_attention_matrice, bloc_transformer, minigpt_courbe,
+                   softmax_saturation, projet_resultats]:
         figure()

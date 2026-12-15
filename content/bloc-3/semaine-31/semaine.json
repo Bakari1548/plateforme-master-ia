@@ -1,0 +1,45 @@
+{
+  "bloc": 3,
+  "numero": 31,
+  "titre": "Mini-projet et bilan du bloc",
+  "objectif": "Livrer un mini-projet visible sur des données sénégalaises, reconnaître l’intention d’une demande bancaire écrite en wolof avec WolBanking77, en auditant les données, en comparant références classiques et réseaux, puis en documentant et publiant le travail ; réviser la rétropropagation et l’attention, et valider le bloc.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Kandji, Precioso, Ba, Ndiaye et Ndione — WolBanking77: Wolof Banking Speech Intent Classification Dataset (NeurIPS 2025, Datasets and Benchmarks)",
+      "url": "https://arxiv.org/abs/2509.19271",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "WolBanking77 — dépôt GitHub : code, lien vers les données (Kaggle) et licence CC BY 4.0",
+      "url": "https://github.com/abdoukarim/wolbanking77",
+      "type": "TOOL",
+      "langue": "en"
+    },
+    {
+      "titre": "Mitchell et al. — Model Cards for Model Reporting (2019) : la fiche de modèle",
+      "url": "https://arxiv.org/abs/1810.03993",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Gebru et al. — Datasheets for Datasets : la fiche de données",
+      "url": "https://arxiv.org/abs/1803.09010",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Hugging Face — Model Cards : rédiger la fiche d’un modèle publié sur le Hub",
+      "url": "https://huggingface.co/docs/hub/model-cards",
+      "type": "TOOL",
+      "langue": "en"
+    },
+    {
+      "titre": "Gradio — Quickstart : publier une démonstration d’un modèle en quelques lignes",
+      "url": "https://www.gradio.app/guides/quickstart",
+      "type": "TOOL",
+      "langue": "en"
+    }
+  ]
+}
