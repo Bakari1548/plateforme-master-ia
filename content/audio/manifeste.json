@@ -711,6 +711,21 @@
       "cle": "audio/bloc-3/semaine-30/04-construire-mini-gpt-c2c01127.mp3",
       "sha256": "c2c011271766b884b0a950204fc2f13847b5ec614aeafc8608132710cbfaa1c4",
       "duree": 45.7
+    },
+    "bloc-3/semaine-31/01-documenter-publier-projet": {
+      "cle": "audio/bloc-3/semaine-31/01-documenter-publier-projet-9403b6a4.mp3",
+      "sha256": "9403b6a4419bfc0d2fc3708e9e34a2dbfc30f30c194fd60f067c673fb1fce37a",
+      "duree": 50.5
+    },
+    "bloc-3/semaine-31/02-reviser-retropropagation-attention": {
+      "cle": "audio/bloc-3/semaine-31/02-reviser-retropropagation-attention-cf0bdf53.mp3",
+      "sha256": "cf0bdf53d98be148d918cf1ef9505082fe91067f3e16160833bb054b713dc1fb",
+      "duree": 44.1
+    },
+    "bloc-3/semaine-31/03-examen-blanc-corrige": {
+      "cle": "audio/bloc-3/semaine-31/03-examen-blanc-corrige-3c141a7c.mp3",
+      "sha256": "3c141a7cf2edf9d10a691f6cdbf388d6befe45abb510cbe4ca527783cad6b8a5",
+      "duree": 37.4
     }
   },
   "vitesse": "0.9"

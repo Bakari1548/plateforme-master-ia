@@ -1,0 +1,7 @@
+Voici l'examen blanc du bloc trois : trois heures, cinq problèmes, vingt points.
+
+Vous déroulerez une rétropropagation à la main, vous compterez les paramètres d'un réseau dense et d'un réseau convolutif, vous choisirez une stratégie de transfert, vous calculerez des poids d'attention, et vous jugerez des résultats du mini-projet.
+
+Travaillez sans cours et sans Python, puis ouvrez les corrections problème par problème, et notez-vous avec le barème. Visez au moins douze sur vingt ; en dessous de dix, reprenez les semaines concernées avant l'examen du bloc.
+
+Bon courage !
