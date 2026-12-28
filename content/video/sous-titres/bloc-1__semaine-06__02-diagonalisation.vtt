@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.630
+Ce cours montre comment une matrice devient très simple
+
+2
+00:00:03.730 --> 00:00:06.275
+quand on la regarde dans la bonne base.
+
+3
+00:00:06.966 --> 00:00:10.770
+Dans la base de ses vecteurs propres, une matrice ne fait
+
+4
+00:00:10.870 --> 00:00:15.016
+plus qu'étirer chaque direction. Elle s'écrit P, D, P inverse.
+
+5
+00:00:15.100 --> 00:00:18.617
+On passe dans la base des vecteurs propres, on étire
+
+6
+00:00:18.717 --> 00:00:22.375
+chaque axe avec la matrice diagonale, puis on revient.
+
+7
+00:00:23.066 --> 00:00:27.233
+Le grand avantage, ce sont les puissances : appliquer la matrice
+
+8
+00:00:27.333 --> 00:00:31.366
+dix fois, c'est élever les valeurs propres à la puissance dix.
+
+9
+00:00:31.433 --> 00:00:34.669
+Et l'on voit ce qui se passe à long terme : la plus
+
+10
+00:00:34.769 --> 00:00:40.033
+grande valeur propre écrase les autres, et tout vecteur s'aligne sur sa direction.
+
+11
+00:00:40.733 --> 00:00:45.053
+Une application : chaque année, une partie des habitants des villes part
+
+12
+00:00:45.153 --> 00:00:48.983
+à la campagne, et une partie de la campagne s'installe en ville.
+
+13
+00:00:49.066 --> 00:00:51.677
+Partons de vingt pour cent en ville.
+
+14
+00:00:51.777 --> 00:00:55.216
+Année après année, la répartition se stabilise.
+
+15
+00:00:55.300 --> 00:00:57.608
+À deux tiers en ville, un tiers à la
+
+16
+00:00:57.708 --> 00:01:00.552
+campagne, quel que soit le départ : c'est le
+
+17
+00:01:00.652 --> 00:01:04.700
+vecteur propre de valeur propre un. PageRank fonctionne ainsi.
+
+18
+00:01:05.400 --> 00:01:09.291
+À retenir : diagonaliser, c'est changer de base pour que la
+
+19
+00:01:09.391 --> 00:01:13.825
+matrice ne fasse plus qu'étirer. Place au cours ! Bonne découverte.

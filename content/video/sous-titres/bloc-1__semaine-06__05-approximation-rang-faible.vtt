@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.111
+Ce dernier cours conclut le bloc d'algèbre linéaire avec deux
+
+2
+00:00:04.211 --> 00:00:08.875
+applications majeures : la compression, et la réduction de dimension.
+
+3
+00:00:09.566 --> 00:00:13.016
+La SVD écrit une matrice comme une somme de couches,
+
+4
+00:00:13.116 --> 00:00:16.633
+de la plus importante à la moins importante. L'idée :
+
+5
+00:00:16.733 --> 00:00:19.841
+on garde les premières, et on jette les autres.
+
+6
+00:00:19.933 --> 00:00:24.708
+Un théorème garantit que c'est la meilleure approximation possible.
+
+7
+00:00:25.400 --> 00:00:28.043
+Appliquons-le à une image : une matrice
+
+8
+00:00:28.143 --> 00:00:30.575
+de cent vingt sur cent vingt pixels.
+
+9
+00:00:30.666 --> 00:00:34.841
+Avec une seule couche, on ne voit qu'un dégradé de lumière.
+
+10
+00:00:34.933 --> 00:00:37.700
+Avec cinq couches, le soleil et les collines
+
+11
+00:00:37.800 --> 00:00:40.958
+apparaissent, pour moins d'un dixième de la place.
+
+12
+00:00:41.033 --> 00:00:44.314
+Avec vingt couches, l'image est presque parfaite,
+
+13
+00:00:44.414 --> 00:00:46.108
+pour un tiers de la place.
+
+14
+00:00:46.800 --> 00:00:51.415
+La même idée, appliquée à un tableau de données, s'appelle l'analyse
+
+15
+00:00:51.515 --> 00:00:56.200
+en composantes principales. On centre les données, on calcule la SVD…
+
+16
+00:00:56.300 --> 00:00:59.526
+et l'on projette sur la première composante : deux
+
+17
+00:00:59.626 --> 00:01:04.250
+variables deviennent une seule, en gardant presque toute l'information.
+
+18
+00:01:04.933 --> 00:01:09.655
+À retenir : les premières valeurs singulières contiennent l'essentiel, et
+
+19
+00:01:09.755 --> 00:01:13.289
+l'ACP s'en sert pour réduire la dimension. C'est la fin
+
+20
+00:01:13.389 --> 00:01:16.658
+du bloc d'algèbre linéaire, bravo ! Place au cours.

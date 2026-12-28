@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.479
+Cette semaine, on apprend à prédire un nombre. Premier modèle, le
+
+2
+00:00:04.579 --> 00:00:08.425
+plus simple et le plus utilisé : la régression linéaire.
+
+3
+00:00:09.100 --> 00:00:12.679
+La prédiction est une somme pondérée des variables. Pour un
+
+4
+00:00:12.779 --> 00:00:15.984
+logement : une base, plus trois mille euros par mètre
+
+5
+00:00:16.084 --> 00:00:20.350
+carré, moins quatre mille euros par kilomètre d'éloignement du centre.
+
+6
+00:00:20.433 --> 00:00:24.072
+Chaque coefficient se lit simplement : ce que rapporte une
+
+7
+00:00:24.172 --> 00:00:28.133
+unité de plus d'une variable, toutes les autres restant égales.
+
+8
+00:00:28.200 --> 00:00:31.612
+Mais attention : un coefficient décrit une association
+
+9
+00:00:31.712 --> 00:00:34.800
+dans les données, pas l'effet d'une intervention.
+
+10
+00:00:35.466 --> 00:00:38.923
+Pour mesurer la qualité du modèle sur le test, on
+
+11
+00:00:39.023 --> 00:00:42.916
+regarde les écarts entre les prédictions et la réalité.
+
+12
+00:00:43.000 --> 00:00:48.446
+La racine de l'erreur quadratique moyenne et l'erreur absolue moyenne s'expriment
+
+13
+00:00:48.546 --> 00:00:53.102
+dans l'unité de la cible. Le coefficient de détermination compare le
+
+14
+00:00:53.202 --> 00:00:56.800
+modèle à une prédiction constante, égale à la moyenne.
+
+15
+00:00:57.500 --> 00:01:01.321
+Enfin, on regarde les résidus, les erreurs du modèle. S'ils
+
+16
+00:01:01.421 --> 00:01:05.376
+ressemblent à du bruit, le modèle est adapté. S'ils dessinent
+
+17
+00:01:05.476 --> 00:01:08.700
+une courbe, il a manqué une relation non linéaire.
+
+18
+00:01:09.400 --> 00:01:14.555
+À retenir : simple, rapide et interprétable, la régression linéaire est
+
+19
+00:01:14.655 --> 00:01:18.775
+la référence à battre. Place au cours ! Bonne découverte.

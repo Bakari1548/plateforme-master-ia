@@ -1,0 +1,11 @@
+La descente de gradient s'arrête quand le gradient est nul, c'est-à-dire quand le terrain est plat dans toutes les directions. Ces endroits s'appellent des points critiques. Mais attention : un terrain plat n'est pas forcément le fond d'une vallée.
+
+Avec une seule variable, c'est simple. Un point où la dérivée s'annule peut être un creux ou une bosse, et c'est la dérivée seconde qui tranche : si la courbe tourne vers le haut, c'est un minimum.
+
+Avec deux variables, une troisième possibilité apparaît : le col. Pensez à une selle de cheval, ou à un col de montagne. On y remonte dans certaines directions, et on y descend dans d'autres. Sur la figure du cours, un bol, un dôme et une selle ont tous un gradient nul au centre. Seule la courbure permet de les distinguer. Pour cela, on combine les trois dérivées secondes dans un petit test. Et vous verrez que ce test n'est autre que la lecture des valeurs propres de la semaine six : deux valeurs propres positives donnent un bol, des signes opposés donnent un col.
+
+On distingue aussi le minimum local, plus bas que ses voisins, du minimum global, le plus bas de tous.
+
+Enfin, on regarde les paysages d'erreur de l'IA. Pour la régression linéaire, l'erreur est un bol : un seul minimum, que la descente trouve à coup sûr. Pour les réseaux de neurones, c'est plus accidenté. Et un fait surprenant : en très grande dimension, la plupart des points critiques sont des cols, pas des minima. Heureusement, on peut s'en échapper.
+
+À la fin du cours, vous saurez trouver et classer les points critiques d'une fonction. Bonne découverte !

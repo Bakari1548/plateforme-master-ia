@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.008
+Quand les variables sont nombreuses ou corrélées, la régression
+
+2
+00:00:04.108 --> 00:00:07.725
+linéaire s'emballe. Premier remède : la régression Ridge.
+
+3
+00:00:08.400 --> 00:00:11.816
+Sur le jeu du diabète, deux mesures de cholestérol très
+
+4
+00:00:11.916 --> 00:00:16.291
+corrélées reçoivent des coefficients énormes et de signes opposés. Ils
+
+5
+00:00:16.391 --> 00:00:20.575
+se compensent, et changent complètement d'un échantillon à l'autre.
+
+6
+00:00:21.266 --> 00:00:24.523
+Ridge ajoute à l'erreur une pénalité sur la taille
+
+7
+00:00:24.623 --> 00:00:28.819
+des coefficients. Le réglage alpha dose l'équilibre entre coller
+
+8
+00:00:28.919 --> 00:00:32.041
+aux données et garder des coefficients modestes.
+
+9
+00:00:32.133 --> 00:00:36.269
+Avec alpha nul, on retrouve la régression ordinaire. Très grand,
+
+10
+00:00:36.369 --> 00:00:40.042
+tous les coefficients sont écrasés vers zéro. Et comme la
+
+11
+00:00:40.142 --> 00:00:44.808
+pénalité dépend des unités, on standardise toujours les variables avant.
+
+12
+00:00:45.500 --> 00:00:48.837
+Voici les dix coefficients quand alpha augmente. Ils se
+
+13
+00:00:48.937 --> 00:00:52.900
+resserrent progressivement vers zéro, et les plus instables, ceux
+
+14
+00:00:53.000 --> 00:00:56.150
+des deux mesures corrélées, se calment les premiers.
+
+15
+00:00:56.233 --> 00:00:59.447
+On choisit alpha par validation croisée, sur
+
+16
+00:00:59.547 --> 00:01:02.158
+une grille de valeurs très espacées.
+
+17
+00:01:02.833 --> 00:01:05.520
+À retenir : un peu de biais pour beaucoup
+
+18
+00:01:05.620 --> 00:01:08.783
+de stabilité. Place au cours ! Bonne découverte.

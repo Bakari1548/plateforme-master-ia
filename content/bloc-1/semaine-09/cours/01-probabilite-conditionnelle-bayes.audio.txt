@@ -1,0 +1,11 @@
+Bienvenue dans la semaine neuf, consacrée aux probabilités. Son objectif : raisonner sur l'incertitude, et vérifier ses calculs par simulation. On commence par un outil qui change la façon de penser : le théorème de Bayes.
+
+Imaginez un test de dépistage. Il détecte quatre-vingt-dix pour cent des malades, et ne se trompe que chez cinq pour cent des personnes saines. Votre test est positif. Quelle est la probabilité que vous soyez malade ? La plupart des gens répondent quatre-vingt-dix pour cent. La bonne réponse, pour une maladie qui touche deux pour cent de la population, est d'environ vingt-sept pour cent.
+
+Pour comprendre pourquoi, le cours part de deux règles simples : multiplier le long des branches d'un arbre, et additionner les chemins qui mènent au même résultat. Puis il arrive au théorème de Bayes, qui permet de renverser une probabilité conditionnelle : passer de la probabilité d'un indice sachant la cause, à la probabilité de la cause sachant l'indice.
+
+Sur la figure du cours, mille personnes sont représentées par mille points. On voit d'un coup d'œil que les faux positifs, chez les très nombreuses personnes saines, sont plus nombreux que les vrais malades détectés. Penser en effectifs plutôt qu'en pourcentages protège de ce piège.
+
+Enfin, vous verrez comment chaque nouvelle donnée met à jour une croyance, et comment un filtre anti-spam utilise exactement ce raisonnement.
+
+À la fin du cours, vous saurez appliquer le théorème de Bayes et éviter son piège le plus courant. Bonne découverte !

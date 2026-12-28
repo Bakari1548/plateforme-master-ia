@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.664
+Et si aucune droite ne sépare les classes
+
+2
+00:00:02.764 --> 00:00:05.900
+? Changeons d'espace, sans jamais le construire.
+
+3
+00:00:06.566 --> 00:00:10.670
+Sur cette droite, les points orange sont aux deux extrémités,
+
+4
+00:00:10.770 --> 00:00:14.391
+les bleus au milieu. Aucun seuil unique ne les sépare.
+
+5
+00:00:14.466 --> 00:00:17.619
+Ajoutons une deuxième coordonnée : le carré de x.
+
+6
+00:00:17.719 --> 00:00:20.806
+Les points orange montent bien plus haut que les
+
+7
+00:00:20.906 --> 00:00:24.191
+bleus, et une simple droite horizontale les sépare.
+
+8
+00:00:24.866 --> 00:00:27.113
+La SVM n'utilise les données qu'à
+
+9
+00:00:27.213 --> 00:00:30.241
+travers des produits scalaires entre points.
+
+10
+00:00:30.333 --> 00:00:34.133
+L'astuce consiste à remplacer chaque produit scalaire par un
+
+11
+00:00:34.233 --> 00:00:37.578
+noyau, une fonction qui vaut le produit scalaire dans
+
+12
+00:00:37.678 --> 00:00:40.763
+un espace plus grand. Ici, un calcul en dimension
+
+13
+00:00:40.863 --> 00:00:44.208
+deux donne le résultat d'un produit en dimension six.
+
+14
+00:00:44.300 --> 00:00:48.125
+Le noyau gaussien, le plus utilisé, mesure la ressemblance
+
+15
+00:00:48.225 --> 00:00:51.305
+entre deux points. Il correspond à un espace de
+
+16
+00:00:51.405 --> 00:00:54.825
+dimension infinie, pour le prix d'une exponentielle.
+
+17
+00:00:55.500 --> 00:01:00.432
+Sur des demi-lunes bruitées, augmenter gamma améliore l'entraînement mais finit
+
+18
+00:01:00.532 --> 00:01:04.126
+par dégrader le test : chaque point n'influence plus qu'un
+
+19
+00:01:04.226 --> 00:01:07.375
+minuscule voisinage, et le modèle apprend par cœur.
+
+20
+00:01:08.066 --> 00:01:10.986
+À retenir : changer d'espace sans jamais le
+
+21
+00:01:11.086 --> 00:01:14.216
+construire. Place au cours ! Bonne découverte.

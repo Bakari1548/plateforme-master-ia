@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.380
+Comment un modèle linéaire peut-il suivre une courbe
+
+2
+00:00:03.480 --> 00:00:06.125
+? En lui donnant de meilleures variables.
+
+3
+00:00:06.800 --> 00:00:12.028
+La consommation d'une voiture est minimale vers soixante-dix kilomètres heure,
+
+4
+00:00:12.128 --> 00:00:14.625
+et augmente de part et d'autre : un U.
+
+5
+00:00:14.700 --> 00:00:17.425
+Une droite ne peut pas suivre un U.
+
+6
+00:00:17.500 --> 00:00:21.327
+Ajoutons une nouvelle colonne : le carré de la vitesse. Le
+
+7
+00:00:21.427 --> 00:00:26.475
+modèle reste une régression linéaire, mais il trace maintenant une parabole.
+
+8
+00:00:27.166 --> 00:00:30.729
+Avec plusieurs variables, on ajoute aussi des produits
+
+9
+00:00:30.829 --> 00:00:34.053
+: les interactions. L'effet d'un mètre carré peut
+
+10
+00:00:34.153 --> 00:00:36.766
+alors dépendre de la distance au centre.
+
+11
+00:00:36.833 --> 00:00:40.522
+Mais le nombre de colonnes explose vite, et avec lui le
+
+12
+00:00:40.622 --> 00:00:45.758
+risque de surapprentissage. On choisit donc le degré par validation croisée.
+
+13
+00:00:46.433 --> 00:00:48.939
+Dernier piège : hors de la zone des données,
+
+14
+00:00:49.039 --> 00:00:51.842
+un polynôme part dans tous les sens. Deux modèles
+
+15
+00:00:51.942 --> 00:00:55.219
+aussi bons sur les données peuvent prédire n'importe quoi
+
+16
+00:00:55.319 --> 00:00:58.833
+au-delà. On ne prédit jamais loin des données d'entraînement.
+
+17
+00:00:59.533 --> 00:01:03.038
+À retenir : de meilleures variables rendent un modèle
+
+18
+00:01:03.138 --> 00:01:06.508
+simple puissant. Place au cours ! Bonne découverte.

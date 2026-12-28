@@ -1,0 +1,45 @@
+{
+  "bloc": 2,
+  "numero": 15,
+  "titre": "Fondamentaux de l’apprentissage",
+  "objectif": "Savoir évaluer honnêtement un modèle avant d’en construire : types d'apprentissage, généralisation, compromis biais-variance, découpage des données sans fuite, validation croisée et pipelines scikit-learn.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "MOOC « Machine learning in Python with scikit-learn » (Inria), modules 1 et 2 : évaluation et surapprentissage",
+      "url": "https://inria.github.io/scikit-learn-mooc/",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "StatQuest — Machine Learning Fundamentals : Bias and Variance",
+      "url": "https://www.youtube.com/watch?v=EuBBz3bI-aA",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "An Introduction to Statistical Learning with Python (ISLP), chapitres 2 et 5, livre gratuit",
+      "url": "https://www.statlearning.com/",
+      "type": "BOOK",
+      "langue": "en"
+    },
+    {
+      "titre": "Chloé-Agathe Azencott (Mines Paris-PSL) — Introduction au Machine Learning, PDF gratuit de la 2e édition",
+      "url": "https://cazencott.info/index.php/pages/Introduction-au-Machine-Learning",
+      "type": "BOOK",
+      "langue": "fr"
+    },
+    {
+      "titre": "Philippe Besse (Wikistat) — Apprentissage statistique, polycopié",
+      "url": "https://www.math.univ-toulouse.fr/~besse/pub/Appren_stat.pdf",
+      "type": "BOOK",
+      "langue": "fr"
+    },
+    {
+      "titre": "Francis Bach — Learning Theory from First Principles, chapitres 2 à 4 (risque, ERM, bornes de généralisation)",
+      "url": "https://www.di.ens.fr/~fbach/ltfp_book.pdf",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

@@ -11,3 +11,6 @@ playwright-report/
 test-results/
 content/dist/
 *.dump.gpg
+
+# Python
+__pycache__/

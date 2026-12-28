@@ -1,0 +1,7 @@
+Sur des données réelles, l'exploration n'est pas une formalité : c'est là qu'on découvre ce que les données peuvent dire, et surtout ce qu'elles ne peuvent pas dire honnêtement.
+
+Dans ce cours, on explore le fichier des points d'eau de la Sierra Leone méthodiquement : sa structure, ses relevés, sa cible, ses valeurs manquantes, ses anomalies. On découvrira que plusieurs colonnes prédisent la panne presque parfaitement, parce qu'elles ont été remplies en constatant la panne, et l'on apprendra une méthode simple pour les repérer, même quand la fuite se cache dans les valeurs manquantes.
+
+On examinera aussi un fichier complémentaire, par chefferie, avant de décider s'il faut le joindre. Enfin, on produira un jeu préparé, documenté et reproductible.
+
+À la fin du cours, vous saurez préparer des données réelles sans vous tromper vous-même. Bonne découverte !

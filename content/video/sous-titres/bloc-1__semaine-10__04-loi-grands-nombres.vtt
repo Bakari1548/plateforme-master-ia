@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.080
+Pourquoi a-t-on le droit de faire confiance à une moyenne calculée
+
+2
+00:00:04.180 --> 00:00:07.500
+sur un échantillon ? Ce cours répond à cette question.
+
+3
+00:00:08.166 --> 00:00:11.383
+On lance un dé, encore et encore, et on suit la
+
+4
+00:00:11.483 --> 00:00:15.616
+moyenne des lancers. Voici cinq séries de dix mille lancers.
+
+5
+00:00:15.700 --> 00:00:19.126
+Au début, les moyennes partent dans tous les sens. Puis
+
+6
+00:00:19.226 --> 00:00:23.550
+elles se resserrent toutes autour de trois virgule cinq, l'espérance.
+
+7
+00:00:23.633 --> 00:00:25.917
+C'est la loi des grands nombres : la
+
+8
+00:00:26.017 --> 00:00:30.420
+moyenne d'observations indépendantes se rapproche de l'espérance. Et
+
+9
+00:00:30.520 --> 00:00:33.533
+la fréquence d'un événement, de sa probabilité.
+
+10
+00:00:34.200 --> 00:00:38.610
+La démonstration tient en une ligne, grâce à une inégalité valable
+
+11
+00:00:38.710 --> 00:00:42.642
+pour toutes les lois. La variance de la moyenne est divisée
+
+12
+00:00:42.742 --> 00:00:46.675
+par n, donc la probabilité d'un grand écart tend vers zéro.
+
+13
+00:00:47.366 --> 00:00:51.096
+Attention à une erreur fréquente : le hasard ne compense
+
+14
+00:00:51.196 --> 00:00:54.516
+pas. Après dix pile, face n'est pas plus probable.
+
+15
+00:00:54.600 --> 00:00:57.605
+L'écart entre le nombre de pile et la moitié des
+
+16
+00:00:57.705 --> 00:01:01.552
+lancers grandit. C'est seulement divisé par n qu'il diminue :
+
+17
+00:01:01.652 --> 00:01:05.500
+les premiers lancers sont noyés dans la masse, pas compensés.
+
+18
+00:01:06.200 --> 00:01:09.536
+En IA, c'est ce qui justifie d'entraîner et d'évaluer
+
+19
+00:01:09.636 --> 00:01:12.713
+un modèle sur un échantillon : son erreur moyenne
+
+20
+00:01:12.813 --> 00:01:15.825
+sur les données se rapproche de sa vraie erreur.
+
+21
+00:01:15.900 --> 00:01:18.243
+À condition que les exemples soient
+
+22
+00:01:18.343 --> 00:01:21.875
+indépendants, et représentatifs des données réelles.
+
+23
+00:01:22.566 --> 00:01:26.104
+À retenir : avec assez de données indépendantes, les
+
+24
+00:01:26.204 --> 00:01:30.091
+moyennes sont fiables. Place au cours ! Bonne découverte.

@@ -1,0 +1,9 @@
+Bienvenue dans la semaine six, la dernière du bloc d'algèbre linéaire. On commence par une idée qui révèle ce qu'une matrice a de plus important : les valeurs et vecteurs propres.
+
+Une matrice transforme le plan, et la plupart des vecteurs changent de direction. Mais certains vecteurs restent sur leur droite : la matrice se contente de les étirer, de les raccourcir ou de les retourner. Ce sont les vecteurs propres. Le facteur d'étirement s'appelle la valeur propre. Sur la figure du cours, des vecteurs disposés en cercle sont transformés par une matrice : presque tous tournent, sauf ceux de deux droites. L'une est étirée trois fois, l'autre reste inchangée.
+
+Pour trouver les valeurs propres, on cherche les nombres lambda pour lesquels la matrice A moins lambda fois l'identité écrase l'espace, c'est-à-dire a un déterminant nul. Pour une matrice deux par deux, c'est une équation du second degré. On en déduit ensuite les vecteurs propres, en résolvant un petit système.
+
+Deux raccourcis très utiles : la somme des valeurs propres est égale à la trace, et leur produit est égal au déterminant. Et attention, une rotation fait tourner tous les vecteurs : elle n'a aucun vecteur propre réel.
+
+En IA, les vecteurs propres servent à trouver les directions importantes des données, à classer des pages web comme PageRank, ou à comprendre pourquoi certains calculs explosent ou s'éteignent. Bonne découverte !

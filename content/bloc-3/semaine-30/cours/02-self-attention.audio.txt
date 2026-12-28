@@ -1,0 +1,7 @@
+Dans la self-attention, une séquence s'interroge elle-même : chaque mot produit une requête, une clé et une valeur, et chaque mot reçoit un mélange des informations de toute la phrase.
+
+On écrira ce calcul sous la forme d'un produit de matrices, en quelques lignes de PyTorch, et l'on vérifiera qu'il donne exactement le résultat de la fonction de PyTorch. On comprendra pourquoi on divise les scores par la racine de la dimension, et à quoi sert le masque causal, qui interdit de regarder l'avenir.
+
+Enfin, on verra le prix à payer : le coût de la self-attention croît comme le carré de la longueur de la séquence. C'est pourquoi les modèles ont une longueur de contexte limitée.
+
+Bonne découverte !

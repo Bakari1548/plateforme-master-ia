@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.808
+Un modèle qui réussit parfaitement sur ses exemples a-t-il
+
+2
+00:00:03.908 --> 00:00:07.650
+vraiment appris ? C'est la question de la généralisation.
+
+3
+00:00:08.333 --> 00:00:12.481
+Pensez à un élève qui apprend par cœur les réponses d'un examen
+
+4
+00:00:12.581 --> 00:00:16.258
+blanc. Il a vingt sur vingt, puis échoue au vrai examen.
+
+5
+00:00:16.333 --> 00:00:20.269
+Un modèle peut faire la même chose. On l'évalue donc toujours sur
+
+6
+00:00:20.369 --> 00:00:23.933
+des données qu'il n'a jamais vues : c'est l'erreur de test.
+
+7
+00:00:24.600 --> 00:00:27.924
+Quinze points mesurés sur une courbe inconnue, avec du
+
+8
+00:00:28.024 --> 00:00:30.904
+bruit. Une droite est trop simple : elle ignore
+
+9
+00:00:31.004 --> 00:00:34.075
+la forme des données. C'est le sous-apprentissage.
+
+10
+00:00:34.166 --> 00:00:38.016
+Un polynôme de degré trois suit bien la vraie courbe.
+
+11
+00:00:38.100 --> 00:00:42.212
+Un polynôme de degré neuf passe près de chaque point, mais ondule
+
+12
+00:00:42.312 --> 00:00:46.100
+entre eux : il a appris le bruit. C'est le surapprentissage.
+
+13
+00:00:46.800 --> 00:00:51.706
+Quand la complexité augmente, l'erreur d'entraînement baisse toujours. L'erreur
+
+14
+00:00:51.806 --> 00:00:54.875
+de test, la seule qui compte, baisse puis remonte.
+
+15
+00:00:54.966 --> 00:00:57.643
+Le meilleur modèle est entre les deux, là
+
+16
+00:00:57.743 --> 00:01:00.216
+où l'erreur de test est la plus basse.
+
+17
+00:01:00.900 --> 00:01:04.358
+À retenir : un bon modèle généralise, il n'apprend
+
+18
+00:01:04.458 --> 00:01:07.775
+pas par cœur. Place au cours ! Bonne découverte.

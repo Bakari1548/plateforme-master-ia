@@ -26,10 +26,10 @@ export default function ProgrammePage() {
             Le programme détaillé
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
-            {totals.blocks} blocs, {totals.weeks} semaines et {totals.lessons} cours pour passer de
-            développeur à un niveau de master en IA : comprendre les mathématiques, coder les
-            algorithmes, entraîner et déployer des modèles, puis mener un projet de recherche
-            appliquée.
+            {totals.blocks} blocs, {totals.weeks} semaines et {totals.lessons} cours pour acquérir,
+            en environ 500 heures (10 à 12 h par semaine), le socle de connaissances d’un M1 en IA,
+            avec des ouvertures vers le M2 : comprendre les mathématiques, coder les algorithmes,
+            entraîner et déployer des modèles, puis mener un projet de recherche appliquée.
           </p>
           <nav aria-label="Blocs" className="mt-5 flex flex-wrap gap-2">
             {PROGRAMME.map((block) => (

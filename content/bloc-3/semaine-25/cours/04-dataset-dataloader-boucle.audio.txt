@@ -1,0 +1,7 @@
+Dernière étape de la semaine : la boucle d'entraînement complète, celle que vous écrirez pour tous les modèles du bloc.
+
+On rangera les données dans un Dataset, et un DataLoader les servira par lots mélangés. On écrira ensuite la boucle : des pas d'entraînement, puis une validation à chaque époque, avec les modes entraînement et évaluation, et sans enregistrer de graphe.
+
+Vous verrez la perte de validation remonter après une vingtaine d'époques : on gardera le meilleur modèle, ce qui revient à un arrêt précoce, et l'on ne touchera au test qu'une seule fois, à la fin.
+
+À la fin du cours, vous saurez écrire une boucle d'entraînement propre, reproductible, et prête pour le GPU. Bonne découverte !

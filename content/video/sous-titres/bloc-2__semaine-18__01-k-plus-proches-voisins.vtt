@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.590
+Pour décider, regarder les exemples qui ressemblent le
+
+2
+00:00:03.690 --> 00:00:06.325
+plus : voici les k plus proches voisins.
+
+3
+00:00:07.000 --> 00:00:10.740
+Voici six exemples de deux classes, et un nouveau point
+
+4
+00:00:10.840 --> 00:00:14.650
+à classer. On calcule sa distance à chacun des exemples.
+
+5
+00:00:14.733 --> 00:00:19.208
+Avec un seul voisin, la majorité donne la classe orange.
+
+6
+00:00:19.300 --> 00:00:23.550
+Avec trois voisins, la majorité donne la classe orange.
+
+7
+00:00:23.633 --> 00:00:27.708
+Avec cinq voisins, la majorité donne la classe bleue.
+
+8
+00:00:27.800 --> 00:00:31.033
+La prédiction dépend donc du nombre de voisins
+
+9
+00:00:31.133 --> 00:00:34.150
+: c'est le réglage principal de la méthode.
+
+10
+00:00:34.833 --> 00:00:37.735
+Avec peu de voisins, la frontière suit chaque
+
+11
+00:00:37.835 --> 00:00:41.339
+point, bruit compris. Avec beaucoup, elle devient trop
+
+12
+00:00:41.439 --> 00:00:44.208
+lisse. On choisit k par validation croisée.
+
+13
+00:00:44.300 --> 00:00:48.363
+Et comme la distance additionne les écarts, une variable mesurée
+
+14
+00:00:48.463 --> 00:00:52.461
+en grandes unités écrase les autres. Sur les vins, standardiser
+
+15
+00:00:52.561 --> 00:00:57.275
+fait passer l'exactitude de soixante-douze à quatre-vingt-seize pour cent.
+
+16
+00:00:57.966 --> 00:01:01.843
+Dernière limite : en grande dimension, tous les points finissent
+
+17
+00:01:01.943 --> 00:01:04.950
+à peu près à la même distance. En dimension mille,
+
+18
+00:01:05.050 --> 00:01:08.120
+le plus proche voisin est presque aussi loin que le
+
+19
+00:01:08.220 --> 00:01:10.916
+plus lointain. Proche ne veut plus rien dire.
+
+20
+00:01:11.600 --> 00:01:13.709
+À retenir : tout repose sur la
+
+21
+00:01:13.809 --> 00:01:16.950
+distance. Place au cours ! Bonne découverte.

@@ -1,0 +1,7 @@
+Ce dernier cours de la semaine est très pratique. On découvre XGBoost et LightGBM, les deux bibliothèques qui ont fait du gradient boosting un outil industriel.
+
+Elles reprennent l'idée du cours précédent, avec des améliorations décisives : un pas de Newton et une régularisation explicite, des histogrammes qui rendent l'entraînement très rapide, la gestion directe des valeurs manquantes et des variables catégorielles.
+
+On les mettra à l'épreuve sur un exemple complet : prédire le défaut de trente mille crédits. On comparera une régression logistique, une forêt et trois implémentations du boosting, avec un arrêt précoce sur un jeu de validation. On verra quels réglages comptent vraiment, et comment lire le modèle, jusqu'à expliquer une décision individuelle.
+
+À la fin du cours, vous saurez entraîner, régler et interpréter XGBoost et LightGBM. Bonne découverte !

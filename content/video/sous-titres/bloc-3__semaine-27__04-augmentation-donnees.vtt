@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.900
+Plus de données sans étiqueter : l'augmentation de données.
+
+2
+00:00:04.566 --> 00:00:08.526
+À chaque époque, on montre au modèle des variantes plausibles de
+
+3
+00:00:08.626 --> 00:00:13.094
+ses images : décalées, tournées, recadrées. Seule règle : l'étiquette ne
+
+4
+00:00:13.194 --> 00:00:16.266
+doit pas changer. Un six retourné devient un neuf.
+
+5
+00:00:16.966 --> 00:00:21.235
+Avec cinq cents images seulement, l'augmentation fait gagner quatre
+
+6
+00:00:21.335 --> 00:00:24.300
+points sur le test, et passe de quarante-neuf à
+
+7
+00:00:24.400 --> 00:00:27.691
+quatre-vingt-cinq pour cent sur les images décalées.
+
+8
+00:00:28.366 --> 00:00:31.794
+Trois règles : n'augmenter que l'entraînement, regarder
+
+9
+00:00:31.894 --> 00:00:35.001
+les images augmentées avant d'entraîner, et régler
+
+10
+00:00:35.101 --> 00:00:38.016
+la force des transformations sur la validation.
+
+11
+00:00:38.700 --> 00:00:41.539
+À retenir : la façon la moins chère d'avoir
+
+12
+00:00:41.639 --> 00:00:45.025
+plus de données. Place au cours ! Bonne découverte.

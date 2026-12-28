@@ -1,0 +1,7 @@
+De LeNet en 1998 à ResNet en 2015, quelques idées ont transformé la vision par ordinateur. Ce cours retrace ce chemin.
+
+On codera LeNet, le réseau qui lisait les chiffres des chèques. On verra ce qu'ont apporté AlexNet, VGG et GoogLeNet dans la course à ImageNet, où l'erreur a été divisée par quatre en quatre ans.
+
+Puis on reproduira un phénomène surprenant : au-delà d'une certaine profondeur, un réseau ordinaire apprend moins bien, même sur ses données d'entraînement. La solution de ResNet tient en une ligne : ajouter l'entrée d'un bloc à sa sortie. Vous verrez un réseau de trente et une couches passer de soixante-sept à quatre-vingt-douze pour cent grâce à elle.
+
+À la fin du cours, vous saurez lire l'architecture d'un réseau de vision moderne. Bonne découverte !

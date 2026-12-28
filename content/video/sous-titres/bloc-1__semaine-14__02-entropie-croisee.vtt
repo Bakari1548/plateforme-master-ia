@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.387
+Presque tous les classifieurs, des plus simples aux grands modèles de
+
+2
+00:00:04.487 --> 00:00:08.550
+langage, sont entraînés avec la même perte : l'entropie croisée.
+
+3
+00:00:09.233 --> 00:00:12.102
+Si l'on code des messages avec un code conçu
+
+4
+00:00:12.202 --> 00:00:15.206
+pour une mauvaise loi, on dépense plus de bits
+
+5
+00:00:15.306 --> 00:00:18.783
+que nécessaire. Ce coût moyen est l'entropie croisée.
+
+6
+00:00:18.866 --> 00:00:21.741
+Pour la station météo, un code uniforme coûte
+
+7
+00:00:21.841 --> 00:00:25.576
+deux bits au lieu d'un virgule soixante-quinze. L'entropie
+
+8
+00:00:25.676 --> 00:00:28.816
+croisée est toujours au moins égale à l'entropie.
+
+9
+00:00:29.500 --> 00:00:32.623
+Pour une image, la vraie loi est certaine : c'est
+
+10
+00:00:32.723 --> 00:00:35.847
+sa bonne étiquette. La perte se réduit à moins le
+
+11
+00:00:35.947 --> 00:00:39.400
+logarithme de la probabilité donnée à la bonne classe.
+
+12
+00:00:39.466 --> 00:00:43.062
+Confiant et juste, la perte est presque nulle. Confiant
+
+13
+00:00:43.162 --> 00:00:45.952
+et faux, elle explose : donner un pour cent
+
+14
+00:00:46.052 --> 00:00:48.841
+à la bonne classe coûte quatre virgule six.
+
+15
+00:00:49.533 --> 00:00:51.836
+Un réseau produit des scores, que
+
+16
+00:00:51.936 --> 00:00:55.258
+la fonction softmax transforme en probabilités.
+
+17
+00:00:55.333 --> 00:00:58.825
+Le gradient de la perte est remarquablement simple : les
+
+18
+00:00:58.925 --> 00:01:03.187
+probabilités prédites, moins la vraie loi. Et minimiser cette perte,
+
+19
+00:01:03.287 --> 00:01:06.908
+c'est maximiser la vraisemblance, comme à la semaine onze.
+
+20
+00:01:07.600 --> 00:01:11.121
+À retenir : l'entropie croisée est la perte naturelle
+
+21
+00:01:11.221 --> 00:01:14.675
+des classifieurs. Place au cours ! Bonne découverte.

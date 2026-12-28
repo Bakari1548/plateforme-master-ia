@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.428
+Ce cours porte sur les systèmes linéaires, et sur la
+
+2
+00:00:03.528 --> 00:00:06.550
+méthode pour les résoudre : le pivot de Gauss.
+
+3
+00:00:07.233 --> 00:00:11.021
+Pourquoi est-ce important ? La régression linéaire, la première
+
+4
+00:00:11.121 --> 00:00:14.909
+méthode d'apprentissage que vous coderez, revient à résoudre un
+
+5
+00:00:15.009 --> 00:00:18.674
+système. Avec deux inconnues, chaque équation est une droite,
+
+6
+00:00:18.774 --> 00:00:20.958
+et la solution est leur point commun.
+
+7
+00:00:21.033 --> 00:00:25.506
+Deux droites parallèles ne se rencontrent jamais : aucune solution.
+
+8
+00:00:25.606 --> 00:00:29.533
+Deux équations qui décrivent la même droite : une infinité.
+
+9
+00:00:29.600 --> 00:00:33.000
+Il n'y a jamais exactement deux solutions.
+
+10
+00:00:33.666 --> 00:00:37.267
+Le pivot de Gauss, maintenant. On s'autorise trois gestes :
+
+11
+00:00:37.367 --> 00:00:41.030
+échanger deux lignes, multiplier une ligne par un nombre non
+
+12
+00:00:41.130 --> 00:00:44.291
+nul, et ajouter à une ligne un multiple d'une autre.
+
+13
+00:00:44.366 --> 00:00:47.432
+On utilise le premier coefficient comme pivot,
+
+14
+00:00:47.532 --> 00:00:50.391
+pour faire apparaître des zéros en dessous.
+
+15
+00:00:50.466 --> 00:00:53.544
+Puis on recommence avec la ligne suivante.
+
+16
+00:00:53.644 --> 00:00:56.041
+On obtient une forme en escalier.
+
+17
+00:00:56.133 --> 00:00:59.115
+Il ne reste qu'à remonter : z égale trois,
+
+18
+00:00:59.215 --> 00:01:01.683
+puis y égale deux, puis x égale un.
+
+19
+00:01:02.366 --> 00:01:06.350
+Pour finir, vous coderez vous-même le pivot de Gauss, et vous
+
+20
+00:01:06.450 --> 00:01:10.433
+le comparerez à la fonction solve de NumPy. Gardez ce réflexe
+
+21
+00:01:10.533 --> 00:01:14.316
+: vérifiez toujours la solution dans le système de départ.
+
+22
+00:01:15.000 --> 00:01:19.077
+À retenir : le pivot de Gauss met un système en escalier, et
+
+23
+00:01:19.177 --> 00:01:24.300
+on vérifie toujours la solution trouvée. Place au cours ! Bonne découverte.

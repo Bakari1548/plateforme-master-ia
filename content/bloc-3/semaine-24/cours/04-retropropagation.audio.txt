@@ -1,0 +1,7 @@
+Voici le cœur de l'apprentissage profond : la rétropropagation, la méthode qui calcule comment chaque poids doit changer pour réduire la perte.
+
+Ce n'est rien d'autre que la règle de la chaîne, appliquée couche après couche, de la perte vers l'entrée. On établira les formules des gradients de notre réseau, on les calculera à la main sur un exemple, puis on les vérifiera avec des différences finies.
+
+Enfin, on entraînera le réseau en NumPy par descente de gradient stochastique, et l'on lira ses courbes d'apprentissage. Vous verrez qu'il atteint quatre-vingt-dix-sept pour cent sur les chiffres manuscrits, exactement comme la régression logistique.
+
+À la fin du cours, vous aurez codé un réseau de neurones complet, sans boîte noire. Bonne découverte !

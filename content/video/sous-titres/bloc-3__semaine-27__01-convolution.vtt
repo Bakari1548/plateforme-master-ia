@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.750
+Cette semaine, on traite des images avec les réseaux convolutifs.
+
+2
+00:00:05.433 --> 00:00:08.670
+On fait glisser un petit filtre sur l'image, et l'on
+
+3
+00:00:08.770 --> 00:00:12.712
+calcule à chaque position un produit scalaire. Ce filtre répond
+
+4
+00:00:12.812 --> 00:00:16.627
+positivement sur le bord gauche du carré, négativement sur le
+
+5
+00:00:16.727 --> 00:00:19.258
+bord droit : c'est un détecteur de bords.
+
+6
+00:00:19.933 --> 00:00:23.680
+La taille de sortie dépend du filtre, du remplissage et du pas.
+
+7
+00:00:23.780 --> 00:00:27.283
+Et une couche de seize filtres sur une image en couleur n'a
+
+8
+00:00:27.383 --> 00:00:32.108
+que quatre cent quarante-huit paramètres, quelle que soit la taille de l'image.
+
+9
+00:00:32.800 --> 00:00:37.517
+Connexions locales, poids partagés, et un motif reconnu partout dans l'image
+
+10
+00:00:37.617 --> 00:00:41.573
+: voilà pourquoi la convolution convient aux images. Et, dans un
+
+11
+00:00:41.673 --> 00:00:45.250
+réseau, les filtres ne sont pas choisis : ils sont appris.
+
+12
+00:00:45.933 --> 00:00:49.158
+À retenir : la convolution est l'outil naturel
+
+13
+00:00:49.258 --> 00:00:52.483
+des images. Place au cours ! Bonne découverte.

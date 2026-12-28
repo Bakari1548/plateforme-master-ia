@@ -68,6 +68,7 @@ function detail(number: number): WeekDetailRecord | null {
             title: 'Cours 1',
             estimatedMinutes: 30,
             audio: null,
+            video: null,
             contentMarkdown: '# Leçon',
             version: 1,
           },

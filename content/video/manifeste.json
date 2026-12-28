@@ -1,0 +1,1020 @@
+{
+  "baseUrl": "https://pub-9d82b23d00184577978a296622bbd404.r2.dev",
+  "items": {
+    "bloc-0/semaine-01/01-parcours-et-outils": {
+      "cle": "video/bloc-0/semaine-01/01-parcours-et-outils-e13c53ce.mp4",
+      "sha256": "e13c53ce3947eaa58bbbed24c2ea4bec3442c29127d6a23cb36da403217e071a",
+      "duree": 81.4,
+      "taille": 1300495,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__01-parcours-et-outils.vtt"
+    },
+    "bloc-0/semaine-01/02-test-de-diagnostic": {
+      "cle": "video/bloc-0/semaine-01/02-test-de-diagnostic-59935b94.mp4",
+      "sha256": "59935b944d180f73137dce64e8336182e33fb7e3a23a8caff001d45a09525708",
+      "duree": 71.9,
+      "taille": 1017862,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__02-test-de-diagnostic.vtt"
+    },
+    "bloc-0/semaine-01/03-deriver-une-fonction": {
+      "cle": "video/bloc-0/semaine-01/03-deriver-une-fonction-e9c23351.mp4",
+      "sha256": "e9c233511f717978e31bc2535ab9ecadfecbe229b9326dcddbf218aebe3a6f71",
+      "duree": 72.7,
+      "taille": 945397,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__03-deriver-une-fonction.vtt"
+    },
+    "bloc-0/semaine-01/04-integrer-une-fonction": {
+      "cle": "video/bloc-0/semaine-01/04-integrer-une-fonction-0e162cfc.mp4",
+      "sha256": "0e162cfcae903e2db3089c20d8fcd6a9a9fe28b989b57d80d8e5a767e393f862",
+      "duree": 72.4,
+      "taille": 1016494,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__04-integrer-une-fonction.vtt"
+    },
+    "bloc-0/semaine-01/05-premiers-pas-matrices": {
+      "cle": "video/bloc-0/semaine-01/05-premiers-pas-matrices-6e9b7451.mp4",
+      "sha256": "6e9b7451832f2999e3d8b0d4d1551d3d5de68362b52ef28ea5d967c97f36cb88",
+      "duree": 83.5,
+      "taille": 1089057,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__05-premiers-pas-matrices.vtt"
+    },
+    "bloc-0/semaine-01/06-fonctions-de-plusieurs-variables": {
+      "cle": "video/bloc-0/semaine-01/06-fonctions-de-plusieurs-variables-5549f175.mp4",
+      "sha256": "5549f175b8cf49d16b4ca8a3a67b249176c28e254da5d38173461cb7f0ea7015",
+      "duree": 70.2,
+      "taille": 1076039,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__06-fonctions-de-plusieurs-variables.vtt"
+    },
+    "bloc-0/semaine-01/07-probabilites-les-bases": {
+      "cle": "video/bloc-0/semaine-01/07-probabilites-les-bases-9430010c.mp4",
+      "sha256": "9430010ceda34d5b17187648cd11640b356903ef9399d699e204649b76518c54",
+      "duree": 122.8,
+      "taille": 2070728,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__07-probabilites-les-bases.vtt"
+    },
+    "bloc-0/semaine-01/08-statistiques-descriptives": {
+      "cle": "video/bloc-0/semaine-01/08-statistiques-descriptives-d74b1e78.mp4",
+      "sha256": "d74b1e78ead1cc186137fe6185948daf851efe3ed6a9a3eeccb6c94dace119cc",
+      "duree": 78.4,
+      "taille": 1111029,
+      "sousTitres": "sous-titres/bloc-0__semaine-01__08-statistiques-descriptives.vtt"
+    },
+    "bloc-0/semaine-02/01-tableaux-numpy": {
+      "cle": "video/bloc-0/semaine-02/01-tableaux-numpy-d0c4bcff.mp4",
+      "sha256": "d0c4bcffa9b1a625f901ed79757b95af06409678ec739d0fee5415469c0aeda1",
+      "duree": 78.1,
+      "taille": 1090006,
+      "sousTitres": "sous-titres/bloc-0__semaine-02__01-tableaux-numpy.vtt"
+    },
+    "bloc-0/semaine-02/02-calcul-vectorise-broadcasting": {
+      "cle": "video/bloc-0/semaine-02/02-calcul-vectorise-broadcasting-cce2fb4a.mp4",
+      "sha256": "cce2fb4a3b252e79dc2865915d581c8f8c4a03f5b72d7e630e9d4be37539bca0",
+      "duree": 71.9,
+      "taille": 1044964,
+      "sousTitres": "sous-titres/bloc-0__semaine-02__02-calcul-vectorise-broadcasting.vtt"
+    },
+    "bloc-0/semaine-02/03-vecteurs-et-systemes": {
+      "cle": "video/bloc-0/semaine-02/03-vecteurs-et-systemes-587a2b25.mp4",
+      "sha256": "587a2b25dcaa6f1e5e985bf771c7933f1e1efb4fcf01ff9498e0a9a6e3863cb1",
+      "duree": 81.5,
+      "taille": 1199020,
+      "sousTitres": "sous-titres/bloc-0__semaine-02__03-vecteurs-et-systemes.vtt"
+    },
+    "bloc-0/semaine-02/04-explorer-avec-pandas": {
+      "cle": "video/bloc-0/semaine-02/04-explorer-avec-pandas-2c917317.mp4",
+      "sha256": "2c9173171b55241096dbed9731453058d6426914494c5e7f74313e757ee5e390",
+      "duree": 71.8,
+      "taille": 1170835,
+      "sousTitres": "sous-titres/bloc-0__semaine-02__04-explorer-avec-pandas.vtt"
+    },
+    "bloc-0/semaine-02/05-graphiques-et-reproductibilite": {
+      "cle": "video/bloc-0/semaine-02/05-graphiques-et-reproductibilite-e59cbad0.mp4",
+      "sha256": "e59cbad09bb18e6315ae910e9d5b5e656c3b9f8a509bc910a44ec53ff08581b6",
+      "duree": 70.9,
+      "taille": 1017193,
+      "sousTitres": "sous-titres/bloc-0__semaine-02__05-graphiques-et-reproductibilite.vtt"
+    },
+    "bloc-1/semaine-03/01-vecteurs-et-operations": {
+      "cle": "video/bloc-1/semaine-03/01-vecteurs-et-operations-9fcc6bea.mp4",
+      "sha256": "9fcc6bea9a9c3e8fdf6cde18493576df66cb06cbbaccc8d6b21627807ee12e4a",
+      "duree": 74.6,
+      "taille": 1074516,
+      "sousTitres": "sous-titres/bloc-1__semaine-03__01-vecteurs-et-operations.vtt"
+    },
+    "bloc-1/semaine-03/02-combinaisons-lineaires": {
+      "cle": "video/bloc-1/semaine-03/02-combinaisons-lineaires-f3fa29c0.mp4",
+      "sha256": "f3fa29c01b026e482064076ef6882c664d8928c734becb1b38f809b66d49490e",
+      "duree": 73.2,
+      "taille": 1096256,
+      "sousTitres": "sous-titres/bloc-1__semaine-03__02-combinaisons-lineaires.vtt"
+    },
+    "bloc-1/semaine-03/03-independance-lineaire": {
+      "cle": "video/bloc-1/semaine-03/03-independance-lineaire-06b15bea.mp4",
+      "sha256": "06b15beae5bc03bb0a308be248c62a1b884441d6900c7d08c80604cd87ca37e8",
+      "duree": 84.7,
+      "taille": 1232754,
+      "sousTitres": "sous-titres/bloc-1__semaine-03__03-independance-lineaire.vtt"
+    },
+    "bloc-1/semaine-03/04-base-et-dimension": {
+      "cle": "video/bloc-1/semaine-03/04-base-et-dimension-807c3275.mp4",
+      "sha256": "807c3275bdfeb0ff0f6ac7eba7ffed932f4e08b76ae413505aad65076bac92d6",
+      "duree": 84.6,
+      "taille": 2035321,
+      "sousTitres": "sous-titres/bloc-1__semaine-03__04-base-et-dimension.vtt"
+    },
+    "bloc-1/semaine-03/05-sous-espaces-vectoriels": {
+      "cle": "video/bloc-1/semaine-03/05-sous-espaces-vectoriels-663661aa.mp4",
+      "sha256": "663661aaf5934483c1dc8c807c89617bf3403001a85489568c4f12eb05b28220",
+      "duree": 84.3,
+      "taille": 1241646,
+      "sousTitres": "sous-titres/bloc-1__semaine-03__05-sous-espaces-vectoriels.vtt"
+    },
+    "bloc-1/semaine-04/01-matrice-transformation": {
+      "cle": "video/bloc-1/semaine-04/01-matrice-transformation-cbc774ac.mp4",
+      "sha256": "cbc774acf21b8deb79f401cbece490c13c6f30370e31e104e5927d64a6f5c5d0",
+      "duree": 126.7,
+      "taille": 4282510,
+      "sousTitres": "sous-titres/bloc-1__semaine-04__01-matrice-transformation.vtt"
+    },
+    "bloc-1/semaine-04/02-produit-composition": {
+      "cle": "video/bloc-1/semaine-04/02-produit-composition-a46667f9.mp4",
+      "sha256": "a46667f9b534589d4003db40ddd18e7727b0e1863355336425ee65206d6cd301",
+      "duree": 95.6,
+      "taille": 1354742,
+      "sousTitres": "sous-titres/bloc-1__semaine-04__02-produit-composition.vtt"
+    },
+    "bloc-1/semaine-04/03-systemes-pivot-gauss": {
+      "cle": "video/bloc-1/semaine-04/03-systemes-pivot-gauss-a394eedf.mp4",
+      "sha256": "a394eedf3cf7d783d68bb79af4a00f13c03a4d38818d2ad20d3c4063e3d18c66",
+      "duree": 85.2,
+      "taille": 1216156,
+      "sousTitres": "sous-titres/bloc-1__semaine-04__03-systemes-pivot-gauss.vtt"
+    },
+    "bloc-1/semaine-04/04-inverse-determinant": {
+      "cle": "video/bloc-1/semaine-04/04-inverse-determinant-460ba438.mp4",
+      "sha256": "460ba438684f974d86555b0c3e9e1e001af51f5b2e628d233f17346b159fcba0",
+      "duree": 92.9,
+      "taille": 3368331,
+      "sousTitres": "sous-titres/bloc-1__semaine-04__04-inverse-determinant.vtt"
+    },
+    "bloc-1/semaine-04/05-rang-noyau-image": {
+      "cle": "video/bloc-1/semaine-04/05-rang-noyau-image-94e04b58.mp4",
+      "sha256": "94e04b58efa4eed6ba932287295226090efa6b5f4627925540a5ad274030b60e",
+      "duree": 79.3,
+      "taille": 1668669,
+      "sousTitres": "sous-titres/bloc-1__semaine-04__05-rang-noyau-image.vtt"
+    },
+    "bloc-1/semaine-05/01-produit-scalaire-angle": {
+      "cle": "video/bloc-1/semaine-05/01-produit-scalaire-angle-8ad79a91.mp4",
+      "sha256": "8ad79a9124ac4a2deffd1b5f4c27ef468be0396c81e1ea515210b58850a89522",
+      "duree": 81.4,
+      "taille": 1077708,
+      "sousTitres": "sous-titres/bloc-1__semaine-05__01-produit-scalaire-angle.vtt"
+    },
+    "bloc-1/semaine-05/02-normes-distances": {
+      "cle": "video/bloc-1/semaine-05/02-normes-distances-bb0ca612.mp4",
+      "sha256": "bb0ca612dac818edb9881e0ed54bb7492828565a16de3ec4a4b0ef9fd8ff3d41",
+      "duree": 73.7,
+      "taille": 1028898,
+      "sousTitres": "sous-titres/bloc-1__semaine-05__02-normes-distances.vtt"
+    },
+    "bloc-1/semaine-05/03-orthogonalite-bases-orthonormees": {
+      "cle": "video/bloc-1/semaine-05/03-orthogonalite-bases-orthonormees-6aa50e7e.mp4",
+      "sha256": "6aa50e7ee1ea1760bedb0da68691f73619c4090e28c11a2f749841c4c04b3c82",
+      "duree": 72.0,
+      "taille": 1081326,
+      "sousTitres": "sous-titres/bloc-1__semaine-05__03-orthogonalite-bases-orthonormees.vtt"
+    },
+    "bloc-1/semaine-05/04-projection-orthogonale": {
+      "cle": "video/bloc-1/semaine-05/04-projection-orthogonale-caf7e8aa.mp4",
+      "sha256": "caf7e8aa00152a746fefdbdd41012fa17d30e650a95c106037df593edab24379",
+      "duree": 68.5,
+      "taille": 975009,
+      "sousTitres": "sous-titres/bloc-1__semaine-05__04-projection-orthogonale.vtt"
+    },
+    "bloc-1/semaine-05/05-moindres-carres": {
+      "cle": "video/bloc-1/semaine-05/05-moindres-carres-ba996375.mp4",
+      "sha256": "ba996375a3862a1d659b0330f9ebf88bcacf891ca0803c87d16c7c331cc8dca6",
+      "duree": 86.4,
+      "taille": 1208794,
+      "sousTitres": "sous-titres/bloc-1__semaine-05__05-moindres-carres.vtt"
+    },
+    "bloc-1/semaine-06/01-valeurs-vecteurs-propres": {
+      "cle": "video/bloc-1/semaine-06/01-valeurs-vecteurs-propres-d72cb8b1.mp4",
+      "sha256": "d72cb8b16ea39a6a4988e4079804e18eccaa19534b8f09989964aea8786a346f",
+      "duree": 69.2,
+      "taille": 1125741,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__01-valeurs-vecteurs-propres.vtt"
+    },
+    "bloc-1/semaine-06/02-diagonalisation": {
+      "cle": "video/bloc-1/semaine-06/02-diagonalisation-260f4065.mp4",
+      "sha256": "260f4065c6265a0f51e82f039513f90fa76381def50104f679b829670f23bd1d",
+      "duree": 74.7,
+      "taille": 1104177,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__02-diagonalisation.vtt"
+    },
+    "bloc-1/semaine-06/03-matrices-symetriques-formes-quadratiques": {
+      "cle": "video/bloc-1/semaine-06/03-matrices-symetriques-formes-quadratiques-e292aec2.mp4",
+      "sha256": "e292aec26719189f0d3bd455967d29246450eecbb36112e0c93dd9107381bc3e",
+      "duree": 79.5,
+      "taille": 1248146,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__03-matrices-symetriques-formes-quadratiques.vtt"
+    },
+    "bloc-1/semaine-06/04-decomposition-valeurs-singulieres": {
+      "cle": "video/bloc-1/semaine-06/04-decomposition-valeurs-singulieres-dced153d.mp4",
+      "sha256": "dced153d72742bb3be5776d9892b3d79d9334f1e817974a3a39cd9d073f0eb93",
+      "duree": 74.7,
+      "taille": 1132919,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__04-decomposition-valeurs-singulieres.vtt"
+    },
+    "bloc-1/semaine-06/05-approximation-rang-faible": {
+      "cle": "video/bloc-1/semaine-06/05-approximation-rang-faible-561d6f47.mp4",
+      "sha256": "561d6f47d508974e555a69bc33eedaa94fcdf53e883a737709a96573ead55949",
+      "duree": 77.5,
+      "taille": 1144531,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__05-approximation-rang-faible.vtt"
+    },
+    "bloc-1/semaine-06/06-de-la-svd-a-l-acp": {
+      "cle": "video/bloc-1/semaine-06/06-de-la-svd-a-l-acp-d536cd6b.mp4",
+      "sha256": "d536cd6b59a7bf82e3dde4b30af741fd3d013911f112f15bcebd12a3aed07ae0",
+      "duree": 70.9,
+      "taille": 1049277,
+      "sousTitres": "sous-titres/bloc-1__semaine-06__06-de-la-svd-a-l-acp.vtt"
+    },
+    "bloc-1/semaine-07/01-derivees-taylor": {
+      "cle": "video/bloc-1/semaine-07/01-derivees-taylor-31c62124.mp4",
+      "sha256": "31c6212498309a8ebea49c4e183d64bf7f551926bd0461c91e283557379eacd4",
+      "duree": 93.6,
+      "taille": 1241054,
+      "sousTitres": "sous-titres/bloc-1__semaine-07__01-derivees-taylor.vtt"
+    },
+    "bloc-1/semaine-07/02-derivees-partielles-gradient": {
+      "cle": "video/bloc-1/semaine-07/02-derivees-partielles-gradient-270cdb7a.mp4",
+      "sha256": "270cdb7a180a858a6104c3e491cdf925d6d8afb239960731aa32fc487ef9293f",
+      "duree": 92.0,
+      "taille": 1343814,
+      "sousTitres": "sous-titres/bloc-1__semaine-07__02-derivees-partielles-gradient.vtt"
+    },
+    "bloc-1/semaine-07/03-derivee-directionnelle-lignes-niveau": {
+      "cle": "video/bloc-1/semaine-07/03-derivee-directionnelle-lignes-niveau-14e883ff.mp4",
+      "sha256": "14e883ffe7c93952ab5762ee4cce8f99fd68383e7db0725621d4998d1082018d",
+      "duree": 90.9,
+      "taille": 1340771,
+      "sousTitres": "sous-titres/bloc-1__semaine-07__03-derivee-directionnelle-lignes-niveau.vtt"
+    },
+    "bloc-1/semaine-07/04-points-critiques": {
+      "cle": "video/bloc-1/semaine-07/04-points-critiques-16323348.mp4",
+      "sha256": "16323348e3bab4607df923a23032b8fccd399e7f53132e55bdbf16c0bbf206cb",
+      "duree": 114.6,
+      "taille": 1542548,
+      "sousTitres": "sous-titres/bloc-1__semaine-07__04-points-critiques.vtt"
+    },
+    "bloc-1/semaine-07/05-gradient-numerique": {
+      "cle": "video/bloc-1/semaine-07/05-gradient-numerique-7b864267.mp4",
+      "sha256": "7b864267a4d27e56710e2e336738243002e7a48de63135946069cab3080c83d2",
+      "duree": 92.3,
+      "taille": 1300399,
+      "sousTitres": "sous-titres/bloc-1__semaine-07__05-gradient-numerique.vtt"
+    },
+    "bloc-1/semaine-08/01-jacobienne": {
+      "cle": "video/bloc-1/semaine-08/01-jacobienne-0f87b520.mp4",
+      "sha256": "0f87b5208b12a52a338581abc91dabe307e82577fcb9013eddd666ade66c030e",
+      "duree": 92.3,
+      "taille": 1336113,
+      "sousTitres": "sous-titres/bloc-1__semaine-08__01-jacobienne.vtt"
+    },
+    "bloc-1/semaine-08/02-regle-chaine-plusieurs-variables": {
+      "cle": "video/bloc-1/semaine-08/02-regle-chaine-plusieurs-variables-22ef1d35.mp4",
+      "sha256": "22ef1d356f4726b15368f38fe64ea40edf3f540816c54ba3d6d0905b319f96e1",
+      "duree": 87.1,
+      "taille": 1251191,
+      "sousTitres": "sous-titres/bloc-1__semaine-08__02-regle-chaine-plusieurs-variables.vtt"
+    },
+    "bloc-1/semaine-08/03-gradients-fonctions-vectorielles": {
+      "cle": "video/bloc-1/semaine-08/03-gradients-fonctions-vectorielles-e58dfa3d.mp4",
+      "sha256": "e58dfa3df06dc0ad08a34f396568a94e8eb59e17d831bfa6497cb8e0d781576c",
+      "duree": 81.8,
+      "taille": 1174019,
+      "sousTitres": "sous-titres/bloc-1__semaine-08__03-gradients-fonctions-vectorielles.vtt"
+    },
+    "bloc-1/semaine-08/04-hessienne": {
+      "cle": "video/bloc-1/semaine-08/04-hessienne-14f3a5bd.mp4",
+      "sha256": "14f3a5bd0900349715147d856b748809d6b81a62efdd713f2aa5011a28a14f3d",
+      "duree": 90.0,
+      "taille": 1372615,
+      "sousTitres": "sous-titres/bloc-1__semaine-08__04-hessienne.vtt"
+    },
+    "bloc-1/semaine-08/05-differentiation-automatique": {
+      "cle": "video/bloc-1/semaine-08/05-differentiation-automatique-569386a6.mp4",
+      "sha256": "569386a61648657ad495c03d354bced4c6b88b37afd0a3748c8bc757c5271922",
+      "duree": 114.5,
+      "taille": 1618783,
+      "sousTitres": "sous-titres/bloc-1__semaine-08__05-differentiation-automatique.vtt"
+    },
+    "bloc-1/semaine-09/01-probabilite-conditionnelle-bayes": {
+      "cle": "video/bloc-1/semaine-09/01-probabilite-conditionnelle-bayes-7b294d57.mp4",
+      "sha256": "7b294d5781d214385acbe0cf47ef59c3621917838fe448a50e5c046c56e626fb",
+      "duree": 108.5,
+      "taille": 1826002,
+      "sousTitres": "sous-titres/bloc-1__semaine-09__01-probabilite-conditionnelle-bayes.vtt"
+    },
+    "bloc-1/semaine-09/02-variables-aleatoires-discretes": {
+      "cle": "video/bloc-1/semaine-09/02-variables-aleatoires-discretes-15da2738.mp4",
+      "sha256": "15da27386e47e372340b986bd39f1e0c9a4a5fe0099830a369a661ad8f60ddf3",
+      "duree": 70.7,
+      "taille": 1054608,
+      "sousTitres": "sous-titres/bloc-1__semaine-09__02-variables-aleatoires-discretes.vtt"
+    },
+    "bloc-1/semaine-09/03-lois-bernoulli-binomiale-poisson": {
+      "cle": "video/bloc-1/semaine-09/03-lois-bernoulli-binomiale-poisson-5e6d2026.mp4",
+      "sha256": "5e6d2026468cebc5ac10843367dd381d6e9de470222368b7eb158b4ccccfb605",
+      "duree": 75.8,
+      "taille": 1191118,
+      "sousTitres": "sous-titres/bloc-1__semaine-09__03-lois-bernoulli-binomiale-poisson.vtt"
+    },
+    "bloc-1/semaine-09/04-esperance-variance": {
+      "cle": "video/bloc-1/semaine-09/04-esperance-variance-de617ca8.mp4",
+      "sha256": "de617ca86ad80ff761adc2be39a7f97b9bf6bb56157f7afd73544978ceccffb1",
+      "duree": 90.4,
+      "taille": 1192708,
+      "sousTitres": "sous-titres/bloc-1__semaine-09__04-esperance-variance.vtt"
+    },
+    "bloc-1/semaine-09/05-simulation-monte-carlo": {
+      "cle": "video/bloc-1/semaine-09/05-simulation-monte-carlo-9b9d64c6.mp4",
+      "sha256": "9b9d64c68c0da4027d32e7593b239ed6c82ea569815ee4bc0bc4edeba5040b10",
+      "duree": 81.9,
+      "taille": 1346436,
+      "sousTitres": "sous-titres/bloc-1__semaine-09__05-simulation-monte-carlo.vtt"
+    },
+    "bloc-1/semaine-10/01-densite-fonction-repartition": {
+      "cle": "video/bloc-1/semaine-10/01-densite-fonction-repartition-6e29a874.mp4",
+      "sha256": "6e29a874d014aba3af88ce1f33df53d5b3e770db086a28a2f7aeedc4bfd7e0b1",
+      "duree": 85.3,
+      "taille": 1196190,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__01-densite-fonction-repartition.vtt"
+    },
+    "bloc-1/semaine-10/02-lois-uniforme-exponentielle-normale": {
+      "cle": "video/bloc-1/semaine-10/02-lois-uniforme-exponentielle-normale-9820ed8d.mp4",
+      "sha256": "9820ed8dfa1deb3c9ab05c5688a923d7f4d858ad790b8ac28170ba871b50122b",
+      "duree": 72.1,
+      "taille": 1056944,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__02-lois-uniforme-exponentielle-normale.vtt"
+    },
+    "bloc-1/semaine-10/03-covariance-correlation-normale-multivariee": {
+      "cle": "video/bloc-1/semaine-10/03-covariance-correlation-normale-multivariee-a5d20af6.mp4",
+      "sha256": "a5d20af659a0332a482919767ac6dabd4c9906db79f01712e7ba7e856537b725",
+      "duree": 82.4,
+      "taille": 1446001,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__03-covariance-correlation-normale-multivariee.vtt"
+    },
+    "bloc-1/semaine-10/04-loi-grands-nombres": {
+      "cle": "video/bloc-1/semaine-10/04-loi-grands-nombres-3a230ab2.mp4",
+      "sha256": "3a230ab22c89de0f18fed83e5340ac2b1661da17f6be339dcc72dd361260fe42",
+      "duree": 91.0,
+      "taille": 1328244,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__04-loi-grands-nombres.vtt"
+    },
+    "bloc-1/semaine-10/05-theoreme-central-limite": {
+      "cle": "video/bloc-1/semaine-10/05-theoreme-central-limite-9e91c9fa.mp4",
+      "sha256": "9e91c9fa405e59f382b15e468fe179fa0bfbb4b37c08a2981bc9b4bbb3462945",
+      "duree": 94.1,
+      "taille": 1387521,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__05-theoreme-central-limite.vtt"
+    },
+    "bloc-1/semaine-10/06-inegalites-concentration": {
+      "cle": "video/bloc-1/semaine-10/06-inegalites-concentration-3aa4c01d.mp4",
+      "sha256": "3aa4c01dcebba5950f0600ac46742340bbf6480fb7affea8e85d5c6aea71b752",
+      "duree": 69.8,
+      "taille": 933913,
+      "sousTitres": "sous-titres/bloc-1__semaine-10__06-inegalites-concentration.vtt"
+    },
+    "bloc-1/semaine-11/01-estimateurs-biais-variance": {
+      "cle": "video/bloc-1/semaine-11/01-estimateurs-biais-variance-f3ae5648.mp4",
+      "sha256": "f3ae5648c4b00a66671907a2cb2641a9e09ec9f8796f036a12df7f8fd9831822",
+      "duree": 97.2,
+      "taille": 1399416,
+      "sousTitres": "sous-titres/bloc-1__semaine-11__01-estimateurs-biais-variance.vtt"
+    },
+    "bloc-1/semaine-11/02-maximum-vraisemblance": {
+      "cle": "video/bloc-1/semaine-11/02-maximum-vraisemblance-0b8630b0.mp4",
+      "sha256": "0b8630b0c271f315bf85cef1ff7fa199f22aa5b0931d51c48bd1ab521765394c",
+      "duree": 94.4,
+      "taille": 1309265,
+      "sousTitres": "sous-titres/bloc-1__semaine-11__02-maximum-vraisemblance.vtt"
+    },
+    "bloc-1/semaine-11/03-vraisemblance-fonctions-perte": {
+      "cle": "video/bloc-1/semaine-11/03-vraisemblance-fonctions-perte-d2ab6dd0.mp4",
+      "sha256": "d2ab6dd0813703f1b37569b30d14553983d2e27477d982f2c5653f18d5f69950",
+      "duree": 79.1,
+      "taille": 1050261,
+      "sousTitres": "sous-titres/bloc-1__semaine-11__03-vraisemblance-fonctions-perte.vtt"
+    },
+    "bloc-1/semaine-11/04-estimation-map-regularisation": {
+      "cle": "video/bloc-1/semaine-11/04-estimation-map-regularisation-614f333f.mp4",
+      "sha256": "614f333f7db93a6c96ffd34ebbd5578bf10bd1af487192ce5d01df92ac44bd56",
+      "duree": 87.3,
+      "taille": 1220178,
+      "sousTitres": "sous-titres/bloc-1__semaine-11__04-estimation-map-regularisation.vtt"
+    },
+    "bloc-1/semaine-12/01-intervalles-confiance": {
+      "cle": "video/bloc-1/semaine-12/01-intervalles-confiance-30584edc.mp4",
+      "sha256": "30584edcccf32cb81cf51d756247960233550cbd6e65c1349dc5f6622162994c",
+      "duree": 89.9,
+      "taille": 1208195,
+      "sousTitres": "sous-titres/bloc-1__semaine-12__01-intervalles-confiance.vtt"
+    },
+    "bloc-1/semaine-12/02-tests-hypothese-p-valeur": {
+      "cle": "video/bloc-1/semaine-12/02-tests-hypothese-p-valeur-d224ca61.mp4",
+      "sha256": "d224ca61778c9e6de94af16ea27d4708d8478df39c089bba82729b2f78472ddd",
+      "duree": 91.0,
+      "taille": 1341767,
+      "sousTitres": "sous-titres/bloc-1__semaine-12__02-tests-hypothese-p-valeur.vtt"
+    },
+    "bloc-1/semaine-12/03-test-ab": {
+      "cle": "video/bloc-1/semaine-12/03-test-ab-f8709141.mp4",
+      "sha256": "f8709141f7ad65f328ffd9eec5d330215aa4e51d85083a2d74a98cf4415a66c9",
+      "duree": 86.6,
+      "taille": 1155458,
+      "sousTitres": "sous-titres/bloc-1__semaine-12__03-test-ab.vtt"
+    },
+    "bloc-1/semaine-12/04-bootstrap": {
+      "cle": "video/bloc-1/semaine-12/04-bootstrap-80235aa7.mp4",
+      "sha256": "80235aa7842159269476f1f46c55358658e244a85adf3b732f9bcbd7f7793ba7",
+      "duree": 84.7,
+      "taille": 1297956,
+      "sousTitres": "sous-titres/bloc-1__semaine-12__04-bootstrap.vtt"
+    },
+    "bloc-1/semaine-12/05-inference-bayesienne": {
+      "cle": "video/bloc-1/semaine-12/05-inference-bayesienne-0619619b.mp4",
+      "sha256": "0619619bc1808d5647cf523ed1e4983bd39f8ec8d9d4b414c600ee892acef65b",
+      "duree": 89.9,
+      "taille": 1194380,
+      "sousTitres": "sous-titres/bloc-1__semaine-12__05-inference-bayesienne.vtt"
+    },
+    "bloc-1/semaine-13/01-extremums-convexite": {
+      "cle": "video/bloc-1/semaine-13/01-extremums-convexite-2e408800.mp4",
+      "sha256": "2e408800955ae508da65a45b552c4743e271f9b2fad4d59e06e99e8406a472d3",
+      "duree": 79.1,
+      "taille": 1065973,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__01-extremums-convexite.vtt"
+    },
+    "bloc-1/semaine-13/02-descente-gradient-taux": {
+      "cle": "video/bloc-1/semaine-13/02-descente-gradient-taux-4c4971a2.mp4",
+      "sha256": "4c4971a228790bc1bc252db460bb5a7a285de6ce27efee3e455cc361218d4a58",
+      "duree": 77.4,
+      "taille": 1052476,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__02-descente-gradient-taux.vtt"
+    },
+    "bloc-1/semaine-13/03-gradient-stochastique-mini-lots": {
+      "cle": "video/bloc-1/semaine-13/03-gradient-stochastique-mini-lots-c3addec1.mp4",
+      "sha256": "c3addec1d315d625d652a6db204ede8e11be936ccf1e650ed41ba9e4ab9c0eed",
+      "duree": 76.7,
+      "taille": 1093091,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__03-gradient-stochastique-mini-lots.vtt"
+    },
+    "bloc-1/semaine-13/04-momentum-adam": {
+      "cle": "video/bloc-1/semaine-13/04-momentum-adam-93494ca7.mp4",
+      "sha256": "93494ca709755c01e7417648ffddb7833fa5f5fa824878ab941f9d82fcc1c517",
+      "duree": 67.2,
+      "taille": 999493,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__04-momentum-adam.vtt"
+    },
+    "bloc-1/semaine-13/05-contraintes-lagrange": {
+      "cle": "video/bloc-1/semaine-13/05-contraintes-lagrange-446de846.mp4",
+      "sha256": "446de846f210e5bb3114cd4f5ceea971e942870850697864000e8490892033bd",
+      "duree": 81.0,
+      "taille": 1136887,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__05-contraintes-lagrange.vtt"
+    },
+    "bloc-1/semaine-13/06-dualite-kkt": {
+      "cle": "video/bloc-1/semaine-13/06-dualite-kkt-59dc3db7.mp4",
+      "sha256": "59dc3db784f3cc2dca07a82276da6ad0e7d58ecf9695d247cdaba93439ad7d90",
+      "duree": 70.5,
+      "taille": 992971,
+      "sousTitres": "sous-titres/bloc-1__semaine-13__06-dualite-kkt.vtt"
+    },
+    "bloc-1/semaine-14/01-entropie": {
+      "cle": "video/bloc-1/semaine-14/01-entropie-adfaec5a.mp4",
+      "sha256": "adfaec5a8f8de9c4bf095b5c9087552069f564b4bd9071bf6445a1acd9938fcf",
+      "duree": 68.6,
+      "taille": 899440,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__01-entropie.vtt"
+    },
+    "bloc-1/semaine-14/02-entropie-croisee": {
+      "cle": "video/bloc-1/semaine-14/02-entropie-croisee-e44bfd71.mp4",
+      "sha256": "e44bfd714fa0cdf38925129f30ef6b7f0c92788f2cae34e76389237dba51c562",
+      "duree": 75.6,
+      "taille": 1032836,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__02-entropie-croisee.vtt"
+    },
+    "bloc-1/semaine-14/03-divergence-kullback-leibler": {
+      "cle": "video/bloc-1/semaine-14/03-divergence-kullback-leibler-a99a169d.mp4",
+      "sha256": "a99a169def68176286859b714c0d97da350afcf4310fe2dd4baf0a5459240be8",
+      "duree": 65.2,
+      "taille": 865855,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__03-divergence-kullback-leibler.vtt"
+    },
+    "bloc-1/semaine-14/04-information-mutuelle": {
+      "cle": "video/bloc-1/semaine-14/04-information-mutuelle-a82f8604.mp4",
+      "sha256": "a82f86046dafc458dfe976892ec3c1290b19ddbc5c66411431e9cd7ff3f8d555",
+      "duree": 73.5,
+      "taille": 1019310,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__04-information-mutuelle.vtt"
+    },
+    "bloc-1/semaine-14/05-preparer-examen-bloc": {
+      "cle": "video/bloc-1/semaine-14/05-preparer-examen-bloc-a6992ca0.mp4",
+      "sha256": "a6992ca0fb72e4cf8d52886a2f847f5c2f03e879ea23052e271c64b96b2e00b6",
+      "duree": 72.5,
+      "taille": 1062098,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__05-preparer-examen-bloc.vtt"
+    },
+    "bloc-1/semaine-14/06-examen-blanc-corrige": {
+      "cle": "video/bloc-1/semaine-14/06-examen-blanc-corrige-30834d47.mp4",
+      "sha256": "30834d4760a68b239151de634097e50c1c994ff92f8e9e46b1a390878cc386b2",
+      "duree": 40.9,
+      "taille": 605400,
+      "sousTitres": "sous-titres/bloc-1__semaine-14__06-examen-blanc-corrige.vtt"
+    },
+    "bloc-2/semaine-15/01-types-apprentissage": {
+      "cle": "video/bloc-2/semaine-15/01-types-apprentissage-6bb42072.mp4",
+      "sha256": "6bb42072a29d1cce4f13f9fa248c76e884f63022f036cf8484b6e8c8aa86af3a",
+      "duree": 81.2,
+      "taille": 1166059,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__01-types-apprentissage.vtt"
+    },
+    "bloc-2/semaine-15/02-generalisation-sur-sous-apprentissage": {
+      "cle": "video/bloc-2/semaine-15/02-generalisation-sur-sous-apprentissage-e97bb53b.mp4",
+      "sha256": "e97bb53b7d0b7b5832c8bbea3968990947c28032ea14ff3ce4ba98acae03fd95",
+      "duree": 68.7,
+      "taille": 924134,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__02-generalisation-sur-sous-apprentissage.vtt"
+    },
+    "bloc-2/semaine-15/03-compromis-biais-variance": {
+      "cle": "video/bloc-2/semaine-15/03-compromis-biais-variance-3ccbf3ac.mp4",
+      "sha256": "3ccbf3ac83b19e26610b18bf4628430abcfe99fc68e744f92f1a2b33165ea8d0",
+      "duree": 71.9,
+      "taille": 956199,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__03-compromis-biais-variance.vtt"
+    },
+    "bloc-2/semaine-15/04-decouper-donnees-fuites": {
+      "cle": "video/bloc-2/semaine-15/04-decouper-donnees-fuites-196fcef1.mp4",
+      "sha256": "196fcef1a5274fb5f74a00be8357f6ae77afae8e818d1df5c937041c0f1b8146",
+      "duree": 79.7,
+      "taille": 1081265,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__04-decouper-donnees-fuites.vtt"
+    },
+    "bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn": {
+      "cle": "video/bloc-2/semaine-15/05-validation-croisee-flux-scikit-learn-ce823ffc.mp4",
+      "sha256": "ce823ffc20dad458933ee0af1d94ed5b26b7b492668e651aed2a05ca38fe87ce",
+      "duree": 73.9,
+      "taille": 1007915,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__05-validation-croisee-flux-scikit-learn.vtt"
+    },
+    "bloc-2/semaine-15/06-theorie-apprentissage-erm-pac-vc": {
+      "cle": "video/bloc-2/semaine-15/06-theorie-apprentissage-erm-pac-vc-840d0193.mp4",
+      "sha256": "840d0193d9dd01057f95f70ad700f92a3eb298fa79aafa728e04c89adab7f676",
+      "duree": 81.8,
+      "taille": 1094803,
+      "sousTitres": "sous-titres/bloc-2__semaine-15__06-theorie-apprentissage-erm-pac-vc.vtt"
+    },
+    "bloc-2/semaine-16/01-regression-lineaire": {
+      "cle": "video/bloc-2/semaine-16/01-regression-lineaire-6eca112a.mp4",
+      "sha256": "6eca112a80f70776503b940b98d403e60c6272e0872ac8beab5013cfde9fdcd0",
+      "duree": 79.7,
+      "taille": 1077597,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__01-regression-lineaire.vtt"
+    },
+    "bloc-2/semaine-16/02-regression-polynomiale": {
+      "cle": "video/bloc-2/semaine-16/02-regression-polynomiale-9da05c6f.mp4",
+      "sha256": "9da05c6f05b3f143b9b77382e6bd7cd00d57e31aa72620dc0775fb9ccdf0cdd4",
+      "duree": 67.4,
+      "taille": 940606,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__02-regression-polynomiale.vtt"
+    },
+    "bloc-2/semaine-16/03-regression-ridge": {
+      "cle": "video/bloc-2/semaine-16/03-regression-ridge-03412949.mp4",
+      "sha256": "034129491b0afbde57f8b5bb182701100a3f3983351e0ecba2fd7173aba6deff",
+      "duree": 69.7,
+      "taille": 958414,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__03-regression-ridge.vtt"
+    },
+    "bloc-2/semaine-16/04-lasso-elastic-net": {
+      "cle": "video/bloc-2/semaine-16/04-lasso-elastic-net-b430f8c5.mp4",
+      "sha256": "b430f8c5ea2a244ccb7af6ab345d1bae15574d8aeb7f7a9c89d2f4d405aa79ef",
+      "duree": 67.2,
+      "taille": 927945,
+      "sousTitres": "sous-titres/bloc-2__semaine-16__04-lasso-elastic-net.vtt"
+    },
+    "bloc-2/semaine-17/01-regression-logistique": {
+      "cle": "video/bloc-2/semaine-17/01-regression-logistique-05271e0d.mp4",
+      "sha256": "05271e0d2ee65ccf12ca61d30589e4bc58b01ace849eef1d26bcb725bfbd108b",
+      "duree": 71.6,
+      "taille": 947440,
+      "sousTitres": "sous-titres/bloc-2__semaine-17__01-regression-logistique.vtt"
+    },
+    "bloc-2/semaine-17/02-softmax-plusieurs-classes": {
+      "cle": "video/bloc-2/semaine-17/02-softmax-plusieurs-classes-85c6072a.mp4",
+      "sha256": "85c6072a7caabfb4f321325fbf45ad8b281215dfac2a21fb4eec33774c6d55de",
+      "duree": 57.1,
+      "taille": 770438,
+      "sousTitres": "sous-titres/bloc-2__semaine-17__02-softmax-plusieurs-classes.vtt"
+    },
+    "bloc-2/semaine-17/03-matrice-confusion-precision-rappel-f1": {
+      "cle": "video/bloc-2/semaine-17/03-matrice-confusion-precision-rappel-f1-6e367a1c.mp4",
+      "sha256": "6e367a1c13446b7bb781be0496f8d84598ad72c4bfeab39046567398582b1081",
+      "duree": 61.8,
+      "taille": 831699,
+      "sousTitres": "sous-titres/bloc-2__semaine-17__03-matrice-confusion-precision-rappel-f1.vtt"
+    },
+    "bloc-2/semaine-17/04-courbe-roc-auc-seuil": {
+      "cle": "video/bloc-2/semaine-17/04-courbe-roc-auc-seuil-9ebd8bf0.mp4",
+      "sha256": "9ebd8bf07d0e1744565b1592182882b28f3614d35e16b918258c33700716a67e",
+      "duree": 70.9,
+      "taille": 952976,
+      "sousTitres": "sous-titres/bloc-2__semaine-17__04-courbe-roc-auc-seuil.vtt"
+    },
+    "bloc-2/semaine-17/05-donnees-desequilibrees": {
+      "cle": "video/bloc-2/semaine-17/05-donnees-desequilibrees-e389b0f4.mp4",
+      "sha256": "e389b0f4b7555150d4eb1a3d647df3b3bbcc853f298be0a6ca61d806e5132ce7",
+      "duree": 70.0,
+      "taille": 985324,
+      "sousTitres": "sous-titres/bloc-2__semaine-17__05-donnees-desequilibrees.vtt"
+    },
+    "bloc-2/semaine-18/01-k-plus-proches-voisins": {
+      "cle": "video/bloc-2/semaine-18/01-k-plus-proches-voisins-67b9467f.mp4",
+      "sha256": "67b9467f00992e2b8e65f0a66eb0c603e3c148e661138dfb27869c88654bc6fb",
+      "duree": 77.8,
+      "taille": 1027535,
+      "sousTitres": "sous-titres/bloc-2__semaine-18__01-k-plus-proches-voisins.vtt"
+    },
+    "bloc-2/semaine-18/02-classifieur-bayesien-naif": {
+      "cle": "video/bloc-2/semaine-18/02-classifieur-bayesien-naif-c2ae805f.mp4",
+      "sha256": "c2ae805f415edc67cd88f174df32fae32b28000a78aa2196a51885e510955a39",
+      "duree": 72.6,
+      "taille": 957357,
+      "sousTitres": "sous-titres/bloc-2__semaine-18__02-classifieur-bayesien-naif.vtt"
+    },
+    "bloc-2/semaine-18/03-svm-marge-maximale": {
+      "cle": "video/bloc-2/semaine-18/03-svm-marge-maximale-a7b6513c.mp4",
+      "sha256": "a7b6513c78351d3d815a35735675f1d9d3e72b2a0b6f6dc02c63d97349685fd9",
+      "duree": 69.2,
+      "taille": 923520,
+      "sousTitres": "sous-titres/bloc-2__semaine-18__03-svm-marge-maximale.vtt"
+    },
+    "bloc-2/semaine-18/04-astuce-noyau": {
+      "cle": "video/bloc-2/semaine-18/04-astuce-noyau-79bf323c.mp4",
+      "sha256": "79bf323c78d5a1ce784ea93eb8ff5a1a62581f3816af009fc23e3bbc5ff81d50",
+      "duree": 75.1,
+      "taille": 1022145,
+      "sousTitres": "sous-titres/bloc-2__semaine-18__04-astuce-noyau.vtt"
+    },
+    "bloc-2/semaine-18/05-noyaux-rkhs-representant": {
+      "cle": "video/bloc-2/semaine-18/05-noyaux-rkhs-representant-ddb782e2.mp4",
+      "sha256": "ddb782e2df1eca70dd069d26f23d761730cd3602ad05ffcbcb3e39c01dc5c759",
+      "duree": 73.0,
+      "taille": 1030537,
+      "sousTitres": "sous-titres/bloc-2__semaine-18__05-noyaux-rkhs-representant.vtt"
+    },
+    "bloc-2/semaine-19/01-arbres-decision": {
+      "cle": "video/bloc-2/semaine-19/01-arbres-decision-84512fc4.mp4",
+      "sha256": "84512fc44125cb9f2e87fa3fbedd501ccc21a3bbdec542181e10a9eef2eb67cf",
+      "duree": 83.3,
+      "taille": 1152181,
+      "sousTitres": "sous-titres/bloc-2__semaine-19__01-arbres-decision.vtt"
+    },
+    "bloc-2/semaine-19/02-bagging-forets-aleatoires": {
+      "cle": "video/bloc-2/semaine-19/02-bagging-forets-aleatoires-66331d23.mp4",
+      "sha256": "66331d2335c16572ea97f5b963718091b66c42f4b7a6a746e73e2d9faa80ee68",
+      "duree": 67.7,
+      "taille": 963395,
+      "sousTitres": "sous-titres/bloc-2__semaine-19__02-bagging-forets-aleatoires.vtt"
+    },
+    "bloc-2/semaine-19/03-boosting": {
+      "cle": "video/bloc-2/semaine-19/03-boosting-501deaaa.mp4",
+      "sha256": "501deaaa478a69096f9faee25725496c5b329ddfb7a8ccd84e6cf61e1475cb34",
+      "duree": 74.3,
+      "taille": 997434,
+      "sousTitres": "sous-titres/bloc-2__semaine-19__03-boosting.vtt"
+    },
+    "bloc-2/semaine-19/04-xgboost-lightgbm-pratique": {
+      "cle": "video/bloc-2/semaine-19/04-xgboost-lightgbm-pratique-a6129f95.mp4",
+      "sha256": "a6129f95432dfdc18d1ecd39cbc43c84d9779bd2ae9bd2ff3eefe6f133a39f14",
+      "duree": 72.6,
+      "taille": 1069548,
+      "sousTitres": "sous-titres/bloc-2__semaine-19__04-xgboost-lightgbm-pratique.vtt"
+    },
+    "bloc-2/semaine-20/01-kmeans-hierarchique-dbscan": {
+      "cle": "video/bloc-2/semaine-20/01-kmeans-hierarchique-dbscan-9783f9c9.mp4",
+      "sha256": "9783f9c9640b2a35e463605fa4f7322250197cc2c9c4bcf03dc82300fcb26cba",
+      "duree": 69.2,
+      "taille": 1003356,
+      "sousTitres": "sous-titres/bloc-2__semaine-20__01-kmeans-hierarchique-dbscan.vtt"
+    },
+    "bloc-2/semaine-20/02-melanges-gaussiens-em": {
+      "cle": "video/bloc-2/semaine-20/02-melanges-gaussiens-em-023fd8a3.mp4",
+      "sha256": "023fd8a3325ba7b0e9c4804543a9fb3cfe7233860ae4e1bc3f9697f8a773b014",
+      "duree": 69.5,
+      "taille": 995682,
+      "sousTitres": "sous-titres/bloc-2__semaine-20__02-melanges-gaussiens-em.vtt"
+    },
+    "bloc-2/semaine-20/03-acp-en-pratique": {
+      "cle": "video/bloc-2/semaine-20/03-acp-en-pratique-e5fd27bc.mp4",
+      "sha256": "e5fd27bc753b707a853cb64868060790e80941b2b3a25478dd38e606417b764c",
+      "duree": 68.9,
+      "taille": 947097,
+      "sousTitres": "sous-titres/bloc-2__semaine-20__03-acp-en-pratique.vtt"
+    },
+    "bloc-2/semaine-20/04-tsne-et-umap": {
+      "cle": "video/bloc-2/semaine-20/04-tsne-et-umap-0f405297.mp4",
+      "sha256": "0f40529756419bc5e2f697559b6d465ae24ab76d822d82876a57e737c3ed6115",
+      "duree": 68.8,
+      "taille": 946120,
+      "sousTitres": "sous-titres/bloc-2__semaine-20__04-tsne-et-umap.vtt"
+    },
+    "bloc-2/semaine-21/01-preparer-donnees-encodage-pipelines": {
+      "cle": "video/bloc-2/semaine-21/01-preparer-donnees-encodage-pipelines-0a4a9b4c.mp4",
+      "sha256": "0a4a9b4c13ea059c8f2fbccdca8eece91e68493420f56af3d838c4673eea609c",
+      "duree": 60.6,
+      "taille": 884068,
+      "sousTitres": "sous-titres/bloc-2__semaine-21__01-preparer-donnees-encodage-pipelines.vtt"
+    },
+    "bloc-2/semaine-21/02-recherche-hyperparametres": {
+      "cle": "video/bloc-2/semaine-21/02-recherche-hyperparametres-522414e4.mp4",
+      "sha256": "522414e4abcc6e6b252568d18d3ea56d85d4ad07c586e66e093b18205b76584b",
+      "duree": 55.9,
+      "taille": 778156,
+      "sousTitres": "sous-titres/bloc-2__semaine-21__02-recherche-hyperparametres.vtt"
+    },
+    "bloc-2/semaine-21/03-interpreter-modele-causes": {
+      "cle": "video/bloc-2/semaine-21/03-interpreter-modele-causes-cdd542bb.mp4",
+      "sha256": "cdd542bbdf0fd8ed1cf5be5290663f0217443ed2e13219b683a2870beb358014",
+      "duree": 68.7,
+      "taille": 953874,
+      "sousTitres": "sous-titres/bloc-2__semaine-21__03-interpreter-modele-causes.vtt"
+    },
+    "bloc-2/semaine-21/04-experience-reproductible": {
+      "cle": "video/bloc-2/semaine-21/04-experience-reproductible-b38da606.mp4",
+      "sha256": "b38da606a53d64450c27c96ba38b74bf1359a688f9a3fc51f8b6299c877d8ae8",
+      "duree": 51.1,
+      "taille": 732344,
+      "sousTitres": "sous-titres/bloc-2__semaine-21__04-experience-reproductible.vtt"
+    },
+    "bloc-2/semaine-22/01-cadrer-probleme-metrique": {
+      "cle": "video/bloc-2/semaine-22/01-cadrer-probleme-metrique-efc02475.mp4",
+      "sha256": "efc0247573a7597e6e2576bf8f8f2741e3c247419ac3a645aa3476df374d3892",
+      "duree": 68.6,
+      "taille": 967342,
+      "sousTitres": "sous-titres/bloc-2__semaine-22__01-cadrer-probleme-metrique.vtt"
+    },
+    "bloc-2/semaine-22/02-explorer-preparer-donnees": {
+      "cle": "video/bloc-2/semaine-22/02-explorer-preparer-donnees-472a49b5.mp4",
+      "sha256": "472a49b579589a0cbecc82db572829366f91b9684404d5c6339e81b2b86d06f3",
+      "duree": 55.2,
+      "taille": 797345,
+      "sousTitres": "sous-titres/bloc-2__semaine-22__02-explorer-preparer-donnees.vtt"
+    },
+    "bloc-2/semaine-22/03-reference-comparer-modeles": {
+      "cle": "video/bloc-2/semaine-22/03-reference-comparer-modeles-4e555e6e.mp4",
+      "sha256": "4e555e6e1c16b2d22b893250a86c62aee6bd0bc935b13b46166cee87da37333b",
+      "duree": 53.8,
+      "taille": 723906,
+      "sousTitres": "sous-titres/bloc-2__semaine-22__03-reference-comparer-modeles.vtt"
+    },
+    "bloc-2/semaine-23/01-analyser-erreurs-interpreter": {
+      "cle": "video/bloc-2/semaine-23/01-analyser-erreurs-interpreter-76ffdd26.mp4",
+      "sha256": "76ffdd266d7dd7a39b5fa943bb76d8628f6c88c0bf4103ad0cb457747146cc2d",
+      "duree": 52.2,
+      "taille": 775568,
+      "sousTitres": "sous-titres/bloc-2__semaine-23__01-analyser-erreurs-interpreter.vtt"
+    },
+    "bloc-2/semaine-23/02-rediger-rapport-technique": {
+      "cle": "video/bloc-2/semaine-23/02-rediger-rapport-technique-2228481c.mp4",
+      "sha256": "2228481cc33f3e8545b31b1796cb56c7a31cba8fb3d5ecb2d87db4d960969fd5",
+      "duree": 51.9,
+      "taille": 718429,
+      "sousTitres": "sous-titres/bloc-2__semaine-23__02-rediger-rapport-technique.vtt"
+    },
+    "bloc-2/semaine-23/03-preparer-examen-presentation": {
+      "cle": "video/bloc-2/semaine-23/03-preparer-examen-presentation-88e1137f.mp4",
+      "sha256": "88e1137fe547efbc5ef06c8fb8346323af9d06be980d64183c97e8bf0583cdb0",
+      "duree": 51.9,
+      "taille": 719183,
+      "sousTitres": "sous-titres/bloc-2__semaine-23__03-preparer-examen-presentation.vtt"
+    },
+    "bloc-2/semaine-23/04-examen-blanc-corrige": {
+      "cle": "video/bloc-2/semaine-23/04-examen-blanc-corrige-36585bd6.mp4",
+      "sha256": "36585bd6a63f72326f2912206613f72843a903df86f4bb4a04b7ea20d1e222bd",
+      "duree": 46.0,
+      "taille": 644491,
+      "sousTitres": "sous-titres/bloc-2__semaine-23__04-examen-blanc-corrige.vtt"
+    },
+    "bloc-3/semaine-24/01-neurone-perceptron-multicouche": {
+      "cle": "video/bloc-3/semaine-24/01-neurone-perceptron-multicouche-c3a811b5.mp4",
+      "sha256": "c3a811b5ee0ff2916b2034b2709b149162d4f3046cef61d0063dd161b4351c93",
+      "duree": 47.2,
+      "taille": 610612,
+      "sousTitres": "sous-titres/bloc-3__semaine-24__01-neurone-perceptron-multicouche.vtt"
+    },
+    "bloc-3/semaine-24/02-fonctions-activation-perte": {
+      "cle": "video/bloc-3/semaine-24/02-fonctions-activation-perte-9790512f.mp4",
+      "sha256": "9790512f9e692ce722250900d72467bc7adde095c9737956cf0e7829b6225db3",
+      "duree": 50.5,
+      "taille": 714755,
+      "sousTitres": "sous-titres/bloc-3__semaine-24__02-fonctions-activation-perte.vtt"
+    },
+    "bloc-3/semaine-24/03-propagation-avant": {
+      "cle": "video/bloc-3/semaine-24/03-propagation-avant-6065f843.mp4",
+      "sha256": "6065f843e79a242d6315619b1299ff2d4074fe7880e46d580f595d1f6cf479d7",
+      "duree": 54.0,
+      "taille": 720845,
+      "sousTitres": "sous-titres/bloc-3__semaine-24__03-propagation-avant.vtt"
+    },
+    "bloc-3/semaine-24/04-retropropagation": {
+      "cle": "video/bloc-3/semaine-24/04-retropropagation-13bb0960.mp4",
+      "sha256": "13bb0960f4abb09819cfa1946cbeb8a3ce4322e4ee1df0d4798b06b1972a02dc",
+      "duree": 55.3,
+      "taille": 710829,
+      "sousTitres": "sous-titres/bloc-3__semaine-24__04-retropropagation.vtt"
+    },
+    "bloc-3/semaine-25/01-tenseurs-gpu": {
+      "cle": "video/bloc-3/semaine-25/01-tenseurs-gpu-daa77d3c.mp4",
+      "sha256": "daa77d3cba4c4b984cf50a9aeef62c7191ccbf693fe24abfce1ecce61fa0f385",
+      "duree": 53.9,
+      "taille": 766126,
+      "sousTitres": "sous-titres/bloc-3__semaine-25__01-tenseurs-gpu.vtt"
+    },
+    "bloc-3/semaine-25/02-autograd": {
+      "cle": "video/bloc-3/semaine-25/02-autograd-ce3ccc41.mp4",
+      "sha256": "ce3ccc4134c71603a3219df4d028256b0f44a5526d6de453f5943aa9508d96bd",
+      "duree": 49.9,
+      "taille": 649485,
+      "sousTitres": "sous-titres/bloc-3__semaine-25__02-autograd.vtt"
+    },
+    "bloc-3/semaine-25/03-nn-module-optimiseurs": {
+      "cle": "video/bloc-3/semaine-25/03-nn-module-optimiseurs-cae286f7.mp4",
+      "sha256": "cae286f76249cfb05adb6b5a9fac2616640262e9da47cd8d449d4840c8fb11ea",
+      "duree": 47.9,
+      "taille": 669967,
+      "sousTitres": "sous-titres/bloc-3__semaine-25__03-nn-module-optimiseurs.vtt"
+    },
+    "bloc-3/semaine-25/04-dataset-dataloader-boucle": {
+      "cle": "video/bloc-3/semaine-25/04-dataset-dataloader-boucle-8dd72443.mp4",
+      "sha256": "8dd724435128228b9a00d8f544e370ee584bd4e01357b2562c8d575ed4d1a8f5",
+      "duree": 51.4,
+      "taille": 711637,
+      "sousTitres": "sous-titres/bloc-3__semaine-25__04-dataset-dataloader-boucle.vtt"
+    },
+    "bloc-3/semaine-26/01-initialisation-poids": {
+      "cle": "video/bloc-3/semaine-26/01-initialisation-poids-046d4344.mp4",
+      "sha256": "046d43446d4c8bab0adc1eabd4bdf6c989c79458b0cf1eb252deff74ab1b5c01",
+      "duree": 48.9,
+      "taille": 682457,
+      "sousTitres": "sous-titres/bloc-3__semaine-26__01-initialisation-poids.vtt"
+    },
+    "bloc-3/semaine-26/02-optimiseurs-planification-taux": {
+      "cle": "video/bloc-3/semaine-26/02-optimiseurs-planification-taux-e2b0ad31.mp4",
+      "sha256": "e2b0ad31703de798dd264764f2a491e0034c063c6491b8f49290452d0be8fbec",
+      "duree": 51.3,
+      "taille": 734864,
+      "sousTitres": "sous-titres/bloc-3__semaine-26__02-optimiseurs-planification-taux.vtt"
+    },
+    "bloc-3/semaine-26/03-normalisation-dropout-weight-decay": {
+      "cle": "video/bloc-3/semaine-26/03-normalisation-dropout-weight-decay-3ecd27d6.mp4",
+      "sha256": "3ecd27d6bd0a4a1063cc7a26662db96f00c1b76de7c5c87bcd65df5ecbde0b28",
+      "duree": 50.0,
+      "taille": 728258,
+      "sousTitres": "sous-titres/bloc-3__semaine-26__03-normalisation-dropout-weight-decay.vtt"
+    },
+    "bloc-3/semaine-26/04-suivre-experiences-graines": {
+      "cle": "video/bloc-3/semaine-26/04-suivre-experiences-graines-02de832a.mp4",
+      "sha256": "02de832a17c162ca8c5f40b222943da1f7a176e0e4623bdf0943188faa1e61a6",
+      "duree": 53.8,
+      "taille": 707695,
+      "sousTitres": "sous-titres/bloc-3__semaine-26__04-suivre-experiences-graines.vtt"
+    },
+    "bloc-3/semaine-27/01-convolution": {
+      "cle": "video/bloc-3/semaine-27/01-convolution-6d366e16.mp4",
+      "sha256": "6d366e16929b320e21f003c9fba0c5a9caa678beaceba932346274e498f3aa2e",
+      "duree": 53.4,
+      "taille": 683104,
+      "sousTitres": "sous-titres/bloc-3__semaine-27__01-convolution.vtt"
+    },
+    "bloc-3/semaine-27/02-pooling-architecture-cnn": {
+      "cle": "video/bloc-3/semaine-27/02-pooling-architecture-cnn-cf3c58f9.mp4",
+      "sha256": "cf3c58f9a47bf1c3f93d16400b7eb81bfb29923df6037264c78f66a706f1308e",
+      "duree": 47.6,
+      "taille": 682679,
+      "sousTitres": "sous-titres/bloc-3__semaine-27__02-pooling-architecture-cnn.vtt"
+    },
+    "bloc-3/semaine-27/03-lenet-resnet": {
+      "cle": "video/bloc-3/semaine-27/03-lenet-resnet-c0484444.mp4",
+      "sha256": "c04844448ebf021d763648b64a5cd9952f80e5380e6530c775c24790a3489379",
+      "duree": 49.2,
+      "taille": 708262,
+      "sousTitres": "sous-titres/bloc-3__semaine-27__03-lenet-resnet.vtt"
+    },
+    "bloc-3/semaine-27/04-augmentation-donnees": {
+      "cle": "video/bloc-3/semaine-27/04-augmentation-donnees-fc50330a.mp4",
+      "sha256": "fc50330ad635f906319017efc039b45cdb309f7893af0a86b2fad8987d27bef3",
+      "duree": 45.9,
+      "taille": 643733,
+      "sousTitres": "sous-titres/bloc-3__semaine-27__04-augmentation-donnees.vtt"
+    },
+    "bloc-3/semaine-28/01-modeles-pre-entraines": {
+      "cle": "video/bloc-3/semaine-28/01-modeles-pre-entraines-8c75fb87.mp4",
+      "sha256": "8c75fb879a838dc46ec9584cb2ae2d2399337cdf2b5d80e1ccf3f510b6d26803",
+      "duree": 43.8,
+      "taille": 667972,
+      "sousTitres": "sous-titres/bloc-3__semaine-28__01-modeles-pre-entraines.vtt"
+    },
+    "bloc-3/semaine-28/02-extraction-caracteristiques": {
+      "cle": "video/bloc-3/semaine-28/02-extraction-caracteristiques-87439df1.mp4",
+      "sha256": "87439df1680f26457193e0b2e43b484feeaa602dccb1b77fef033dd2962fbb41",
+      "duree": 41.5,
+      "taille": 609173,
+      "sousTitres": "sous-titres/bloc-3__semaine-28__02-extraction-caracteristiques.vtt"
+    },
+    "bloc-3/semaine-28/03-fine-tuning": {
+      "cle": "video/bloc-3/semaine-28/03-fine-tuning-db7d793a.mp4",
+      "sha256": "db7d793a5d064a0ac02c66839c0f5f083db2c44f198b7d69a28b7f793fc05449",
+      "duree": 45.3,
+      "taille": 654915,
+      "sousTitres": "sous-titres/bloc-3__semaine-28__03-fine-tuning.vtt"
+    },
+    "bloc-3/semaine-29/01-series-temporelles-validation-temps": {
+      "cle": "video/bloc-3/semaine-29/01-series-temporelles-validation-temps-7e0e8c5b.mp4",
+      "sha256": "7e0e8c5be8b7cc1e65c85705e50486bc46e2ca8c1dc220feb3bd5a393a124bdb",
+      "duree": 47.9,
+      "taille": 704195,
+      "sousTitres": "sous-titres/bloc-3__semaine-29__01-series-temporelles-validation-temps.vtt"
+    },
+    "bloc-3/semaine-29/02-modeles-autoregressifs-arima": {
+      "cle": "video/bloc-3/semaine-29/02-modeles-autoregressifs-arima-fbcaf0ec.mp4",
+      "sha256": "fbcaf0ec44d09258ea7084bd2b002645059a5a804b566615a800916ef3cf09d4",
+      "duree": 46.6,
+      "taille": 663558,
+      "sousTitres": "sous-titres/bloc-3__semaine-29__02-modeles-autoregressifs-arima.vtt"
+    },
+    "bloc-3/semaine-29/03-embeddings-mots": {
+      "cle": "video/bloc-3/semaine-29/03-embeddings-mots-a2c971df.mp4",
+      "sha256": "a2c971dfbfd5a432a9a06b47764661aa74e1d792e7aacea33abeb0ecf680d717",
+      "duree": 40.4,
+      "taille": 558801,
+      "sousTitres": "sous-titres/bloc-3__semaine-29__03-embeddings-mots.vtt"
+    },
+    "bloc-3/semaine-29/04-reseaux-recurrents-lstm-gru": {
+      "cle": "video/bloc-3/semaine-29/04-reseaux-recurrents-lstm-gru-12cce0dd.mp4",
+      "sha256": "12cce0dd1582cc011edb9ff860026ef7677c5d7ac62a69bcb7c428a4b92d6f71",
+      "duree": 41.6,
+      "taille": 613604,
+      "sousTitres": "sous-titres/bloc-3__semaine-29__04-reseaux-recurrents-lstm-gru.vtt"
+    },
+    "bloc-3/semaine-30/01-mecanisme-attention": {
+      "cle": "video/bloc-3/semaine-30/01-mecanisme-attention-10a136dc.mp4",
+      "sha256": "10a136dcfad16bd20d853884e8cc24753451f76997d860396ca454fbda908c96",
+      "duree": 46.3,
+      "taille": 661994,
+      "sousTitres": "sous-titres/bloc-3__semaine-30__01-mecanisme-attention.vtt"
+    },
+    "bloc-3/semaine-30/02-self-attention": {
+      "cle": "video/bloc-3/semaine-30/02-self-attention-4e789b3c.mp4",
+      "sha256": "4e789b3c9620927a7c63eea07d77d56cecc0300fefc4b2f5252c5eaf37aecdce",
+      "duree": 46.2,
+      "taille": 650723,
+      "sousTitres": "sous-titres/bloc-3__semaine-30__02-self-attention.vtt"
+    },
+    "bloc-3/semaine-30/03-multi-tetes-positions-bloc": {
+      "cle": "video/bloc-3/semaine-30/03-multi-tetes-positions-bloc-61879a36.mp4",
+      "sha256": "61879a36683f17e4eb7d0d2de11c943934a462f93f88fee999b6c0f72caeca45",
+      "duree": 45.4,
+      "taille": 666699,
+      "sousTitres": "sous-titres/bloc-3__semaine-30__03-multi-tetes-positions-bloc.vtt"
+    },
+    "bloc-3/semaine-30/04-construire-mini-gpt": {
+      "cle": "video/bloc-3/semaine-30/04-construire-mini-gpt-0b041df9.mp4",
+      "sha256": "0b041df928e762e3d93d362f8c6f320eb3f48decf6d445a1084950e6403c9d1a",
+      "duree": 45.4,
+      "taille": 625498,
+      "sousTitres": "sous-titres/bloc-3__semaine-30__04-construire-mini-gpt.vtt"
+    },
+    "bloc-3/semaine-31/01-documenter-publier-projet": {
+      "cle": "video/bloc-3/semaine-31/01-documenter-publier-projet-b37ae7ef.mp4",
+      "sha256": "b37ae7efc0336e5e268fe54aafa4e816eba1cc2f1bdc3bd705fbe46cb8fa4c0f",
+      "duree": 45.8,
+      "taille": 674610,
+      "sousTitres": "sous-titres/bloc-3__semaine-31__01-documenter-publier-projet.vtt"
+    },
+    "bloc-3/semaine-31/02-reviser-retropropagation-attention": {
+      "cle": "video/bloc-3/semaine-31/02-reviser-retropropagation-attention-e5cedc6c.mp4",
+      "sha256": "e5cedc6c6ce7b1b9a1efd5b9a5c5054f3a03f0d50c02e7f3929d412f74a07fd6",
+      "duree": 43.1,
+      "taille": 591697,
+      "sousTitres": "sous-titres/bloc-3__semaine-31__02-reviser-retropropagation-attention.vtt"
+    },
+    "bloc-3/semaine-31/03-examen-blanc-corrige": {
+      "cle": "video/bloc-3/semaine-31/03-examen-blanc-corrige-e743792f.mp4",
+      "sha256": "e743792f70571e9c063a2e45dffffc4136c912cd946d38a72ac1b8832901ad2f",
+      "duree": 30.6,
+      "taille": 430460,
+      "sousTitres": "sous-titres/bloc-3__semaine-31__03-examen-blanc-corrige.vtt"
+    }
+  }
+}

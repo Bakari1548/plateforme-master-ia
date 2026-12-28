@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.446
+Dernier cours de la semaine : une autre
+
+2
+00:00:02.546 --> 00:00:06.363
+façon de raisonner sur l'incertitude, qui répond directement
+
+3
+00:00:06.463 --> 00:00:10.150
+aux questions qu'on se pose. C'est l'inférence bayésienne.
+
+4
+00:00:10.833 --> 00:00:15.103
+En bayésien, le paramètre inconnu, par exemple un taux de clic, est
+
+5
+00:00:15.203 --> 00:00:19.016
+décrit par une loi de probabilité. On part d'un a priori, on
+
+6
+00:00:19.116 --> 00:00:23.908
+le combine avec la vraisemblance des données, et on obtient l'a posteriori.
+
+7
+00:00:24.600 --> 00:00:29.227
+Prenons une bannière. L'expérience passée dit qu'une bannière fait environ
+
+8
+00:00:29.327 --> 00:00:31.975
+cinq pour cent de clics : c'est l'a priori.
+
+9
+00:00:32.066 --> 00:00:35.471
+Les données montrent sept clics sur vingt affichages :
+
+10
+00:00:35.571 --> 00:00:39.041
+la vraisemblance est centrée sur trente-cinq pour cent.
+
+11
+00:00:39.133 --> 00:00:43.096
+L'a posteriori se place entre les deux, autour de quinze pour
+
+12
+00:00:43.196 --> 00:00:47.758
+cent. Avec si peu d'affichages, l'expérience passée pèse encore lourd.
+
+13
+00:00:48.433 --> 00:00:52.014
+Avec la loi bêta, le calcul est un jeu d'enfant : on
+
+14
+00:00:52.114 --> 00:00:57.183
+ajoute les succès observés au premier paramètre, et les échecs au second.
+
+15
+00:00:57.266 --> 00:01:00.905
+Bêta deux, trente-huit devient bêta neuf, cinquante
+
+16
+00:01:01.005 --> 00:01:03.691
+et un, de moyenne zéro virgule quinze.
+
+17
+00:01:04.366 --> 00:01:08.210
+L'approche bayésienne répond directement aux questions qu'on se pose
+
+18
+00:01:08.310 --> 00:01:11.342
+: quatre-vingt-quinze pour cent de chances que le taux
+
+19
+00:01:11.442 --> 00:01:15.285
+soit dans cet intervalle, quatre-vingt-dix-neuf pour cent de chances
+
+20
+00:01:15.385 --> 00:01:17.141
+que la version B soit meilleure.
+
+21
+00:01:17.233 --> 00:01:21.158
+Et plus les données s'accumulent, moins l'a priori compte.
+
+22
+00:01:21.833 --> 00:01:24.691
+À retenir : en bayésien, on met à jour ses
+
+23
+00:01:24.791 --> 00:01:29.058
+croyances avec les données. Place au cours ! Bonne découverte.

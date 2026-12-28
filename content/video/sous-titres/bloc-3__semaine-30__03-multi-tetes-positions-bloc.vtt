@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.450
+Les pièces de la brique de base des Transformers.
+
+2
+00:00:04.133 --> 00:00:08.792
+L'attention multi-têtes fait plusieurs attentions en parallèle, chacune
+
+3
+00:00:08.892 --> 00:00:11.473
+sur une partie de la dimension, puis les
+
+4
+00:00:11.573 --> 00:00:14.758
+recombine. Le nombre de paramètres ne change pas.
+
+5
+00:00:15.433 --> 00:00:18.800
+La self-attention ne voit pas l'ordre. Sans encodage
+
+6
+00:00:18.900 --> 00:00:22.933
+positionnel, un Transformer compte parfaitement, mais reste au
+
+7
+00:00:23.033 --> 00:00:25.933
+hasard dès qu'il faut savoir qui est premier.
+
+8
+00:00:26.600 --> 00:00:30.433
+Un bloc : une normalisation, l'attention, une connexion
+
+9
+00:00:30.533 --> 00:00:34.224
+résiduelle ; puis une normalisation, un réseau dense,
+
+10
+00:00:34.324 --> 00:00:37.800
+une autre connexion résiduelle. On empile N blocs.
+
+11
+00:00:38.466 --> 00:00:41.394
+À retenir : tout Transformer est une pile de
+
+12
+00:00:41.494 --> 00:00:44.491
+ces blocs. Place au cours ! Bonne découverte.

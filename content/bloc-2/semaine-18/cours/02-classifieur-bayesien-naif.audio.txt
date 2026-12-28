@@ -1,0 +1,9 @@
+Comment fonctionnaient les premiers filtres antispam efficaces ? Avec un modèle très simple, que l'on découvre dans ce cours : le classifieur bayésien naïf.
+
+Il applique la formule de Bayes, vue au premier bloc. Pour évaluer si un message est un spam, il combine la fréquence des spams et la probabilité de chaque mot dans les spams. Son hypothèse naïve consiste à supposer les mots indépendants les uns des autres. C'est presque toujours faux, et pourtant le modèle classe souvent très bien.
+
+On fera un calcul complet à la main sur une douzaine de SMS, et l'on verra pourquoi il faut lisser les comptes, pour qu'un mot jamais vu ne rende pas une classe impossible.
+
+On verra enfin ses variantes, pour des comptes, des variables binaires ou continues, et son principal défaut : des probabilités bien trop sûres d'elles.
+
+À la fin du cours, vous saurez quand ce modèle rapide et frugal est un bon choix. Bonne découverte !

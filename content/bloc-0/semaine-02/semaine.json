@@ -34,6 +34,18 @@
       "url": "https://seaborn.pydata.org/tutorial.html",
       "type": "COURSE",
       "langue": "en"
+    },
+    {
+      "titre": "Wikistat (INSA Toulouse) — Introduction à Python pour le calcul scientifique, calepin exécutable",
+      "url": "https://github.com/wikistat/Intro-Python/blob/master/Cal1-introPython.ipynb",
+      "type": "TOOL",
+      "langue": "fr"
+    },
+    {
+      "titre": "Lino Galiana (ENSAE, Insee) — Python pour la data science, cours en ligne et bonnes pratiques",
+      "url": "https://pythonds.linogaliana.fr/",
+      "type": "COURSE",
+      "langue": "fr"
     }
   ]
 }

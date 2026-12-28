@@ -1,0 +1,7 @@
+Fraudes bancaires, pannes, maladies rares : les cas les plus utiles à détecter sont souvent les plus rares. Ce dernier cours de la semaine traite des données déséquilibrées.
+
+Le piège est redoutable. Sur des transactions qui comptent deux pour cent de fraudes, un modèle qui ne signale jamais rien obtient déjà quatre-vingt-dix-huit pour cent d'exactitude. Et une régression logistique entraînée sans précaution laisse passer plus de la moitié des fraudes.
+
+On verra quelles métriques utiliser à la place de l'exactitude, et pourquoi il faut toujours stratifier les découpages. Puis on comparera trois remèdes : pondérer les classes, rééchantillonner les données et déplacer le seuil. On verra aussi la fuite à éviter absolument : rééchantillonner avant de découper.
+
+À la fin du cours, vous saurez reconnaître un problème déséquilibré, l'évaluer honnêtement et le corriger. Bonne découverte !

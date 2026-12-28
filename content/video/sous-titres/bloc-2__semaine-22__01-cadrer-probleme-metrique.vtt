@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.440
+Place au projet du bloc : des données
+
+2
+00:00:02.540 --> 00:00:05.325
+réelles, et une vraie décision à éclairer.
+
+3
+00:00:06.000 --> 00:00:09.133
+Notre projet porte sur les points d'eau de la Sierra
+
+4
+00:00:09.233 --> 00:00:13.921
+Leone : forages, puits, bornes-fontaines. Dans l'inventaire national de 2016,
+
+5
+00:00:14.021 --> 00:00:16.968
+plus d'un sur quatre ne donnait pas d'eau le jour
+
+6
+00:00:17.068 --> 00:00:20.700
+du relevé. Les données sont publiques, sous licence ouverte.
+
+7
+00:00:21.400 --> 00:00:26.363
+Pour transformer une question vague en problème d'apprentissage, on répond à
+
+8
+00:00:26.463 --> 00:00:30.427
+six questions. La quatrième est décisive : on prédit avant la
+
+9
+00:00:30.527 --> 00:00:34.625
+visite, donc on n'utilise que ce que l'inventaire connaît déjà.
+
+10
+00:00:35.300 --> 00:00:39.574
+L'exactitude est trompeuse : en disant toujours que le point fonctionne,
+
+11
+00:00:39.674 --> 00:00:42.916
+on a raison près de trois fois sur quatre, sans trouver
+
+12
+00:00:43.016 --> 00:00:46.440
+une seule panne. La décision fixe la métrique : combien de
+
+13
+00:00:46.540 --> 00:00:50.025
+pannes trouve-t-on en visitant vingt pour cent des points ?
+
+14
+00:00:50.700 --> 00:00:55.279
+Enfin, l'évaluation doit imiter l'usage. Si le modèle doit servir dans
+
+15
+00:00:55.379 --> 00:00:59.825
+des chefferies nouvelles, on valide par chefferie, et pas au hasard.
+
+16
+00:01:00.500 --> 00:01:03.729
+À retenir : un bon cadrage évite des semaines
+
+17
+00:01:03.829 --> 00:01:07.725
+de travail inutile. Place au cours ! Bonne découverte.

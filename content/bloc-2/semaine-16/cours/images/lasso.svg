@@ -1,0 +1,2114 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="776.68pt" height="278.64pt" viewBox="0 0 776.68 278.64" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M -0 278.64 
+L 776.68 278.64 
+L 776.68 0 
+L -0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 10.8 230.22 
+L 214.04 230.22 
+L 214.04 26.97 
+L 10.8 26.97 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 112.42 169.24 
+L 112.40 167.96 
+L 112.34 166.68 
+L 112.24 165.40 
+L 112.10 164.12 
+L 111.91 162.85 
+L 111.69 161.59 
+L 111.43 160.33 
+L 111.13 159.08 
+L 110.79 157.84 
+L 110.41 156.62 
+L 109.99 155.41 
+L 109.54 154.21 
+L 109.04 153.02 
+L 108.51 151.85 
+L 107.95 150.70 
+L 107.34 149.57 
+L 106.70 148.45 
+L 106.03 147.36 
+L 105.32 146.29 
+L 104.58 145.24 
+L 103.81 144.22 
+L 103.00 143.22 
+L 102.16 142.25 
+L 101.30 141.30 
+L 100.40 140.38 
+L 99.47 139.49 
+L 98.52 138.63 
+L 97.54 137.81 
+L 96.54 137.01 
+L 95.51 136.24 
+L 94.45 135.51 
+L 93.38 134.81 
+L 92.28 134.14 
+L 91.16 133.51 
+L 90.02 132.92 
+L 88.87 132.36 
+L 87.70 131.84 
+L 86.51 131.36 
+L 85.30 130.91 
+L 84.09 130.50 
+L 82.86 130.13 
+L 81.62 129.80 
+L 80.37 129.51 
+L 79.11 129.26 
+L 77.84 129.05 
+L 76.57 128.88 
+L 75.29 128.74 
+L 74.01 128.65 
+L 72.73 128.60 
+L 71.45 128.59 
+L 70.17 128.62 
+L 68.88 128.69 
+L 67.61 128.81 
+L 66.33 128.96 
+L 65.06 129.15 
+L 63.80 129.38 
+L 62.55 129.65 
+L 61.30 129.96 
+L 60.07 130.31 
+L 58.84 130.70 
+L 57.63 131.13 
+L 56.44 131.59 
+L 55.26 132.10 
+L 54.09 132.64 
+L 52.94 133.21 
+L 51.82 133.83 
+L 50.71 134.47 
+L 49.62 135.16 
+L 48.56 135.87 
+L 47.51 136.62 
+L 46.50 137.40 
+L 45.50 138.22 
+L 44.54 139.06 
+L 43.60 139.94 
+L 42.69 140.84 
+L 41.81 141.77 
+L 40.95 142.73 
+L 40.13 143.72 
+L 39.34 144.73 
+L 38.58 145.77 
+L 37.86 146.82 
+L 37.17 147.91 
+L 36.51 149.01 
+L 35.89 150.13 
+L 35.31 151.27 
+L 34.76 152.43 
+L 34.24 153.61 
+L 33.77 154.80 
+L 33.33 156.01 
+L 32.93 157.23 
+L 32.58 158.46 
+L 32.25 159.70 
+L 31.97 160.96 
+L 31.73 162.22 
+L 31.53 163.48 
+L 31.37 164.76 
+L 31.25 166.04 
+L 31.17 167.32 
+L 31.12 168.60 
+L 31.12 169.88 
+L 31.17 171.17 
+L 31.25 172.45 
+L 31.37 173.72 
+L 31.53 175.00 
+L 31.73 176.26 
+L 31.97 177.53 
+L 32.25 178.78 
+L 32.58 180.02 
+L 32.93 181.25 
+L 33.33 182.47 
+L 33.77 183.68 
+L 34.24 184.87 
+L 34.76 186.05 
+L 35.31 187.21 
+L 35.89 188.35 
+L 36.51 189.47 
+L 37.17 190.58 
+L 37.86 191.66 
+L 38.58 192.72 
+L 39.34 193.75 
+L 40.13 194.76 
+L 40.95 195.75 
+L 41.81 196.71 
+L 42.69 197.64 
+L 43.60 198.55 
+L 44.54 199.42 
+L 45.50 200.27 
+L 46.50 201.08 
+L 47.51 201.86 
+L 48.56 202.61 
+L 49.62 203.33 
+L 50.71 204.01 
+L 51.82 204.66 
+L 52.94 205.27 
+L 54.09 205.85 
+L 55.26 206.39 
+L 56.44 206.89 
+L 57.63 207.35 
+L 58.84 207.78 
+L 60.07 208.17 
+L 61.30 208.52 
+L 62.55 208.83 
+L 63.80 209.10 
+L 65.06 209.33 
+L 66.33 209.53 
+L 67.61 209.68 
+L 68.88 209.79 
+L 70.17 209.86 
+L 71.45 209.89 
+L 72.73 209.88 
+L 74.01 209.83 
+L 75.29 209.74 
+L 76.57 209.61 
+L 77.84 209.43 
+L 79.11 209.22 
+L 80.37 208.97 
+L 81.62 208.68 
+L 82.86 208.35 
+L 84.09 207.98 
+L 85.30 207.57 
+L 86.51 207.13 
+L 87.70 206.64 
+L 88.87 206.12 
+L 90.02 205.56 
+L 91.16 204.97 
+L 92.28 204.34 
+L 93.38 203.67 
+L 94.45 202.97 
+L 95.51 202.24 
+L 96.54 201.47 
+L 97.54 200.68 
+L 98.52 199.85 
+L 99.47 198.99 
+L 100.40 198.10 
+L 101.30 197.18 
+L 102.16 196.23 
+L 103.00 195.26 
+L 103.81 194.26 
+L 104.58 193.24 
+L 105.32 192.19 
+L 106.03 191.12 
+L 106.70 190.03 
+L 107.34 188.91 
+L 107.95 187.78 
+L 108.51 186.63 
+L 109.04 185.46 
+L 109.54 184.28 
+L 109.99 183.08 
+L 110.41 181.86 
+L 110.79 180.64 
+L 111.13 179.40 
+L 111.43 178.15 
+L 111.69 176.90 
+L 111.91 175.63 
+L 112.10 174.36 
+L 112.24 173.09 
+L 112.34 171.81 
+L 112.40 170.52 
+L 112.42 169.24 
+z
+" clip-path="url(#pc5588ccf71)" style="fill: #e4e5f9; stroke: #3d4edb; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="QuadContourSet_1">
+    <path d="M 214.04 157.96 
+L 211.32 160.51 
+L 208.46 162.92 
+L 204.86 165.64 
+L 201.13 168.14 
+L 197.37 170.40 
+L 193.56 172.44 
+L 189.25 174.48 
+L 184.81 176.31 
+L 180.44 177.87 
+L 175.95 179.23 
+L 171.22 180.41 
+L 166.84 181.27 
+L 162.38 181.92 
+L 158.30 182.31 
+L 154.22 182.50 
+L 150.15 182.47 
+L 146.07 182.22 
+L 141.99 181.72 
+L 138.59 181.10 
+L 135.19 180.26 
+L 131.79 179.18 
+L 128.55 177.87 
+L 125.79 176.51 
+L 123.48 175.16 
+L 120.92 173.35 
+L 118.88 171.64 
+L 116.84 169.57 
+L 115.29 167.68 
+L 113.92 165.64 
+L 112.76 163.50 
+L 111.93 161.56 
+L 111.26 159.52 
+L 110.72 157.18 
+L 110.40 154.76 
+L 110.32 152.04 
+L 110.51 149.32 
+L 110.95 146.61 
+L 111.64 143.89 
+L 112.58 141.17 
+L 113.75 138.45 
+L 115.17 135.73 
+L 116.84 132.99 
+L 118.88 130.12 
+L 120.92 127.57 
+L 123.64 124.60 
+L 126.35 121.95 
+L 129.26 119.41 
+L 132.75 116.70 
+L 136.55 114.06 
+L 139.97 111.94 
+L 144.03 109.69 
+L 148.11 107.68 
+L 152.43 105.82 
+L 156.94 104.13 
+L 161.02 102.82 
+L 165.78 101.54 
+L 170.54 100.53 
+L 174.62 99.87 
+L 178.70 99.40 
+L 182.77 99.13 
+L 186.85 99.06 
+L 190.93 99.22 
+L 195.01 99.61 
+L 198.41 100.14 
+L 201.81 100.87 
+L 205.21 101.83 
+L 208.71 103.10 
+L 211.71 104.46 
+L 214.04 105.72 
+L 214.04 105.72 
+" clip-path="url(#pc5588ccf71)" style="fill: none; stroke: #c26a12; stroke-width: 2"/>
+    <path d="M 214.04 180.68 
+L 209.29 183.49 
+L 204.53 186.04 
+L 199.77 188.35 
+L 195.01 190.43 
+L 190.25 192.31 
+L 184.81 194.21 
+L 179.38 195.86 
+L 173.94 197.27 
+L 168.50 198.44 
+L 163.06 199.37 
+L 157.62 200.06 
+L 152.19 200.51 
+L 147.43 200.70 
+L 142.67 200.69 
+L 137.91 200.46 
+L 133.15 200.01 
+L 128.39 199.31 
+L 124.32 198.50 
+L 120.24 197.47 
+L 116.16 196.19 
+L 112.66 194.87 
+L 109.36 193.41 
+L 105.96 191.64 
+L 103.24 190.00 
+L 100.46 188.07 
+L 97.80 185.94 
+L 95.70 183.99 
+L 93.73 181.90 
+L 91.69 179.37 
+L 90.19 177.19 
+L 88.61 174.48 
+L 87.34 171.76 
+L 86.25 168.79 
+L 85.56 166.32 
+L 85.02 163.60 
+L 84.70 160.88 
+L 84.57 158.16 
+L 84.64 155.44 
+L 84.89 152.68 
+L 85.44 149.32 
+L 86.27 145.93 
+L 87.37 142.53 
+L 88.72 139.13 
+L 90.34 135.73 
+L 92.37 132.10 
+L 94.41 128.89 
+L 96.81 125.53 
+L 99.53 122.13 
+L 102.56 118.72 
+L 105.96 115.28 
+L 109.61 111.94 
+L 113.44 108.75 
+L 117.29 105.82 
+L 121.60 102.83 
+L 125.67 100.24 
+L 130.43 97.49 
+L 135.30 94.94 
+L 140.63 92.44 
+L 145.39 90.43 
+L 150.15 88.63 
+L 155.66 86.79 
+L 161.02 85.24 
+L 166.46 83.91 
+L 171.90 82.81 
+L 177.34 81.95 
+L 182.77 81.34 
+L 188.21 80.97 
+L 192.97 80.85 
+L 197.73 80.94 
+L 202.49 81.25 
+L 207.25 81.79 
+L 211.32 82.45 
+L 214.04 83.01 
+L 214.04 83.01 
+" clip-path="url(#pc5588ccf71)" style="fill: none; stroke: #e3e3dd"/>
+    <path d="M 214.04 201.58 
+L 208.61 204.16 
+L 203.17 206.52 
+L 197.05 208.93 
+L 190.93 211.09 
+L 184.81 213.01 
+L 178.70 214.70 
+L 172.58 216.15 
+L 166.46 217.38 
+L 160.34 218.39 
+L 154.22 219.16 
+L 148.11 219.70 
+L 141.99 220.01 
+L 136.55 220.07 
+L 131.11 219.92 
+L 125.67 219.56 
+L 120.24 218.98 
+L 114.80 218.14 
+L 110.04 217.19 
+L 105.00 215.94 
+L 100.48 214.58 
+L 96.45 213.15 
+L 92.37 211.48 
+L 88.83 209.82 
+L 84.89 207.71 
+L 81.49 205.62 
+L 78.09 203.24 
+L 75.26 200.99 
+L 72.65 198.64 
+L 70.27 196.23 
+L 67.90 193.48 
+L 65.86 190.78 
+L 64.09 188.07 
+L 62.46 185.17 
+L 61.10 182.30 
+L 59.89 179.23 
+L 59.03 176.51 
+L 58.20 173.12 
+L 57.62 169.72 
+L 57.30 166.32 
+L 57.20 162.92 
+L 57.33 159.52 
+L 57.70 155.96 
+L 58.23 152.72 
+L 59.06 149.06 
+L 59.95 145.93 
+L 61.11 142.53 
+L 62.76 138.45 
+L 64.70 134.37 
+L 66.93 130.29 
+L 69.44 126.21 
+L 72.26 122.13 
+L 75.39 118.06 
+L 78.84 113.98 
+L 82.63 109.90 
+L 86.25 106.33 
+L 90.33 102.62 
+L 94.62 99.02 
+L 99.16 95.50 
+L 103.92 92.10 
+L 108.88 88.83 
+L 114.12 85.64 
+L 119.56 82.60 
+L 125.00 79.80 
+L 130.43 77.24 
+L 136.71 74.55 
+L 142.67 72.25 
+L 148.79 70.13 
+L 154.90 68.25 
+L 161.02 66.61 
+L 167.14 65.19 
+L 173.26 64.00 
+L 179.67 62.99 
+L 185.49 62.30 
+L 191.61 61.80 
+L 197.73 61.54 
+L 203.17 61.52 
+L 208.61 61.70 
+L 214.04 62.10 
+L 214.04 62.10 
+" clip-path="url(#pc5588ccf71)" style="fill: none; stroke: #e3e3dd"/>
+   </g>
+   <g id="line2d_1">
+    <defs>
+     <path id="m2bae4381d2" d="M 0 2.5 
+C 0.66 2.5 1.29 2.23 1.76 1.76 
+C 2.23 1.29 2.5 0.66 2.5 0 
+C 2.5 -0.66 2.23 -1.29 1.76 -1.76 
+C 1.29 -2.23 0.66 -2.5 0 -2.5 
+C -0.66 -2.5 -1.29 -2.23 -1.76 -1.76 
+C -2.23 -1.29 -2.5 -0.66 -2.5 0 
+C -2.5 0.66 -2.23 1.29 -1.76 1.76 
+C -1.29 2.23 -0.66 2.5 0 2.5 
+z
+" style="stroke: #c26a12"/>
+    </defs>
+    <g clip-path="url(#pc5588ccf71)">
+     <use xlink:href="#m2bae4381d2" x="169.33" y="140.79" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_2">
+    <path d="M 10.8 169.24 
+L 214.04 169.24 
+" clip-path="url(#pc5588ccf71)" style="fill: none; stroke: #16181d; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 71.77 230.22 
+L 71.77 26.97 
+" clip-path="url(#pc5588ccf71)" style="fill: none; stroke: #16181d; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 10.8 230.22 
+L 10.8 26.97 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 10.8 230.22 
+L 214.04 230.22 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="112.42" y="20.97" transform="rotate(-0 112.42 20.97)">Ridge : disque</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_6">
+    <path d="M 280.13 230.22 
+L 483.38 230.22 
+L 483.38 26.97 
+L 280.13 26.97 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 381.76 169.24 
+L 341.11 128.59 
+L 300.46 169.24 
+L 341.11 209.89 
+z
+" clip-path="url(#p95d2567a9d)" style="fill: #e4e5f9; stroke: #3d4edb; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4"/>
+   <g id="QuadContourSet_2">
+    <path d="M 483.38 161.19 
+L 480.58 163.60 
+L 477.06 166.32 
+L 473.13 169.04 
+L 469.11 171.51 
+L 465.03 173.74 
+L 460.95 175.74 
+L 456.87 177.50 
+L 452.31 179.23 
+L 448.03 180.64 
+L 443.28 181.95 
+L 438.52 183.02 
+L 433.76 183.84 
+L 429.00 184.41 
+L 424.92 184.70 
+L 420.84 184.79 
+L 416.76 184.67 
+L 412.69 184.33 
+L 408.61 183.75 
+L 405.21 183.06 
+L 401.81 182.16 
+L 398.41 181.02 
+L 395.69 179.91 
+L 392.93 178.55 
+L 390.25 176.98 
+L 387.65 175.16 
+L 385.50 173.35 
+L 383.88 171.76 
+L 382.10 169.68 
+L 380.67 167.68 
+L 379.38 165.46 
+L 378.50 163.60 
+L 377.74 161.56 
+L 377.17 159.52 
+L 376.67 156.80 
+L 376.45 154.08 
+L 376.50 151.36 
+L 376.80 148.64 
+L 377.34 145.90 
+L 378.10 143.21 
+L 379.10 140.49 
+L 380.33 137.77 
+L 381.78 135.05 
+L 383.47 132.33 
+L 385.50 129.49 
+L 387.59 126.89 
+L 390.25 123.95 
+L 392.97 121.28 
+L 395.84 118.73 
+L 399.24 116.02 
+L 403.17 113.22 
+L 407.35 110.58 
+L 411.33 108.34 
+L 415.40 106.29 
+L 419.51 104.46 
+L 424.24 102.62 
+L 428.89 101.06 
+L 433.08 99.87 
+L 437.84 98.75 
+L 442.60 97.88 
+L 447.35 97.26 
+L 452.11 96.89 
+L 456.19 96.79 
+L 460.27 96.89 
+L 464.35 97.21 
+L 468.43 97.77 
+L 471.83 98.44 
+L 475.22 99.32 
+L 478.62 100.44 
+L 482.02 101.84 
+L 483.38 102.49 
+L 483.38 102.49 
+" clip-path="url(#p95d2567a9d)" style="fill: none; stroke: #c26a12; stroke-width: 2"/>
+    <path d="M 483.38 180.68 
+L 478.62 183.49 
+L 473.86 186.04 
+L 469.11 188.35 
+L 464.35 190.43 
+L 459.59 192.31 
+L 454.15 194.21 
+L 448.71 195.86 
+L 443.28 197.27 
+L 437.84 198.44 
+L 432.40 199.37 
+L 426.96 200.06 
+L 421.52 200.51 
+L 416.76 200.70 
+L 412.01 200.69 
+L 407.25 200.46 
+L 402.49 200.01 
+L 397.73 199.31 
+L 393.65 198.50 
+L 389.57 197.47 
+L 385.50 196.19 
+L 381.99 194.87 
+L 378.70 193.41 
+L 375.30 191.64 
+L 372.58 190.00 
+L 369.80 188.07 
+L 367.14 185.94 
+L 365.04 183.99 
+L 363.06 181.90 
+L 361.02 179.37 
+L 359.52 177.19 
+L 357.95 174.48 
+L 356.67 171.76 
+L 355.59 168.79 
+L 354.90 166.32 
+L 354.36 163.60 
+L 354.03 160.88 
+L 353.91 158.16 
+L 353.97 155.44 
+L 354.23 152.68 
+L 354.78 149.32 
+L 355.61 145.93 
+L 356.71 142.53 
+L 358.06 139.13 
+L 359.68 135.73 
+L 361.70 132.10 
+L 363.74 128.89 
+L 366.15 125.53 
+L 368.87 122.13 
+L 371.90 118.72 
+L 375.30 115.28 
+L 378.94 111.94 
+L 382.78 108.75 
+L 386.62 105.82 
+L 390.93 102.83 
+L 395.01 100.24 
+L 399.77 97.49 
+L 404.63 94.94 
+L 409.97 92.44 
+L 414.73 90.43 
+L 419.48 88.63 
+L 425 86.79 
+L 430.36 85.24 
+L 435.80 83.91 
+L 441.24 82.81 
+L 446.67 81.95 
+L 452.11 81.34 
+L 457.55 80.97 
+L 462.31 80.85 
+L 467.07 80.94 
+L 471.83 81.25 
+L 476.58 81.79 
+L 480.66 82.45 
+L 483.38 83.01 
+L 483.38 83.01 
+" clip-path="url(#p95d2567a9d)" style="fill: none; stroke: #e3e3dd"/>
+    <path d="M 483.38 201.58 
+L 477.94 204.16 
+L 472.50 206.52 
+L 466.39 208.93 
+L 460.27 211.09 
+L 454.15 213.01 
+L 448.03 214.70 
+L 441.92 216.15 
+L 435.80 217.38 
+L 429.68 218.39 
+L 423.56 219.16 
+L 417.44 219.70 
+L 411.33 220.01 
+L 405.89 220.07 
+L 400.45 219.92 
+L 395.01 219.56 
+L 389.57 218.98 
+L 384.14 218.14 
+L 379.38 217.19 
+L 374.34 215.94 
+L 369.82 214.58 
+L 365.78 213.15 
+L 361.70 211.48 
+L 358.16 209.82 
+L 354.23 207.71 
+L 350.83 205.62 
+L 347.43 203.24 
+L 344.60 200.99 
+L 341.99 198.64 
+L 339.61 196.23 
+L 337.23 193.48 
+L 335.19 190.78 
+L 333.42 188.07 
+L 331.79 185.17 
+L 330.43 182.30 
+L 329.23 179.23 
+L 328.36 176.51 
+L 327.53 173.12 
+L 326.96 169.72 
+L 326.63 166.32 
+L 326.54 162.92 
+L 326.67 159.52 
+L 327.04 155.96 
+L 327.57 152.72 
+L 328.40 149.06 
+L 329.29 145.93 
+L 330.45 142.53 
+L 332.10 138.45 
+L 334.04 134.37 
+L 336.26 130.29 
+L 338.78 126.21 
+L 341.60 122.13 
+L 344.72 118.06 
+L 348.18 113.98 
+L 351.97 109.90 
+L 355.59 106.33 
+L 359.66 102.62 
+L 363.95 99.02 
+L 368.50 95.50 
+L 373.26 92.10 
+L 378.22 88.83 
+L 383.46 85.64 
+L 388.89 82.60 
+L 394.33 79.80 
+L 399.77 77.24 
+L 406.05 74.55 
+L 412.01 72.25 
+L 418.12 70.13 
+L 424.24 68.25 
+L 430.36 66.61 
+L 436.48 65.19 
+L 442.60 64.00 
+L 449.00 62.99 
+L 454.83 62.30 
+L 460.95 61.80 
+L 467.07 61.54 
+L 472.50 61.52 
+L 477.94 61.70 
+L 483.38 62.10 
+L 483.38 62.10 
+" clip-path="url(#p95d2567a9d)" style="fill: none; stroke: #e3e3dd"/>
+   </g>
+   <g id="line2d_4">
+    <g clip-path="url(#p95d2567a9d)">
+     <use xlink:href="#m2bae4381d2" x="438.67" y="140.79" style="fill: #c26a12; stroke: #c26a12"/>
+    </g>
+   </g>
+   <g id="line2d_5">
+    <path d="M 280.13 169.24 
+L 483.38 169.24 
+" clip-path="url(#p95d2567a9d)" style="fill: none; stroke: #16181d; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 341.11 230.22 
+L 341.11 26.97 
+" clip-path="url(#p95d2567a9d)" style="fill: none; stroke: #16181d; stroke-width: 0.6; stroke-linecap: square"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 280.13 230.22 
+L 280.13 26.97 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 280.13 230.22 
+L 483.38 230.22 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="381.76" y="20.97" transform="rotate(-0 381.76 20.97)">Lasso : losange, w₂ = 0</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_10">
+    <path d="M 536.31 230.22 
+L 765.88 230.22 
+L 765.88 26.97 
+L 536.31 26.97 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_1">
+     <g id="line2d_7">
+      <path d="M 542.32 230.22 
+L 542.32 26.97 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <defs>
+       <path id="m485d2db91a" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5b5f68; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m485d2db91a" x="542.32" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- $\mathdefault{10^{-2}}$ -->
+      <g style="fill: #5b5f68" transform="translate(531.48 247.87)">
+       <text>
+        <tspan x="0" y="-0.78" style="font-size: 11px; font-family: 'Inter'; fill: #5b5f68">1</tspan>
+        <tspan x="4.47" y="-0.78" style="font-size: 11px; font-family: 'Inter'; fill: #5b5f68">0</tspan>
+        <tspan x="11.51" y="-5.32" style="font-size: 7.7px; font-family: 'Inter'; fill: #5b5f68">−</tspan>
+        <tspan x="16.61" y="-5.32" style="font-size: 7.7px; font-family: 'Inter'; fill: #5b5f68">2</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_9">
+      <path d="M 601.15 230.22 
+L 601.15 26.97 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m485d2db91a" x="601.15" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- $\mathdefault{10^{-1}}$ -->
+      <g style="fill: #5b5f68" transform="translate(591.08 247.87)">
+       <text>
+        <tspan x="0" y="-0.85" style="font-size: 11px; font-family: 'Inter'; fill: #5b5f68">1</tspan>
+        <tspan x="4.47" y="-0.85" style="font-size: 11px; font-family: 'Inter'; fill: #5b5f68">0</tspan>
+        <tspan x="11.51" y="-5.4" style="font-size: 7.7px; font-family: 'Inter'; fill: #5b5f68">−</tspan>
+        <tspan x="16.61" y="-5.4" style="font-size: 7.7px; font-family: 'Inter'; fill: #5b5f68">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_11">
+      <path d="M 659.98 230.22 
+L 659.98 26.97 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m485d2db91a" x="659.98" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- $\mathdefault{10^{0}}$ -->
+      <g style="fill: #5b5f68" transform="translate(651.62 247.87)">
+       <text>
+        <tspan x="0" y="-0.78" style="font-size: 11px; font-family: 'Inter'; fill: #5b5f68">1</tspan>
+        <tspan x="4.47" y="-0.78" style="font-size: 11px; font-family: 'Inter'; fill: #5b5f68">0</tspan>
+        <tspan x="11.51" y="-5.32" style="font-size: 7.7px; font-family: 'Inter'; fill: #5b5f68">0</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_13">
+      <path d="M 718.81 230.22 
+L 718.81 26.97 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m485d2db91a" x="718.81" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <!-- $\mathdefault{10^{1}}$ -->
+      <g style="fill: #5b5f68" transform="translate(711.33 247.87)">
+       <text>
+        <tspan x="0" y="-0.85" style="font-size: 11px; font-family: 'Inter'; fill: #5b5f68">1</tspan>
+        <tspan x="4.47" y="-0.85" style="font-size: 11px; font-family: 'Inter'; fill: #5b5f68">0</tspan>
+        <tspan x="11.51" y="-5.4" style="font-size: 7.7px; font-family: 'Inter'; fill: #5b5f68">1</tspan>
+       </text>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_15">
+      <defs>
+       <path id="m2f3c9a4e8f" d="M 0 0 
+L 0 2 
+" style="stroke: #5b5f68; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="536.61" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="539.62" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="560.03" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="570.39" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="577.74" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="583.44" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="588.10" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="592.03" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="595.45" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="598.46" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="618.86" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="629.22" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="636.57" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="642.27" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="646.93" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="650.87" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_21">
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="654.28" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_22">
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="657.29" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_23">
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="677.69" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_24">
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="688.05" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_25">
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="695.40" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_26">
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="701.10" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_27">
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="705.76" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_28">
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="709.70" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_29">
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="713.11" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_30">
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="716.12" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_31">
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="736.52" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_32">
+     <g id="line2d_42">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="746.88" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_33">
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="754.23" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_34">
+     <g id="line2d_44">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="759.93" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_35">
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#m2f3c9a4e8f" x="764.59" y="230.22" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.6"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="651.09" y="265.18" transform="rotate(-0 651.09 265.18)">alpha</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_1">
+     <g id="line2d_46">
+      <path d="M 536.31 213.93 
+L 765.88 213.93 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_47">
+      <defs>
+       <path id="m016f267795" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5b5f68; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m016f267795" x="536.31" y="213.93" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="529.31" y="219.25" transform="rotate(-0 529.31 219.25)">−30</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_48">
+      <path d="M 536.31 186.10 
+L 765.88 186.10 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#m016f267795" x="536.31" y="186.10" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="529.31" y="191.43" transform="rotate(-0 529.31 191.43)">−20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_50">
+      <path d="M 536.31 158.28 
+L 765.88 158.28 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_51">
+      <g>
+       <use xlink:href="#m016f267795" x="536.31" y="158.28" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="529.31" y="163.61" transform="rotate(-0 529.31 163.61)">−10</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_52">
+      <path d="M 536.31 130.46 
+L 765.88 130.46 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_53">
+      <g>
+       <use xlink:href="#m016f267795" x="536.31" y="130.46" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="529.31" y="135.79" transform="rotate(-0 529.31 135.79)">0</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_54">
+      <path d="M 536.31 102.64 
+L 765.88 102.64 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_55">
+      <g>
+       <use xlink:href="#m016f267795" x="536.31" y="102.64" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="529.31" y="107.97" transform="rotate(-0 529.31 107.97)">10</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_56">
+      <path d="M 536.31 74.82 
+L 765.88 74.82 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_57">
+      <g>
+       <use xlink:href="#m016f267795" x="536.31" y="74.82" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="529.31" y="80.15" transform="rotate(-0 529.31 80.15)">20</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_58">
+      <path d="M 536.31 47.00 
+L 765.88 47.00 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #e3e3dd; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_59">
+      <g>
+       <use xlink:href="#m016f267795" x="536.31" y="47.00" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="529.31" y="52.33" transform="rotate(-0 529.31 52.33)">30</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_60">
+    <path d="M 765.88 130.46 
+L 763.42 130.46 
+L 760.96 130.46 
+L 758.50 130.46 
+L 756.05 130.46 
+L 753.59 130.46 
+L 751.13 130.46 
+L 748.67 130.46 
+L 746.22 130.46 
+L 743.76 130.46 
+L 741.30 130.46 
+L 738.84 130.46 
+L 736.39 130.46 
+L 733.93 130.46 
+L 731.47 130.46 
+L 729.01 130.46 
+L 726.56 130.46 
+L 724.10 130.46 
+L 721.64 130.46 
+L 719.18 130.46 
+L 716.73 130.46 
+L 714.27 130.46 
+L 711.81 130.46 
+L 709.35 130.46 
+L 706.90 130.46 
+L 704.44 130.46 
+L 701.98 130.46 
+L 699.52 130.46 
+L 697.07 130.46 
+L 694.61 130.46 
+L 692.15 130.46 
+L 689.69 130.46 
+L 687.24 130.46 
+L 684.78 130.46 
+L 682.32 130.46 
+L 679.86 130.46 
+L 677.41 130.46 
+L 674.95 130.46 
+L 672.49 130.46 
+L 670.03 130.46 
+L 667.58 130.46 
+L 665.12 130.46 
+L 662.66 130.46 
+L 660.20 130.46 
+L 657.74 130.46 
+L 655.29 130.46 
+L 652.83 130.46 
+L 650.37 130.46 
+L 647.91 130.46 
+L 645.46 130.46 
+L 643.00 130.46 
+L 640.54 130.46 
+L 638.08 130.46 
+L 635.63 130.46 
+L 633.17 130.46 
+L 630.71 130.46 
+L 628.25 130.46 
+L 625.80 130.46 
+L 623.34 130.48 
+L 620.88 130.60 
+L 618.42 130.71 
+L 615.97 130.81 
+L 613.51 130.90 
+L 611.05 130.98 
+L 608.59 131.05 
+L 606.14 131.12 
+L 603.68 131.18 
+L 601.22 131.23 
+L 598.76 131.27 
+L 596.31 131.31 
+L 593.85 131.34 
+L 591.39 131.36 
+L 588.93 131.39 
+L 586.48 131.43 
+L 584.02 131.46 
+L 581.56 131.49 
+L 579.10 131.52 
+L 576.65 131.54 
+L 574.19 131.56 
+L 571.73 131.58 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_61">
+    <path d="M 765.88 130.46 
+L 763.42 130.46 
+L 760.96 130.46 
+L 758.50 130.46 
+L 756.05 130.46 
+L 753.59 130.46 
+L 751.13 130.46 
+L 748.67 130.46 
+L 746.22 130.46 
+L 743.76 130.46 
+L 741.30 130.46 
+L 738.84 130.46 
+L 736.39 130.46 
+L 733.93 130.46 
+L 731.47 130.46 
+L 729.01 130.46 
+L 726.56 130.46 
+L 724.10 130.46 
+L 721.64 130.46 
+L 719.18 130.46 
+L 716.73 130.46 
+L 714.27 130.46 
+L 711.81 130.46 
+L 709.35 130.46 
+L 706.90 130.46 
+L 704.44 132.95 
+L 701.98 135.58 
+L 699.52 137.97 
+L 697.07 140.14 
+L 694.61 142.17 
+L 692.15 144.02 
+L 689.69 145.67 
+L 687.24 147.10 
+L 684.78 148.40 
+L 682.32 149.58 
+L 679.86 150.65 
+L 677.41 151.62 
+L 674.95 152.51 
+L 672.49 153.31 
+L 670.03 154.04 
+L 667.58 154.70 
+L 665.12 155.30 
+L 662.66 155.85 
+L 660.20 156.35 
+L 657.74 156.82 
+L 655.29 157.28 
+L 652.83 157.69 
+L 650.37 158.07 
+L 647.91 158.41 
+L 645.46 158.72 
+L 643.00 159.01 
+L 640.54 159.26 
+L 638.08 159.50 
+L 635.63 159.71 
+L 633.17 159.90 
+L 630.71 160.07 
+L 628.25 160.23 
+L 625.80 160.38 
+L 623.34 160.55 
+L 620.88 160.70 
+L 618.42 160.84 
+L 615.97 160.96 
+L 613.51 161.07 
+L 611.05 161.18 
+L 608.59 161.27 
+L 606.14 161.35 
+L 603.68 161.43 
+L 601.22 161.51 
+L 598.76 161.59 
+L 596.31 161.66 
+L 593.85 161.72 
+L 591.39 161.78 
+L 588.93 161.84 
+L 586.48 161.87 
+L 584.02 161.90 
+L 581.56 161.93 
+L 579.10 161.95 
+L 576.65 161.97 
+L 574.19 162.00 
+L 571.73 162.01 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #c26a12; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_62">
+    <path d="M 765.88 130.46 
+L 763.42 130.46 
+L 760.96 130.46 
+L 758.50 130.46 
+L 756.05 124.30 
+L 753.59 116.17 
+L 751.13 109.29 
+L 748.67 103.04 
+L 746.22 97.36 
+L 743.76 92.20 
+L 741.30 87.52 
+L 738.84 83.26 
+L 736.39 80.13 
+L 733.93 77.43 
+L 731.47 74.97 
+L 729.01 72.79 
+L 726.56 71.34 
+L 724.10 70.03 
+L 721.64 68.83 
+L 719.18 67.75 
+L 716.73 66.76 
+L 714.27 65.86 
+L 711.81 65.05 
+L 709.35 64.31 
+L 706.90 63.64 
+L 704.44 63.36 
+L 701.98 63.16 
+L 699.52 62.98 
+L 697.07 62.81 
+L 694.61 62.76 
+L 692.15 62.73 
+L 689.69 62.65 
+L 687.24 62.48 
+L 684.78 62.33 
+L 682.32 62.19 
+L 679.86 62.06 
+L 677.41 61.95 
+L 674.95 61.84 
+L 672.49 61.74 
+L 670.03 61.66 
+L 667.58 61.58 
+L 665.12 61.51 
+L 662.66 61.44 
+L 660.20 61.38 
+L 657.74 61.32 
+L 655.29 61.25 
+L 652.83 61.18 
+L 650.37 61.12 
+L 647.91 61.06 
+L 645.46 61.01 
+L 643.00 60.97 
+L 640.54 60.92 
+L 638.08 60.89 
+L 635.63 60.85 
+L 633.17 60.82 
+L 630.71 60.79 
+L 628.25 60.77 
+L 625.80 60.74 
+L 623.34 60.81 
+L 620.88 60.89 
+L 618.42 60.96 
+L 615.97 61.03 
+L 613.51 61.08 
+L 611.05 61.14 
+L 608.59 61.19 
+L 606.14 61.23 
+L 603.68 61.27 
+L 601.22 61.31 
+L 598.76 61.36 
+L 596.31 61.40 
+L 593.85 61.44 
+L 591.39 61.47 
+L 588.93 61.50 
+L 586.48 61.52 
+L 584.02 61.53 
+L 581.56 61.55 
+L 579.10 61.56 
+L 576.65 61.57 
+L 574.19 61.58 
+L 571.73 61.59 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #1f7a4d; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_63">
+    <path d="M 765.88 130.46 
+L 763.42 130.46 
+L 760.96 130.46 
+L 758.50 130.46 
+L 756.05 130.46 
+L 753.59 130.46 
+L 751.13 130.46 
+L 748.67 130.46 
+L 746.22 130.46 
+L 743.76 130.46 
+L 741.30 130.46 
+L 738.84 130.46 
+L 736.39 127.81 
+L 733.93 124.87 
+L 731.47 122.20 
+L 729.01 119.77 
+L 726.56 117.47 
+L 724.10 115.39 
+L 721.64 113.50 
+L 719.18 111.78 
+L 716.73 110.22 
+L 714.27 108.81 
+L 711.81 107.52 
+L 709.35 106.35 
+L 706.90 105.29 
+L 704.44 103.73 
+L 701.98 102.22 
+L 699.52 100.85 
+L 697.07 99.61 
+L 694.61 98.59 
+L 692.15 97.67 
+L 689.69 96.84 
+L 687.24 96.10 
+L 684.78 95.42 
+L 682.32 94.81 
+L 679.86 94.25 
+L 677.41 93.74 
+L 674.95 93.28 
+L 672.49 92.87 
+L 670.03 92.49 
+L 667.58 92.14 
+L 665.12 91.83 
+L 662.66 91.55 
+L 660.20 91.29 
+L 657.74 91.03 
+L 655.29 90.75 
+L 652.83 90.50 
+L 650.37 90.27 
+L 647.91 90.06 
+L 645.46 89.87 
+L 643.00 89.70 
+L 640.54 89.54 
+L 638.08 89.40 
+L 635.63 89.27 
+L 633.17 89.16 
+L 630.71 89.05 
+L 628.25 88.95 
+L 625.80 88.87 
+L 623.34 88.77 
+L 620.88 88.65 
+L 618.42 88.55 
+L 615.97 88.46 
+L 613.51 88.37 
+L 611.05 88.30 
+L 608.59 88.23 
+L 606.14 88.16 
+L 603.68 88.11 
+L 601.22 88.06 
+L 598.76 88.02 
+L 596.31 87.99 
+L 593.85 87.96 
+L 591.39 87.93 
+L 588.93 87.91 
+L 586.48 87.88 
+L 584.02 87.84 
+L 581.56 87.82 
+L 579.10 87.79 
+L 576.65 87.77 
+L 574.19 87.75 
+L 571.73 87.73 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #a33a2a; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_64">
+    <path d="M 765.88 130.46 
+L 763.42 130.46 
+L 760.96 130.46 
+L 758.50 130.46 
+L 756.05 130.46 
+L 753.59 130.46 
+L 751.13 130.46 
+L 748.67 130.46 
+L 746.22 130.46 
+L 743.76 130.46 
+L 741.30 130.46 
+L 738.84 130.46 
+L 736.39 130.46 
+L 733.93 130.46 
+L 731.47 130.46 
+L 729.01 130.46 
+L 726.56 130.46 
+L 724.10 130.46 
+L 721.64 130.46 
+L 719.18 130.46 
+L 716.73 130.46 
+L 714.27 130.46 
+L 711.81 130.46 
+L 709.35 130.46 
+L 706.90 130.46 
+L 704.44 130.46 
+L 701.98 130.46 
+L 699.52 130.46 
+L 697.07 130.46 
+L 694.61 130.46 
+L 692.15 130.46 
+L 689.69 130.94 
+L 687.24 132.67 
+L 684.78 134.25 
+L 682.32 135.67 
+L 679.86 136.97 
+L 677.41 138.15 
+L 674.95 139.22 
+L 672.49 140.19 
+L 670.03 141.08 
+L 667.58 141.88 
+L 665.12 142.61 
+L 662.66 143.27 
+L 660.20 143.87 
+L 657.74 144.77 
+L 655.29 146.24 
+L 652.83 147.58 
+L 650.37 148.79 
+L 647.91 149.89 
+L 645.46 150.89 
+L 643.00 151.80 
+L 640.54 152.63 
+L 638.08 153.38 
+L 635.63 154.06 
+L 633.17 154.67 
+L 630.71 155.24 
+L 628.25 155.75 
+L 625.80 156.21 
+L 623.34 162.59 
+L 620.88 169.20 
+L 618.42 175.21 
+L 615.97 180.68 
+L 613.51 185.68 
+L 611.05 190.22 
+L 608.59 194.34 
+L 606.14 198.09 
+L 603.68 201.50 
+L 601.22 204.02 
+L 598.76 204.79 
+L 596.31 205.50 
+L 593.85 206.14 
+L 591.39 206.71 
+L 588.93 207.24 
+L 586.48 209.81 
+L 584.02 212.14 
+L 581.56 214.26 
+L 579.10 216.19 
+L 576.65 217.94 
+L 574.19 219.53 
+L 571.73 220.98 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #7a5195; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_65">
+    <path d="M 765.88 130.46 
+L 763.42 130.46 
+L 760.96 130.46 
+L 758.50 130.46 
+L 756.05 130.46 
+L 753.59 130.46 
+L 751.13 130.46 
+L 748.67 130.46 
+L 746.22 130.46 
+L 743.76 130.46 
+L 741.30 130.46 
+L 738.84 130.46 
+L 736.39 130.46 
+L 733.93 130.46 
+L 731.47 130.46 
+L 729.01 130.46 
+L 726.56 130.46 
+L 724.10 130.46 
+L 721.64 130.46 
+L 719.18 130.46 
+L 716.73 130.46 
+L 714.27 130.46 
+L 711.81 130.46 
+L 709.35 130.46 
+L 706.90 130.46 
+L 704.44 130.46 
+L 701.98 130.46 
+L 699.52 130.46 
+L 697.07 130.46 
+L 694.61 130.46 
+L 692.15 130.46 
+L 689.69 130.46 
+L 687.24 130.46 
+L 684.78 130.46 
+L 682.32 130.46 
+L 679.86 130.46 
+L 677.41 130.46 
+L 674.95 130.46 
+L 672.49 130.46 
+L 670.03 130.46 
+L 667.58 130.46 
+L 665.12 130.46 
+L 662.66 130.46 
+L 660.20 130.46 
+L 657.74 130.46 
+L 655.29 130.46 
+L 652.83 130.46 
+L 650.37 130.46 
+L 647.91 130.46 
+L 645.46 130.46 
+L 643.00 130.46 
+L 640.54 130.46 
+L 638.08 130.46 
+L 635.63 130.46 
+L 633.17 130.46 
+L 630.71 130.46 
+L 628.25 130.46 
+L 625.80 130.46 
+L 623.34 125.43 
+L 620.88 120.15 
+L 618.42 115.35 
+L 615.97 110.98 
+L 613.51 106.99 
+L 611.05 103.36 
+L 608.59 100.07 
+L 606.14 97.08 
+L 603.68 94.36 
+L 601.22 92.30 
+L 598.76 91.50 
+L 596.31 90.77 
+L 593.85 90.11 
+L 591.39 89.51 
+L 588.93 88.96 
+L 586.48 86.98 
+L 584.02 85.18 
+L 581.56 83.55 
+L 579.10 82.07 
+L 576.65 80.72 
+L 574.19 79.50 
+L 571.73 78.39 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #2f4b7c; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_66">
+    <path d="M 765.88 130.46 
+L 763.42 130.46 
+L 760.96 130.46 
+L 758.50 130.46 
+L 756.05 130.46 
+L 753.59 130.46 
+L 751.13 130.46 
+L 748.67 130.46 
+L 746.22 130.46 
+L 743.76 130.46 
+L 741.30 130.46 
+L 738.84 130.46 
+L 736.39 130.46 
+L 733.93 130.46 
+L 731.47 130.46 
+L 729.01 130.68 
+L 726.56 133.01 
+L 724.10 135.13 
+L 721.64 137.06 
+L 719.18 138.80 
+L 716.73 140.39 
+L 714.27 141.84 
+L 711.81 143.15 
+L 709.35 144.34 
+L 706.90 145.42 
+L 704.44 147.40 
+L 701.98 149.36 
+L 699.52 151.13 
+L 697.07 152.75 
+L 694.61 154.19 
+L 692.15 155.51 
+L 689.69 156.53 
+L 687.24 157.00 
+L 684.78 157.42 
+L 682.32 157.80 
+L 679.86 158.15 
+L 677.41 158.47 
+L 674.95 158.75 
+L 672.49 159.01 
+L 670.03 159.25 
+L 667.58 159.47 
+L 665.12 159.66 
+L 662.66 159.84 
+L 660.20 160.00 
+L 657.74 159.68 
+L 655.29 158.52 
+L 652.83 157.48 
+L 650.37 156.53 
+L 647.91 155.66 
+L 645.46 154.88 
+L 643.00 154.17 
+L 640.54 153.52 
+L 638.08 152.93 
+L 635.63 152.40 
+L 633.17 151.92 
+L 630.71 151.47 
+L 628.25 151.08 
+L 625.80 150.71 
+L 623.34 147.98 
+L 620.88 145.17 
+L 618.42 142.62 
+L 615.97 140.29 
+L 613.51 138.17 
+L 611.05 136.24 
+L 608.59 134.49 
+L 606.14 132.90 
+L 603.68 131.45 
+L 601.22 130.46 
+L 598.76 130.46 
+L 596.31 130.46 
+L 593.85 130.46 
+L 591.39 130.46 
+L 588.93 130.46 
+L 586.48 129.25 
+L 584.02 128.13 
+L 581.56 127.12 
+L 579.10 126.20 
+L 576.65 125.37 
+L 574.19 124.61 
+L 571.73 123.92 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #a05195; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_67">
+    <path d="M 765.88 130.46 
+L 763.42 130.46 
+L 760.96 130.46 
+L 758.50 130.46 
+L 756.05 130.46 
+L 753.59 130.46 
+L 751.13 130.46 
+L 748.67 130.46 
+L 746.22 130.46 
+L 743.76 130.46 
+L 741.30 130.46 
+L 738.84 130.46 
+L 736.39 130.46 
+L 733.93 130.46 
+L 731.47 130.46 
+L 729.01 130.46 
+L 726.56 130.46 
+L 724.10 130.46 
+L 721.64 130.46 
+L 719.18 130.46 
+L 716.73 130.46 
+L 714.27 130.46 
+L 711.81 130.46 
+L 709.35 130.46 
+L 706.90 130.46 
+L 704.44 130.46 
+L 701.98 130.46 
+L 699.52 130.46 
+L 697.07 130.46 
+L 694.61 130.46 
+L 692.15 130.46 
+L 689.69 130.46 
+L 687.24 130.46 
+L 684.78 130.46 
+L 682.32 130.46 
+L 679.86 130.46 
+L 677.41 130.46 
+L 674.95 130.46 
+L 672.49 130.46 
+L 670.03 130.46 
+L 667.58 130.46 
+L 665.12 130.46 
+L 662.66 130.46 
+L 660.20 130.46 
+L 657.74 129.82 
+L 655.29 128.10 
+L 652.83 126.55 
+L 650.37 125.13 
+L 647.91 123.85 
+L 645.46 122.68 
+L 643.00 121.62 
+L 640.54 120.66 
+L 638.08 119.78 
+L 635.63 118.99 
+L 633.17 118.27 
+L 630.71 117.61 
+L 628.25 117.02 
+L 625.80 116.48 
+L 623.34 115.64 
+L 620.88 114.86 
+L 618.42 114.15 
+L 615.97 113.50 
+L 613.51 112.91 
+L 611.05 112.37 
+L 608.59 111.88 
+L 606.14 111.44 
+L 603.68 111.03 
+L 601.22 110.82 
+L 598.76 111.09 
+L 596.31 111.33 
+L 593.85 111.56 
+L 591.39 111.76 
+L 588.93 111.94 
+L 586.48 111.50 
+L 584.02 111.09 
+L 581.56 110.72 
+L 579.10 110.38 
+L 576.65 110.07 
+L 574.19 109.79 
+L 571.73 109.54 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #665191; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_68">
+    <path d="M 765.88 130.46 
+L 763.42 130.46 
+L 760.96 130.46 
+L 758.50 130.46 
+L 756.05 130.46 
+L 753.59 124.13 
+L 751.13 117.24 
+L 748.67 110.99 
+L 746.22 105.32 
+L 743.76 100.16 
+L 741.30 95.48 
+L 738.84 91.22 
+L 736.39 88.08 
+L 733.93 85.36 
+L 731.47 82.90 
+L 729.01 80.73 
+L 726.56 79.40 
+L 724.10 78.20 
+L 721.64 77.10 
+L 719.18 76.11 
+L 716.73 75.21 
+L 714.27 74.39 
+L 711.81 73.65 
+L 709.35 72.97 
+L 706.90 72.36 
+L 704.44 71.91 
+L 701.98 71.53 
+L 699.52 71.18 
+L 697.07 70.86 
+L 694.61 70.74 
+L 692.15 70.65 
+L 689.69 70.31 
+L 687.24 69.27 
+L 684.78 68.33 
+L 682.32 67.47 
+L 679.86 66.69 
+L 677.41 65.98 
+L 674.95 65.34 
+L 672.49 64.76 
+L 670.03 64.23 
+L 667.58 63.74 
+L 665.12 63.31 
+L 662.66 62.91 
+L 660.20 62.55 
+L 657.74 62.25 
+L 655.29 62.01 
+L 652.83 61.78 
+L 650.37 61.58 
+L 647.91 61.40 
+L 645.46 61.23 
+L 643.00 61.08 
+L 640.54 60.94 
+L 638.08 60.82 
+L 635.63 60.71 
+L 633.17 60.60 
+L 630.71 60.51 
+L 628.25 60.42 
+L 625.80 60.35 
+L 623.34 58.01 
+L 620.88 55.56 
+L 618.42 53.33 
+L 615.97 51.30 
+L 613.51 49.44 
+L 611.05 47.76 
+L 608.59 46.23 
+L 606.14 44.84 
+L 603.68 43.58 
+L 601.22 42.63 
+L 598.76 42.28 
+L 596.31 41.95 
+L 593.85 41.66 
+L 591.39 41.40 
+L 588.93 41.16 
+L 586.48 40.23 
+L 584.02 39.39 
+L 581.56 38.63 
+L 579.10 37.93 
+L 576.65 37.30 
+L 574.19 36.73 
+L 571.73 36.21 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #d45087; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_69">
+    <path d="M 765.88 130.46 
+L 763.42 130.46 
+L 760.96 130.46 
+L 758.50 130.46 
+L 756.05 130.46 
+L 753.59 130.46 
+L 751.13 130.46 
+L 748.67 130.46 
+L 746.22 130.46 
+L 743.76 130.46 
+L 741.30 130.46 
+L 738.84 130.46 
+L 736.39 130.46 
+L 733.93 130.46 
+L 731.47 130.46 
+L 729.01 130.46 
+L 726.56 130.46 
+L 724.10 130.46 
+L 721.64 130.46 
+L 719.18 130.46 
+L 716.73 130.46 
+L 714.27 130.46 
+L 711.81 130.46 
+L 709.35 130.46 
+L 706.90 130.46 
+L 704.44 130.46 
+L 701.98 130.46 
+L 699.52 130.46 
+L 697.07 130.46 
+L 694.61 129.87 
+L 692.15 129.27 
+L 689.69 128.67 
+L 687.24 127.95 
+L 684.78 127.31 
+L 682.32 126.72 
+L 679.86 126.19 
+L 677.41 125.70 
+L 674.95 125.26 
+L 672.49 124.86 
+L 670.03 124.50 
+L 667.58 124.17 
+L 665.12 123.87 
+L 662.66 123.60 
+L 660.20 123.35 
+L 657.74 123.15 
+L 655.29 122.99 
+L 652.83 122.85 
+L 650.37 122.72 
+L 647.91 122.60 
+L 645.46 122.50 
+L 643.00 122.40 
+L 640.54 122.31 
+L 638.08 122.23 
+L 635.63 122.16 
+L 633.17 122.09 
+L 630.71 122.03 
+L 628.25 121.98 
+L 625.80 121.93 
+L 623.34 121.91 
+L 620.88 121.87 
+L 618.42 121.84 
+L 615.97 121.81 
+L 613.51 121.78 
+L 611.05 121.75 
+L 608.59 121.73 
+L 606.14 121.71 
+L 603.68 121.69 
+L 601.22 121.67 
+L 598.76 121.65 
+L 596.31 121.63 
+L 593.85 121.61 
+L 591.39 121.59 
+L 588.93 121.57 
+L 586.48 121.57 
+L 584.02 121.56 
+L 581.56 121.56 
+L 579.10 121.55 
+L 576.65 121.55 
+L 574.19 121.55 
+L 571.73 121.54 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #888888; stroke-width: 1.6; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_70">
+    <path d="M 536.31 130.46 
+L 765.88 130.46 
+" clip-path="url(#pcb7de47782)" style="fill: none; stroke: #16181d; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 536.31 230.22 
+L 536.31 26.97 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 536.31 230.22 
+L 765.88 230.22 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1f7a4d" x="569.04" y="64.68" transform="rotate(-0 569.04 64.68)">bmi</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #a33a2a" x="569.04" y="90.82" transform="rotate(-0 569.04 90.82)">bp</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #7a5195" x="569.04" y="224.07" transform="rotate(-0 569.04 224.07)">s1</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #d45087" x="569.04" y="39.30" transform="rotate(-0 569.04 39.30)">s5</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="651.09" y="20.97" transform="rotate(-0 651.09 20.97)">chemin du Lasso (diabète)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc5588ccf71">
+   <rect x="10.8" y="26.97" width="203.24" height="203.24"/>
+  </clipPath>
+  <clipPath id="p95d2567a9d">
+   <rect x="280.13" y="26.97" width="203.24" height="203.24"/>
+  </clipPath>
+  <clipPath id="pcb7de47782">
+   <rect x="536.31" y="26.97" width="229.56" height="203.24"/>
+  </clipPath>
+ </defs>
+</svg>

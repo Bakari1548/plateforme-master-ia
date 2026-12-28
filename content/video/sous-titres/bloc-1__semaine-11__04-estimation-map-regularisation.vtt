@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.964
+Dernier cours de la semaine : que faire quand on
+
+2
+00:00:03.064 --> 00:00:06.538
+a peu de données ? On ajoute une connaissance préalable,
+
+3
+00:00:06.638 --> 00:00:10.050
+et on découvre au passage d'où vient la régularisation.
+
+4
+00:00:10.733 --> 00:00:15.292
+Trois visiteurs, trois clics. Le maximum de vraisemblance annonce une
+
+5
+00:00:15.392 --> 00:00:19.208
+probabilité de clic de cent pour cent. Personne n'y croit.
+
+6
+00:00:19.300 --> 00:00:22.820
+Le lissage de Laplace ajoute un clic et un non-clic
+
+7
+00:00:22.920 --> 00:00:27.150
+imaginaires. On obtient zéro virgule huit : plus raisonnable.
+
+8
+00:00:27.833 --> 00:00:31.616
+C'est un cas de l'estimation par maximum a posteriori.
+
+9
+00:00:31.716 --> 00:00:35.428
+Avec la formule de Bayes, on combine la vraisemblance
+
+10
+00:00:35.528 --> 00:00:38.233
+avec une loi a priori sur le paramètre.
+
+11
+00:00:38.300 --> 00:00:42.812
+En passant au logarithme, on minimise la perte habituelle plus un
+
+12
+00:00:42.912 --> 00:00:47.850
+terme supplémentaire, venu de l'a priori. Ce terme, c'est une pénalité.
+
+13
+00:00:48.533 --> 00:00:51.894
+Un a priori normal sur les poids donne la pénalité
+
+14
+00:00:51.994 --> 00:00:55.494
+ridge, qui les rétrécit tous. Un a priori de Laplace
+
+15
+00:00:55.594 --> 00:00:59.233
+donne le lasso, qui en met certains exactement à zéro.
+
+16
+00:00:59.333 --> 00:01:02.894
+Sur les données diabetes, un lasso bien réglé ne garde
+
+17
+00:01:02.994 --> 00:01:06.758
+que quatre variables sur dix : une sélection automatique.
+
+18
+00:01:07.433 --> 00:01:11.241
+Et le coefficient lambda n'est pas magique : c'est le rapport
+
+19
+00:01:11.341 --> 00:01:14.764
+entre le bruit des données et la largeur de l'a priori.
+
+20
+00:01:14.864 --> 00:01:17.583
+Plus on a de données, moins l'a priori pèse.
+
+21
+00:01:18.266 --> 00:01:22.516
+À retenir : régulariser, c'est ajouter une croyance préalable
+
+22
+00:01:22.616 --> 00:01:26.366
+sur les paramètres. Place au cours ! Bonne découverte.

@@ -1,0 +1,7 @@
+Pour finir la semaine, on construit un mini-GPT, de bout en bout.
+
+Un modèle de langage prédit le caractère suivant, puis génère du texte en boucle. On assemblera des embeddings, des positions et quatre blocs Transformer causaux, soit environ huit cent mille paramètres, et on l'entraînera sur les textes de ce parcours.
+
+On le comparera à des références simples : il divise par deux l'erreur d'un modèle qui ne regarde que le caractère précédent. Puis on le fera écrire. Le résultat ressemble beaucoup aux cours, avec leurs formules et leur ponctuation, mais il n'a aucun sens : le modèle imite la forme, pas le raisonnement.
+
+On terminera en comparant ce mini-GPT aux grands modèles d'aujourd'hui. Bonne découverte !

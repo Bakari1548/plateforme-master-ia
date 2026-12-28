@@ -1,0 +1,1621 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="789.84pt" height="387.99pt" viewBox="0 0 789.84 387.99" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 387.99 
+L 789.84 387.99 
+L 789.84 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 37.02 191.02 
+L 779.04 191.02 
+L 779.04 50.70 
+L 37.02 50.70 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="PolyCollection_1">
+    <defs>
+     <path id="m65b2ea4d5a" d="M 37.02 -330.91 
+L 37.02 -314.27 
+L 61.76 -314.27 
+L 61.76 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m65b2ea4d5a" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_2">
+    <defs>
+     <path id="m1b9fa68764" d="M 61.76 -330.91 
+L 61.76 -314.27 
+L 74.12 -314.27 
+L 74.12 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m1b9fa68764" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_3">
+    <defs>
+     <path id="mb0efc8292b" d="M 74.12 -330.91 
+L 74.12 -314.27 
+L 86.49 -314.27 
+L 86.49 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mb0efc8292b" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_4">
+    <defs>
+     <path id="m3e1bef0290" d="M 86.49 -330.91 
+L 86.49 -314.27 
+L 98.86 -314.27 
+L 98.86 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m3e1bef0290" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_5">
+    <defs>
+     <path id="m2bd6c41ee8" d="M 98.86 -330.91 
+L 98.86 -314.27 
+L 160.69 -314.27 
+L 160.69 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m2bd6c41ee8" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_6">
+    <defs>
+     <path id="m8829d5a026" d="M 160.69 -330.91 
+L 160.69 -314.27 
+L 185.42 -314.27 
+L 185.42 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m8829d5a026" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_7">
+    <defs>
+     <path id="med3c124c69" d="M 185.42 -330.91 
+L 185.42 -314.27 
+L 309.09 -314.27 
+L 309.09 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#med3c124c69" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_8">
+    <defs>
+     <path id="ma890d836bf" d="M 309.09 -330.91 
+L 309.09 -314.27 
+L 321.46 -314.27 
+L 321.46 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#ma890d836bf" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_9">
+    <defs>
+     <path id="ma8c154cbc5" d="M 321.46 -330.91 
+L 321.46 -314.27 
+L 358.56 -314.27 
+L 358.56 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#ma8c154cbc5" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_10">
+    <defs>
+     <path id="m178de48e83" d="M 358.56 -330.91 
+L 358.56 -314.27 
+L 370.93 -314.27 
+L 370.93 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m178de48e83" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_11">
+    <defs>
+     <path id="m3874d92e33" d="M 370.93 -330.91 
+L 370.93 -314.27 
+L 383.30 -314.27 
+L 383.30 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m3874d92e33" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_12">
+    <defs>
+     <path id="m37c73de2f8" d="M 383.30 -330.91 
+L 383.30 -314.27 
+L 395.66 -314.27 
+L 395.66 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m37c73de2f8" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_13">
+    <defs>
+     <path id="mb71a599032" d="M 395.66 -330.91 
+L 395.66 -314.27 
+L 457.50 -314.27 
+L 457.50 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mb71a599032" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_14">
+    <defs>
+     <path id="me69477117d" d="M 457.50 -330.91 
+L 457.50 -314.27 
+L 482.23 -314.27 
+L 482.23 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#me69477117d" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_15">
+    <defs>
+     <path id="maecd53a7df" d="M 482.23 -330.91 
+L 482.23 -314.27 
+L 531.70 -314.27 
+L 531.70 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#maecd53a7df" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_16">
+    <defs>
+     <path id="m50afa6749f" d="M 531.70 -330.91 
+L 531.70 -314.27 
+L 544.06 -314.27 
+L 544.06 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m50afa6749f" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_17">
+    <defs>
+     <path id="m408ac57af8" d="M 544.06 -330.91 
+L 544.06 -314.27 
+L 754.30 -314.27 
+L 754.30 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m408ac57af8" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_18">
+    <defs>
+     <path id="mcea2e72f20" d="M 754.30 -330.91 
+L 754.30 -314.27 
+L 779.04 -314.27 
+L 779.04 -330.91 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mcea2e72f20" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_19">
+    <defs>
+     <path id="m665c2ec9ba" d="M 37.02 -303.18 
+L 37.02 -286.54 
+L 123.59 -286.54 
+L 123.59 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m665c2ec9ba" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_20">
+    <defs>
+     <path id="m120394d4f9" d="M 123.59 -303.18 
+L 123.59 -286.54 
+L 135.96 -286.54 
+L 135.96 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m120394d4f9" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_21">
+    <defs>
+     <path id="m73f412b9d1" d="M 135.96 -303.18 
+L 135.96 -286.54 
+L 210.16 -286.54 
+L 210.16 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m73f412b9d1" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_22">
+    <defs>
+     <path id="m0eb6aa9659" d="M 210.16 -303.18 
+L 210.16 -286.54 
+L 222.53 -286.54 
+L 222.53 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m0eb6aa9659" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_23">
+    <defs>
+     <path id="m41eb720021" d="M 222.53 -303.18 
+L 222.53 -286.54 
+L 395.66 -286.54 
+L 395.66 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m41eb720021" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_24">
+    <defs>
+     <path id="m613a171d17" d="M 395.66 -303.18 
+L 395.66 -286.54 
+L 420.40 -286.54 
+L 420.40 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m613a171d17" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_25">
+    <defs>
+     <path id="mdc43c9fa89" d="M 420.40 -303.18 
+L 420.40 -286.54 
+L 432.76 -286.54 
+L 432.76 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mdc43c9fa89" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_26">
+    <defs>
+     <path id="m1395227298" d="M 432.76 -303.18 
+L 432.76 -286.54 
+L 457.50 -286.54 
+L 457.50 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m1395227298" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_27">
+    <defs>
+     <path id="md7a4002f06" d="M 457.50 -303.18 
+L 457.50 -286.54 
+L 544.06 -286.54 
+L 544.06 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#md7a4002f06" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_28">
+    <defs>
+     <path id="m5f9fabab49" d="M 544.06 -303.18 
+L 544.06 -286.54 
+L 581.17 -286.54 
+L 581.17 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m5f9fabab49" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_29">
+    <defs>
+     <path id="mae7a2496e7" d="M 581.17 -303.18 
+L 581.17 -286.54 
+L 643.00 -286.54 
+L 643.00 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mae7a2496e7" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_30">
+    <defs>
+     <path id="ma006b01921" d="M 643.00 -303.18 
+L 643.00 -286.54 
+L 667.73 -286.54 
+L 667.73 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#ma006b01921" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_31">
+    <defs>
+     <path id="m26b924a8df" d="M 667.73 -303.18 
+L 667.73 -286.54 
+L 704.83 -286.54 
+L 704.83 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m26b924a8df" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_32">
+    <defs>
+     <path id="m03c0f010ab" d="M 704.83 -303.18 
+L 704.83 -286.54 
+L 717.20 -286.54 
+L 717.20 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m03c0f010ab" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_33">
+    <defs>
+     <path id="m5579ee9638" d="M 717.20 -303.18 
+L 717.20 -286.54 
+L 779.04 -286.54 
+L 779.04 -303.18 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m5579ee9638" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_34">
+    <defs>
+     <path id="m2b4eb58b66" d="M 37.02 -275.45 
+L 37.02 -258.81 
+L 98.86 -258.81 
+L 98.86 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m2b4eb58b66" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_35">
+    <defs>
+     <path id="m185e6bdc26" d="M 98.86 -275.45 
+L 98.86 -258.81 
+L 111.22 -258.81 
+L 111.22 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m185e6bdc26" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_36">
+    <defs>
+     <path id="me6fe4c2078" d="M 111.22 -275.45 
+L 111.22 -258.81 
+L 135.96 -258.81 
+L 135.96 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#me6fe4c2078" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_37">
+    <defs>
+     <path id="m067525f41e" d="M 135.96 -275.45 
+L 135.96 -258.81 
+L 148.32 -258.81 
+L 148.32 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m067525f41e" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_38">
+    <defs>
+     <path id="mb157049c32" d="M 148.32 -275.45 
+L 148.32 -258.81 
+L 197.79 -258.81 
+L 197.79 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mb157049c32" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_39">
+    <defs>
+     <path id="mf337c425be" d="M 197.79 -275.45 
+L 197.79 -258.81 
+L 210.16 -258.81 
+L 210.16 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mf337c425be" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_40">
+    <defs>
+     <path id="me61d66814c" d="M 210.16 -275.45 
+L 210.16 -258.81 
+L 222.53 -258.81 
+L 222.53 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#me61d66814c" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_41">
+    <defs>
+     <path id="mede71f0538" d="M 222.53 -275.45 
+L 222.53 -258.81 
+L 247.26 -258.81 
+L 247.26 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mede71f0538" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_42">
+    <defs>
+     <path id="me7097e51f7" d="M 247.26 -275.45 
+L 247.26 -258.81 
+L 259.63 -258.81 
+L 259.63 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#me7097e51f7" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_43">
+    <defs>
+     <path id="m57180f752d" d="M 259.63 -275.45 
+L 259.63 -258.81 
+L 271.99 -258.81 
+L 271.99 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m57180f752d" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_44">
+    <defs>
+     <path id="m7db488ed84" d="M 271.99 -275.45 
+L 271.99 -258.81 
+L 284.36 -258.81 
+L 284.36 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m7db488ed84" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_45">
+    <defs>
+     <path id="mec1461cdc7" d="M 284.36 -275.45 
+L 284.36 -258.81 
+L 296.73 -258.81 
+L 296.73 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mec1461cdc7" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_46">
+    <defs>
+     <path id="mc67b1dbef7" d="M 296.73 -275.45 
+L 296.73 -258.81 
+L 370.93 -258.81 
+L 370.93 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mc67b1dbef7" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_47">
+    <defs>
+     <path id="md5d962cd7e" d="M 370.93 -275.45 
+L 370.93 -258.81 
+L 383.30 -258.81 
+L 383.30 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#md5d962cd7e" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_48">
+    <defs>
+     <path id="m8c7fe00308" d="M 383.30 -275.45 
+L 383.30 -258.81 
+L 420.40 -258.81 
+L 420.40 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m8c7fe00308" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_49">
+    <defs>
+     <path id="m6985ed5048" d="M 420.40 -275.45 
+L 420.40 -258.81 
+L 432.76 -258.81 
+L 432.76 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m6985ed5048" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_50">
+    <defs>
+     <path id="m1b7de5287d" d="M 432.76 -275.45 
+L 432.76 -258.81 
+L 667.73 -258.81 
+L 667.73 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m1b7de5287d" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_51">
+    <defs>
+     <path id="mcb0835d7f3" d="M 667.73 -275.45 
+L 667.73 -258.81 
+L 692.47 -258.81 
+L 692.47 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mcb0835d7f3" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_52">
+    <defs>
+     <path id="mee977dee0a" d="M 692.47 -275.45 
+L 692.47 -258.81 
+L 729.57 -258.81 
+L 729.57 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mee977dee0a" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_53">
+    <defs>
+     <path id="m7af3219ffb" d="M 729.57 -275.45 
+L 729.57 -258.81 
+L 741.94 -258.81 
+L 741.94 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m7af3219ffb" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_54">
+    <defs>
+     <path id="mb83c9594bd" d="M 741.94 -275.45 
+L 741.94 -258.81 
+L 779.04 -258.81 
+L 779.04 -275.45 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mb83c9594bd" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_55">
+    <defs>
+     <path id="m3d9f8decdf" d="M 37.02 -247.71 
+L 37.02 -231.08 
+L 49.39 -231.08 
+L 49.39 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m3d9f8decdf" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_56">
+    <defs>
+     <path id="m0187be970d" d="M 49.39 -247.71 
+L 49.39 -231.08 
+L 61.76 -231.08 
+L 61.76 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m0187be970d" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_57">
+    <defs>
+     <path id="mfa2a45988a" d="M 61.76 -247.71 
+L 61.76 -231.08 
+L 111.22 -231.08 
+L 111.22 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mfa2a45988a" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_58">
+    <defs>
+     <path id="m1f2028d26d" d="M 111.22 -247.71 
+L 111.22 -231.08 
+L 123.59 -231.08 
+L 123.59 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m1f2028d26d" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_59">
+    <defs>
+     <path id="m0d34144afa" d="M 123.59 -247.71 
+L 123.59 -231.08 
+L 185.42 -231.08 
+L 185.42 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m0d34144afa" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_60">
+    <defs>
+     <path id="m66dd6ea99a" d="M 185.42 -247.71 
+L 185.42 -231.08 
+L 197.79 -231.08 
+L 197.79 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m66dd6ea99a" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_61">
+    <defs>
+     <path id="m0cdadcaaae" d="M 197.79 -247.71 
+L 197.79 -231.08 
+L 247.26 -231.08 
+L 247.26 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m0cdadcaaae" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_62">
+    <defs>
+     <path id="mbe56714393" d="M 247.26 -247.71 
+L 247.26 -231.08 
+L 259.63 -231.08 
+L 259.63 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mbe56714393" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_63">
+    <defs>
+     <path id="m4e345fa7bc" d="M 259.63 -247.71 
+L 259.63 -231.08 
+L 333.83 -231.08 
+L 333.83 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m4e345fa7bc" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_64">
+    <defs>
+     <path id="m0acf6a7573" d="M 333.83 -247.71 
+L 333.83 -231.08 
+L 358.56 -231.08 
+L 358.56 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m0acf6a7573" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_65">
+    <defs>
+     <path id="m142c2ffed5" d="M 358.56 -247.71 
+L 358.56 -231.08 
+L 494.60 -231.08 
+L 494.60 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m142c2ffed5" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_66">
+    <defs>
+     <path id="m985407470c" d="M 494.60 -247.71 
+L 494.60 -231.08 
+L 519.33 -231.08 
+L 519.33 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m985407470c" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_67">
+    <defs>
+     <path id="m763dbe8671" d="M 519.33 -247.71 
+L 519.33 -231.08 
+L 593.53 -231.08 
+L 593.53 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m763dbe8671" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_68">
+    <defs>
+     <path id="mfa26f2375d" d="M 593.53 -247.71 
+L 593.53 -231.08 
+L 618.27 -231.08 
+L 618.27 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mfa26f2375d" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_69">
+    <defs>
+     <path id="mb8eeb9dba6" d="M 618.27 -247.71 
+L 618.27 -231.08 
+L 630.63 -231.08 
+L 630.63 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mb8eeb9dba6" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_70">
+    <defs>
+     <path id="m6a28931ccf" d="M 630.63 -247.71 
+L 630.63 -231.08 
+L 643.00 -231.08 
+L 643.00 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m6a28931ccf" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_71">
+    <defs>
+     <path id="m7ca98ea589" d="M 643.00 -247.71 
+L 643.00 -231.08 
+L 741.94 -231.08 
+L 741.94 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m7ca98ea589" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_72">
+    <defs>
+     <path id="m61f49ab061" d="M 741.94 -247.71 
+L 741.94 -231.08 
+L 754.30 -231.08 
+L 754.30 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m61f49ab061" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_73">
+    <defs>
+     <path id="m60b08cc090" d="M 754.30 -247.71 
+L 754.30 -231.08 
+L 779.04 -231.08 
+L 779.04 -247.71 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m60b08cc090" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_74">
+    <defs>
+     <path id="m905409ad1c" d="M 37.02 -219.98 
+L 37.02 -203.34 
+L 49.39 -203.34 
+L 49.39 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m905409ad1c" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_75">
+    <defs>
+     <path id="mf7de55c0a0" d="M 49.39 -219.98 
+L 49.39 -203.34 
+L 74.12 -203.34 
+L 74.12 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mf7de55c0a0" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_76">
+    <defs>
+     <path id="mef298327a7" d="M 74.12 -219.98 
+L 74.12 -203.34 
+L 86.49 -203.34 
+L 86.49 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mef298327a7" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_77">
+    <defs>
+     <path id="m7dba931c91" d="M 86.49 -219.98 
+L 86.49 -203.34 
+L 148.32 -203.34 
+L 148.32 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m7dba931c91" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_78">
+    <defs>
+     <path id="m6d3b396772" d="M 148.32 -219.98 
+L 148.32 -203.34 
+L 160.69 -203.34 
+L 160.69 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m6d3b396772" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_79">
+    <defs>
+     <path id="m0c841fee9a" d="M 160.69 -219.98 
+L 160.69 -203.34 
+L 271.99 -203.34 
+L 271.99 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m0c841fee9a" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_80">
+    <defs>
+     <path id="m4e31925c00" d="M 271.99 -219.98 
+L 271.99 -203.34 
+L 284.36 -203.34 
+L 284.36 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m4e31925c00" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_81">
+    <defs>
+     <path id="m302cba84b0" d="M 284.36 -219.98 
+L 284.36 -203.34 
+L 296.73 -203.34 
+L 296.73 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m302cba84b0" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_82">
+    <defs>
+     <path id="m232396608a" d="M 296.73 -219.98 
+L 296.73 -203.34 
+L 309.09 -203.34 
+L 309.09 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m232396608a" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_83">
+    <defs>
+     <path id="m93490b940c" d="M 309.09 -219.98 
+L 309.09 -203.34 
+L 321.46 -203.34 
+L 321.46 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m93490b940c" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_84">
+    <defs>
+     <path id="m1f8b2a79bd" d="M 321.46 -219.98 
+L 321.46 -203.34 
+L 333.83 -203.34 
+L 333.83 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m1f8b2a79bd" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_85">
+    <defs>
+     <path id="m67a1311180" d="M 333.83 -219.98 
+L 333.83 -203.34 
+L 482.23 -203.34 
+L 482.23 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m67a1311180" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_86">
+    <defs>
+     <path id="m3ce6f595f3" d="M 482.23 -219.98 
+L 482.23 -203.34 
+L 494.60 -203.34 
+L 494.60 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m3ce6f595f3" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_87">
+    <defs>
+     <path id="m57c133de9a" d="M 494.60 -219.98 
+L 494.60 -203.34 
+L 519.33 -203.34 
+L 519.33 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m57c133de9a" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_88">
+    <defs>
+     <path id="me4694e8b52" d="M 519.33 -219.98 
+L 519.33 -203.34 
+L 531.70 -203.34 
+L 531.70 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#me4694e8b52" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_89">
+    <defs>
+     <path id="m566b2722af" d="M 531.70 -219.98 
+L 531.70 -203.34 
+L 581.17 -203.34 
+L 581.17 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m566b2722af" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_90">
+    <defs>
+     <path id="m9fbe782077" d="M 581.17 -219.98 
+L 581.17 -203.34 
+L 593.53 -203.34 
+L 593.53 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m9fbe782077" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_91">
+    <defs>
+     <path id="md963b2dc60" d="M 593.53 -219.98 
+L 593.53 -203.34 
+L 618.27 -203.34 
+L 618.27 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#md963b2dc60" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_92">
+    <defs>
+     <path id="m07fd225d3d" d="M 618.27 -219.98 
+L 618.27 -203.34 
+L 630.63 -203.34 
+L 630.63 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m07fd225d3d" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_93">
+    <defs>
+     <path id="m1a336d5789" d="M 630.63 -219.98 
+L 630.63 -203.34 
+L 692.47 -203.34 
+L 692.47 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m1a336d5789" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_94">
+    <defs>
+     <path id="m02bd6d33dd" d="M 692.47 -219.98 
+L 692.47 -203.34 
+L 704.83 -203.34 
+L 704.83 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m02bd6d33dd" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_95">
+    <defs>
+     <path id="m2927f426a7" d="M 704.83 -219.98 
+L 704.83 -203.34 
+L 717.20 -203.34 
+L 717.20 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#m2927f426a7" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_96">
+    <defs>
+     <path id="mf81defd987" d="M 717.20 -219.98 
+L 717.20 -203.34 
+L 729.57 -203.34 
+L 729.57 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mf81defd987" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_97">
+    <defs>
+     <path id="mee08ee0c38" d="M 729.57 -219.98 
+L 729.57 -203.34 
+L 779.04 -203.34 
+L 779.04 -219.98 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p356b1fb444)">
+     <use xlink:href="#mee08ee0c38" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 32.08 65.40 
+L 41.97 65.40 
+L 41.97 65.40 
+L 32.08 65.40 
+z
+" clip-path="url(#p356b1fb444)" style="fill: #3d4edb; opacity: 0.75"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 32.08 65.40 
+L 41.97 65.40 
+L 41.97 65.40 
+L 32.08 65.40 
+z
+" clip-path="url(#p356b1fb444)" style="fill: #c26a12"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m016f267795" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5b5f68; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m016f267795" x="37.02" y="65.40" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="30.02" y="70.00" transform="rotate(-0 30.02 70.00)">pli 1</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m016f267795" x="37.02" y="93.13" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="30.02" y="97.73" transform="rotate(-0 30.02 97.73)">pli 2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m016f267795" x="37.02" y="120.86" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="30.02" y="125.46" transform="rotate(-0 30.02 125.46)">pli 3</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m016f267795" x="37.02" y="148.59" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="30.02" y="153.19" transform="rotate(-0 30.02 153.19)">pli 4</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m016f267795" x="37.02" y="176.33" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="30.02" y="180.93" transform="rotate(-0 30.02 180.93)">pli 5</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 37.02 191.02 
+L 779.04 191.02 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #16181d" x="37.02" y="44.70" transform="rotate(-0 37.02 44.70)">validation croisée aléatoire (KFold mélangé)</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_6">
+     <path d="M 586.35 24.48 
+L 606.35 24.48 
+L 606.35 17.48 
+L 586.35 17.48 
+z
+" style="fill: #3d4edb; opacity: 0.75"/>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="614.35" y="24.48" transform="rotate(-0 614.35 24.48)">entraînement</text>
+    </g>
+    <g id="patch_7">
+     <path d="M 696.67 24.48 
+L 716.67 24.48 
+L 716.67 17.48 
+L 696.67 17.48 
+z
+" style="fill: #c26a12"/>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start" x="724.67" y="24.48" transform="rotate(-0 724.67 24.48)">validation</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_8">
+    <path d="M 37.02 359.88 
+L 779.04 359.88 
+L 779.04 219.56 
+L 37.02 219.56 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="PolyCollection_98">
+    <defs>
+     <path id="m908c5d9ea7" d="M 37.02 -162.05 
+L 37.02 -145.41 
+L 160.69 -145.41 
+L 160.69 -162.05 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p22322b6421)">
+     <use xlink:href="#m908c5d9ea7" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_99">
+    <defs>
+     <path id="md01bd768ed" d="M 160.69 -162.05 
+L 160.69 -145.41 
+L 284.36 -145.41 
+L 284.36 -162.05 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p22322b6421)">
+     <use xlink:href="#md01bd768ed" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_100">
+    <defs>
+     <path id="m0ff97521c8" d="M 37.02 -134.32 
+L 37.02 -117.68 
+L 284.36 -117.68 
+L 284.36 -134.32 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p22322b6421)">
+     <use xlink:href="#m0ff97521c8" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_101">
+    <defs>
+     <path id="m2cb8ed742e" d="M 284.36 -134.32 
+L 284.36 -117.68 
+L 408.03 -117.68 
+L 408.03 -134.32 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p22322b6421)">
+     <use xlink:href="#m2cb8ed742e" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_102">
+    <defs>
+     <path id="m057be3dc1c" d="M 37.02 -106.59 
+L 37.02 -89.95 
+L 408.03 -89.95 
+L 408.03 -106.59 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p22322b6421)">
+     <use xlink:href="#m057be3dc1c" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_103">
+    <defs>
+     <path id="m18a9f20a35" d="M 408.03 -106.59 
+L 408.03 -89.95 
+L 531.70 -89.95 
+L 531.70 -106.59 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p22322b6421)">
+     <use xlink:href="#m18a9f20a35" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_104">
+    <defs>
+     <path id="mb49a6ee9b3" d="M 37.02 -78.85 
+L 37.02 -62.22 
+L 531.70 -62.22 
+L 531.70 -78.85 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p22322b6421)">
+     <use xlink:href="#mb49a6ee9b3" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_105">
+    <defs>
+     <path id="m347653cada" d="M 531.70 -78.85 
+L 531.70 -62.22 
+L 655.37 -62.22 
+L 655.37 -78.85 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p22322b6421)">
+     <use xlink:href="#m347653cada" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="PolyCollection_106">
+    <defs>
+     <path id="m79d96327aa" d="M 37.02 -51.12 
+L 37.02 -34.48 
+L 655.37 -34.48 
+L 655.37 -51.12 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p22322b6421)">
+     <use xlink:href="#m79d96327aa" x="0" y="387.99" style="fill: #3d4edb; fill-opacity: 0.75"/>
+    </g>
+   </g>
+   <g id="PolyCollection_107">
+    <defs>
+     <path id="mb252221b43" d="M 655.37 -51.12 
+L 655.37 -34.48 
+L 779.04 -34.48 
+L 779.04 -51.12 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p22322b6421)">
+     <use xlink:href="#mb252221b43" x="0" y="387.99" style="fill: #c26a12"/>
+    </g>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="text_9">
+     <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="408.03" y="374.54" transform="rotate(-0 408.03 374.54)">temps (mois) →</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m016f267795" x="37.02" y="234.26" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="30.02" y="238.86" transform="rotate(-0 30.02 238.86)">pli 1</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m016f267795" x="37.02" y="261.99" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="30.02" y="266.59" transform="rotate(-0 30.02 266.59)">pli 2</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m016f267795" x="37.02" y="289.72" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="30.02" y="294.32" transform="rotate(-0 30.02 294.32)">pli 3</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m016f267795" x="37.02" y="317.45" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="30.02" y="322.06" transform="rotate(-0 30.02 322.06)">pli 4</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m016f267795" x="37.02" y="345.19" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #5b5f68" x="30.02" y="349.79" transform="rotate(-0 30.02 349.79)">pli 5</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 37.02 359.88 
+L 779.04 359.88 
+" style="fill: none; stroke: #5b5f68; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #16181d" x="37.02" y="213.56" transform="rotate(-0 37.02 213.56)">validation en avançant (TimeSeriesSplit)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p356b1fb444">
+   <rect x="37.02" y="50.70" width="742.01" height="140.32"/>
+  </clipPath>
+  <clipPath id="p22322b6421">
+   <rect x="37.02" y="219.56" width="742.01" height="140.32"/>
+  </clipPath>
+ </defs>
+</svg>

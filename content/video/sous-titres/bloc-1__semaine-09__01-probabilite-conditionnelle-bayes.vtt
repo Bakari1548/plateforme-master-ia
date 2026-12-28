@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.066
+Bienvenue dans la semaine neuf, consacrée aux probabilités. On commence par un
+
+2
+00:00:05.166 --> 00:00:08.975
+outil qui change la façon de penser : le théorème de Bayes.
+
+3
+00:00:09.666 --> 00:00:13.611
+Imaginez un test de dépistage. La maladie touche deux pour cent
+
+4
+00:00:13.711 --> 00:00:18.299
+de la population, le test détecte quatre-vingt-dix pour cent des malades,
+
+5
+00:00:18.399 --> 00:00:21.766
+et se trompe chez cinq pour cent des personnes saines.
+
+6
+00:00:21.866 --> 00:00:25.397
+Votre test est positif. Quelle est la probabilité que vous
+
+7
+00:00:25.497 --> 00:00:29.966
+soyez malade ? Beaucoup répondent quatre-vingt-dix pour cent. C'est faux.
+
+8
+00:00:30.633 --> 00:00:34.658
+Pensons plutôt en effectifs. Voici mille personnes.
+
+9
+00:00:34.733 --> 00:00:37.908
+Deux pour cent sont malades : vingt personnes.
+
+10
+00:00:38.000 --> 00:00:40.775
+Le test en détecte dix-huit.
+
+11
+00:00:40.866 --> 00:00:44.729
+Mais parmi les neuf cent quatre-vingts personnes saines, cinq
+
+12
+00:00:44.829 --> 00:00:48.691
+pour cent sont aussi positives : quarante-neuf faux positifs.
+
+13
+00:00:48.766 --> 00:00:52.946
+Sur soixante-sept tests positifs, seulement dix-huit sont des malades
+
+14
+00:00:53.046 --> 00:00:56.791
+: environ vingt-sept pour cent. Les faux positifs l'emportent,
+
+15
+00:00:56.891 --> 00:01:00.016
+parce que les personnes saines sont très nombreuses.
+
+16
+00:01:00.700 --> 00:01:03.532
+Le théorème de Bayes fait ce calcul en une
+
+17
+00:01:03.632 --> 00:01:07.512
+formule. Il renverse la probabilité : de l'indice sachant
+
+18
+00:01:07.612 --> 00:01:10.375
+la cause, vers la cause sachant l'indice.
+
+19
+00:01:10.466 --> 00:01:14.654
+La probabilité a priori, multipliée par la vraisemblance,
+
+20
+00:01:14.754 --> 00:01:18.491
+donne, après division, la probabilité a posteriori.
+
+21
+00:01:19.166 --> 00:01:23.292
+Enfin, chaque nouvelle donnée met à jour la croyance. Avant le
+
+22
+00:01:23.392 --> 00:01:27.791
+test, deux pour cent. Après un test positif, vingt-sept pour cent.
+
+23
+00:01:27.866 --> 00:01:31.220
+Après un second test positif, en partant de vingt-sept
+
+24
+00:01:31.320 --> 00:01:34.737
+pour cent, on arrive à quatre-vingt-sept pour cent. L'a
+
+25
+00:01:34.837 --> 00:01:38.191
+posteriori d'aujourd'hui devient l'a priori de demain.
+
+26
+00:01:38.866 --> 00:01:43.039
+À retenir : la probabilité de l'indice sachant la cause n'est pas
+
+27
+00:01:43.139 --> 00:01:47.641
+celle de la cause sachant l'indice. Place au cours ! Bonne découverte.

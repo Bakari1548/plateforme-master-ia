@@ -1,0 +1,7 @@
+Bienvenue dans le bloc 3, consacré à l'apprentissage profond. Tout commence par une brique très simple : le neurone artificiel.
+
+Un neurone calcule une combinaison linéaire de ses entrées, puis applique une fonction non linéaire. Avec la sigmoïde, c'est exactement la régression logistique du bloc 2. Mais un seul neurone ne trace qu'une frontière droite : il ne peut pas apprendre le ou exclusif.
+
+En ajoutant une couche cachée, le réseau transforme l'espace des données, et le problème devient simple. On construira ainsi un perceptron multicouche pour reconnaître des chiffres manuscrits, et l'on comptera ses paramètres.
+
+À la fin du cours, vous saurez lire la structure d'un réseau de neurones, et vous saurez ce que dit, et ne dit pas, le théorème d'approximation universelle. Bonne découverte !

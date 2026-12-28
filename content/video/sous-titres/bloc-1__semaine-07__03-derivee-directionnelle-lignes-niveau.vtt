@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.707
+Ce cours répond à la question de la semaine :
+
+2
+00:00:02.807 --> 00:00:06.575
+dans quelle direction une erreur diminue-t-elle le plus vite ?
+
+3
+00:00:07.266 --> 00:00:10.502
+Voici la fonction x carré plus trois y carré, vue
+
+4
+00:00:10.602 --> 00:00:13.566
+d'en haut, avec son gradient au point un, un.
+
+5
+00:00:13.666 --> 00:00:17.669
+On peut marcher dans n'importe quelle direction u. La pente dans
+
+6
+00:00:17.769 --> 00:00:21.516
+cette direction est le produit scalaire du gradient et de u.
+
+7
+00:00:21.600 --> 00:00:23.780
+La pente est la plus forte dans la
+
+8
+00:00:23.880 --> 00:00:27.000
+direction du gradient : six virgule trente-deux.
+
+9
+00:00:27.066 --> 00:00:30.754
+Elle est la plus négative dans la direction opposée. Pour
+
+10
+00:00:30.854 --> 00:00:34.541
+descendre le plus vite, on marche à l'opposé du gradient.
+
+11
+00:00:34.633 --> 00:00:37.940
+Et perpendiculairement au gradient, la pente est
+
+12
+00:00:38.040 --> 00:00:40.708
+nulle : on avance à altitude constante.
+
+13
+00:00:41.400 --> 00:00:45.469
+Les lignes de niveau relient les points de même altitude, comme sur
+
+14
+00:00:45.569 --> 00:00:49.825
+une carte de randonnée. Des lignes serrées signalent un terrain raide.
+
+15
+00:00:49.900 --> 00:00:53.261
+Le gradient est toujours perpendiculaire aux lignes de
+
+16
+00:00:53.361 --> 00:00:56.275
+niveau, et pointe vers les valeurs croissantes.
+
+17
+00:00:56.966 --> 00:01:01.785
+Enfin, pourquoi l'entraînement est-il parfois lent ? Voici une vallée étroite,
+
+18
+00:01:01.885 --> 00:01:05.316
+dix fois plus raide dans une direction que dans l'autre.
+
+19
+00:01:05.400 --> 00:01:09.479
+Le gradient pointe surtout vers la paroi d'en face. La descente
+
+20
+00:01:09.579 --> 00:01:13.925
+zigzague d'une paroi à l'autre, en avançant lentement vers le fond.
+
+21
+00:01:14.000 --> 00:01:16.923
+C'est une des raisons pour lesquelles on met les
+
+22
+00:01:17.023 --> 00:01:20.325
+données à la même échelle avant d'entraîner un modèle.
+
+23
+00:01:21.000 --> 00:01:25.437
+À retenir : pour faire baisser une fonction le plus vite possible, on
+
+24
+00:01:25.537 --> 00:01:29.975
+avance à l'opposé de son gradient. Place au cours ! Bonne découverte.

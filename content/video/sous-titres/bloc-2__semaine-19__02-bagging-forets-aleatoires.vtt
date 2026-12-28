@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.316
+Un arbre seul est instable. Et si
+
+2
+00:00:02.416 --> 00:00:05.025
+l'on en faisait voter des centaines ?
+
+3
+00:00:05.700 --> 00:00:09.562
+Moyenner des estimations bruitées réduit leur variance. Mais
+
+4
+00:00:09.662 --> 00:00:12.402
+si les modèles sont corrélés, une partie de
+
+5
+00:00:12.502 --> 00:00:15.375
+la variance reste, quel que soit leur nombre.
+
+6
+00:00:16.066 --> 00:00:20.186
+Le bagging tire des échantillons bootstrap, avec remise : chaque
+
+7
+00:00:20.286 --> 00:00:25.263
+arbre voit environ soixante-trois pour cent d'exemples distincts. On entraîne
+
+8
+00:00:25.363 --> 00:00:28.691
+un arbre profond sur chacun, puis on les fait voter.
+
+9
+00:00:28.766 --> 00:00:32.765
+La forêt aléatoire ajoute un second hasard : à chaque question,
+
+10
+00:00:32.865 --> 00:00:37.123
+l'arbre ne choisit que parmi quelques variables tirées au sort. Les
+
+11
+00:00:37.223 --> 00:00:40.441
+arbres sont plus variés, et leur vote est meilleur.
+
+12
+00:00:41.133 --> 00:00:43.326
+Sur les tumeurs du sein, la forêt
+
+13
+00:00:43.426 --> 00:00:47.008
+dépasse nettement l'arbre seul en validation croisée.
+
+14
+00:00:47.100 --> 00:00:50.808
+Chaque arbre laisse de côté un tiers des exemples : en les
+
+15
+00:00:50.908 --> 00:00:54.550
+faisant prédire par les arbres qui ne les ont pas vus, on
+
+16
+00:00:54.650 --> 00:01:00.000
+obtient une validation gratuite. Et ajouter des arbres ne fait jamais surapprendre.
+
+17
+00:01:00.700 --> 00:01:03.643
+À retenir : la sagesse des foules, appliquée
+
+18
+00:01:03.743 --> 00:01:06.825
+aux arbres. Place au cours ! Bonne découverte.

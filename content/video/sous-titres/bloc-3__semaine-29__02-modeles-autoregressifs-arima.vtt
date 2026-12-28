@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.750
+Prévoir une série à partir de son propre passé.
+
+2
+00:00:04.433 --> 00:00:08.798
+Un modèle autorégressif d'ordre un prévoit la valeur à partir de
+
+3
+00:00:08.898 --> 00:00:13.264
+la précédente. Sur le mil, le coefficient vaut zéro virgule neuf
+
+4
+00:00:13.364 --> 00:00:16.683
+cinq : la série est presque une marche aléatoire.
+
+5
+00:00:17.366 --> 00:00:20.799
+Le prix n'est pas stationnaire, ses variations le sont.
+
+6
+00:00:20.899 --> 00:00:24.461
+On différencie une fois, puis on lit les autocorrélations
+
+7
+00:00:24.561 --> 00:00:27.416
+simples et partielles pour choisir les ordres.
+
+8
+00:00:28.100 --> 00:00:32.421
+En prévision glissante sur trois ans, l'AR un gagne deux dixièmes,
+
+9
+00:00:32.521 --> 00:00:36.575
+les autres font moins bien que la naïve. Une leçon d'humilité.
+
+10
+00:00:37.266 --> 00:00:41.371
+À retenir : un modèle classique bien évalué vaut mieux qu'un
+
+11
+00:00:41.471 --> 00:00:45.716
+modèle complexe mal évalué. Place au cours ! Bonne découverte.

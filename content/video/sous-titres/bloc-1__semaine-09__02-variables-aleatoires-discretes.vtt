@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.221
+En IA, on manipule des quantités incertaines : un
+
+2
+00:00:03.321 --> 00:00:07.085
+nombre de clics, l'étiquette d'une image, le mot suivant.
+
+3
+00:00:07.185 --> 00:00:10.475
+Voici l'outil qui transforme le hasard en nombres.
+
+4
+00:00:11.166 --> 00:00:14.229
+On lance deux dés, et on regarde leur somme. Avant
+
+5
+00:00:14.329 --> 00:00:17.391
+le lancer, on ne connaît pas sa valeur. Chacun des
+
+6
+00:00:17.491 --> 00:00:21.566
+trente-six couples donne une somme : c'est une variable aléatoire.
+
+7
+00:00:21.666 --> 00:00:24.074
+La somme sept apparaît six fois, sur
+
+8
+00:00:24.174 --> 00:00:26.791
+une diagonale. C'est la plus fréquente.
+
+9
+00:00:27.466 --> 00:00:31.604
+La liste des probabilités de chaque valeur s'appelle la loi de la
+
+10
+00:00:31.704 --> 00:00:35.516
+variable. Pour la somme de deux dés, elle forme un triangle.
+
+11
+00:00:35.600 --> 00:00:40.299
+En cumulant ces probabilités, on obtient la fonction de répartition
+
+12
+00:00:40.399 --> 00:00:42.950
+: un escalier qui monte de zéro à un.
+
+13
+00:00:43.633 --> 00:00:47.092
+Le lien avec l'IA : un classifieur d'images ne répond
+
+14
+00:00:47.192 --> 00:00:51.458
+pas simplement chat. Il donne une probabilité pour chaque classe.
+
+15
+00:00:51.533 --> 00:00:55.039
+Chaque nombre est entre zéro et un, et leur somme vaut
+
+16
+00:00:55.139 --> 00:00:58.778
+un : c'est la loi d'une variable aléatoire. Un modèle de
+
+17
+00:00:58.878 --> 00:01:01.783
+langage fait de même, avec un mot par valeur.
+
+18
+00:01:02.466 --> 00:01:06.429
+À retenir : une variable aléatoire se décrit entièrement
+
+19
+00:01:06.529 --> 00:01:09.766
+par sa loi. Place au cours ! Bonne découverte.

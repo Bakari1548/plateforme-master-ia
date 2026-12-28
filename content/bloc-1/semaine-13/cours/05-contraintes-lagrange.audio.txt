@@ -1,0 +1,9 @@
+Ce dernier cours de la semaine traite de l'optimisation sous contrainte, avec la méthode des multiplicateurs de Lagrange.
+
+Souvent, on ne cherche pas le minimum libre d'une fonction, mais le meilleur choix qui respecte une contrainte : des probabilités qui doivent sommer à un, un budget à ne pas dépasser, des poids dont la taille est limitée.
+
+L'idée clé est géométrique. Sur la figure du cours, on cherche le point d'une droite le plus proche de l'origine. On se déplace le long de la droite vers des cercles de plus en plus petits, jusqu'au moment où la droite devient tangente à un cercle. En ce point, le gradient de la fonction et celui de la contrainte sont parallèles. Le coefficient qui les relie s'appelle le multiplicateur de Lagrange.
+
+Vous apprendrez à résoudre ce type de problème, et à interpréter le multiplicateur comme le prix de la contrainte : ce que rapporterait une unité de budget supplémentaire. Vous verrez aussi les contraintes d'inégalité, et vous découvrirez que la régression ridge n'est rien d'autre qu'une contrainte sur la taille des poids.
+
+À la fin du cours, vous saurez optimiser sous contrainte, à la main et en Python. Bonne découverte !

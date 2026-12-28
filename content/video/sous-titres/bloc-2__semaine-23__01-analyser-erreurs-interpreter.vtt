@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.725
+Un score global cache toujours des disparités.
+
+2
+00:00:04.400 --> 00:00:08.152
+District par district, le modèle classe presque au hasard
+
+3
+00:00:08.252 --> 00:00:10.991
+à Kailahun. Et il envoie près de la moitié
+
+4
+00:00:11.091 --> 00:00:14.100
+des équipes à Kambia, presque personne à Kono.
+
+5
+00:00:14.800 --> 00:00:17.858
+Le modèle trouve les pannes atypiques et manque les
+
+6
+00:00:17.958 --> 00:00:22.565
+pompes ordinaires, que rien dans l'inventaire ne distingue. L'interprétation
+
+7
+00:00:22.665 --> 00:00:26.219
+montre qu'il mémorisait les chefferies : sans les variables
+
+8
+00:00:26.319 --> 00:00:28.325
+de position, il fait un peu mieux.
+
+9
+00:00:29.000 --> 00:00:32.581
+Sur un jeu synthétique, l'eau améliorée réduit le retard de
+
+10
+00:00:32.681 --> 00:00:36.512
+croissance de trois virgule six points. La comparaison brute en
+
+11
+00:00:36.612 --> 00:00:40.880
+trouve seize : la richesse explique l'essentiel. Seul l'ajustement sur
+
+12
+00:00:40.980 --> 00:00:43.875
+ce facteur de confusion s'approche de la vérité.
+
+13
+00:00:44.566 --> 00:00:47.633
+À retenir : un bon modèle se comprend avant
+
+14
+00:00:47.733 --> 00:00:51.316
+de se déployer. Place au cours ! Bonne découverte.

@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.479
+Quelles fonctions sont de vrais noyaux, et pourquoi un
+
+2
+00:00:03.579 --> 00:00:07.325
+problème en dimension infinie a-t-il une solution simple ?
+
+3
+00:00:08.000 --> 00:00:11.167
+Un noyau est une fonction symétrique dont toutes
+
+4
+00:00:11.267 --> 00:00:14.978
+les matrices de Gram sont semi-définies positives. C'est
+
+5
+00:00:15.078 --> 00:00:18.450
+exactement un produit scalaire après un plongement.
+
+6
+00:00:18.533 --> 00:00:21.260
+On peut combiner des noyaux pour en fabriquer
+
+7
+00:00:21.360 --> 00:00:25.029
+d'autres. Mais certaines fonctions séduisantes n'en sont pas
+
+8
+00:00:25.129 --> 00:00:28.233
+: leurs matrices ont des valeurs propres négatives.
+
+9
+00:00:28.900 --> 00:00:32.081
+À un noyau, on associe un espace de fonctions : des
+
+10
+00:00:32.181 --> 00:00:36.585
+sommes de bosses centrées sur des points. Évaluer une fonction revient
+
+11
+00:00:36.685 --> 00:00:40.575
+à faire un produit scalaire, et sa norme mesure sa complexité.
+
+12
+00:00:40.666 --> 00:00:44.107
+Le théorème du représentant dit que la solution d'un
+
+13
+00:00:44.207 --> 00:00:48.260
+problème régularisé n'utilise que les bosses centrées sur les
+
+14
+00:00:48.360 --> 00:00:52.141
+exemples d'entraînement : la dimension infinie disparaît.
+
+15
+00:00:52.833 --> 00:00:56.725
+Avec une perte quadratique, la solution est explicite : c'est
+
+16
+00:00:56.825 --> 00:01:00.651
+la régression ridge à noyau. Sur des données bruitées autour
+
+17
+00:01:00.751 --> 00:01:04.708
+d'une sinusoïde, elle retrouve la courbe presque parfaitement.
+
+18
+00:01:05.400 --> 00:01:08.587
+À retenir : la dimension infinie se ramène à
+
+19
+00:01:08.687 --> 00:01:12.100
+n inconnues. Place au cours ! Bonne découverte.

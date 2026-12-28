@@ -1,0 +1,7 @@
+Cette semaine, on découvre l'idée qui a mené à tous les grands modèles de langage actuels : l'attention.
+
+Un réseau récurrent résume toute une séquence dans son dernier état, comme si on devait traduire une longue phrase après l'avoir lue une seule fois, sans pouvoir y revenir. L'attention donne au réseau le droit de regarder à nouveau chaque position : une requête est comparée à des clés, et le réseau reçoit une moyenne des valeurs, pondérée par ces ressemblances.
+
+On calculera des poids d'attention à la main, puis on mesurera la différence sur une tâche de mémoire : sans attention, un réseau récurrent reste vers vingt à quarante pour cent ; avec, il atteint cent pour cent. Et l'on regardera où il a appris à regarder.
+
+Bonne découverte !

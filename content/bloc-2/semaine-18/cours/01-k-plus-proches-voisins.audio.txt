@@ -1,0 +1,9 @@
+Cette semaine, on découvre d'autres familles de classifieurs. On commence par la plus simple de toutes : les k plus proches voisins.
+
+L'idée tient en une phrase : pour classer un nouvel exemple, on regarde les exemples d'entraînement qui lui ressemblent le plus, et l'on suit la majorité. Il n'y a rien à apprendre ; le modèle se contente de mémoriser les données.
+
+Tout repose alors sur deux choix. Le nombre de voisins, d'abord : avec un seul voisin, le modèle recopie chaque point, bruit compris ; avec beaucoup, il devient trop lisse. On le choisit par validation croisée. La distance, ensuite : si une variable s'exprime dans une grande unité, elle écrase toutes les autres. Sur les vins, standardiser fait passer l'exactitude de soixante-douze à quatre-vingt-seize pour cent.
+
+On verra aussi les limites de la méthode : des prédictions coûteuses, et le fléau de la dimension, qui rend toutes les distances semblables.
+
+À la fin du cours, vous saurez utiliser et régler les k plus proches voisins. Bonne découverte !

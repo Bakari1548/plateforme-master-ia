@@ -1,0 +1,11 @@
+Dernier cours de la semaine, et un outil très concret : le gradient numérique.
+
+Les formules de gradient écrites à la main sont une source d'erreurs fréquente : un facteur deux oublié, un signe inversé. Et une erreur de gradient ne fait pas planter le programme : le modèle apprend mal, en silence. Il faut donc un moyen de vérifier.
+
+L'idée est de revenir à la définition de la dérivée, sans passer à la limite. On calcule la fonction en deux points très proches, et on divise la différence par l'écart. On n'a besoin d'aucune formule : seulement de savoir calculer la fonction. Le développement de Taylor montre qu'il vaut mieux regarder des deux côtés du point : c'est la différence centrée, beaucoup plus précise.
+
+Mais attention, un écart trop petit est aussi une mauvaise idée. L'ordinateur ne garde qu'environ seize chiffres, et en soustrayant deux nombres presque égaux, on perd presque tous ses chiffres justes. Sur la figure du cours, l'erreur dessine un V : elle baisse quand l'écart diminue, puis remonte. Il existe un bon réglage, autour d'un cent-millième.
+
+Pour une fonction de plusieurs variables, on bouge une variable à la fois. C'est simple, mais lent : deux calculs de l'erreur par paramètre. Impossible d'entraîner un réseau d'un million de paramètres ainsi. Son vrai rôle est le contrôle de gradient : on compare la formule et le calcul numérique, et s'ils diffèrent, la formule est fausse. Vous verrez un facteur deux oublié détecté immédiatement.
+
+À la fin du cours, vous saurez estimer et vérifier n'importe quel gradient. C'est la fin de la semaine sept. Bonne découverte !

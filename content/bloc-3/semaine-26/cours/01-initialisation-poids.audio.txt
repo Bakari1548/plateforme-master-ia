@@ -1,0 +1,7 @@
+Cette semaine, on apprend à réussir un entraînement, et à le diagnostiquer quand il échoue. Premier suspect : l'initialisation des poids.
+
+On prendra un réseau de dix couches sur les chiffres manuscrits, et l'on ne changera que l'échelle des poids de départ. Trop petits, le signal s'éteint de couche en couche ; trop grands, il explose. Vous verrez même que l'initialisation par défaut de PyTorch, qui suffisait au petit réseau de la semaine dernière, laisse ce réseau profond au hasard.
+
+On retrouvera la règle qui marche : conserver la variance d'une couche à l'autre, avec l'initialisation de He pour ReLU et celle de Xavier pour tanh. Et l'on apprendra à vérifier l'échelle des activations et des gradients avant d'entraîner.
+
+À la fin du cours, vous saurez éviter le premier piège des réseaux profonds. Bonne découverte !

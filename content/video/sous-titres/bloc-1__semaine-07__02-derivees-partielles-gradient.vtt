@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.554
+L'erreur d'un modèle dépend de tous ses paramètres à la
+
+2
+00:00:03.654 --> 00:00:07.275
+fois. Ce cours montre comment mesurer l'effet de chacun.
+
+3
+00:00:07.966 --> 00:00:11.031
+Imaginez une colline. Au point un, un, quelle est
+
+4
+00:00:11.131 --> 00:00:13.743
+la pente ? La question est incomplète : la
+
+5
+00:00:13.843 --> 00:00:17.166
+pente dépend de la direction dans laquelle on marche.
+
+6
+00:00:17.266 --> 00:00:19.785
+Vers l'est, on ne fait varier que x. On
+
+7
+00:00:19.885 --> 00:00:22.941
+suit une courbe, dont la pente vaut moins deux.
+
+8
+00:00:23.033 --> 00:00:25.861
+Vers le nord, on ne fait varier que y : la
+
+9
+00:00:25.961 --> 00:00:30.183
+pente vaut moins quatre. Ce sont les deux dérivées partielles.
+
+10
+00:00:30.266 --> 00:00:34.266
+Vers le nord, on descend deux fois plus vite que vers l'est.
+
+11
+00:00:34.933 --> 00:00:38.419
+Pour les calculer, c'est facile : on dérive par rapport à
+
+12
+00:00:38.519 --> 00:00:42.508
+une variable, en traitant toutes les autres comme des constantes.
+
+13
+00:00:42.600 --> 00:00:46.439
+Le gradient rassemble toutes les dérivées partielles dans
+
+14
+00:00:46.539 --> 00:00:49.550
+un vecteur, avec une composante par variable.
+
+15
+00:00:50.233 --> 00:00:53.094
+Un vrai cas d'IA : les salaires de la semaine
+
+16
+00:00:53.194 --> 00:00:56.121
+cinq, et la droite y égale x. Les variables de
+
+17
+00:00:56.221 --> 00:00:59.608
+l'erreur sont maintenant les paramètres de la droite.
+
+18
+00:00:59.700 --> 00:01:03.735
+Le gradient vaut moins huit virgule cinq et moins trois. Les deux
+
+19
+00:01:03.835 --> 00:01:08.125
+sont négatifs : il faut augmenter la pente et l'ordonnée à l'origine.
+
+20
+00:01:08.200 --> 00:01:11.860
+On fait un pas dans la direction opposée au gradient :
+
+21
+00:01:11.960 --> 00:01:15.900
+l'erreur chute de deux virgule cinq à zéro virgule treize.
+
+22
+00:01:16.000 --> 00:01:19.463
+Et au meilleur point, le gradient est nul : on retrouve
+
+23
+00:01:19.563 --> 00:01:23.350
+exactement la droite des moindres carrés de la semaine cinq.
+
+24
+00:01:24.033 --> 00:01:27.453
+À retenir : le gradient dit comment chaque paramètre
+
+25
+00:01:27.553 --> 00:01:31.108
+influence l'erreur. Place au cours ! Bonne découverte.

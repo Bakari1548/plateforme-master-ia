@@ -1,0 +1,9 @@
+Ce cours présente les optimiseurs qui entraînent les réseaux de neurones modernes : le momentum et Adam.
+
+La descente de gradient simple a un défaut : dans une vallée allongée, elle rebondit d'un bord à l'autre et avance lentement. Le momentum s'inspire d'une bille qui roule. Il garde une vitesse, la moyenne des gradients récents. Dans la direction où la pente reste la même, l'élan s'accumule ; dans celle où elle change de sens, les poussées se compensent. Sur la figure du cours, le momentum dépasse un peu le but, mais l'atteint bien plus tôt.
+
+Vous découvrirez ensuite une autre idée : donner à chaque paramètre son propre pas, en divisant son gradient par l'ordre de grandeur de ses gradients récents. C'est le principe de RMSProp.
+
+Adam combine les deux idées, avec une petite correction au démarrage. C'est aujourd'hui l'optimiseur par défaut des réseaux de neurones, y compris des grands modèles de langage. Vous verrez pourquoi son taux d'apprentissage s'interprète comme une taille de pas, et quels sont ses réglages par défaut.
+
+À la fin du cours, vous saurez lire les formules d'Adam et choisir un optimiseur en connaissance de cause. Bonne découverte !

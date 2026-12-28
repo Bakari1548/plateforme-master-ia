@@ -1,0 +1,13 @@
+Voici la réponse à la question de la semaine : d'où viennent les fonctions de perte des modèles ?
+
+Elles ne sont pas choisies au hasard. Chaque perte est une log-vraisemblance négative, et correspond donc à une hypothèse sur la façon dont les données ont été produites.
+
+Premier exemple : la régression. Si l'on suppose que les observations sont la prédiction du modèle plus un bruit normal, alors maximiser la vraisemblance revient exactement à minimiser l'erreur quadratique moyenne. La méthode des moindres carrés est un maximum de vraisemblance.
+
+Si l'on suppose un bruit aux valeurs extrêmes plus fréquentes, on obtient l'erreur absolue, beaucoup plus robuste face aux valeurs aberrantes. Vous verrez qu'un seul revenu très élevé suffit à déplacer la moyenne, mais presque pas la médiane.
+
+Deuxième exemple : la classification. Si l'on suppose que l'étiquette suit une loi de Bernoulli, dont la probabilité est donnée par une sigmoïde, on obtient l'entropie croisée binaire, la perte de la régression logistique. Sur la figure du cours, cette perte reste petite quand le modèle a raison avec confiance, mais explose quand il se trompe avec confiance.
+
+Enfin, vous entraînerez une vraie régression logistique en écrivant seulement sa vraisemblance, et vous retrouverez exactement le résultat de scikit-learn.
+
+À la fin du cours, vous saurez quelle perte choisir, et pourquoi. Bonne découverte !

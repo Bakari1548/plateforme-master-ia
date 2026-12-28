@@ -1,0 +1,7 @@
+Cette semaine, on travaille sur des données qui ont un ordre : les séries temporelles, puis les textes. On commence par une série bien réelle, le prix du mil au marché de Kaolack, mois après mois depuis deux mille sept.
+
+On décrira sa tendance, sa saison, avec la période de soudure, et sa forte persistance. Puis on posera la règle d'or : on ne valide jamais avec des données du futur. On verra pourquoi une validation croisée ordinaire est trop optimiste, et comment valider en avançant dans le temps.
+
+Surtout, on construira des références simples. La prévision naïve, qui répète le dernier prix, est étonnamment difficile à battre : tout modèle devra faire mieux qu'elle.
+
+À la fin du cours, vous saurez évaluer honnêtement une prévision. Bonne découverte !

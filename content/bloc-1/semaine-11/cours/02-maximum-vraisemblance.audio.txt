@@ -1,0 +1,9 @@
+Ce cours présente la méthode d'estimation la plus utilisée en apprentissage automatique : le maximum de vraisemblance.
+
+L'idée est très intuitive. Une publicité est montrée à vingt personnes, et sept cliquent. Quelle probabilité de clic explique le mieux ce résultat ? Pour chaque valeur possible, on calcule la probabilité d'avoir observé exactement ces données. Cette fonction s'appelle la vraisemblance, et on choisit la valeur qui la rend la plus grande : celle sous laquelle ce qu'on a vu était le plus probable. Ici, on trouve sept sur vingt, la fréquence observée.
+
+En pratique, on maximise le logarithme de la vraisemblance. Sur la figure du cours, les deux courbes ont leur sommet au même endroit, mais le logarithme transforme les produits en sommes, et évite que l'ordinateur arrondisse à zéro le produit de milliers de petites probabilités.
+
+Vous calculerez ensuite le maximum de vraisemblance pour les lois que vous connaissez : Bernoulli, Poisson, la loi exponentielle et la loi normale. Et vous verrez comment le calculer numériquement, quand il n'y a pas de formule : on minimise la log-vraisemblance négative avec un optimiseur. C'est exactement ce que fait l'entraînement d'un modèle.
+
+À la fin du cours, vous saurez estimer les paramètres d'une loi à partir de données, à la main et en Python. Bonne découverte !

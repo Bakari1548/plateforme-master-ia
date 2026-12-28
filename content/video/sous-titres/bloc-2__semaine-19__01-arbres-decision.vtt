@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.882
+Une suite de questions simples pour décider : voici l'arbre
+
+2
+00:00:03.982 --> 00:00:08.000
+de décision, brique de base des meilleurs modèles tabulaires.
+
+3
+00:00:08.666 --> 00:00:11.833
+Un arbre pose une question sur une variable : les
+
+4
+00:00:11.933 --> 00:00:15.833
+concavités de la tumeur dépassent-elles tel seuil ? Selon la
+
+5
+00:00:15.933 --> 00:00:18.566
+réponse, on descend à gauche ou à droite.
+
+6
+00:00:18.666 --> 00:00:22.679
+Après une deuxième question, on arrive à une feuille, qui prédit
+
+7
+00:00:22.779 --> 00:00:28.013
+la classe majoritaire de ses exemples d'entraînement. Trois questions suffisent ici
+
+8
+00:00:28.113 --> 00:00:30.841
+à bien classer plus de neuf tumeurs sur dix.
+
+9
+00:00:31.533 --> 00:00:35.791
+Pour choisir chaque question, l'arbre essaie toutes les variables et tous
+
+10
+00:00:35.891 --> 00:00:39.134
+les seuils, et garde celle qui rend les deux groupes les
+
+11
+00:00:39.234 --> 00:00:42.358
+plus purs. On mesure l'impureté avec l'indice de Gini.
+
+12
+00:00:42.433 --> 00:00:46.034
+À la racine, la question sur les concavités fait passer
+
+13
+00:00:46.134 --> 00:00:50.609
+l'impureté de zéro virgule quarante-sept à zéro virgule quatorze, en
+
+14
+00:00:50.709 --> 00:00:54.108
+moyenne pondérée. C'est le plus grand gain possible.
+
+15
+00:00:54.800 --> 00:00:59.845
+Sans limite, l'arbre découpe jusqu'à classer parfaitement l'entraînement, et
+
+16
+00:00:59.945 --> 00:01:03.975
+il surapprend. On règle sa profondeur par validation croisée.
+
+17
+00:01:04.066 --> 00:01:07.687
+Surtout, un arbre est instable : changez quelques données,
+
+18
+00:01:07.787 --> 00:01:11.472
+et toute sa structure peut changer. Les méthodes d'ensemble
+
+19
+00:01:11.572 --> 00:01:14.616
+des cours suivants corrigent justement ce défaut.
+
+20
+00:01:15.300 --> 00:01:18.823
+À retenir : un modèle lisible, la brique des forêts
+
+21
+00:01:18.923 --> 00:01:22.375
+et du boosting. Place au cours ! Bonne découverte.

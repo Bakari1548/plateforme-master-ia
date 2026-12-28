@@ -1,0 +1,7 @@
+Plus de données est le meilleur remède au surapprentissage, mais étiqueter coûte cher. L'augmentation de données en fabrique gratuitement.
+
+L'idée : à chaque époque, on montre au modèle des variantes plausibles de ses images, un peu décalées, un peu tournées, qui gardent leur étiquette. On verra quelles transformations sont permises selon la tâche, et lesquelles sont interdites : un six retourné devient un neuf.
+
+On mesurera l'effet sur un réseau convolutif entraîné avec seulement cinq cents images. Le résultat est net : quatre points de gagnés sur le test, et une robustesse transformée face aux images décalées.
+
+À la fin du cours, vous saurez augmenter vos données en PyTorch, et vérifier que vos transformations ont du sens. Bonne découverte !

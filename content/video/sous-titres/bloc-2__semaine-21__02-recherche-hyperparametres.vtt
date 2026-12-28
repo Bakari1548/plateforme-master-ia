@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.880
+Taux d'apprentissage, taille des arbres, régularisation :
+
+2
+00:00:03.980 --> 00:00:06.325
+comment trouver les bons réglages ?
+
+3
+00:00:07.000 --> 00:00:10.448
+Avec neuf essais, une grille n'essaie que trois valeurs
+
+4
+00:00:10.548 --> 00:00:13.996
+de chaque hyperparamètre. Le hasard en essaie neuf. Or,
+
+5
+00:00:14.096 --> 00:00:18.125
+souvent, un ou deux hyperparamètres seulement comptent vraiment.
+
+6
+00:00:18.800 --> 00:00:23.170
+Sur les annonces de location, vingt-sept essais suffisent. Le réglage
+
+7
+00:00:23.270 --> 00:00:27.511
+fait gagner environ neuf pour cent. Grille, hasard, ou optimisation
+
+8
+00:00:27.611 --> 00:00:31.398
+bayésienne avec Optuna : les écarts entre méthodes sont plus
+
+9
+00:00:31.498 --> 00:00:33.925
+petits que le bruit d'un pli à l'autre.
+
+10
+00:00:34.600 --> 00:00:39.423
+Attention : choisir le meilleur parmi beaucoup d'essais, c'est aussi choisir
+
+11
+00:00:39.523 --> 00:00:44.411
+le plus chanceux. La validation croisée imbriquée estime honnêtement toute la
+
+12
+00:00:44.511 --> 00:00:47.650
+procédure. Et on ne règle jamais rien sur le test.
+
+13
+00:00:48.333 --> 00:00:51.540
+À retenir : régler, oui, mais avec un budget et
+
+14
+00:00:51.640 --> 00:00:55.058
+sans se mentir. Place au cours ! Bonne découverte.

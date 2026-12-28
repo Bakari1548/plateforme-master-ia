@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.750
+Lire une séquence pas à pas, en gardant une mémoire.
+
+2
+00:00:04.433 --> 00:00:08.300
+Un réseau récurrent applique le même bloc à chaque pas de
+
+3
+00:00:08.400 --> 00:00:12.058
+la séquence. Son état caché résume ce qu'il a déjà lu.
+
+4
+00:00:12.733 --> 00:00:16.510
+Le gradient qui remonte au premier pas s'évanouit dans
+
+5
+00:00:16.610 --> 00:00:19.597
+un RNN simple. Les portes du LSTM, avec une
+
+6
+00:00:19.697 --> 00:00:23.258
+porte d'oubli bien initialisée, le laissent passer.
+
+7
+00:00:23.933 --> 00:00:28.186
+Sur le prix du mil, un LSTM sans précaution surapprend. Avec
+
+8
+00:00:28.286 --> 00:00:32.758
+l'arrêt précoce, il rejoint la prévision naïve, sans la battre.
+
+9
+00:00:33.433 --> 00:00:36.954
+À retenir : les récurrents gardent la mémoire, mais ils
+
+10
+00:00:37.054 --> 00:00:40.708
+ont besoin de données. Place au cours ! Bonne découverte.

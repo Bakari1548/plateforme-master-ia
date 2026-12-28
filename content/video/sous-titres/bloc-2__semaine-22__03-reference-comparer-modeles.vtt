@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.825
+Un score n'a de sens que comparé à quelque chose.
+
+2
+00:00:04.500 --> 00:00:08.012
+Avant tout modèle, deux références : visiter au hasard, et
+
+3
+00:00:08.112 --> 00:00:11.998
+la règle qu'un responsable appliquerait à la main, commencer par
+
+4
+00:00:12.098 --> 00:00:15.300
+les districts où les pannes sont les plus fréquentes.
+
+5
+00:00:16.000 --> 00:00:19.589
+En validation aléatoire, la forêt l'emporte nettement. Par
+
+6
+00:00:19.689 --> 00:00:22.705
+chefferie, le schéma qui imite l'usage, les trois
+
+7
+00:00:22.805 --> 00:00:25.822
+modèles se valent. La forêt mémorisait les pannes
+
+8
+00:00:25.922 --> 00:00:29.575
+des villages voisins, inutiles dans une chefferie nouvelle.
+
+9
+00:00:30.266 --> 00:00:34.144
+Testé sur d'autres relevés, le modèle reste utile en 2020, mais
+
+10
+00:00:34.244 --> 00:00:38.815
+pas sur un relevé ancien, d'une autre organisation. À performances égales,
+
+11
+00:00:38.915 --> 00:00:42.793
+on choisit le modèle le plus simple : la régression logistique,
+
+12
+00:00:42.893 --> 00:00:46.391
+qui trouve une fois et demie plus de pannes qu'au hasard.
+
+13
+00:00:47.066 --> 00:00:49.846
+À retenir : le meilleur modèle dépend de
+
+14
+00:00:49.946 --> 00:00:52.941
+l'usage. Place au cours ! Bonne découverte.

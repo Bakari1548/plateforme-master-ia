@@ -1,0 +1,9 @@
+Et si les classes ne sont pas séparables par une droite ? Ce dernier cours de la semaine présente l'une des idées les plus élégantes de l'apprentissage automatique : l'astuce du noyau.
+
+Premier constat : en ajoutant des dimensions bien choisies, des classes enchevêtrées peuvent devenir séparables. Deux cercles concentriques, par exemple, se séparent par un plan dès qu'on ajoute la distance au centre.
+
+Deuxième constat : la SVM n'a besoin que de produits scalaires entre les points. Un noyau calcule directement ces produits scalaires dans un espace plus grand, sans jamais le construire. Le noyau gaussien travaille même dans un espace de dimension infinie, pour le prix d'une simple exponentielle.
+
+On verra comment régler ses deux paramètres, gamma et C, pour éviter le surapprentissage, et pourquoi un noyau n'est pas toujours utile.
+
+À la fin du cours, vous saurez traiter des frontières non linéaires avec une SVM. Bonne découverte !

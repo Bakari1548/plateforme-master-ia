@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.765
+Sur des données réelles, l'exploration révèle ce que les données
+
+2
+00:00:03.865 --> 00:00:06.725
+peuvent dire, et ce qu'elles ne peuvent pas dire.
+
+3
+00:00:07.400 --> 00:00:10.296
+Première méthode : entraîner un petit modèle sur
+
+4
+00:00:10.396 --> 00:00:13.916
+chaque colonne seule. Certaines prédisent la panne presque
+
+5
+00:00:14.016 --> 00:00:16.725
+parfaitement. C'est trop beau pour être vrai.
+
+6
+00:00:17.400 --> 00:00:21.574
+Le mécanisme : l'enquêteur ne demande comment l'eau est payée que si le
+
+7
+00:00:21.674 --> 00:00:26.029
+point fonctionne. Quand la réponse manque, le point est en panne presque à
+
+8
+00:00:26.129 --> 00:00:30.123
+coup sûr. La fuite se cache dans les valeurs manquantes. La règle de
+
+9
+00:00:30.223 --> 00:00:33.675
+tri : on garde ce que l'inventaire connaît avant la visite.
+
+10
+00:00:34.366 --> 00:00:38.875
+Un fichier complémentaire se vérifie avant d'être joint. Celui-ci compte
+
+11
+00:00:38.975 --> 00:00:42.972
+deux tiers de doublons, contient la cible agrégée par chefferie,
+
+12
+00:00:43.072 --> 00:00:45.916
+et vient d'une autre base. On ne le joint pas.
+
+13
+00:00:46.600 --> 00:00:50.287
+À retenir : explorer, c'est d'abord savoir ce qu'on n'a
+
+14
+00:00:50.387 --> 00:00:54.350
+pas le droit d'utiliser. Place au cours ! Bonne découverte.

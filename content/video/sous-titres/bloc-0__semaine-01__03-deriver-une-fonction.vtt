@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.206
+Bienvenue dans ce rappel sur la dérivée, l'outil
+
+2
+00:00:03.306 --> 00:00:06.375
+le plus utilisé pour entraîner un modèle d'IA.
+
+3
+00:00:07.066 --> 00:00:11.001
+Une dérivée mesure une pente. Imaginez que vous marchez le long
+
+4
+00:00:11.101 --> 00:00:14.267
+de cette courbe : à chaque endroit, la pente dit si
+
+5
+00:00:14.367 --> 00:00:17.341
+le chemin monte ou descend, et à quelle vitesse.
+
+6
+00:00:17.433 --> 00:00:21.883
+Ici, la pente est négative : ça descend. Puis elle s'adoucit…
+
+7
+00:00:21.966 --> 00:00:24.831
+jusqu'à zéro, au fond du creux : un endroit
+
+8
+00:00:24.931 --> 00:00:28.141
+plat. Ensuite, elle devient positive : ça monte.
+
+9
+00:00:28.233 --> 00:00:30.986
+Retenez cette image : une pente nulle
+
+10
+00:00:31.086 --> 00:00:33.608
+signale un minimum, ou un maximum.
+
+11
+00:00:34.300 --> 00:00:38.581
+C'est exactement ce dont l'IA a besoin. Un modèle commet une erreur,
+
+12
+00:00:38.681 --> 00:00:42.254
+et on veut la rendre la plus petite possible : on cherche
+
+13
+00:00:42.354 --> 00:00:46.250
+le fond du creux. La dérivée indique dans quel sens descendre.
+
+14
+00:00:46.933 --> 00:00:50.060
+Côté calcul, le cours vous redonne le tableau
+
+15
+00:00:50.160 --> 00:00:55.008
+des dérivées usuelles : puissances, exponentielle, logarithme, sinus.
+
+16
+00:00:55.100 --> 00:00:59.850
+Puis la règle du produit, appliquée pas à pas, et vérifiée en Python.
+
+17
+00:01:00.533 --> 00:01:03.786
+À retenir : une dérivée est une pente, et un modèle
+
+18
+00:01:03.886 --> 00:01:07.797
+apprend en descendant la pente de son erreur. Place au cours,
+
+19
+00:01:07.897 --> 00:01:11.808
+en commençant par les questions de rappel. Bonne découverte !

@@ -1,0 +1,13 @@
+Dernier cours de la semaine, et son objectif central : vérifier ses calculs par simulation. C'est la méthode de Monte-Carlo, du nom du célèbre casino.
+
+L'idée est très simple. Une probabilité, c'est la fréquence d'un événement quand on répète l'expérience très souvent. Alors, pour l'estimer, on fait répéter l'expérience à l'ordinateur des milliers ou des millions de fois, et on compte.
+
+Premier exemple, presque magique : estimer le nombre pi en lançant des fléchettes au hasard dans un carré, et en comptant celles qui tombent dans un quart de disque. Sur la figure du cours, l'estimation oscille d'abord beaucoup, puis se resserre autour de pi.
+
+Mais une estimation sans marge d'erreur ne vaut pas grand-chose. Vous apprendrez à calculer cette marge, et vous découvrirez la règle qui gouverne la méthode : pour gagner un chiffre exact, il faut cent fois plus de tirages.
+
+Ensuite, la simulation sert à se convaincre d'un résultat surprenant. Dans un groupe de vingt-trois personnes, il y a plus d'une chance sur deux que deux d'entre elles aient le même anniversaire. Et elle sert à remplacer un calcul difficile, comme le nombre moyen de lancers nécessaires pour voir toutes les faces d'un dé.
+
+En IA, la méthode de Monte-Carlo est partout : en apprentissage par renforcement, pour mesurer l'incertitude d'un réseau, ou en apprentissage bayésien.
+
+À la fin du cours, vous saurez estimer n'importe quelle probabilité par simulation, avec sa marge. C'est la fin de la semaine neuf. Bonne découverte !

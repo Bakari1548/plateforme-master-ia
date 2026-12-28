@@ -1,0 +1,7 @@
+Dernière semaine du bloc : le mini-projet. Il s'agit de reconnaître l'intention d'une demande bancaire écrite en wolof, parmi soixante-dix-sept, avec le jeu de données WolBanking77, construit avec des linguistes de Dakar.
+
+Ce cours vous apprend à faire d'un projet quelque chose de vérifiable et de réutilisable : un dépôt propre, des chiffres produits par le code, des références, plusieurs graines, une fiche de modèle et une fiche de données.
+
+Vous verrez aussi des résultats qui surprennent : avec quatre mille phrases, une simple régression logistique sur des morceaux de caractères bat un petit Transformer entraîné de zéro. Et le wolof reste plus difficile que le français, avec les mêmes phrases. Savoir le dire, c'est déjà faire de la science.
+
+Bonne découverte !

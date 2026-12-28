@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="933.84pt" height="329.04pt" viewBox="0 0 933.84 329.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 329.04 
+L 933.84 329.04 
+L 933.84 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 26.00 206.17 
+L 101.36 206.17 
+Q 107.97 206.17 107.97 196.25 
+L 107.97 122.86 
+Q 107.97 112.94 101.36 112.94 
+L 26.00 112.94 
+Q 19.39 112.94 19.39 122.86 
+L 19.39 196.25 
+Q 19.39 206.17 26.00 206.17 
+z
+" clip-path="url(#p8e8b367924)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 211.09 206.17 
+L 286.45 206.17 
+Q 293.06 206.17 293.06 196.25 
+L 293.06 122.86 
+Q 293.06 112.94 286.45 112.94 
+L 211.09 112.94 
+Q 204.48 112.94 204.48 122.86 
+L 204.48 196.25 
+Q 204.48 206.17 211.09 206.17 
+z
+" clip-path="url(#p8e8b367924)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 363.13 206.17 
+L 438.49 206.17 
+Q 445.10 206.17 445.10 196.25 
+L 445.10 122.86 
+Q 445.10 112.94 438.49 112.94 
+L 363.13 112.94 
+Q 356.52 112.94 356.52 122.86 
+L 356.52 196.25 
+Q 356.52 206.17 363.13 206.17 
+z
+" clip-path="url(#p8e8b367924)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 515.17 206.17 
+L 590.53 206.17 
+Q 597.14 206.17 597.14 196.25 
+L 597.14 122.86 
+Q 597.14 112.94 590.53 112.94 
+L 515.17 112.94 
+Q 508.56 112.94 508.56 122.86 
+L 508.56 196.25 
+Q 508.56 206.17 515.17 206.17 
+z
+" clip-path="url(#p8e8b367924)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 667.21 206.17 
+L 742.57 206.17 
+Q 749.18 206.17 749.18 196.25 
+L 749.18 122.86 
+Q 749.18 112.94 742.57 112.94 
+L 667.21 112.94 
+Q 660.60 112.94 660.60 122.86 
+L 660.60 196.25 
+Q 660.60 206.17 667.21 206.17 
+z
+" clip-path="url(#p8e8b367924)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(46.88 156.90)">cellule</text>
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(51.85 170.21)">RNN</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 79.60 110.05 
+Q 63.68 60.97 48.31 108.34 
+" style="fill: none; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 51.76 104.84 
+L 48.31 108.34 
+L 47.58 103.48 
+z
+" style="fill: #3d4edb; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3d4edb" x="63.68" y="45.51" transform="rotate(-0 63.68 45.51)">état h</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 63.68 271.61 
+Q 63.68 239.89 63.68 209.85 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 61.48 214.25 
+L 63.68 209.85 
+L 65.88 214.25 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="63.68" y="293.44" transform="rotate(-0 63.68 293.44)">x_t</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 26px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="159.53" y="169.01" transform="rotate(-0 159.53 169.01)">=</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="248.77" y="163.56" transform="rotate(-0 248.77 163.56)">cellule</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 248.77 271.61 
+Q 248.77 239.89 248.77 209.85 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 246.57 214.25 
+L 248.77 209.85 
+L 250.97 214.25 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="248.77" y="293.44" transform="rotate(-0 248.77 293.44)">x1</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 184.67 159.56 
+Q 193.57 159.56 200.69 159.56 
+" style="fill: none; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 196.29 157.36 
+L 200.69 159.56 
+L 196.29 161.76 
+z
+" style="fill: #3d4edb; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3d4edb" x="193.90" y="147.66" transform="rotate(-0 193.90 147.66)">h0</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="400.81" y="163.56" transform="rotate(-0 400.81 163.56)">cellule</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 400.81 271.61 
+Q 400.81 239.89 400.81 209.85 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 398.61 214.25 
+L 400.81 209.85 
+L 403.01 214.25 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="400.81" y="293.44" transform="rotate(-0 400.81 293.44)">x2</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 295.06 159.56 
+Q 324.79 159.56 352.73 159.56 
+" style="fill: none; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 348.33 157.36 
+L 352.73 159.56 
+L 348.33 161.76 
+z
+" style="fill: #3d4edb; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3d4edb" x="338.01" y="147.66" transform="rotate(-0 338.01 147.66)">h1</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="552.85" y="163.56" transform="rotate(-0 552.85 163.56)">cellule</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 552.85 271.61 
+Q 552.85 239.89 552.85 209.85 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 550.65 214.25 
+L 552.85 209.85 
+L 555.05 214.25 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="552.85" y="293.44" transform="rotate(-0 552.85 293.44)">x3</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 447.10 159.56 
+Q 476.83 159.56 504.77 159.56 
+" style="fill: none; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 500.37 157.36 
+L 504.77 159.56 
+L 500.37 161.76 
+z
+" style="fill: #3d4edb; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3d4edb" x="490.05" y="147.66" transform="rotate(-0 490.05 147.66)">h2</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="704.89" y="163.56" transform="rotate(-0 704.89 163.56)">cellule</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 704.89 271.61 
+Q 704.89 239.89 704.89 209.85 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 702.69 214.25 
+L 704.89 209.85 
+L 707.09 214.25 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #16181d" x="704.89" y="293.44" transform="rotate(-0 704.89 293.44)">x4</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 599.14 159.56 
+Q 628.87 159.56 656.81 159.56 
+" style="fill: none; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 652.41 157.36 
+L 656.81 159.56 
+L 652.41 161.76 
+z
+" style="fill: #3d4edb; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3d4edb" x="642.09" y="147.66" transform="rotate(-0 642.09 147.66)">h3</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 751.18 159.56 
+Q 771.66 159.56 790.34 159.56 
+" style="fill: none; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 785.94 157.36 
+L 790.34 159.56 
+L 785.94 161.76 
+z
+" style="fill: #3d4edb; stroke: #3d4edb; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f7a4d" x="800.74" y="163.38" transform="rotate(-0 800.74 163.38)">h4 → prédiction</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5b5f68" x="202.50" y="45.51" transform="rotate(-0 202.50 45.51)">mêmes poids W_x, W_h, b à chaque pas</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8e8b367924">
+   <rect x="10.8" y="10.8" width="912.24" height="307.44"/>
+  </clipPath>
+ </defs>
+</svg>

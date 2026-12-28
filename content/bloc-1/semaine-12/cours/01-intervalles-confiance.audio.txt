@@ -1,0 +1,9 @@
+Ce cours ouvre la semaine douze, consacrée à une question essentielle : un résultat est-il significatif, ou dû au hasard ?
+
+On commence par les intervalles de confiance. Quand vous mesurez une moyenne sur un échantillon, vous obtenez un nombre, mais avec un autre échantillon vous auriez obtenu un autre nombre. Une estimation sans marge d'erreur ne dit donc pas grand-chose. Vous apprendrez à calculer l'erreur standard, l'écart-type divisé par la racine de n, puis l'intervalle à quatre-vingt-quinze pour cent : la moyenne, plus ou moins un virgule quatre-vingt-seize erreur standard.
+
+Le point le plus délicat est l'interprétation. La figure du cours montre cent intervalles, calculés sur cent échantillons : la plupart contiennent la vraie moyenne, quelques-uns la manquent. Quatre-vingt-quinze pour cent décrit la méthode, pas un intervalle particulier.
+
+Vous verrez aussi pourquoi il faut quatre fois plus de données pour diviser la marge par deux, comment la loi de Student corrige les petits échantillons, et comment construire l'intervalle d'une proportion, par exemple la précision d'un modèle.
+
+À la fin du cours, vous saurez dire si deux scores sont vraiment différents. Bonne découverte !

@@ -1,0 +1,7 @@
+Le taux d'apprentissage est l'hyperparamètre le plus important d'un réseau de neurones. Ce cours vous apprend à le choisir, et à le faire varier pendant l'entraînement.
+
+On commencera par le test de plage : en moins d'une époque, on augmente le taux pas après pas et l'on repère la zone où la perte baisse le plus vite, loin de celle où elle explose.
+
+Puis on verra les planifications : en paliers, en cosinus, avec un échauffement au début, comme pour les Transformers. On les comparera honnêtement, sur plusieurs graines, et vous verrez que sur un petit problème, elles changent très peu le résultat. On finira par le choix de l'optimiseur : SGD avec momentum, Adam et AdamW.
+
+À la fin du cours, vous saurez régler le taux d'apprentissage sans tâtonner. Bonne découverte !

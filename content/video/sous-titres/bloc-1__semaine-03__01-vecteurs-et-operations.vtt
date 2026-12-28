@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.688
+Bienvenue dans le bloc un, consacré à l'algèbre linéaire. On commence
+
+2
+00:00:04.788 --> 00:00:07.950
+par l'objet de base de toute l'IA : le vecteur.
+
+3
+00:00:08.633 --> 00:00:12.070
+Pour un modèle d'IA, tout est vecteur. Un client, décrit
+
+4
+00:00:12.170 --> 00:00:14.912
+par son âge, son revenu et ses achats : trois
+
+5
+00:00:15.012 --> 00:00:19.270
+nombres. Une petite image : sept cent quatre-vingt-quatre nombres. Et
+
+6
+00:00:19.370 --> 00:00:22.933
+même un mot, représenté par quelques centaines de nombres.
+
+7
+00:00:23.633 --> 00:00:28.808
+Première opération : additionner deux vecteurs. Voici u, et voici v.
+
+8
+00:00:28.900 --> 00:00:31.681
+Pour les additionner, on les met bout à bout :
+
+9
+00:00:31.781 --> 00:00:34.375
+la somme va de l'origine au bout du second.
+
+10
+00:00:34.466 --> 00:00:37.827
+C'est la diagonale du parallélogramme. Et par le
+
+11
+00:00:37.927 --> 00:00:41.216
+calcul, tout se fait composante par composante.
+
+12
+00:00:41.900 --> 00:00:46.300
+Deuxième opération : multiplier un vecteur par un nombre.
+
+13
+00:00:46.400 --> 00:00:50.418
+On allonge la flèche, on la raccourcit, ou on la retourne si
+
+14
+00:00:50.518 --> 00:00:54.675
+le nombre est négatif. Elle reste toujours sur la même droite.
+
+15
+00:00:54.766 --> 00:00:59.943
+Ces deux opérations, avec leurs règles de calcul habituelles, définissent
+
+16
+00:01:00.043 --> 00:01:03.341
+un espace vectoriel : le cadre de tout le bloc.
+
+17
+00:01:04.033 --> 00:01:07.287
+À retenir : on additionne des vecteurs bout à bout,
+
+18
+00:01:07.387 --> 00:01:10.444
+et on les multiplie par un nombre en restant sur
+
+19
+00:01:10.544 --> 00:01:13.733
+la même droite. Place au cours ! Bonne découverte.

@@ -1,0 +1,45 @@
+{
+  "bloc": 3,
+  "numero": 27,
+  "titre": "Réseaux convolutifs",
+  "objectif": "Traiter des images avec des réseaux convolutifs : calculer une convolution, assembler convolutions, pooling et couches denses, comprendre les grandes architectures de LeNet à ResNet et les connexions résiduelles, et rendre un modèle plus exact et plus robuste par l’augmentation de données.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "Stanford CS231n — Convolutional Neural Networks for Visual Recognition : notes sur les couches convolutives et les architectures",
+      "url": "https://cs231n.github.io/convolutional-networks/",
+      "type": "COURSE",
+      "langue": "en"
+    },
+    {
+      "titre": "LeCun, Bottou, Bengio et Haffner — Gradient-Based Learning Applied to Document Recognition (Proceedings of the IEEE, 1998) : LeNet-5",
+      "url": "https://doi.org/10.1109/5.726791",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "He, Zhang, Ren et Sun — Deep Residual Learning for Image Recognition (CVPR 2016) : ResNet",
+      "url": "https://arxiv.org/abs/1512.03385",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Dumoulin et Visin — A guide to convolution arithmetic for deep learning : tailles de sortie, remplissage et pas, avec schémas",
+      "url": "https://arxiv.org/abs/1603.07285",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "PyTorch — torchvision.transforms v2 : transformations et augmentation de données",
+      "url": "https://docs.pytorch.org/vision/stable/transforms.html",
+      "type": "TOOL",
+      "langue": "en"
+    },
+    {
+      "titre": "Zhang, Lipton, Li et Smola — Dive into Deep Learning, chapitres 7 et 8 (réseaux convolutifs et architectures modernes), en accès libre",
+      "url": "https://d2l.ai/chapter_convolutional-neural-networks/index.html",
+      "type": "BOOK",
+      "langue": "en"
+    }
+  ]
+}

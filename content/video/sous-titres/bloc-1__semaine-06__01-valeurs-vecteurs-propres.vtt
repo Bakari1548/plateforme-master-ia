@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.239
+Bienvenue dans la semaine six. On commence par une idée qui révèle
+
+2
+00:00:04.339 --> 00:00:08.250
+ce qu'une matrice a de plus important : les vecteurs propres.
+
+3
+00:00:08.933 --> 00:00:12.460
+Une matrice transforme le plan. Prenons des vecteurs
+
+4
+00:00:12.560 --> 00:00:16.158
+disposés en cercle, et appliquons-leur cette matrice.
+
+5
+00:00:16.233 --> 00:00:19.238
+La plupart changent de direction. Mais ceux des
+
+6
+00:00:19.338 --> 00:00:22.608
+deux droites en pointillés restent sur leur droite.
+
+7
+00:00:22.700 --> 00:00:26.142
+Ce sont les vecteurs propres : la matrice se contente
+
+8
+00:00:26.242 --> 00:00:30.018
+de les étirer. Le facteur d'étirement est la valeur propre
+
+9
+00:00:30.118 --> 00:00:32.625
+: trois sur une droite, un sur l'autre.
+
+10
+00:00:33.300 --> 00:00:37.242
+Pour les trouver, on cherche les nombres lambda pour lesquels A
+
+11
+00:00:37.342 --> 00:00:40.900
+moins lambda I écrase l'espace : son déterminant est nul.
+
+12
+00:00:41.000 --> 00:00:45.475
+Pour une matrice deux par deux, c'est une équation du second degré.
+
+13
+00:00:45.566 --> 00:00:49.388
+Deux raccourcis pour vérifier : la somme des valeurs propres
+
+14
+00:00:49.488 --> 00:00:52.591
+est la trace, et leur produit est le déterminant.
+
+15
+00:00:53.266 --> 00:00:56.363
+Attention : une rotation fait tourner tous les
+
+16
+00:00:56.463 --> 00:00:59.491
+vecteurs. Elle n'a aucun vecteur propre réel.
+
+17
+00:01:00.166 --> 00:01:04.023
+À retenir : les vecteurs propres sont les directions qu'une
+
+18
+00:01:04.123 --> 00:01:08.316
+matrice se contente d'étirer. Place au cours ! Bonne découverte.

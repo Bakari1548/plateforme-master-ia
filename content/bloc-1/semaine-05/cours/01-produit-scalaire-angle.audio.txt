@@ -1,0 +1,9 @@
+Bienvenue dans la semaine cinq. On commence par l'opération sans doute la plus répétée en intelligence artificielle : le produit scalaire.
+
+Le calcul est simple. On multiplie les composantes de deux vecteurs deux à deux, puis on additionne. Le résultat est un seul nombre. Et le produit scalaire d'un vecteur avec lui-même donne le carré de sa longueur.
+
+Mais ce nombre a aussi un sens géométrique. Il est égal au produit des deux longueurs, multiplié par le cosinus de l'angle qui sépare les vecteurs. Son signe dit donc s'ils vont dans le même sens. Sur la figure du cours, trois panneaux : un angle aigu, le produit est positif ; un angle droit, il est nul ; un angle obtus, il est négatif. Retenez surtout ceci : deux vecteurs sont perpendiculaires exactement quand leur produit scalaire vaut zéro.
+
+En isolant le cosinus, on calcule l'angle entre deux vecteurs. Et en IA, on s'en sert pour comparer des objets : c'est la similarité cosinus. Elle oublie les longueurs et ne garde que la direction. Deux mots, deux documents ou deux clients qui pointent dans la même direction se ressemblent, même si l'un est plus long que l'autre. Dans l'exemple du cours, roi et reine ont une similarité proche de un, roi et banane beaucoup moins.
+
+Enfin, vous verrez qu'un neurone artificiel calcule justement un produit scalaire entre ses poids et ses entrées. À la fin du cours, vous saurez calculer un produit scalaire, un angle, et une similarité cosinus. Bonne découverte !

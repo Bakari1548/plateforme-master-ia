@@ -13,7 +13,7 @@ Un modèle d'IA, c'est d'abord des mathématiques mises en code : des vecteurs e
 
 ## Comment fonctionne le parcours
 
-Le parcours compte **50 semaines** réparties en **7 blocs**. Chaque semaine suit la même structure :
+Le parcours compte **50 semaines** réparties en **7 blocs**, soit environ 500 heures de travail. Ensemble, elles couvrent le socle de connaissances d'un M1 en intelligence artificielle, avec des ouvertures vers le M2 : mathématiques, apprentissage automatique, deep learning, modèles probabilistes, spécialités avancées, mise en production et projet de recherche appliquée. Chaque semaine suit la même structure :
 
 1. **Les cours**, dans l'ordre conseillé : chacun traite une notion, avec une intuition, une définition, un exemple résolu et un court extrait de code. Chaque cours se termine par quelques **exercices corrigés** : cherchez-les sur papier avant d'ouvrir la correction. Quand vous avez compris le cours, marquez-le comme terminé.
 2. **Le TP guidé** : un travail pratique en Python, à faire de préférence le week-end.

@@ -1,0 +1,9 @@
+Au cours précédent, l'astuce du noyau a transformé une SVM linéaire en SVM non linéaire. Mais quelles fonctions a-t-on le droit d'utiliser comme noyau, et pourquoi un problème en dimension infinie se résout-il avec quelques centaines d'inconnues ? Ce cours répond avec deux outils fondamentaux.
+
+On définira d'abord un noyau défini positif : une fonction symétrique dont toutes les matrices de Gram sont semi-définies positives. C'est exactement un produit scalaire après un plongement. On apprendra à fabriquer de nouveaux noyaux à partir d'anciens, et à reconnaître de faux noyaux.
+
+Puis on découvrira l'espace de Hilbert à noyau reproduisant : un espace de fonctions, sommes de bosses centrées sur des points, dont la norme mesure la complexité.
+
+Enfin, on démontrera le théorème du représentant : la solution d'un problème régularisé est toujours une combinaison des bosses centrées sur les exemples d'entraînement. On en déduira la régression ridge à noyau, avec une formule explicite.
+
+À la fin du cours, vous comprendrez le socle théorique de toutes les méthodes à noyaux. Bonne découverte !

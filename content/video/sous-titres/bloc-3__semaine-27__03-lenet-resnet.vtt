@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.400
+De LeNet à ResNet, quelques idées ont transformé la vision.
+
+2
+00:00:05.066 --> 00:00:09.178
+Sur ImageNet, l'erreur a été divisée par quatre en quatre
+
+3
+00:00:09.278 --> 00:00:12.798
+ans : AlexNet sur GPU, VGG et ses petits filtres,
+
+4
+00:00:12.898 --> 00:00:16.566
+GoogLeNet et ses modules en parallèle, puis ResNet.
+
+5
+00:00:17.266 --> 00:00:21.507
+Un réseau ordinaire de trente et une couches n'apprend pas mieux qu'un
+
+6
+00:00:21.607 --> 00:00:25.413
+réseau de cinq, et fait moins bien en test. Avec des connexions
+
+7
+00:00:25.513 --> 00:00:29.816
+résiduelles, le même réseau descend à une perte vingt fois plus petite.
+
+8
+00:00:30.500 --> 00:00:33.386
+L'idée de ResNet : ajouter l'entrée du bloc
+
+9
+00:00:33.486 --> 00:00:36.443
+à sa sortie. Ne rien changer devient facile,
+
+10
+00:00:36.543 --> 00:00:40.125
+et le gradient traverse le raccourci sans s'évanouir.
+
+11
+00:00:40.800 --> 00:00:44.419
+À retenir : la connexion résiduelle est partout, jusque
+
+12
+00:00:44.519 --> 00:00:48.275
+dans les Transformers. Place au cours ! Bonne découverte.

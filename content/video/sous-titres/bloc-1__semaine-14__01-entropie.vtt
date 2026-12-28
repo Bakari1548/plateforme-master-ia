@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.135
+Bienvenue dans la dernière semaine du bloc un. Elle
+
+2
+00:00:03.235 --> 00:00:07.006
+relie les mathématiques aux pertes de classification, et tout
+
+3
+00:00:07.106 --> 00:00:10.750
+commence par une question : comment mesurer l'information ?
+
+4
+00:00:11.433 --> 00:00:14.619
+Un événement très probable ne nous apprend presque
+
+5
+00:00:14.719 --> 00:00:17.708
+rien. Un événement rare nous surprend beaucoup.
+
+6
+00:00:17.800 --> 00:00:21.584
+Claude Shannon mesure cette surprise par moins le logarithme
+
+7
+00:00:21.684 --> 00:00:24.562
+de la probabilité. Une chance sur deux vaut un
+
+8
+00:00:24.662 --> 00:00:27.800
+bit ; une chance sur mille vingt-quatre, dix bits.
+
+9
+00:00:28.466 --> 00:00:31.312
+L'entropie est la surprise moyenne d'une
+
+10
+00:00:31.412 --> 00:00:33.816
+loi : elle mesure son incertitude.
+
+11
+00:00:33.900 --> 00:00:37.177
+Pour une pièce, elle est nulle quand le résultat est
+
+12
+00:00:37.277 --> 00:00:41.075
+certain, et maximale, un bit, quand la pièce est équilibrée.
+
+13
+00:00:41.766 --> 00:00:45.688
+L'entropie a un sens très concret. Une station météo envoie un
+
+14
+00:00:45.788 --> 00:00:50.424
+message parmi quatre. En donnant les codes courts aux messages fréquents,
+
+15
+00:00:50.524 --> 00:00:54.641
+on dépense en moyenne un virgule soixante-quinze bit par message.
+
+16
+00:00:54.733 --> 00:00:57.882
+C'est exactement l'entropie, et Shannon a montré
+
+17
+00:00:57.982 --> 00:01:00.183
+qu'aucun code ne peut faire mieux.
+
+18
+00:01:00.866 --> 00:01:04.607
+À retenir : l'entropie mesure l'incertitude d'une loi,
+
+19
+00:01:04.707 --> 00:01:07.666
+en bits. Place au cours ! Bonne découverte.

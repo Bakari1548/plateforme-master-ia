@@ -1,0 +1,7 @@
+Avant de choisir un modèle, il faut préparer les données, et c'est souvent là que tout se joue.
+
+Dans ce cours, on travaille sur trois mille annonces de location simulées, avec leur quartier, leur surface, leur étage et leur loyer. Première question : comment donner le quartier à un modèle ? On comparera le one-hot, l'encodage ordinal, l'encodage par la cible et les catégories natives du gradient boosting, en mesurant à chaque fois l'erreur obtenue. On verra aussi pourquoi un encodage par la cible fait à la main est une fuite redoutable.
+
+Ensuite, les valeurs manquantes : avant de les remplir, il faut se demander pourquoi elles manquent. Enfin, on construira des variables utiles : le loyer en logarithme, le logarithme de la surface, le mois placé sur un cercle.
+
+À la fin, une simple régression bien préparée rejoindra presque un gradient boosting. Bonne découverte !

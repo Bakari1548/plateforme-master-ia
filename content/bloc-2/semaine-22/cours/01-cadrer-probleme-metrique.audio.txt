@@ -1,0 +1,7 @@
+Place au projet du bloc : deux semaines pour mener un projet complet, sur des données réelles et ouvertes.
+
+Le sujet : les points d'eau de la Sierra Leone. Forages, puits, bornes-fontaines : dans l'inventaire national de 2016, plus d'un point sur quatre ne donnait pas d'eau le jour du relevé. Les services de l'hydraulique veulent savoir quels points visiter en priorité pour les réparer, avec un budget limité.
+
+Ce premier cours pose les fondations. On transformera cette question en problème d'apprentissage précis : quelle décision, quelle unité, quelle cible, à quel moment, avec quelles données. On choisira une métrique qui reflète vraiment la décision, et l'on prévoira une évaluation qui imite l'usage réel du modèle. On vérifiera aussi la provenance et la licence des données.
+
+À la fin du cours, vous aurez la fiche de cadrage de votre projet. Bonne découverte !

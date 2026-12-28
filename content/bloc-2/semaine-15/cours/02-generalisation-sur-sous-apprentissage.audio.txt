@@ -1,0 +1,9 @@
+Ce cours aborde la question la plus importante de l'apprentissage automatique : un modèle marchera-t-il sur des données qu'il n'a jamais vues ?
+
+Un modèle qui réussit parfaitement sur ses exemples d'entraînement n'a peut-être rien compris. Il a pu les apprendre par cœur, comme un élève qui retient les réponses d'un examen blanc sans comprendre la méthode. Pour le savoir, on met de côté une partie des données, et on mesure l'erreur sur ces exemples nouveaux : c'est l'erreur de test.
+
+Sur la figure du cours, on ajuste des polynômes de plus en plus souples à quinze points. Une droite est trop simple : elle ignore la forme des données, c'est le sous-apprentissage. Un polynôme de degré neuf passe près de chaque point, mais ondule violemment entre eux : il a appris le bruit, c'est le surapprentissage. Le bon modèle est entre les deux. L'erreur d'entraînement baisse toujours avec la complexité, alors que l'erreur de test baisse puis remonte.
+
+Vous verrez aussi qu'avec plus de données, le même modèle complexe généralise beaucoup mieux, et qu'aucun modèle ne peut descendre sous le niveau du bruit.
+
+À la fin du cours, vous saurez diagnostiquer un sous-apprentissage ou un surapprentissage. Bonne découverte !

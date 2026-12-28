@@ -1,0 +1,9 @@
+Ce dernier cours de la semaine rassemble tout en une méthode de travail, avec les outils de scikit-learn.
+
+Un seul ensemble de validation gaspille des données, et son score dépend du hasard du découpage. La validation croisée fait mieux : on découpe les données en cinq parts, on entraîne cinq fois en gardant chaque fois une part différente pour valider, puis on fait la moyenne des cinq scores. Sur la figure du cours, chaque part sert une fois à valider, et le test reste à part jusqu'à la fin.
+
+Vous découvrirez ensuite le pipeline, qui enchaîne la préparation des données et le modèle en un seul objet. Réentraîné sur chaque part, il empêche les fuites de la leçon précédente. Pour des données réelles, qui mélangent des nombres, des catégories et des valeurs manquantes, un outil prépare chaque type de colonne à sa façon.
+
+Enfin, vous apprendrez à régler les réglages d'un modèle automatiquement, en essayant toute une grille de valeurs par validation croisée, puis à évaluer le modèle retenu une seule fois sur le test.
+
+À la fin du cours, vous saurez mener une évaluation complète et propre, de la préparation au test final. Bonne découverte !

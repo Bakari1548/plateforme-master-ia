@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.275
+Comment un réseau calcule-t-il une prédiction ?
+
+2
+00:00:03.966 --> 00:00:08.292
+La propagation avant enchaîne, couche après couche, une multiplication
+
+3
+00:00:08.392 --> 00:00:11.832
+par les poids, l'ajout du biais et l'activation, jusqu'à
+
+4
+00:00:11.932 --> 00:00:15.057
+la perte. Pour un lot de trente-deux images, chaque
+
+5
+00:00:15.157 --> 00:00:18.091
+couche est une seule multiplication de matrices.
+
+6
+00:00:18.766 --> 00:00:23.532
+La plupart des erreurs de code en apprentissage profond sont des erreurs
+
+7
+00:00:23.632 --> 00:00:28.464
+de forme. Écrivez la forme attendue, vérifiez-la, et attention à l'axe de
+
+8
+00:00:28.564 --> 00:00:32.316
+la softmax : une erreur d'axe ne déclenche aucun message.
+
+9
+00:00:33.000 --> 00:00:37.528
+Enfin, l'initialisation. Trop petits, les poids éteignent le signal ;
+
+10
+00:00:37.628 --> 00:00:41.888
+trop grands, ils le font exploser. L'initialisation de He, pensée
+
+11
+00:00:41.988 --> 00:00:45.175
+pour ReLU, le garde stable à travers dix couches.
+
+12
+00:00:45.866 --> 00:00:49.300
+À retenir : savoir suivre les formes, c'est savoir
+
+13
+00:00:49.400 --> 00:00:53.116
+déboguer un réseau. Place au cours ! Bonne découverte.

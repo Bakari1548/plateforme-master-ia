@@ -1,0 +1,41 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.933
+Un vecteur par mot, pour que des
+
+2
+00:00:02.033 --> 00:00:04.475
+mots proches aient des vecteurs proches.
+
+3
+00:00:05.166 --> 00:00:09.221
+L'idée : un mot se connaît à ses voisins. Word2vec apprend, pour
+
+4
+00:00:09.321 --> 00:00:13.766
+chaque mot, un vecteur qui permet de prédire les mots qui l'entourent.
+
+5
+00:00:14.466 --> 00:00:18.908
+Entraîné sur les textes de ce parcours, le modèle rapproche ridge
+
+6
+00:00:19.008 --> 00:00:22.891
+et lasso, ou précision et rappel, sans qu'on le lui dise.
+
+7
+00:00:23.566 --> 00:00:27.004
+Dans un réseau, c'est une simple table : une ligne par
+
+8
+00:00:27.104 --> 00:00:31.591
+mot. On peut l'apprendre de zéro, ou partir de vecteurs pré-entraînés.
+
+9
+00:00:32.266 --> 00:00:35.617
+À retenir : les embeddings sont la porte d'entrée du
+
+10
+00:00:35.717 --> 00:00:39.466
+texte dans les réseaux. Place au cours ! Bonne découverte.

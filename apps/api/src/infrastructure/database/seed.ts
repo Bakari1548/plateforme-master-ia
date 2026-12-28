@@ -36,17 +36,17 @@ export const PARCOURS_BLOCKS = [
   },
   {
     number: 4,
-    title: 'IA symbolique',
+    title: 'Raisonnement et modèles probabilistes',
     hasProject: false,
     objective:
-      'Connaître la recherche, les jeux, les contraintes, la logique et les réseaux bayésiens.',
+      'Résoudre des problèmes par la recherche et la logique, puis raisonner sous incertitude avec les modèles probabilistes.',
   },
   {
     number: 5,
     title: 'Modules avancés',
     hasProject: false,
     objective:
-      'Découvrir NLP et LLM, vision, apprentissage par renforcement et modèles génératifs.',
+      'Découvrir NLP et LLM, vision, graphes, apprentissage par renforcement et modèles génératifs.',
   },
   {
     number: 6,
@@ -65,7 +65,7 @@ export async function seedCurriculum(db: Database): Promise<string> {
       slug: COURSE_SLUG,
       title: 'Parcours Master IA en autodidacte',
       description:
-        '50 semaines pour couvrir l’essentiel d’un master en IA, en commençant par les mathématiques.',
+        '50 semaines, environ 500 heures, pour acquérir le socle d’un M1 en IA, avec des ouvertures vers le M2.',
       status: 'PUBLISHED',
     })
     .onConflictDoNothing({ target: courses.slug });

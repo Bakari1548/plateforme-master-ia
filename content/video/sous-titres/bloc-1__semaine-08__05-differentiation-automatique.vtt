@@ -1,0 +1,117 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.073
+Dernier cours de la semaine, et son objectif
+
+2
+00:00:03.173 --> 00:00:06.175
+central : coder un mini-moteur de gradient.
+
+3
+00:00:06.866 --> 00:00:10.316
+Il existe trois façons de calculer une dérivée sur
+
+4
+00:00:10.416 --> 00:00:15.428
+ordinateur. La dérivation symbolique manipule des formules, qui gonflent
+
+5
+00:00:15.528 --> 00:00:19.191
+vite. La dérivation numérique est approchée et lente.
+
+6
+00:00:19.266 --> 00:00:23.392
+La différentiation automatique applique la règle de la chaîne
+
+7
+00:00:23.492 --> 00:00:27.410
+sur des nombres, opération par opération. Elle est exacte,
+
+8
+00:00:27.510 --> 00:00:30.666
+rapide, et marche sur n'importe quel programme.
+
+9
+00:00:30.733 --> 00:00:34.647
+En mode arrière, une seule passe arrière donne le gradient par
+
+10
+00:00:34.747 --> 00:00:39.633
+rapport à tous les paramètres. C'est elle qu'utilisent PyTorch et TensorFlow.
+
+11
+00:00:40.300 --> 00:00:44.012
+Chaque opération suit une règle très simple. L'addition
+
+12
+00:00:44.112 --> 00:00:47.964
+distribue le gradient tel quel. La multiplication échange
+
+13
+00:00:48.064 --> 00:00:51.500
+les valeurs. Une fonction multiplie par sa dérivée.
+
+14
+00:00:51.600 --> 00:00:55.673
+Prenons f égale x plus y, le tout fois x. Passe avant :
+
+15
+00:00:55.773 --> 00:01:00.150
+a vaut cinq, et f vaut dix. Remarquez que x sert deux fois.
+
+16
+00:01:00.233 --> 00:01:04.296
+Passe arrière. La multiplication échange : elle envoie x,
+
+17
+00:01:04.396 --> 00:01:07.583
+deux, vers a, et a, cinq, directement vers x.
+
+18
+00:01:07.666 --> 00:01:12.516
+L'addition distribue : elle renvoie deux vers x, et deux vers y.
+
+19
+00:01:12.600 --> 00:01:16.663
+Comme x sert deux fois, ses gradients s'additionnent : cinq
+
+20
+00:01:16.763 --> 00:01:20.050
+plus deux, sept. C'est exactement deux x plus y.
+
+21
+00:01:20.733 --> 00:01:23.641
+Le moteur tient en une cinquantaine de lignes de
+
+22
+00:01:23.741 --> 00:01:27.526
+Python. Chaque opération enregistre ses parents, et une petite
+
+23
+00:01:27.626 --> 00:01:30.283
+fonction qui sait leur renvoyer le gradient.
+
+24
+00:01:30.366 --> 00:01:34.454
+Une méthode parcourt ensuite le graphe à l'envers. Et le moteur
+
+25
+00:01:34.554 --> 00:01:38.641
+retrouve sept et deux, sans qu'on ait écrit la moindre dérivée.
+
+26
+00:01:38.733 --> 00:01:41.263
+C'est exactement ce qui se passe quand
+
+27
+00:01:41.363 --> 00:01:44.308
+vous écrivez loss point backward en PyTorch.
+
+28
+00:01:45.000 --> 00:01:49.480
+À retenir : la rétropropagation n'a plus de secret pour vous. C'est
+
+29
+00:01:49.580 --> 00:01:53.650
+la fin de la semaine huit. Place au cours ! Bonne découverte.

@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.837
+Pourquoi l'analyse en composantes principales marche-t-elle,
+
+2
+00:00:03.937 --> 00:00:05.150
+et comment la lire ?
+
+3
+00:00:05.833 --> 00:00:08.697
+Projetons tous les points sur une direction, et
+
+4
+00:00:08.797 --> 00:00:12.229
+mesurons la variance des projections. Elle s'écrit comme
+
+5
+00:00:12.329 --> 00:00:15.383
+une forme quadratique de la matrice de covariance.
+
+6
+00:00:15.466 --> 00:00:19.002
+En tournant la direction, la variance change. Elle est
+
+7
+00:00:19.102 --> 00:00:22.773
+maximale exactement pour le premier vecteur propre de la
+
+8
+00:00:22.873 --> 00:00:26.341
+covariance : c'est la première composante principale.
+
+9
+00:00:27.033 --> 00:00:30.627
+Par Pythagore, chaque point se partage entre ce que la
+
+10
+00:00:30.727 --> 00:00:35.143
+projection conserve et l'erreur. Le total étant fixe, maximiser la
+
+11
+00:00:35.243 --> 00:00:39.658
+variance conservée revient à minimiser l'erreur de reconstruction.
+
+12
+00:00:40.333 --> 00:00:44.532
+Sur cent soixante-dix-huit vins décrits par treize mesures, les deux
+
+13
+00:00:44.632 --> 00:00:48.516
+premières composantes forment une carte où les trois cépages se
+
+14
+00:00:48.616 --> 00:00:52.183
+séparent, alors que l'ACP ne connaît pas leurs étiquettes.
+
+15
+00:00:52.266 --> 00:00:55.563
+Les poids des variables disent ce que mesure chaque
+
+16
+00:00:55.663 --> 00:00:59.560
+axe. Et attention : sans standardisation, une seule variable
+
+17
+00:00:59.660 --> 00:01:02.291
+de grande unité écrase toutes les autres.
+
+18
+00:01:02.966 --> 00:01:06.495
+À retenir : l'ACP cherche les directions où les données
+
+19
+00:01:06.595 --> 00:01:09.991
+s'étalent le plus. Place au cours ! Bonne découverte.

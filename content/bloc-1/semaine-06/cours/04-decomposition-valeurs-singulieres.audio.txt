@@ -1,0 +1,9 @@
+Bienvenue dans ce cours sur la décomposition en valeurs singulières, souvent appelée SVD. C'est peut-être la décomposition la plus utile de toute l'algèbre linéaire appliquée.
+
+Son grand atout : elle marche pour n'importe quelle matrice, même rectangulaire, même non inversible. Elle dit que toute matrice est une rotation, suivie d'un étirement selon les axes, suivi d'une autre rotation.
+
+L'image à retenir : appliquez une matrice au cercle des vecteurs de longueur un. Vous obtenez une ellipse. Les longueurs de ses demi-axes sont les valeurs singulières. Sur la figure du cours, on suit les trois étapes : le cercle tourne, s'étire en ellipse, puis tourne à nouveau.
+
+Pour les calculer, on passe par la matrice A transposée A, qui est symétrique : ses valeurs propres sont les carrés des valeurs singulières. Le cours le fait pas à pas, puis vérifie avec NumPy.
+
+Enfin, la SVD écrit une matrice comme une somme de couches simples, de la plus importante à la moins importante. Le nombre de couches non nulles, c'est le rang. Dans l'exercice du cours sur des notes de films, ces couches révèlent des goûts cachés, que personne n'a écrits dans le tableau. C'est le principe des systèmes de recommandation, et la clé du prochain cours. Bonne découverte !

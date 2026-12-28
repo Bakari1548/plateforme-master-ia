@@ -1,0 +1,45 @@
+{
+  "bloc": 3,
+  "numero": 26,
+  "titre": "Bien entraîner un réseau",
+  "objectif": "Diagnostiquer et réussir l’entraînement d’un réseau profond : choisir l’initialisation, trouver et planifier le taux d’apprentissage, utiliser normalisation, dropout et pénalité des poids à bon escient, et mener des expériences reproductibles comparées sur plusieurs graines.",
+  "heures": 10,
+  "ressources": [
+    {
+      "titre": "He, Zhang, Ren et Sun — Delving Deep into Rectifiers (ICCV 2015) : l’initialisation de He pour ReLU",
+      "url": "https://arxiv.org/abs/1502.01852",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Ioffe et Szegedy — Batch Normalization: Accelerating Deep Network Training (ICML 2015)",
+      "url": "https://arxiv.org/abs/1502.03167",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Loshchilov et Hutter — Decoupled Weight Decay Regularization (ICLR 2019) : AdamW",
+      "url": "https://arxiv.org/abs/1711.05101",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Leslie N. Smith — Cyclical Learning Rates for Training Neural Networks (WACV 2017) : le test de plage du taux d’apprentissage",
+      "url": "https://arxiv.org/abs/1506.01186",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "Andrej Karpathy — A Recipe for Training Neural Networks : méthode pas à pas pour réussir et déboguer un entraînement",
+      "url": "https://karpathy.github.io/2019/04/25/recipe/",
+      "type": "ARTICLE",
+      "langue": "en"
+    },
+    {
+      "titre": "PyTorch — Reproducibility : sources de non-déterminisme et réglages pour des résultats reproductibles",
+      "url": "https://docs.pytorch.org/docs/stable/notes/randomness.html",
+      "type": "TOOL",
+      "langue": "en"
+    }
+  ]
+}

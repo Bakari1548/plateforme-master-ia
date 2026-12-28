@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.395
+Bienvenue dans le bloc deux, consacré à l'apprentissage automatique. Première
+
+2
+00:00:05.495 --> 00:00:08.750
+étape : savoir quel type de problème on résout.
+
+3
+00:00:09.433 --> 00:00:12.908
+Pour filtrer les spams, on pourrait écrire des règles à
+
+4
+00:00:13.008 --> 00:00:16.808
+la main. Très vite, elles se multiplient et se contredisent.
+
+5
+00:00:16.900 --> 00:00:21.142
+L'apprentissage automatique inverse la démarche : on montre des
+
+6
+00:00:21.242 --> 00:00:26.175
+milliers d'exemples étiquetés, et l'algorithme apprend la règle lui-même.
+
+7
+00:00:26.866 --> 00:00:31.750
+En apprentissage supervisé, chaque exemple vient avec sa réponse. Si la
+
+8
+00:00:31.850 --> 00:00:35.891
+réponse est un nombre, comme un prix, c'est une régression.
+
+9
+00:00:35.966 --> 00:00:40.741
+Si c'est une catégorie, comme spam ou non, c'est une classification.
+
+10
+00:00:41.433 --> 00:00:46.102
+Sans réponses, l'apprentissage non supervisé cherche une structure cachée, par
+
+11
+00:00:46.202 --> 00:00:50.503
+exemple des groupes de clients. L'auto-supervisé fabrique ses réponses à
+
+12
+00:00:50.603 --> 00:00:53.927
+partir des données : c'est ainsi qu'un modèle de langage
+
+13
+00:00:54.027 --> 00:00:58.146
+apprend à prédire le mot suivant. Et l'apprentissage par renforcement
+
+14
+00:00:58.246 --> 00:01:00.958
+apprend une stratégie à partir de récompenses.
+
+15
+00:01:01.633 --> 00:01:05.356
+Dans scikit-learn, tous les modèles s'utilisent de la même
+
+16
+00:01:05.456 --> 00:01:08.256
+façon : on crée le modèle avec ses réglages,
+
+17
+00:01:08.356 --> 00:01:11.683
+on l'entraîne avec fit, puis on prédit avec predict.
+
+18
+00:01:12.366 --> 00:01:16.315
+À retenir : avant de choisir un algorithme, on identifie
+
+19
+00:01:16.415 --> 00:01:20.291
+le type de problème. Place au cours ! Bonne découverte.

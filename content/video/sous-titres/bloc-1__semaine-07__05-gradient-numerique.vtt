@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.425
+Dernier cours de la semaine, et un outil très concret
+
+2
+00:00:03.525 --> 00:00:07.350
+: le gradient numérique, qui sert à vérifier les gradients.
+
+3
+00:00:08.033 --> 00:00:11.047
+L'idée : revenir à la définition de la dérivée,
+
+4
+00:00:11.147 --> 00:00:14.161
+sans passer à la limite. On calcule la fonction
+
+5
+00:00:14.261 --> 00:00:17.408
+en deux points proches, et on divise par l'écart.
+
+6
+00:00:17.500 --> 00:00:20.795
+Plus l'écart h est petit, plus on se rapproche de
+
+7
+00:00:20.895 --> 00:00:24.675
+la vraie dérivée, douze. On n'a besoin d'aucune formule.
+
+8
+00:00:24.766 --> 00:00:28.091
+Taylor montre qu'il vaut mieux regarder des deux côtés
+
+9
+00:00:28.191 --> 00:00:31.072
+du point : c'est la différence centrée. Avec le
+
+10
+00:00:31.172 --> 00:00:34.116
+même écart, elle est soixante fois plus précise.
+
+11
+00:00:34.800 --> 00:00:38.112
+Mais attention, un écart trop petit est aussi une
+
+12
+00:00:38.212 --> 00:00:42.500
+mauvaise idée. L'ordinateur ne garde qu'environ seize chiffres.
+
+13
+00:00:42.600 --> 00:00:46.737
+En soustrayant deux nombres presque égaux, on perd presque tous les
+
+14
+00:00:46.837 --> 00:00:50.975
+chiffres justes. L'erreur dessine un V : elle baisse, puis remonte.
+
+15
+00:00:51.066 --> 00:00:53.676
+Pour la différence centrée, le meilleur
+
+16
+00:00:53.776 --> 00:00:56.316
+réglage est autour d'un cent-millième.
+
+17
+00:00:57.000 --> 00:01:01.315
+Pour une fonction de plusieurs variables, on bouge une variable à la
+
+18
+00:01:01.415 --> 00:01:05.925
+fois. C'est simple, mais lent : deux calculs de l'erreur par paramètre.
+
+19
+00:01:06.000 --> 00:01:09.918
+Son vrai rôle, c'est le contrôle de gradient : on compare la
+
+20
+00:01:10.018 --> 00:01:14.875
+formule et le calcul numérique. S'ils sont d'accord, la formule est juste.
+
+21
+00:01:14.966 --> 00:01:17.897
+S'ils diffèrent, la formule est fausse. Un
+
+22
+00:01:17.997 --> 00:01:21.216
+facteur deux oublié est détecté immédiatement.
+
+23
+00:01:21.900 --> 00:01:24.855
+À retenir : le gradient numérique ne sert pas
+
+24
+00:01:24.955 --> 00:01:27.911
+à entraîner, mais à vérifier. C'est la fin de
+
+25
+00:01:28.011 --> 00:01:31.375
+la semaine sept. Place au cours ! Bonne découverte.

@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.320
+La formule de Bayes, une hypothèse audacieuse, et
+
+2
+00:00:03.420 --> 00:00:06.950
+l'on obtient l'un des plus anciens filtres antispam.
+
+3
+00:00:07.633 --> 00:00:11.436
+La formule de Bayes donne la probabilité d'une classe à
+
+4
+00:00:11.536 --> 00:00:15.908
+partir de sa fréquence et de la vraisemblance des observations.
+
+5
+00:00:16.000 --> 00:00:20.522
+L'hypothèse naïve découpe cette vraisemblance en un produit, une
+
+6
+00:00:20.622 --> 00:00:24.350
+probabilité par variable. Il suffit alors de compter.
+
+7
+00:00:25.033 --> 00:00:29.087
+Sur douze SMS, on compte les mots de chaque classe. Pour le message
+
+8
+00:00:29.187 --> 00:00:33.924
+cliquez vite, on multiplie la fréquence des spams par la probabilité de chaque
+
+9
+00:00:34.024 --> 00:00:37.458
+mot dans les spams, et de même pour les messages normaux.
+
+10
+00:00:37.533 --> 00:00:40.233
+En normalisant, on trouve une probabilité
+
+11
+00:00:40.333 --> 00:00:43.033
+de spam de quatre-vingt-quatre pour cent.
+
+12
+00:00:43.133 --> 00:00:47.134
+Le un ajouté à chaque compte, c'est le lissage de Laplace : sans
+
+13
+00:00:47.234 --> 00:00:51.683
+lui, un mot jamais vu dans une classe rendrait cette classe impossible.
+
+14
+00:00:52.366 --> 00:00:56.257
+Le modèle est rapide et marche avec peu d'exemples et des milliers
+
+15
+00:00:56.357 --> 00:01:00.732
+de mots. Mais quand les variables sont corrélées, il compte plusieurs fois
+
+16
+00:01:00.832 --> 00:01:04.541
+la même preuve : ses probabilités sont beaucoup trop tranchées.
+
+17
+00:01:05.233 --> 00:01:08.529
+À retenir : un modèle naïf, mais redoutablement
+
+18
+00:01:08.629 --> 00:01:11.708
+pratique. Place au cours ! Bonne découverte.

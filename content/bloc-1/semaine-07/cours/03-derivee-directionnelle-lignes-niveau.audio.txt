@@ -1,0 +1,9 @@
+Ce cours répond complètement à la question de la semaine : dans quelle direction une erreur diminue-t-elle le plus vite ?
+
+On sait déjà mesurer la pente vers l'est et vers le nord. Mais on peut marcher dans n'importe quelle direction. La pente dans une direction donnée s'appelle la dérivée directionnelle, et elle se calcule avec un simple produit scalaire entre le gradient et la direction choisie. Grâce à la formule du cosinus, vue en semaine cinq, on en déduit un résultat fondamental : la pente est la plus forte dans la direction du gradient, et la plus négative dans la direction opposée. Pour descendre le plus vite possible, il faut donc marcher à l'opposé du gradient. C'est exactement ce que fait la descente de gradient.
+
+Deuxième idée : les lignes de niveau. Comme sur une carte de randonnée, elles relient les points de même altitude. Des lignes serrées signalent un terrain raide, des lignes espacées un terrain presque plat. Et le gradient est toujours perpendiculaire aux lignes de niveau. Sur la figure du cours, des flèches coupent des ellipses à angle droit.
+
+Enfin, on comprend pourquoi l'entraînement est parfois lent. Dans une vallée étroite, aux lignes de niveau très allongées, le gradient pointe surtout vers la paroi d'en face, et presque pas vers le fond. La descente zigzague d'une paroi à l'autre, en avançant lentement. C'est l'une des raisons pour lesquelles on met les données à la même échelle avant d'entraîner un modèle.
+
+À la fin du cours, vous saurez calculer la pente dans n'importe quelle direction et lire une carte de lignes de niveau. Bonne découverte !

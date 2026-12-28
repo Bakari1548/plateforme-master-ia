@@ -19,7 +19,7 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   RESOURCE_TYPES,
@@ -161,9 +161,81 @@ export function audioResolver(contentDir: string): (lessonsDir: string) => Audio
   };
 }
 
-export function parseLessons(dir: string, where: string, audioFor: AudioResolver = () => null) {
+/**
+ * Manifeste des vidéos (content/video/manifeste.json), tenu à jour par generer_videos.py.
+ * Même principe que pour l'audio : la vidéo n'est reliée au cours que si sa scène
+ * (NN-nom.video.py), le style commun, la voix et ses images n'ont pas changé depuis le rendu.
+ */
+interface VideoManifest {
+  baseUrl: string;
+  items: Record<
+    string,
+    { cle: string; sha256: string; duree: number; taille: number; sousTitres: string }
+  >;
+}
+
+export type VideoResolver = (lessonFile: string) => {
+  url: string;
+  durationSeconds: number;
+  sizeBytes: number;
+  subtitlesVtt: string;
+} | null;
+
+function filesIn(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .sort()
+    .flatMap((name) => {
+      const path = join(dir, name);
+      return statSync(path).isDirectory() ? filesIn(path) : [path];
+    });
+}
+
+export function videoResolver(contentDir: string): (lessonsDir: string) => VideoResolver {
+  const videoDir = join(contentDir, 'video');
+  const file = join(videoDir, 'manifeste.json');
+  const manifest: VideoManifest | null = existsSync(file)
+    ? (JSON.parse(readFileSync(file, 'utf8')) as VideoManifest)
+    : null;
+  return (lessonsDir) => (lessonFile) => {
+    const base = lessonFile.replace(/\.md$/, '');
+    const scene = join(lessonsDir, `${base}.video.py`);
+    if (!existsSync(scene)) return null;
+    const id = `${relative(contentDir, dirname(lessonsDir)).split(/[\\/]/).join('/')}/${base}`;
+    // Même empreinte que generer_videos.py : nom puis contenu de chaque fichier source.
+    const hash = createHash('sha256');
+    for (const source of [
+      join(videoDir, 'style.py'),
+      join(videoDir, 'voix.py'),
+      scene,
+      ...filesIn(join(lessonsDir, 'medias', base)),
+    ]) {
+      hash.update(basename(source));
+      hash.update(readFileSync(source));
+    }
+    const item = manifest?.items[id];
+    const vtt = item ? join(videoDir, item.sousTitres) : '';
+    if (!manifest?.baseUrl || !item || item.sha256 !== hash.digest('hex') || !existsSync(vtt)) {
+      console.warn(`  (vidéo à générer : ${id})`);
+      return null;
+    }
+    return {
+      url: `${manifest.baseUrl}/${item.cle}`,
+      durationSeconds: item.duree,
+      sizeBytes: item.taille,
+      subtitlesVtt: readFileSync(vtt, 'utf8').trim(),
+    };
+  };
+}
+
+export function parseLessons(
+  dir: string,
+  where: string,
+  audioFor: AudioResolver = () => null,
+  videoFor: VideoResolver = () => null,
+) {
   const files = readdirSync(dir)
-    .filter((f) => f.endsWith('.md') && !f.endsWith('.exercices.md'))
+    .filter((f) => f.endsWith('.md') && !/\.(exercices|images)\.md$/.test(f))
     .sort();
   const orphan = readdirSync(dir).find(
     (f) => f.endsWith('.exercices.md') && !files.includes(f.replace(/\.exercices\.md$/, '.md')),
@@ -197,6 +269,7 @@ export function parseLessons(dir: string, where: string, audioFor: AudioResolver
         relative(dir, exercisesFile),
       ),
       audio: audioFor(file),
+      video: videoFor(file),
     };
   });
 }
@@ -387,6 +460,7 @@ export function bundleContent(sourceDir: string): ContentBundle {
     .sort();
 
   const audioFor = audioResolver(sourceDir);
+  const videoFor = videoResolver(sourceDir);
   const weeks: ContentBundleInput['weeks'] = weekDirs.map((dir) => {
     const where = relative(sourceDir, dir);
     const meta = weekMetaSchema.parse(JSON.parse(readFileSync(join(dir, 'semaine.json'), 'utf8')));
@@ -406,7 +480,14 @@ export function bundleContent(sourceDir: string): ContentBundle {
       objective: meta.objectif,
       estimatedHours: meta.heures ?? null,
       ...(hasLessons
-        ? { lessons: parseLessons(lessonsDir, `${where}/cours`, audioFor(lessonsDir)) }
+        ? {
+            lessons: parseLessons(
+              lessonsDir,
+              `${where}/cours`,
+              audioFor(lessonsDir),
+              videoFor(lessonsDir),
+            ),
+          }
         : { lessonMarkdown: lesson }),
       labMarkdown: readOptional(join(dir, 'tp.md')),
       resources: meta.ressources.map((r) => ({

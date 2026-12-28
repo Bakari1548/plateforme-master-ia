@@ -1,0 +1,7 @@
+La façon la plus simple de réutiliser un réseau pré-entraîné, c'est de s'en servir comme extracteur de caractéristiques.
+
+On garde le corps du réseau, ses couches convolutives, et on le gèle : ses poids ne bougent plus. On ne remplace et n'entraîne que la tête, la petite partie finale qui décide de la classe. On peut même extraire les caractéristiques une fois pour toutes, et entraîner dessus une simple régression logistique.
+
+On mesurera ce que cela rapporte selon le nombre d'exemples : avec dix images par chiffre, quatre-vingt-dix pour cent contre quatre-vingt-six pour un réseau entraîné de zéro. Et l'on verra l'avantage se réduire quand les données augmentent.
+
+À la fin du cours, vous saurez geler un réseau, lui donner une nouvelle tête et choisir où le couper. Bonne découverte !

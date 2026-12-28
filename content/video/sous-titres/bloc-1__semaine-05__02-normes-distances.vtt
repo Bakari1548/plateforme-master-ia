@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.684
+Comment mesurer une longueur, et donc une distance ? Il y
+
+2
+00:00:03.784 --> 00:00:07.800
+a plusieurs réponses, et en IA, ce choix change les résultats.
+
+3
+00:00:08.466 --> 00:00:12.090
+Pour aller de trois rues à l'est et quatre au nord, l'oiseau
+
+4
+00:00:12.190 --> 00:00:15.566
+vole tout droit : c'est la norme L2, celle de Pythagore.
+
+5
+00:00:15.666 --> 00:00:18.079
+Le taxi, lui, suit les rues : trois
+
+6
+00:00:18.179 --> 00:00:21.166
+plus quatre, sept blocs. C'est la norme L1.
+
+7
+00:00:21.233 --> 00:00:25.908
+Et la norme L-infini ne garde que la plus grande composante.
+
+8
+00:00:26.600 --> 00:00:31.046
+Les vecteurs de longueur un dessinent la forme de chaque norme :
+
+9
+00:00:31.146 --> 00:00:35.450
+un cercle pour L2, un losange pour L1, un carré pour L-infini.
+
+10
+00:00:35.533 --> 00:00:40.133
+La distance entre deux points, c'est la norme de leur différence.
+
+11
+00:00:40.833 --> 00:00:44.693
+Pour mesurer les erreurs d'un modèle, la version L2 élève
+
+12
+00:00:44.793 --> 00:00:48.583
+les écarts au carré : elle amplifie les grosses erreurs.
+
+13
+00:00:49.266 --> 00:00:53.400
+Enfin, un piège courant. Le salaire, en centaines de milliers, écrase
+
+14
+00:00:53.500 --> 00:00:56.897
+l'âge dans le calcul des distances : A paraît plus proche
+
+15
+00:00:56.997 --> 00:00:59.719
+de B, qui a trente-cinq ans de plus, que de C.
+
+16
+00:00:59.819 --> 00:01:03.216
+Avant de comparer, on met les colonnes à la même échelle.
+
+17
+00:01:03.900 --> 00:01:08.023
+À retenir : choisissez votre norme selon ce que vous mesurez,
+
+18
+00:01:08.123 --> 00:01:12.800
+et standardisez avant de comparer. Place au cours ! Bonne découverte.

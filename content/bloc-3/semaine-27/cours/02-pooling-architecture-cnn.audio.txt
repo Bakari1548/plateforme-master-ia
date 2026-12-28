@@ -1,0 +1,7 @@
+Une convolution seule ne fait pas un réseau. Ce cours assemble les pièces : convolutions, pooling, puis couches denses.
+
+Le pooling réduit la taille des cartes de caractéristiques en gardant, par exemple, le maximum de chaque bloc. On construira un réseau convolutif complet pour les chiffres manuscrits, en suivant la forme des tableaux et le nombre de paramètres couche par couche.
+
+Puis on le comparera honnêtement à un perceptron multicouche de même taille : le réseau convolutif fait deux fois moins d'erreurs. On testera aussi les deux sur des images décalées de quelques pixels, et vous verrez que la convolution aide, sans tout résoudre.
+
+À la fin du cours, vous saurez construire un réseau convolutif et le comparer à une référence. Bonne découverte !

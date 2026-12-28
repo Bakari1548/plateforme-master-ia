@@ -1,0 +1,39 @@
+{
+  "bloc": 1,
+  "numero": 9,
+  "titre": "Probabilités discrètes",
+  "objectif": "Raisonner sur l'incertitude et vérifier ses calculs par simulation : renverser une probabilité avec Bayes, décrire une variable aléatoire par sa loi, reconnaître les lois de Bernoulli, binomiale et de Poisson, calculer espérance et variance, et estimer par Monte-Carlo avec une marge d'erreur.",
+  "heures": 12,
+  "ressources": [
+    {
+      "titre": "3Blue1Brown — Le théorème de Bayes, et la géométrie qui le rend évident",
+      "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+      "type": "VIDEO",
+      "langue": "en"
+    },
+    {
+      "titre": "Khan Academy — Statistiques et probabilités : variables aléatoires, loi binomiale, espérance",
+      "url": "https://fr.khanacademy.org/math/statistics-probability",
+      "type": "COURSE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Introduction to Probability (Blitzstein et Hwang), chapitres 2 à 4 — livre en ligne gratuit",
+      "url": "https://projects.iq.harvard.edu/stat110/home",
+      "type": "BOOK",
+      "langue": "en"
+    },
+    {
+      "titre": "Science4All (Lê Nguyên Hoang) — série de vidéos sur le bayésianisme",
+      "url": "https://www.youtube.com/playlist?list=PLtzmb84AoqRQkc4f38dueiPf8YUegsg8n",
+      "type": "VIDEO",
+      "langue": "fr"
+    },
+    {
+      "titre": "Bastien Mallein — Rappels de probabilités, notes de cours",
+      "url": "https://math.univ-toulouse.fr/~bmallein/enseignement/2020/coursRappelProbas.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
+    }
+  ]
+}

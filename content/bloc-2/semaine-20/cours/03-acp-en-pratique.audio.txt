@@ -1,0 +1,9 @@
+Vous connaissez la théorie de l'analyse en composantes principales depuis la semaine six. Ce cours en est le mode d'emploi.
+
+Première question : combien de composantes garder ? Tout dépend de l'usage. Pour décrire des données, on regarde la part de variance. Pour compresser, l'erreur de reconstruction. Pour prédire, la validation croisée du modèle complet.
+
+On verra aussi quand standardiser, et pourquoi l'ACP débruite des données : en jetant les directions de faible variance, elle jette surtout du bruit. On travaillera sur des images de chiffres manuscrits.
+
+Enfin, on placera l'ACP avant un modèle supervisé ou un clustering, et l'on verra qu'elle n'aide pas toujours : elle ne regarde pas les étiquettes, et peut jeter une information utile.
+
+À la fin du cours, vous saurez utiliser l'ACP à bon escient. Bonne découverte !

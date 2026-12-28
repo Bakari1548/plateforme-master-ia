@@ -1,0 +1,7 @@
+Un modèle que personne ne comprend n'est pas utilisé. Ce cours vous apprend à rédiger le rapport technique du projet des points d'eau.
+
+Un rapport a plusieurs lecteurs : le décideur, qui lit une demi-page ; le technicien, qui veut juger et refaire ; et vous-même dans six mois. D'où la règle : la conclusion d'abord, les détails ensuite.
+
+On rédigera le résumé pour décideur du projet, sans jargon, avec un gain comparé à une référence. On verra comment présenter des chiffres avec leur incertitude, écrire des limites précises et utiles, éviter les phrases causales injustifiées, et documenter les données, le modèle et la licence.
+
+À la fin du cours, vous saurez écrire un rapport qui dit ce que le modèle sait faire, et ce qu'il ne sait pas faire. Bonne découverte !

@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.125
+Trois techniques présentes dans presque tous les réseaux modernes.
+
+2
+00:00:04.800 --> 00:00:08.337
+La normalisation par lots recentre chaque neurone sur le
+
+3
+00:00:08.437 --> 00:00:11.390
+lot. Elle suffit à faire apprendre le réseau de
+
+4
+00:00:11.490 --> 00:00:15.222
+dix couches mal initialisé. En évaluation, elle utilise des
+
+5
+00:00:15.322 --> 00:00:18.600
+moyennes mobiles : n'oubliez pas le mode évaluation.
+
+6
+00:00:19.300 --> 00:00:23.683
+Le dropout éteint des neurones au hasard pendant l'entraînement. La
+
+7
+00:00:23.783 --> 00:00:27.497
+pénalité des poids les rétrécit, comme Ridge ; avec Adam,
+
+8
+00:00:27.597 --> 00:00:30.575
+elle doit être appliquée à part : c'est AdamW.
+
+9
+00:00:31.266 --> 00:00:35.314
+Sur deux cents images, les régularisations gagnent moins d'un point.
+
+10
+00:00:35.414 --> 00:00:38.364
+Six fois plus de données en gagnent cinq. Quand on
+
+11
+00:00:38.464 --> 00:00:41.841
+peut, on collecte des données avant de régler le dropout.
+
+12
+00:00:42.533 --> 00:00:45.758
+À retenir : choisir le bon remède, puis vérifier
+
+13
+00:00:45.858 --> 00:00:49.083
+qu'il marche. Place au cours ! Bonne découverte.

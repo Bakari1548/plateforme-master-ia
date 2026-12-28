@@ -18,15 +18,16 @@ export function AccueilPage() {
         ) : null}
         <section className="flex max-w-2xl flex-col gap-4 py-8 md:py-14">
           <span className="self-start rounded-full bg-amber-soft px-3 py-1.5 text-xs font-semibold text-amber-ink">
-            {totals.weeks} semaines · {totals.lessons} cours · 10 à 12 h par semaine
+            {totals.weeks} semaines · {totals.lessons} cours · environ 500 heures
           </span>
           <h1 className="font-display text-4xl font-bold leading-[1.08] md:text-[52px]">
-            Le contenu d’un master en IA, à votre rythme.
+            Le socle d’un M1 en IA, à votre rythme.
           </h1>
           <p className="text-base leading-relaxed text-ink-soft md:text-lg">
-            Des mathématiques jusqu’aux grands modèles de langage : des cours découpés notion par
-            notion, des exercices corrigés, un TP et un quiz chaque semaine, un examen et des
-            projets à la fin des blocs. Tout le parcours au même endroit, en français.
+            Des mathématiques jusqu’aux grands modèles de langage, avec des ouvertures vers le M2 :
+            des cours découpés notion par notion, des exercices corrigés, un TP et un quiz chaque
+            semaine, un examen et des projets à la fin des blocs. Tout le parcours au même endroit,
+            en français.
           </p>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row">
             <Link

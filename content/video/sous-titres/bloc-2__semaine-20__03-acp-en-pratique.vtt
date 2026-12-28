@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.897
+Vous connaissez la théorie de l'ACP. Voyons
+
+2
+00:00:02.997 --> 00:00:05.825
+comment s'en servir, et quand s'en méfier.
+
+3
+00:00:06.500 --> 00:00:09.835
+Sur les images de chiffres, soixante-quatre pixels, la
+
+4
+00:00:09.935 --> 00:00:13.207
+variance cumulée monte vite : treize composantes pour
+
+5
+00:00:13.307 --> 00:00:17.025
+quatre-vingts pour cent, vingt et une pour quatre-vingt-dix.
+
+6
+00:00:17.100 --> 00:00:19.060
+Mais le bon nombre dépend de
+
+7
+00:00:19.160 --> 00:00:22.150
+l'usage : décrire, compresser, ou prédire.
+
+8
+00:00:22.833 --> 00:00:27.608
+Standardisez des variables d'unités différentes, pas des pixels.
+
+9
+00:00:27.700 --> 00:00:31.239
+Et comme l'ACP jette les directions de faible variance, où
+
+10
+00:00:31.339 --> 00:00:34.879
+vit surtout le bruit, elle débruite : l'erreur d'une image
+
+11
+00:00:34.979 --> 00:00:40.025
+bruitée passe de trois virgule quatre-vingt-dix-huit à deux virgule soixante-cinq.
+
+12
+00:00:40.700 --> 00:00:44.652
+Avant un modèle supervisé, placez l'ACP dans un pipeline. Pour
+
+13
+00:00:44.752 --> 00:00:49.751
+les plus proches voisins, vingt composantes valent les soixante-quatre pixels.
+
+14
+00:00:49.851 --> 00:00:54.000
+Pour la régression logistique, l'ACP fait perdre de l'exactitude.
+
+15
+00:00:54.100 --> 00:00:57.443
+Elle ne regarde pas les étiquettes, et peut jeter
+
+16
+00:00:57.543 --> 00:01:01.450
+une direction utile. Seule la validation croisée tranche.
+
+17
+00:01:02.133 --> 00:01:04.604
+À retenir : l'ACP est un outil, pas
+
+18
+00:01:04.704 --> 00:01:07.983
+un réflexe. Place au cours ! Bonne découverte.

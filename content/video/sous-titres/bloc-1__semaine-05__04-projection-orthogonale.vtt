@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.550
+Bienvenue dans ce cours sur la projection orthogonale,
+
+2
+00:00:03.650 --> 00:00:07.675
+une idée géométrique cachée derrière plusieurs méthodes d'IA.
+
+3
+00:00:08.366 --> 00:00:13.752
+Imaginez le soleil exactement au-dessus d'une route droite. L'ombre d'un bâton
+
+4
+00:00:13.852 --> 00:00:17.691
+tombe à la verticale sur la route : c'est sa projection.
+
+5
+00:00:17.766 --> 00:00:21.143
+Le cours donne la formule pour la calculer. Ici, le
+
+6
+00:00:21.243 --> 00:00:24.416
+vecteur un, trois se projette en deux, un. Et ce
+
+7
+00:00:24.516 --> 00:00:27.416
+qui reste fait un angle droit avec la route.
+
+8
+00:00:27.500 --> 00:00:30.408
+L'idée essentielle : parmi tous les points de
+
+9
+00:00:30.508 --> 00:00:33.350
+la droite, la projection est le plus proche.
+
+10
+00:00:33.433 --> 00:00:36.678
+La distance d'un point à une droite, c'est donc
+
+11
+00:00:36.778 --> 00:00:39.383
+la longueur du reste : racine de cinq.
+
+12
+00:00:40.066 --> 00:00:43.427
+La projection a une matrice, avec une propriété
+
+13
+00:00:43.527 --> 00:00:46.741
+amusante : projeter deux fois ne change rien.
+
+14
+00:00:46.833 --> 00:00:50.094
+Et pour projeter sur un plan, ou un sous-espace, on
+
+15
+00:00:50.194 --> 00:00:54.179
+demande que le reste soit perpendiculaire à tous ses vecteurs.
+
+16
+00:00:54.279 --> 00:00:58.133
+On obtient les équations normales, la clé du prochain cours.
+
+17
+00:00:58.833 --> 00:01:02.648
+À retenir : projeter, c'est trouver le point le plus proche,
+
+18
+00:01:02.748 --> 00:01:07.608
+et l'erreur restante est perpendiculaire. Place au cours ! Bonne découverte.

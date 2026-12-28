@@ -1,0 +1,9 @@
+Quand on mesure l'exactitude d'un modèle sur mille exemples de test, on obtient une estimation. À quel point peut-elle se tromper ? Ce cours vous donne des réponses garanties : les inégalités de concentration.
+
+On repartira de l'inégalité de Markov, la plus simple, et de celle de Bienaymé-Tchebychev, déjà vue. Puis on découvrira l'inégalité de Hoeffding : pour des variables bornées, la probabilité de se tromper de plus d'un écart donné décroît exponentiellement avec le nombre d'exemples.
+
+On s'en servira pour calculer combien d'exemples de test il faut pour connaître l'exactitude d'un modèle à deux points près. Puis on verra la borne de l'union, qui contrôle plusieurs estimations à la fois, et qui explique pourquoi le meilleur score parmi dix modèles est souvent trop optimiste.
+
+Ces outils sont la base de la théorie de l'apprentissage, que l'on retrouvera au bloc 2.
+
+À la fin du cours, vous saurez garantir la précision d'une estimation. Bonne découverte !

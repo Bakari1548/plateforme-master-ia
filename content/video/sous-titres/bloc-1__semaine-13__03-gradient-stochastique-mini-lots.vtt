@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.553
+Comment entraîner un modèle sur des millions d'exemples ? Pas en calculant
+
+2
+00:00:04.653 --> 00:00:08.200
+le gradient exact à chaque pas : ce serait bien trop long.
+
+3
+00:00:08.866 --> 00:00:13.255
+Le gradient exact est une moyenne sur tous les exemples. Pour faire
+
+4
+00:00:13.355 --> 00:00:17.141
+un seul pas, il faudrait parcourir tout le jeu de données.
+
+5
+00:00:17.233 --> 00:00:21.555
+L'idée : estimer ce gradient sur un petit paquet d'exemples tirés au
+
+6
+00:00:21.655 --> 00:00:25.783
+hasard, un mini-lot, faire un pas, puis passer au paquet suivant.
+
+7
+00:00:25.866 --> 00:00:29.266
+Un passage complet sur les données s'appelle une époque.
+
+8
+00:00:29.366 --> 00:00:32.516
+Avec cent mille exemples et des lots de trente-deux,
+
+9
+00:00:32.616 --> 00:00:35.141
+une époque compte plus de trois mille pas.
+
+10
+00:00:35.833 --> 00:00:39.759
+Chaque pas d'un mini-lot est approximatif : la trajectoire est
+
+11
+00:00:39.859 --> 00:00:43.395
+bruitée. Mais pour le même calcul, on fait beaucoup plus
+
+12
+00:00:43.495 --> 00:00:45.733
+de pas, et on arrive bien plus vite.
+
+13
+00:00:46.433 --> 00:00:49.517
+La taille du lot règle le bruit : il diminue comme un
+
+14
+00:00:49.617 --> 00:00:52.942
+sur la racine de la taille du lot. Petits lots : beaucoup
+
+15
+00:00:53.042 --> 00:00:56.908
+de pas bruités. Grands lots : des pas précis, mais moins nombreux.
+
+16
+00:00:57.600 --> 00:01:00.799
+Avec un taux constant, le bruit empêche de se poser
+
+17
+00:01:00.899 --> 00:01:04.421
+au fond : les paramètres tremblent autour du minimum. On
+
+18
+00:01:04.521 --> 00:01:07.850
+fait donc décroître le taux au fil de l'entraînement.
+
+19
+00:01:08.533 --> 00:01:12.300
+À retenir : beaucoup de pas approximatifs valent mieux que
+
+20
+00:01:12.400 --> 00:01:15.833
+peu de pas exacts. Place au cours ! Bonne découverte.

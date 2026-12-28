@@ -1,0 +1,9 @@
+Bienvenue dans le bloc deux, consacré à l'apprentissage automatique. Pendant neuf semaines, vous allez construire, évaluer et améliorer des modèles sur des données réelles.
+
+Ce premier cours donne la carte du territoire. L'idée de départ est simple : au lieu d'écrire à la main les règles qui reconnaissent un spam, on montre à un algorithme des milliers d'exemples, et il apprend la règle lui-même.
+
+Il existe plusieurs familles d'apprentissage. Dans l'apprentissage supervisé, chaque exemple vient avec sa réponse : on apprend à prédire un nombre, c'est la régression, ou une catégorie, c'est la classification. Dans l'apprentissage non supervisé, il n'y a pas de réponse : on cherche une structure cachée, par exemple des groupes de clients qui se ressemblent. Sur la figure du cours, l'algorithme retrouve sans aide l'une des trois espèces d'iris, mais confond en partie les deux autres. Vous découvrirez aussi l'apprentissage auto-supervisé, celui des grands modèles de langage, et l'apprentissage par renforcement, celui des robots et des jeux.
+
+Enfin, vous ferez connaissance avec scikit-learn, la bibliothèque que vous utiliserez tout au long du bloc, et son interface très simple : créer un modèle, l'entraîner, puis prédire.
+
+À la fin du cours, vous saurez reconnaître le type d'un problème et entraîner vos premiers modèles. Bonne découverte !

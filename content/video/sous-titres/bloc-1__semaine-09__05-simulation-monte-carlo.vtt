@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.224
+Dernier cours de la semaine, et son objectif
+
+2
+00:00:03.324 --> 00:00:06.700
+central : vérifier ses calculs par simulation.
+
+3
+00:00:07.366 --> 00:00:10.950
+L'idée est simple : pour estimer une probabilité, on
+
+4
+00:00:11.050 --> 00:00:15.412
+fait répéter l'expérience à l'ordinateur, et on compte. Premier
+
+5
+00:00:15.512 --> 00:00:18.316
+exemple : estimer pi avec des fléchettes.
+
+6
+00:00:18.400 --> 00:00:22.100
+Avec dix fléchettes, l'estimation est grossière.
+
+7
+00:00:22.166 --> 00:00:24.691
+Avec cent, elle se rapproche.
+
+8
+00:00:24.766 --> 00:00:28.766
+Avec trois mille, on approche trois virgule quatorze.
+
+9
+00:00:29.433 --> 00:00:34.079
+Mais une estimation sans marge d'erreur ne vaut pas grand-chose. Voici
+
+10
+00:00:34.179 --> 00:00:38.758
+l'estimation de pi selon le nombre de fléchettes, jusqu'à un million.
+
+11
+00:00:38.833 --> 00:00:42.860
+La bande grise montre la marge d'erreur. Elle se resserre comme
+
+12
+00:00:42.960 --> 00:00:46.201
+un sur la racine du nombre de tirages : pour gagner
+
+13
+00:00:46.301 --> 00:00:49.608
+un chiffre exact, il faut cent fois plus de tirages.
+
+14
+00:00:50.300 --> 00:00:54.411
+Enfin, la simulation sert à se convaincre d'un résultat surprenant.
+
+15
+00:00:54.511 --> 00:00:57.679
+Dans un groupe de vingt-trois personnes, il y a plus
+
+16
+00:00:57.779 --> 00:01:01.325
+d'une chance sur deux que deux aient le même anniversaire.
+
+17
+00:01:01.400 --> 00:01:04.297
+En IA, la méthode de Monte-Carlo est partout
+
+18
+00:01:04.397 --> 00:01:08.588
+: en apprentissage par renforcement, pour mesurer l'incertitude
+
+19
+00:01:08.688 --> 00:01:11.450
+d'un réseau, ou en apprentissage bayésien.
+
+20
+00:01:12.133 --> 00:01:16.966
+À retenir : quand un calcul est difficile ou surprenant, simulez-le. C'est
+
+21
+00:01:17.066 --> 00:01:21.033
+la fin de la semaine neuf. Place au cours ! Bonne découverte.

@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.725
+Le taux d'apprentissage est l'hyperparamètre le plus important.
+
+2
+00:00:05.400 --> 00:00:09.540
+Le test de plage augmente le taux à chaque pas, en moins d'une
+
+3
+00:00:09.640 --> 00:00:13.576
+époque. On repère le minimum de la perte et la zone où elle
+
+4
+00:00:13.676 --> 00:00:17.475
+explose, puis on choisit un taux un peu avant le minimum.
+
+5
+00:00:18.166 --> 00:00:22.035
+Paliers, cosinus, échauffement : sur notre problème, comparées sur
+
+6
+00:00:22.135 --> 00:00:25.883
+cinq graines, les planifications ne changent presque rien. Elles
+
+7
+00:00:25.983 --> 00:00:29.491
+comptent pour les longs entraînements et les grands modèles.
+
+8
+00:00:30.166 --> 00:00:34.835
+Côté optimiseurs : SGD avec momentum est excellent quand il est bien
+
+9
+00:00:34.935 --> 00:00:39.113
+réglé, Adam est un départ robuste, et AdamW est le défaut des
+
+10
+00:00:39.213 --> 00:00:43.741
+Transformers. Réglez toujours le taux de chacun avant de comparer.
+
+11
+00:00:44.433 --> 00:00:46.773
+À retenir : réglez d'abord le taux
+
+12
+00:00:46.873 --> 00:00:50.433
+d'apprentissage. Place au cours ! Bonne découverte.

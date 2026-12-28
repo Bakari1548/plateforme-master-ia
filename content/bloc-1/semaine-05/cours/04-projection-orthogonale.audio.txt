@@ -1,0 +1,9 @@
+Bienvenue dans ce cours sur la projection orthogonale, une idée géométrique qui se cache derrière plusieurs méthodes d'IA.
+
+Imaginez le soleil exactement au-dessus d'une route droite. L'ombre d'un bâton tombe à la verticale sur la route : c'est sa projection. Le cours donne la formule pour la calculer : on prend le produit scalaire du vecteur avec la direction de la droite, divisé par la longueur de cette direction au carré. Ce qui reste, entre le vecteur et son ombre, est perpendiculaire à la droite. Sur la figure du cours, le vecteur un, trois se projette en deux, un, et le reste moins un, deux fait un angle droit avec la droite.
+
+L'idée essentielle : la projection est le point de la droite le plus proche. Par Pythagore, tout autre point est plus loin. La distance d'un point à une droite, c'est donc la longueur du reste.
+
+La projection a une matrice, avec une propriété amusante : projeter deux fois ne change rien, car l'ombre de l'ombre, c'est l'ombre.
+
+Enfin, on peut projeter sur un plan, ou sur un sous-espace engendré par plusieurs vecteurs. On demande que le reste soit perpendiculaire à tous ces vecteurs, et l'on obtient les équations normales : A transposée A, x chapeau, égale A transposée b. Retenez-les : elles sont la clé du prochain cours, la régression linéaire. Bonne découverte !

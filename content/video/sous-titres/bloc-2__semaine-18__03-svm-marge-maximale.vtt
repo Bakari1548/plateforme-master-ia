@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.375
+Parmi toutes les droites qui séparent deux classes, laquelle choisir ?
+
+2
+00:00:05.066 --> 00:00:08.128
+Ces deux classes sont séparables, et bien des droites
+
+3
+00:00:08.228 --> 00:00:11.231
+les séparent. Mais certaines frôlent les points : un
+
+4
+00:00:11.331 --> 00:00:14.691
+nouvel exemple un peu différent tomberait du mauvais côté.
+
+5
+00:00:15.266 --> 00:00:18.956
+La SVM choisit la frontière qui laisse la bande la plus
+
+6
+00:00:19.056 --> 00:00:23.091
+large entre les deux classes. Cette largeur, c'est la marge.
+
+7
+00:00:23.166 --> 00:00:26.070
+La frontière ne dépend que des points situés sur
+
+8
+00:00:26.170 --> 00:00:28.386
+le bord de la bande : les vecteurs de
+
+9
+00:00:28.486 --> 00:00:31.891
+support. Les autres pourraient bouger sans rien changer.
+
+10
+00:00:31.966 --> 00:00:36.914
+Maximiser la marge revient à minimiser la norme de w sous contraintes
+
+11
+00:00:37.014 --> 00:00:41.816
+: un problème que l'on résout avec des multiplicateurs de Lagrange.
+
+12
+00:00:42.500 --> 00:00:47.090
+Sur de vraies données, les classes se chevauchent. La marge souple tolère
+
+13
+00:00:47.190 --> 00:00:51.075
+des points dans la bande, moyennant une pénalité réglée par C.
+
+14
+00:00:51.166 --> 00:00:54.285
+Petit C, marge large ; grand C, marge serrée. Et
+
+15
+00:00:54.385 --> 00:00:58.108
+la pénalité de chaque point est la perte charnière, nulle
+
+16
+00:00:58.208 --> 00:01:00.991
+dès qu'il est bien classé hors de la bande.
+
+17
+00:01:01.666 --> 00:01:04.693
+À retenir : la SVM cherche la frontière la
+
+18
+00:01:04.793 --> 00:01:08.266
+plus robuste. Place au cours ! Bonne découverte.

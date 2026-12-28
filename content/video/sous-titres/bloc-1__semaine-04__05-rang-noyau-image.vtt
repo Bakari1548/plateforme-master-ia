@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.740
+Ce dernier cours de la semaine réunit tout ce que vous avez
+
+2
+00:00:03.840 --> 00:00:07.450
+appris avec trois notions : l'image, le noyau et le rang.
+
+3
+00:00:08.133 --> 00:00:13.146
+Prenons cette matrice. Le noyau, c'est l'ensemble des vecteurs qu'elle écrase
+
+4
+00:00:13.246 --> 00:00:16.533
+sur le vecteur nul : ici, toute cette droite rouge.
+
+5
+00:00:16.633 --> 00:00:20.756
+Appliquons la matrice. Le vecteur posé sur le noyau disparaît,
+
+6
+00:00:20.856 --> 00:00:23.958
+et tous les autres tombent sur une même droite.
+
+7
+00:00:24.033 --> 00:00:26.702
+Cette droite, c'est l'image : tout ce que la
+
+8
+00:00:26.802 --> 00:00:30.541
+matrice peut produire, l'espace engendré par ses colonnes. Le
+
+9
+00:00:30.641 --> 00:00:32.933
+plan entier s'est réduit à une droite.
+
+10
+00:00:33.600 --> 00:00:36.037
+Le rang, c'est la dimension de l'image
+
+11
+00:00:36.137 --> 00:00:39.175
+: le nombre de colonnes vraiment indépendantes.
+
+12
+00:00:39.266 --> 00:00:43.158
+Les deux sont reliés par le théorème du rang : le rang plus la
+
+13
+00:00:43.258 --> 00:00:48.116
+dimension du noyau donnent le nombre de colonnes. Ici, un plus un égale deux.
+
+14
+00:00:48.800 --> 00:00:52.960
+Le lien avec les systèmes : il y a une solution quand le second
+
+15
+00:00:53.060 --> 00:00:56.950
+membre est dans l'image, et le noyau dit combien il y en a.
+
+16
+00:00:57.033 --> 00:01:00.790
+En IA, le rang est partout. Une technique très utilisée pour
+
+17
+00:01:00.890 --> 00:01:04.969
+adapter les grands modèles de langage, LoRA, ajoute aux poids une
+
+18
+00:01:05.069 --> 00:01:08.633
+correction de rang très faible, peu coûteuse à apprendre.
+
+19
+00:01:09.333 --> 00:01:13.853
+À retenir : l'image dit ce qu'une matrice produit, le noyau ce qu'elle
+
+20
+00:01:13.953 --> 00:01:18.408
+écrase, et le rang relie les deux. Place au cours ! Bonne découverte.

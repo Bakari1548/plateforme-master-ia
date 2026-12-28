@@ -1,0 +1,11 @@
+Ce cours présente les bases les plus confortables qui soient : les bases orthonormées.
+
+Deux vecteurs sont orthogonaux quand leur produit scalaire est nul : dans le plan, ils sont perpendiculaires. Une famille de vecteurs orthogonaux, et non nuls, est toujours libre : chaque direction apporte une information vraiment nouvelle.
+
+Une base orthonormée, c'est une base dont les vecteurs sont orthogonaux deux à deux, et de longueur un. Son grand avantage : pour trouver les coordonnées d'un vecteur, plus besoin de résoudre un système. Il suffit de calculer un produit scalaire avec chaque vecteur de la base. Le cours reprend le point cinq, quatre de la semaine trois, et le retrouve en deux produits scalaires.
+
+Rangés en colonnes, les vecteurs d'une base orthonormée forment une matrice orthogonale. Son inverse ne coûte rien : c'est sa transposée. Et elle conserve les longueurs et les angles : c'est une rotation, ou une symétrie.
+
+Enfin, comment fabriquer une base orthonormée à partir de n'importe quelle base ? C'est le procédé de Gram-Schmidt. On garde la direction du premier vecteur. Puis on retire au second sa partie dans cette direction : ce qui reste est perpendiculaire, comme le montre la figure du cours. On normalise, et on recommence. NumPy le fait pour vous avec la factorisation QR.
+
+En IA, l'analyse en composantes principales cherche justement une base orthonormée bien choisie pour décrire des données. Bonne découverte !

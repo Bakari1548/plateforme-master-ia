@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.767
+Dernier cours de la semaine : une méthode
+
+2
+00:00:02.867 --> 00:00:06.475
+de travail complète, avec les outils de scikit-learn.
+
+3
+00:00:07.166 --> 00:00:12.013
+Un seul ensemble de validation gaspille des données, et son score dépend
+
+4
+00:00:12.113 --> 00:00:16.616
+du hasard. La validation croisée découpe les données en cinq parts.
+
+5
+00:00:16.700 --> 00:00:20.295
+On entraîne cinq fois, en gardant chaque fois une part
+
+6
+00:00:20.395 --> 00:00:24.675
+différente pour valider. Chaque exemple sert une fois à valider.
+
+7
+00:00:24.766 --> 00:00:27.983
+On rapporte la moyenne des cinq scores, et leur
+
+8
+00:00:28.083 --> 00:00:32.216
+écart-type, qui montre combien le score dépend du découpage.
+
+9
+00:00:32.900 --> 00:00:37.772
+La préparation des données fait partie du modèle. Un pipeline enchaîne
+
+10
+00:00:37.872 --> 00:00:41.750
+les étapes de préparation et le modèle en un seul objet.
+
+11
+00:00:41.833 --> 00:00:45.785
+Réentraîné sur chaque pli, il garantit que la préparation ne
+
+12
+00:00:45.885 --> 00:00:49.433
+voit jamais les données de validation : plus de fuite.
+
+13
+00:00:50.133 --> 00:00:54.513
+Pour régler un hyperparamètre, on évalue chaque valeur candidate
+
+14
+00:00:54.613 --> 00:00:58.083
+par validation croisée, et l'on garde la meilleure.
+
+15
+00:00:58.166 --> 00:01:01.574
+Le modèle retenu est alors évalué une seule fois
+
+16
+00:01:01.674 --> 00:01:04.716
+sur le test. C'est ce score qu'on rapporte.
+
+17
+00:01:05.400 --> 00:01:09.562
+À retenir : découper, pipeline, valider et régler, puis tester
+
+18
+00:01:09.662 --> 00:01:13.000
+une seule fois. Place au cours ! Bonne découverte.

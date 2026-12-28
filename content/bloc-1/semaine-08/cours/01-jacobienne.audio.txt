@@ -1,0 +1,9 @@
+Bienvenue dans la semaine huit. Son objectif : préparer la rétropropagation, et coder vous-même un petit moteur de gradient. On commence par un outil nouveau : la jacobienne.
+
+Jusqu'ici, nos fonctions renvoyaient un seul nombre, une altitude ou une erreur. Mais une couche de réseau de neurones prend un vecteur et renvoie un autre vecteur : par exemple sept cent quatre-vingt-quatre pixels en entrée, et cent vingt-huit nombres en sortie. Pour décrire comment chaque sortie réagit à chaque entrée, on range toutes les dérivées partielles dans un tableau : une ligne par sortie, une colonne par entrée. C'est la matrice jacobienne.
+
+Elle joue le même rôle que la dérivée : près d'un point, la fonction se comporte presque comme une transformation linéaire, et cette transformation, c'est la jacobienne. Sur la figure du cours, un petit carré est transformé par les coordonnées polaires. Son image est courbe, mais elle ressemble beaucoup au parallélogramme dessiné par la jacobienne. Et son déterminant dit de combien les aires sont agrandies, comme en semaine quatre.
+
+Enfin, on calcule la jacobienne d'une couche de neurones. Pour la partie linéaire, c'est tout simplement la matrice des poids. Pour l'activation, appliquée à chaque neurone séparément, c'est une matrice diagonale. Vous verrez aussi ce qu'est un neurone saturé, qui ne réagit presque plus à ses entrées.
+
+À la fin du cours, vous saurez calculer et interpréter la jacobienne d'une fonction vectorielle. Bonne découverte !

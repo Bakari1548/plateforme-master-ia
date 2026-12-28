@@ -22,6 +22,18 @@
       "url": "https://mml-book.github.io/",
       "type": "BOOK",
       "langue": "en"
+    },
+    {
+      "titre": "Exo7 — Algèbre linéaire, exercices corrigés (fiche 1)",
+      "url": "http://exo7.emath.fr/ficpdf/fic00117.pdf",
+      "type": "ARTICLE",
+      "langue": "fr"
+    },
+    {
+      "titre": "Exo7 sur Canal-U — vidéos de cours d'algèbre linéaire",
+      "url": "https://www.canal-u.tv/chaines/canal-unisciel/exo7",
+      "type": "VIDEO",
+      "langue": "fr"
     }
   ]
 }

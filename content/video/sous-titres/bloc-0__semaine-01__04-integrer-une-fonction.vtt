@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.168
+Ce cours est un rappel sur l'intégrale. Si la
+
+2
+00:00:03.268 --> 00:00:07.600
+dérivée mesure une pente, l'intégrale, elle, mesure une aire.
+
+3
+00:00:08.266 --> 00:00:11.040
+Prenez la courbe y égale x au carré, entre
+
+4
+00:00:11.140 --> 00:00:14.941
+zéro et deux. L'intégrale, c'est l'aire de cette surface.
+
+5
+00:00:15.033 --> 00:00:17.382
+Pour l'estimer, on la découpe en fines
+
+6
+00:00:17.482 --> 00:00:20.733
+bandes rectangulaires, et on additionne leurs aires.
+
+7
+00:00:20.800 --> 00:00:24.410
+Plus les bandes sont fines, plus le résultat est précis.
+
+8
+00:00:24.510 --> 00:00:28.650
+On s'approche de huit tiers, environ deux virgule soixante-sept.
+
+9
+00:00:29.333 --> 00:00:32.920
+Heureusement, pas besoin de compter des rectangles à chaque
+
+10
+00:00:33.020 --> 00:00:36.045
+fois. On cherche une primitive : une fonction dont
+
+11
+00:00:36.145 --> 00:00:38.358
+la dérivée est la fonction de départ.
+
+12
+00:00:38.433 --> 00:00:42.062
+On la calcule aux deux bornes, et on fait la différence.
+
+13
+00:00:42.162 --> 00:00:45.858
+Dérivée et intégrale sont les deux faces d'une même idée.
+
+14
+00:00:46.533 --> 00:00:50.843
+Pourquoi en a-t-on besoin en IA ? Pour les probabilités. Une grandeur
+
+15
+00:00:50.943 --> 00:00:54.933
+continue, comme une taille, se décrit par une courbe de densité.
+
+16
+00:00:55.033 --> 00:00:57.311
+Et la probabilité de tomber dans un
+
+17
+00:00:57.411 --> 00:01:00.233
+intervalle, c'est l'aire sous cette courbe.
+
+18
+00:01:00.933 --> 00:01:04.608
+À retenir : l'intégrale est une aire, et une probabilité
+
+19
+00:01:04.708 --> 00:01:08.247
+continue est une aire sous une courbe. Place au cours,
+
+20
+00:01:08.347 --> 00:01:11.483
+et à ses questions de rappel. Bonne découverte !

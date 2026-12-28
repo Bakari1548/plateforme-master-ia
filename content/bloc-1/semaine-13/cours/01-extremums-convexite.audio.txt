@@ -1,0 +1,9 @@
+Ce cours ouvre la semaine treize, consacrée à l'optimisation : comment un modèle apprend, et pourquoi l'entraînement échoue parfois.
+
+Entraîner un modèle, c'est chercher les paramètres qui minimisent une perte. Encore faut-il que ce minimum soit facile à trouver. Sur la figure du cours, la fonction de gauche a deux creux : un algorithme qui descend la pente s'arrête dans le creux le plus proche de son point de départ, même s'il en existe un plus profond ailleurs. C'est la différence entre un minimum local et un minimum global.
+
+Vous apprendrez à classer les points critiques avec la dérivée seconde ou la matrice hessienne, et vous découvrirez les points cols, très nombreux dans les réseaux de neurones.
+
+Puis viendra la notion centrale du cours : la convexité. Une fonction convexe a la forme d'un bol, et toutes ses cordes restent au-dessus de la courbe. Pour une telle fonction, tout minimum local est global : impossible de se faire piéger. Bonne nouvelle, la régression linéaire et la régression logistique sont convexes. Les réseaux de neurones, eux, ne le sont pas.
+
+À la fin du cours, vous saurez dire si une perte peut piéger un algorithme d'optimisation. Bonne découverte !

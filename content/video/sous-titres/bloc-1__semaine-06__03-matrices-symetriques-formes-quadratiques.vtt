@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.503
+Ce cours porte sur les matrices symétriques, les plus
+
+2
+00:00:03.603 --> 00:00:07.650
+agréables de toutes, et partout en apprentissage automatique.
+
+3
+00:00:08.333 --> 00:00:11.516
+Une matrice symétrique est égale à sa transposée.
+
+4
+00:00:11.616 --> 00:00:14.597
+Le théorème spectral dit qu'elle a des valeurs
+
+5
+00:00:14.697 --> 00:00:18.483
+propres réelles, et des vecteurs propres perpendiculaires.
+
+6
+00:00:18.566 --> 00:00:21.998
+Elle se diagonalise donc dans une base orthonormée
+
+7
+00:00:22.098 --> 00:00:25.741
+: c'est un étirement selon des axes perpendiculaires.
+
+8
+00:00:26.433 --> 00:00:29.642
+À une matrice symétrique, on associe une forme
+
+9
+00:00:29.742 --> 00:00:32.808
+quadratique : des carrés et un terme croisé.
+
+10
+00:00:32.900 --> 00:00:36.845
+Dans la base des vecteurs propres, le terme croisé disparaît,
+
+11
+00:00:36.945 --> 00:00:40.294
+et ses lignes de niveau sont des ellipses : étroites
+
+12
+00:00:40.394 --> 00:00:44.075
+selon la grande valeur propre, allongées selon la petite.
+
+13
+00:00:44.766 --> 00:00:48.625
+Le signe des valeurs propres décide de la forme. Toutes
+
+14
+00:00:48.725 --> 00:00:51.791
+positives : un bol, avec un minimum au fond.
+
+15
+00:00:51.866 --> 00:00:55.665
+De signes différents : une selle, comme un col en montagne.
+
+16
+00:00:55.765 --> 00:00:59.366
+Ça monte dans une direction, et ça descend dans l'autre.
+
+17
+00:01:00.066 --> 00:01:04.486
+Enfin, la matrice de covariance des données est symétrique. Ses vecteurs
+
+18
+00:01:04.586 --> 00:01:08.566
+propres montrent les directions où les données s'étalent le plus.
+
+19
+00:01:09.266 --> 00:01:12.946
+À retenir : les valeurs propres d'une matrice symétrique
+
+20
+00:01:13.046 --> 00:01:15.781
+disent la forme d'une fonction : un bol ou
+
+21
+00:01:15.881 --> 00:01:18.616
+un col. Place au cours ! Bonne découverte.

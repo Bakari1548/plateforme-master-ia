@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.750
+Chaque mot interroge tous les autres.
+
+2
+00:00:03.433 --> 00:00:07.425
+Chaque position produit une requête, une clé et une valeur. Tous
+
+3
+00:00:07.525 --> 00:00:10.686
+les scores forment une matrice T fois T, et un seul
+
+4
+00:00:10.786 --> 00:00:14.458
+produit de matrices calcule toutes les positions à la fois.
+
+5
+00:00:15.133 --> 00:00:19.267
+Sans diviser par la racine de d, les scores grandissent avec la
+
+6
+00:00:19.367 --> 00:00:23.703
+dimension, et la softmax met tout le poids sur une seule position.
+
+7
+00:00:23.803 --> 00:00:27.333
+Avec la division, le comportement ne dépend plus de d.
+
+8
+00:00:28.000 --> 00:00:32.916
+Pour générer, un masque causal interdit de regarder l'avenir. Et le coût croît
+
+9
+00:00:33.016 --> 00:00:36.775
+comme le carré de la longueur : c'est la limite du contexte.
+
+10
+00:00:37.466 --> 00:00:41.434
+À retenir : la self-attention mélange toute la séquence en
+
+11
+00:00:41.534 --> 00:00:45.291
+une seule opération. Place au cours ! Bonne découverte.

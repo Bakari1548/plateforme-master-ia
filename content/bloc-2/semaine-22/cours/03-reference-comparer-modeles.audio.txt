@@ -1,0 +1,7 @@
+Un score n'a de sens que comparé à quelque chose. Ce cours compare des modèles pour le projet des points d'eau, en commençant par les références.
+
+Deux références d'abord : visiter des points au hasard, et la règle qu'un responsable appliquerait à la main, en commençant par les districts où les pannes sont les plus fréquentes. Puis trois modèles : une régression logistique, une forêt aléatoire et un gradient boosting.
+
+On les évaluera de deux façons : une validation croisée aléatoire, et une validation par chefferie, qui imite l'usage prévu. Vous verrez que le classement des modèles se renverse, et l'on comprendra pourquoi. On testera aussi le modèle sur d'autres relevés, d'autres années et d'autres organisations.
+
+À la fin du cours, vous saurez choisir un modèle avec des arguments, et non sur un seul chiffre. Bonne découverte !

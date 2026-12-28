@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.887
+Et si chaque groupe était une loi normale, et
+
+2
+00:00:02.987 --> 00:00:06.075
+le groupe de chaque point, une variable cachée ?
+
+3
+00:00:06.766 --> 00:00:10.402
+Un mélange gaussien raconte comment les données sont nées
+
+4
+00:00:10.502 --> 00:00:13.220
+: on tire d'abord un groupe, caché, puis un
+
+5
+00:00:13.320 --> 00:00:15.841
+point selon la loi normale de ce groupe.
+
+6
+00:00:16.533 --> 00:00:21.108
+Six points sur une droite, et deux gaussiennes mal placées au départ.
+
+7
+00:00:21.200 --> 00:00:23.704
+L'étape E calcule, pour chaque point, la
+
+8
+00:00:23.804 --> 00:00:27.220
+probabilité qu'il vienne de chaque gaussienne. L'étape
+
+9
+00:00:27.320 --> 00:00:30.150
+M recalcule chaque gaussienne avec ces poids.
+
+10
+00:00:30.233 --> 00:00:34.883
+Après une itération, les gaussiennes se rapprochent des deux groupes.
+
+11
+00:00:34.966 --> 00:00:39.091
+Après trois itérations, elles se sont fixées : moyennes deux
+
+12
+00:00:39.191 --> 00:00:42.541
+et huit. La vraisemblance a monté à chaque étape.
+
+13
+00:00:43.233 --> 00:00:46.203
+Par rapport aux K-means, le mélange donne des
+
+14
+00:00:46.303 --> 00:00:50.433
+affectations souples, des groupes elliptiques, et une densité,
+
+15
+00:00:50.533 --> 00:00:52.958
+utile pour repérer les cas atypiques.
+
+16
+00:00:53.033 --> 00:00:57.577
+Pour choisir le nombre de composantes, on pénalise la vraisemblance
+
+17
+00:00:57.677 --> 00:01:00.558
+par le nombre de paramètres : c'est le BIC.
+
+18
+00:01:01.233 --> 00:01:04.397
+À retenir : EM devine les groupes cachés, puis
+
+19
+00:01:04.497 --> 00:01:08.583
+réestime, et recommence. Place au cours ! Bonne découverte.

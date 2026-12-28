@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.928
+Bienvenue dans la semaine Python scientifique. Vous savez déjà
+
+2
+00:00:04.028 --> 00:00:07.306
+programmer : vous allez apprendre une autre façon de
+
+3
+00:00:07.406 --> 00:00:10.425
+calculer, et tout commence par le tableau NumPy.
+
+4
+00:00:11.100 --> 00:00:15.461
+Une liste Python peut contenir n'importe quoi, rangé n'importe où en
+
+5
+00:00:15.561 --> 00:00:19.594
+mémoire : c'est souple, mais lent. Un tableau NumPy ne contient
+
+6
+00:00:19.694 --> 00:00:22.350
+que des valeurs du même type, côte à côte.
+
+7
+00:00:22.433 --> 00:00:26.159
+Résultat : un calcul sur un million de nombres va cinquante
+
+8
+00:00:26.259 --> 00:00:29.206
+à cent fois plus vite. D'où la règle d'or de la
+
+9
+00:00:29.306 --> 00:00:32.708
+semaine : pas de boucle sur les éléments d'un tableau.
+
+10
+00:00:33.400 --> 00:00:35.695
+Un tableau a une forme : ici, deux
+
+11
+00:00:35.795 --> 00:00:39.500
+lignes et trois colonnes. Deux élèves, trois matières.
+
+12
+00:00:39.600 --> 00:00:42.573
+Le point qui piège le plus souvent : les axes.
+
+13
+00:00:42.673 --> 00:00:45.981
+Avec l'axe zéro, on descend les lignes : on obtient
+
+14
+00:00:46.081 --> 00:00:50.125
+un résultat pour chaque colonne, la moyenne de chaque matière.
+
+15
+00:00:50.200 --> 00:00:53.044
+Avec l'axe un, on parcourt les colonnes : un
+
+16
+00:00:53.144 --> 00:00:56.725
+résultat pour chaque ligne, la moyenne de chaque élève.
+
+17
+00:00:57.400 --> 00:01:00.806
+Enfin, vous apprendrez à sélectionner : par position,
+
+18
+00:01:00.906 --> 00:01:03.982
+par tranche, ou avec un masque, c'est-à-dire une
+
+19
+00:01:04.082 --> 00:01:07.225
+condition, comme : les notes supérieures à douze.
+
+20
+00:01:07.900 --> 00:01:12.822
+À retenir : avec NumPy, on calcule sur des tableaux entiers, sans boucle.
+
+21
+00:01:12.922 --> 00:01:17.225
+Place au cours, et à ses questions de rappel. Bonne découverte !

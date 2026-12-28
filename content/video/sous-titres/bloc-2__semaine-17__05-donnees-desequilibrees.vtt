@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.590
+Fraudes, pannes, maladies rares : les cas
+
+2
+00:00:02.690 --> 00:00:05.150
+à détecter sont souvent les plus rares.
+
+3
+00:00:05.833 --> 00:00:08.833
+Sur des transactions qui comptent deux pour cent
+
+4
+00:00:08.933 --> 00:00:11.610
+de fraudes, un modèle qui ne signale jamais
+
+5
+00:00:11.710 --> 00:00:15.808
+rien a déjà presque quatre-vingt-dix-huit pour cent d'exactitude.
+
+6
+00:00:15.900 --> 00:00:19.937
+Et une régression logistique entraînée sans précaution fait à peine
+
+7
+00:00:20.037 --> 00:00:22.900
+mieux : elle laisse passer plus de la moitié des
+
+8
+00:00:23.000 --> 00:00:26.050
+fraudes. Les fraudes pèsent trop peu dans sa perte.
+
+9
+00:00:26.733 --> 00:00:31.047
+On oublie donc l'exactitude. On mesure la classe rare, avec le
+
+10
+00:00:31.147 --> 00:00:35.959
+rappel, la précision et le F1, ou l'exactitude équilibrée. On préfère
+
+11
+00:00:36.059 --> 00:00:40.658
+la précision moyenne à l'AUC. Et on stratifie tous les découpages.
+
+12
+00:00:41.333 --> 00:00:46.136
+Trois remèdes existent : pondérer les classes, rééchantillonner l'entraînement,
+
+13
+00:00:46.236 --> 00:00:49.612
+ou simplement abaisser le seuil. Tous font détecter plus
+
+14
+00:00:49.712 --> 00:00:52.033
+de fraudes, au prix de fausses alertes.
+
+15
+00:00:52.133 --> 00:00:54.724
+Attention à la fuite : si l'on duplique les
+
+16
+00:00:54.824 --> 00:00:58.229
+fraudes avant de découper, des copies se retrouvent dans
+
+17
+00:00:58.329 --> 00:01:01.233
+le test, et le score devient faussement parfait.
+
+18
+00:01:01.933 --> 00:01:05.771
+À retenir : sur des classes déséquilibrées, l'important est
+
+19
+00:01:05.871 --> 00:01:09.108
+la classe rare. Place au cours ! Bonne découverte.

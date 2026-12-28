@@ -1,0 +1,11 @@
+Entraîner un modèle, c'est rendre petite une espérance : celle de son erreur sur des données qu'il n'a pas encore vues. Ce cours présente les deux nombres qui résument une loi : l'espérance et la variance.
+
+L'espérance est la moyenne des valeurs possibles, chacune pondérée par sa probabilité. C'est ce qu'on gagne en moyenne quand on répète l'expérience très souvent. Vous calculerez par exemple l'espérance d'un jeu de dé, où l'on perd cinq parties sur six, et qui est pourtant favorable au joueur.
+
+L'espérance a une propriété très puissante : l'espérance d'une somme est la somme des espérances, toujours, même si les variables dépendent les unes des autres. Elle permet d'obtenir en une ligne des résultats qui demanderaient sinon de longs calculs.
+
+Mais deux situations de même espérance peuvent être très différentes. Sur la figure du cours, un dé ordinaire et un dé truqué, qui ne donne que un ou six, ont exactement la même espérance, trois virgule cinq. Leur dispersion, elle, est très différente. C'est ce que mesure la variance, et sa racine carrée, l'écart-type.
+
+Enfin, une idée essentielle pour l'IA : en moyennant des variables indépendantes, on réduit la variance. C'est pourquoi les ensembles de modèles sont plus fiables qu'un modèle seul, et pourquoi une simulation devient précise quand on augmente le nombre de tirages.
+
+À la fin du cours, vous saurez calculer et interpréter l'espérance et la variance des lois usuelles. Bonne découverte !

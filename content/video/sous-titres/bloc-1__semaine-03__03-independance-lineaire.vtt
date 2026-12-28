@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.607
+Bienvenue dans ce cours sur l'indépendance linéaire. Derrière ce nom se
+
+2
+00:00:04.707 --> 00:00:08.850
+cache une question simple : une information est-elle en double ?
+
+3
+00:00:09.533 --> 00:00:13.211
+Imaginez un jeu de données immobilier qui donne le prix
+
+4
+00:00:13.311 --> 00:00:16.508
+de chaque bien en euros, et aussi en francs CFA.
+
+5
+00:00:16.600 --> 00:00:20.547
+La deuxième colonne vaut toujours la première, multipliée par le
+
+6
+00:00:20.647 --> 00:00:24.215
+même nombre. Elle n'apporte rien de nouveau : ces colonnes
+
+7
+00:00:24.315 --> 00:00:29.275
+sont linéairement dépendantes, et cette redondance rend une régression instable.
+
+8
+00:00:29.966 --> 00:00:34.447
+Une famille de vecteurs est libre quand chaque vecteur apporte une direction
+
+9
+00:00:34.547 --> 00:00:38.787
+vraiment nouvelle. Elle est liée quand l'un d'eux peut s'écrire avec les
+
+10
+00:00:38.887 --> 00:00:41.741
+autres : ici, le second est le double du premier.
+
+11
+00:00:42.433 --> 00:00:45.766
+La définition précise : la seule façon de combiner
+
+12
+00:00:45.866 --> 00:00:49.474
+des vecteurs libres pour obtenir le vecteur nul, c'est
+
+13
+00:00:49.574 --> 00:00:52.633
+de prendre tous les coefficients égaux à zéro.
+
+14
+00:00:52.733 --> 00:00:56.072
+Quelques repères : deux vecteurs sont liés quand ils sont
+
+15
+00:00:56.172 --> 00:00:59.571
+alignés. Une famille qui contient le vecteur nul est liée.
+
+16
+00:00:59.671 --> 00:01:02.708
+Et dans le plan, trois vecteurs sont forcément liés.
+
+17
+00:01:03.400 --> 00:01:07.094
+Pour une grande famille, on utilise NumPy : on calcule le
+
+18
+00:01:07.194 --> 00:01:10.954
+rang de la matrice formée par les vecteurs. La famille est
+
+19
+00:01:11.054 --> 00:01:14.150
+libre si ce rang est égal au nombre de vecteurs.
+
+20
+00:01:14.833 --> 00:01:19.326
+À retenir : une famille liée contient une information en double, et
+
+21
+00:01:19.426 --> 00:01:23.783
+le rang permet de le vérifier. Place au cours ! Bonne découverte.

@@ -1,0 +1,7 @@
+Tous les modèles PyTorch, du petit classifieur au grand modèle de langage, sont des nn.Module. Ce cours vous apprend à en écrire un, et à l'entraîner avec un optimiseur.
+
+On décrira le réseau des chiffres avec des couches linéaires, et l'on comptera ses paramètres. On verra quelle perte utiliser, et pourquoi elle prend des logits et non des probabilités. Puis on écrira le pas d'entraînement en cinq lignes, dans un ordre qu'il faut connaître par cœur.
+
+Enfin, on comparera la descente de gradient, le momentum et Adam : vous verrez que le taux d'apprentissage compte souvent plus que le choix de l'optimiseur. Et l'on sauvegardera le modèle.
+
+À la fin du cours, vous saurez lire le code de presque n'importe quel modèle publié. Bonne découverte !

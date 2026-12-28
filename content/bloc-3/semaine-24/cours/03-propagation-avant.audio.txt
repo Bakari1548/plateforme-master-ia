@@ -1,0 +1,7 @@
+Comment un réseau de neurones calcule-t-il une prédiction ? C'est la propagation avant, et c'est l'objet de ce cours.
+
+On fera d'abord un calcul complet à la main, de l'entrée jusqu'à la perte, sur un tout petit réseau. Puis on passera à la forme matricielle : un lot d'images traité en une seule multiplication de matrices par couche. Vous apprendrez à suivre la forme de chaque tableau, la compétence la plus utile pour déboguer un réseau.
+
+On verra aussi pourquoi l'initialisation des poids compte tant : trop petits, le signal s'éteint ; trop grands, il explose. Les initialisations de He et de Xavier règlent ce problème.
+
+À la fin du cours, vous saurez coder la propagation avant en NumPy et vérifier la perte initiale. Bonne découverte !

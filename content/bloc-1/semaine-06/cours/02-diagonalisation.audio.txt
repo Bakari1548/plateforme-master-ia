@@ -1,0 +1,9 @@
+Ce cours montre comment une matrice devient très simple quand on la regarde dans la bonne base : c'est la diagonalisation.
+
+Dans la base de ses vecteurs propres, une matrice ne fait plus qu'étirer chaque direction. Elle s'écrit alors P, D, P inverse : on passe dans la base des vecteurs propres, on étire avec la matrice diagonale D, puis on revient. Le cours le fait pas à pas sur un exemple, et le vérifie.
+
+Le grand avantage, ce sont les puissances. Appliquer la matrice dix fois, c'est simplement élever les valeurs propres à la puissance dix. Et l'on voit tout de suite ce qui se passe à long terme : la plus grande valeur propre finit par écraser les autres.
+
+L'application du cours est une chaîne de Markov. Chaque année, une partie des habitants des villes part à la campagne, et une partie de la campagne s'installe en ville. Où vivra la population dans vingt ans ? Sur la figure du cours, trois points de départ différents mènent tous au même équilibre : deux tiers en ville, un tiers à la campagne. Cet équilibre, c'est le vecteur propre de valeur propre un. PageRank fonctionne exactement de la même façon.
+
+Enfin, vous verrez qu'une matrice n'est pas toujours diagonalisable : le cisaillement, par exemple, n'a qu'une seule direction propre. Bonne découverte !

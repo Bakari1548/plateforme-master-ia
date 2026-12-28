@@ -1,0 +1,85 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.932
+Pourquoi l'erreur quadratique ? Pourquoi l'entropie croisée ? Ces
+
+2
+00:00:04.032 --> 00:00:06.971
+fonctions de perte ne sont pas choisies au hasard
+
+3
+00:00:07.071 --> 00:00:09.825
+: elles découlent du maximum de vraisemblance.
+
+4
+00:00:10.500 --> 00:00:13.482
+Le principe est toujours le même : on fait une
+
+5
+00:00:13.582 --> 00:00:17.637
+hypothèse sur le bruit des données, on écrit la vraisemblance,
+
+6
+00:00:17.737 --> 00:00:21.725
+et la perte à minimiser est l'opposé de la log-vraisemblance.
+
+7
+00:00:22.400 --> 00:00:24.786
+Si le bruit suit une loi normale, on
+
+8
+00:00:24.886 --> 00:00:29.275
+retrouve l'erreur quadratique : la régression linéaire classique.
+
+9
+00:00:29.366 --> 00:00:32.789
+Avec un bruit de Laplace, aux queues plus épaisses, on
+
+10
+00:00:32.889 --> 00:00:37.291
+obtient l'erreur absolue, bien moins sensible aux valeurs aberrantes.
+
+11
+00:00:37.366 --> 00:00:39.824
+Et pour une sortie oui ou non, une loi
+
+12
+00:00:39.924 --> 00:00:43.460
+de Bernoulli, on obtient l'entropie croisée : la perte
+
+13
+00:00:43.560 --> 00:00:46.691
+de la régression logistique et des classifieurs.
+
+14
+00:00:47.366 --> 00:00:50.546
+Un exemple concret : cinq revenus, dont un très
+
+15
+00:00:50.646 --> 00:00:53.966
+élevé. Quelle valeur unique les résume le mieux ?
+
+16
+00:00:54.066 --> 00:00:58.011
+La perte quadratique donne la moyenne, huit virgule quatre,
+
+17
+00:00:58.111 --> 00:01:01.507
+tirée par la valeur extrême. La perte absolue donne
+
+18
+00:01:01.607 --> 00:01:04.866
+la médiane, trois, qui reste au milieu du groupe.
+
+19
+00:01:04.966 --> 00:01:09.666
+Choisir une perte, c'est donc choisir une hypothèse sur ses données.
+
+20
+00:01:10.366 --> 00:01:13.967
+À retenir : derrière chaque fonction de perte se cache
+
+21
+00:01:14.067 --> 00:01:18.216
+une hypothèse probabiliste. Place au cours ! Bonne découverte.

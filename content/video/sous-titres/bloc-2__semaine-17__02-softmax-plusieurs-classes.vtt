@@ -1,0 +1,57 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.410
+Reconnaître un chiffre parmi dix ou un vin parmi trois
+
+2
+00:00:03.510 --> 00:00:06.400
+: comment passer de deux classes à plusieurs ?
+
+3
+00:00:07.066 --> 00:00:10.962
+Le modèle calcule un score par classe. Pour ce vin, les trois
+
+4
+00:00:11.062 --> 00:00:15.416
+scores valent moins deux, moins deux, et plus quatre virgule quatre.
+
+5
+00:00:15.500 --> 00:00:19.797
+La softmax prend l'exponentielle de chaque score et divise par leur
+
+6
+00:00:19.897 --> 00:00:23.998
+somme : on obtient des probabilités positives, de somme un. Ici,
+
+7
+00:00:24.098 --> 00:00:28.725
+le troisième cépage l'emporte à plus de quatre-vingt-dix-neuf pour cent.
+
+8
+00:00:29.400 --> 00:00:33.185
+Les probabilités disent aussi quand le modèle hésite. Sur les
+
+9
+00:00:33.285 --> 00:00:36.497
+chiffres manuscrits, il est très sûr de lui pour les
+
+10
+00:00:36.597 --> 00:00:40.000
+chiffres nets, et partagé pour les chiffres mal écrits.
+
+11
+00:00:40.066 --> 00:00:44.178
+Il en reconnaît quatre-vingt-dix-sept pour cent, et la bonne réponse
+
+12
+00:00:44.278 --> 00:00:48.266
+figure dans ses deux premières propositions presque à chaque fois.
+
+13
+00:00:48.966 --> 00:00:52.297
+À retenir : la softmax généralise la sigmoïde à
+
+14
+00:00:52.397 --> 00:00:56.166
+plusieurs classes. Place au cours ! Bonne découverte.

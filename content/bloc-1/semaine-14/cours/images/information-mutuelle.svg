@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="393.12pt" height="300.24pt" viewBox="0 0 393.12 300.24" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 300.24 
+L 393.12 300.24 
+L 393.12 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 150.12 246.09 
+C 176.39 246.09 201.59 235.65 220.17 217.07 
+C 238.75 198.49 249.19 173.29 249.19 147.02 
+C 249.19 120.74 238.75 95.54 220.17 76.96 
+C 201.59 58.39 176.39 47.95 150.12 47.95 
+C 123.84 47.95 98.64 58.39 80.06 76.96 
+C 61.48 95.54 51.04 120.74 51.04 147.02 
+C 51.04 173.29 61.48 198.49 80.06 217.07 
+C 98.64 235.65 123.84 246.09 150.12 246.09 
+z
+" clip-path="url(#p08c01d8421)" style="fill: #e4e5f9; opacity: 0.8; stroke: #3d4edb; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 243 246.09 
+C 269.27 246.09 294.47 235.65 313.05 217.07 
+C 331.63 198.49 342.07 173.29 342.07 147.02 
+C 342.07 120.74 331.63 95.54 313.05 76.96 
+C 294.47 58.39 269.27 47.95 243 47.95 
+C 216.72 47.95 191.52 58.39 172.94 76.96 
+C 154.36 95.54 143.92 120.74 143.92 147.02 
+C 143.92 173.29 154.36 198.49 172.94 217.07 
+C 191.52 235.65 216.72 246.09 243 246.09 
+z
+" clip-path="url(#p08c01d8421)" style="fill: #fbebd6; opacity: 0.6; stroke: #c26a12; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #3d4edb" transform="translate(80.07 127.52)">H(X | Y)</text>
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #3d4edb" transform="translate(85.60 140.83)">0,533</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #c26a12" transform="translate(272.02 127.52)">H(Y | X)</text>
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #c26a12" transform="translate(277.45 140.83)">0,545</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(177.46 126.91)">I(X ; Y)</text>
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(179.71 140.83)">0,348</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3d4edb" x="109.87" y="32.47" transform="rotate(-0 109.87 32.47)">H(X) = 0,881 (temps)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c26a12" x="283.24" y="32.47" transform="rotate(-0 283.24 32.47)">H(Y) = 0,893 (parapluie)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="196.56" y="273.96" transform="rotate(-0 196.56 273.96)">ensemble des deux disques : H(X, Y) = 1,426 bit</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p08c01d8421">
+   <rect x="10.8" y="10.8" width="371.52" height="278.64"/>
+  </clipPath>
+ </defs>
+</svg>

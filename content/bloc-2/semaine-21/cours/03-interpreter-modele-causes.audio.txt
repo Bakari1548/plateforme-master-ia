@@ -1,0 +1,7 @@
+Votre modèle prédit bien. Mais que fait-il, au juste ? Et que peut-on en conclure ?
+
+Ce cours présente trois outils pour l'expliquer. L'importance par permutation dit sur quelles variables le modèle s'appuie. Les courbes de dépendance partielle montrent comment la prédiction varie avec une variable. Les valeurs de Shapley expliquent une prédiction particulière, variable par variable. On verra aussi leurs limites, en particulier avec des variables corrélées.
+
+Puis viendra la question la plus importante : un modèle prédictif apprend des associations, pas des causes. À travers deux exemples, un facteur de confusion et une variable qui est une conséquence du loyer, on verra pourquoi une variable importante n'est pas forcément un levier d'action.
+
+À la fin du cours, vous saurez expliquer un modèle, et formuler prudemment ce qu'il permet de conclure. Bonne découverte !

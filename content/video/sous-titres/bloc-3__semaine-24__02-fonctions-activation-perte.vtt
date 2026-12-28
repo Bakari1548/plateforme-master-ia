@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.719
+Deux choix décident si un réseau apprend
+
+2
+00:00:02.819 --> 00:00:04.975
+bien : l'activation et la perte.
+
+3
+00:00:05.666 --> 00:00:08.770
+Trois activations classiques : la sigmoïde, la
+
+4
+00:00:08.870 --> 00:00:11.904
+tangente hyperbolique, et ReLU, qui vaut zéro
+
+5
+00:00:12.004 --> 00:00:15.316
+pour les entrées négatives et l'identité au-delà.
+
+6
+00:00:16.000 --> 00:00:19.071
+La dérivée de la sigmoïde ne dépasse pas un quart
+
+7
+00:00:19.171 --> 00:00:22.696
+: à travers les couches, le gradient s'évanouit. Sur nos
+
+8
+00:00:22.796 --> 00:00:26.775
+chiffres, le même réseau apprend bien plus lentement avec elle.
+
+9
+00:00:27.466 --> 00:00:32.283
+La sortie et la perte vont avec la tâche. Pour plusieurs classes, softmax
+
+10
+00:00:32.383 --> 00:00:36.728
+et entropie croisée : le gradient vaut simplement p moins y. Et la
+
+11
+00:00:36.828 --> 00:00:41.241
+perte initiale doit être proche du logarithme du nombre de classes.
+
+12
+00:00:41.933 --> 00:00:45.226
+À retenir : l'activation et la perte décident de
+
+13
+00:00:45.326 --> 00:00:49.608
+la vitesse d'apprentissage. Place au cours ! Bonne découverte.

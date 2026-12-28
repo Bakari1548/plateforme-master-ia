@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.195
+Votre modèle prédit bien. Mais que fait-il, au
+
+2
+00:00:03.295 --> 00:00:05.775
+juste ? Et que peut-on en conclure ?
+
+3
+00:00:06.466 --> 00:00:10.416
+Trois outils : l'importance par permutation dit ce que le modèle
+
+4
+00:00:10.516 --> 00:00:14.910
+utilise ; la dépendance partielle montre l'effet moyen d'une variable ;
+
+5
+00:00:15.010 --> 00:00:19.466
+les valeurs de Shapley expliquent une prédiction, variable par variable.
+
+6
+00:00:19.566 --> 00:00:22.437
+Pour cette annonce, le quartier multiplie le
+
+7
+00:00:22.537 --> 00:00:25.341
+loyer prédit par un virgule cinquante-huit.
+
+8
+00:00:26.033 --> 00:00:29.949
+Mais ces outils décrivent le modèle, pas le monde. Dans nos données,
+
+9
+00:00:30.049 --> 00:00:34.555
+les immeubles avec gardien sont quarante-huit pour cent plus chers. Le gardien
+
+10
+00:00:34.655 --> 00:00:38.040
+n'y est pour rien : les quartiers chers ont plus souvent un
+
+11
+00:00:38.140 --> 00:00:42.233
+gardien, et des loyers plus élevés. À quartier égal, l'effet disparaît.
+
+12
+00:00:42.900 --> 00:00:46.654
+Autre piège : le nombre de photos de l'annonce prédit très bien
+
+13
+00:00:46.754 --> 00:00:51.610
+le loyer, parce que les agences photographient davantage les biens chers. Ajouter
+
+14
+00:00:51.710 --> 00:00:55.464
+des photos ne changera pas le loyer. Pour conclure à une cause,
+
+15
+00:00:55.564 --> 00:00:59.625
+il faut une expérience randomisée, ou une analyse causale explicite.
+
+16
+00:01:00.300 --> 00:01:03.952
+À retenir : un modèle prédit des associations, pas les
+
+17
+00:01:04.052 --> 00:01:07.775
+effets d'une action. Place au cours ! Bonne découverte.

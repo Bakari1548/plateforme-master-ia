@@ -1,0 +1,97 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.956
+Bienvenue dans la semaine onze. Son objectif : comprendre d'où
+
+2
+00:00:04.056 --> 00:00:07.882
+viennent les fonctions de perte des modèles. On commence par
+
+3
+00:00:07.982 --> 00:00:11.350
+une idée fondamentale : une estimation est aléatoire.
+
+4
+00:00:12.033 --> 00:00:16.137
+On veut connaître une moyenne inconnue, et on la calcule sur un
+
+5
+00:00:16.237 --> 00:00:21.208
+échantillon. Mais avec un autre échantillon, on obtiendrait un autre nombre.
+
+6
+00:00:21.300 --> 00:00:25.283
+Un estimateur est donc lui-même une variable aléatoire,
+
+7
+00:00:25.383 --> 00:00:28.550
+avec une loi, une espérance et une variance.
+
+8
+00:00:29.233 --> 00:00:32.921
+L'image classique est celle d'une cible. Le biais décale
+
+9
+00:00:33.021 --> 00:00:36.642
+les tirs : c'est l'erreur systématique. La variance les
+
+10
+00:00:36.742 --> 00:00:40.633
+disperse : c'est la fluctuation d'un échantillon à l'autre.
+
+11
+00:00:40.700 --> 00:00:43.608
+Et l'erreur totale se décompose simplement
+
+12
+00:00:43.708 --> 00:00:45.900
+: biais au carré, plus variance.
+
+13
+00:00:46.600 --> 00:00:51.392
+Pour estimer une variance, diviser par n donne une valeur systématiquement
+
+14
+00:00:51.492 --> 00:00:55.556
+trop petite. Avec des échantillons de cinq valeurs d'une loi de
+
+15
+00:00:55.656 --> 00:00:59.325
+variance quatre, on trouve en moyenne trois virgule deux.
+
+16
+00:00:59.400 --> 00:01:03.361
+En divisant par n moins un, le biais disparaît. C'est ce
+
+17
+00:01:03.461 --> 00:01:06.625
+que fait l'option d d o f égale un en Python.
+
+18
+00:01:07.300 --> 00:01:12.356
+Surprise : un estimateur biaisé peut être meilleur. On tire la moyenne vers
+
+19
+00:01:12.456 --> 00:01:16.275
+zéro en la multipliant par un nombre c plus petit que un.
+
+20
+00:01:16.366 --> 00:01:20.022
+Le biais apparaît, mais la variance fond. L'erreur totale
+
+21
+00:01:20.122 --> 00:01:24.305
+passe de zéro virgule quatre-vingts à zéro virgule quarante-cinq.
+
+22
+00:01:24.405 --> 00:01:27.666
+C'est le principe de la régularisation des modèles.
+
+23
+00:01:28.366 --> 00:01:32.046
+À retenir : on juge un estimateur à son erreur totale,
+
+24
+00:01:32.146 --> 00:01:36.316
+pas seulement à son biais. Place au cours ! Bonne découverte.

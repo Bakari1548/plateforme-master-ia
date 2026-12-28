@@ -1,0 +1,7 @@
+Une couche de neurones, c'est une multiplication de matrices suivie d'une activation. Ce cours s'intéresse aux deux choix qui décident si un réseau apprend bien : l'activation et la perte.
+
+On comparera la sigmoïde, la tangente hyperbolique et ReLU. Vous verrez pourquoi la sigmoïde fait s'évanouir le gradient dans les réseaux profonds, et pourquoi ReLU est devenue le choix par défaut, avec son défaut : les neurones morts.
+
+On associera ensuite chaque tâche à sa couche de sortie et à sa perte, et l'on verra pourquoi l'entropie croisée l'emporte sur l'erreur quadratique pour classer : son gradient est simple, et grand quand le modèle se trompe.
+
+À la fin du cours, vous saurez choisir l'activation, la sortie et la perte d'un réseau. Bonne découverte !

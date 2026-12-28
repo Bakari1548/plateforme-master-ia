@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.512
+Ce cours vous présente pandas, la bibliothèque pour explorer
+
+2
+00:00:03.612 --> 00:00:06.522
+des données réelles : des tables avec des colonnes
+
+3
+00:00:06.622 --> 00:00:10.375
+nommées, de types différents, et parfois des valeurs manquantes.
+
+4
+00:00:11.066 --> 00:00:14.666
+On commence toujours par faire le tour de la table, en trois
+
+5
+00:00:14.766 --> 00:00:19.043
+commandes : les premières lignes, les colonnes et leurs types, puis les
+
+6
+00:00:19.143 --> 00:00:23.791
+statistiques principales. En une minute, vous savez à quoi vous avez affaire.
+
+7
+00:00:24.466 --> 00:00:28.664
+Deux opérations vont devenir vos outils de tous les jours. La
+
+8
+00:00:28.764 --> 00:00:32.891
+première, groupby : par exemple, la vente moyenne par ville.
+
+9
+00:00:32.966 --> 00:00:36.266
+On découpe la table en groupes, un par ville…
+
+10
+00:00:36.366 --> 00:00:38.460
+on calcule la moyenne de chaque
+
+11
+00:00:38.560 --> 00:00:41.291
+groupe, puis on rassemble les résultats.
+
+12
+00:00:41.966 --> 00:00:45.543
+La seconde, merge, joint deux tables grâce à une colonne
+
+13
+00:00:45.643 --> 00:00:48.891
+commune : une table de clients, une table d'achats.
+
+14
+00:00:49.566 --> 00:00:53.386
+Dernier point, souvent négligé : les valeurs manquantes. Les
+
+15
+00:00:53.486 --> 00:00:57.370
+remplir ou supprimer les lignes peut fausser l'analyse. Avant
+
+16
+00:00:57.470 --> 00:01:01.616
+d'agir, regardez combien il en manque, et demandez-vous pourquoi.
+
+17
+00:01:02.300 --> 00:01:06.167
+À retenir : explorez avant de transformer, et traitez les
+
+18
+00:01:06.267 --> 00:01:10.900
+valeurs manquantes avec prudence. Place au cours ! Bonne découverte.

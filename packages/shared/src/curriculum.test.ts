@@ -64,6 +64,7 @@ describe('Fichier d’import : cours', () => {
         contentMarkdown: '## Leçon',
         exercises: [{ statementMarkdown: 'Énoncé', solutionMarkdown: 'Correction' }],
         audio: null,
+        video: null,
       },
     ]);
     expect(bundle.weeks[0]!.exercises).toEqual([]);

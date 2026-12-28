@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.494
+Cette semaine, on apprend à réussir
+
+2
+00:00:02.594 --> 00:00:06.350
+un entraînement. Premier suspect : l'initialisation.
+
+3
+00:00:07.033 --> 00:00:10.429
+Un réseau de dix couches, et seule l'échelle des poids
+
+4
+00:00:10.529 --> 00:00:14.055
+de départ change. Trop petits, le signal s'éteint ; trop
+
+5
+00:00:14.155 --> 00:00:18.458
+grands, il explose. Seule l'initialisation de He permet d'apprendre.
+
+6
+00:00:19.133 --> 00:00:23.450
+Les gradients suivent le même chemin. Avec l'initialisation par défaut,
+
+7
+00:00:23.550 --> 00:00:27.059
+la première couche reçoit un gradient cinq cents fois plus
+
+8
+00:00:27.159 --> 00:00:30.108
+petit que la sortie : elle n'apprend presque pas.
+
+9
+00:00:30.800 --> 00:00:35.630
+La règle : conserver la variance des activations et des gradients d'une
+
+10
+00:00:35.730 --> 00:00:40.075
+couche à l'autre. He pour ReLU, Xavier pour tanh et la sigmoïde.
+
+11
+00:00:40.766 --> 00:00:43.981
+À retenir : un réseau profond commence par une
+
+12
+00:00:44.081 --> 00:00:48.016
+bonne initialisation. Place au cours ! Bonne découverte.

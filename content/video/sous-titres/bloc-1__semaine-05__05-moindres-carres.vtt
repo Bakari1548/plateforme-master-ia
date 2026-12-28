@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.596
+Ce dernier cours de la semaine est un moment important :
+
+2
+00:00:03.696 --> 00:00:09.075
+vous allez construire votre premier modèle d'apprentissage, la régression linéaire.
+
+3
+00:00:09.766 --> 00:00:13.876
+Le point de départ : quatre employés, leurs années d'expérience et
+
+4
+00:00:13.976 --> 00:00:17.766
+leur salaire. Ils sont presque alignés, mais pas tout à fait.
+
+5
+00:00:17.866 --> 00:00:20.697
+Aucune droite ne passe par les quatre points :
+
+6
+00:00:20.797 --> 00:00:24.329
+le système d'équations n'a pas de solution. C'est presque
+
+7
+00:00:24.429 --> 00:00:26.941
+toujours le cas avec des données réelles.
+
+8
+00:00:27.033 --> 00:00:30.274
+Pour une droite donnée, chaque point a un résidu :
+
+9
+00:00:30.374 --> 00:00:34.483
+l'écart vertical entre la valeur observée et la valeur prédite.
+
+10
+00:00:34.566 --> 00:00:38.174
+La méthode des moindres carrés choisit la droite qui rend
+
+11
+00:00:38.274 --> 00:00:41.816
+la somme des carrés des résidus la plus petite possible.
+
+12
+00:00:41.900 --> 00:00:46.005
+La meilleure droite : zéro virgule cinq plus un virgule quatre
+
+13
+00:00:46.105 --> 00:00:51.025
+x. Chaque année d'expérience ajoute en moyenne cent quarante mille francs.
+
+14
+00:00:51.700 --> 00:00:54.771
+Et voici la belle surprise : cette droite est une
+
+15
+00:00:54.871 --> 00:00:59.043
+projection. On projette le vecteur des salaires sur l'ensemble des
+
+16
+00:00:59.143 --> 00:01:03.575
+prédictions possibles, avec les équations normales du cours précédent.
+
+17
+00:01:04.266 --> 00:01:08.016
+Vous calculerez tout cela avec NumPy, en une ligne.
+
+18
+00:01:08.100 --> 00:01:10.952
+Et vous verrez la limite de la méthode : une
+
+19
+00:01:11.052 --> 00:01:14.575
+seule valeur aberrante suffit à tirer toute la droite.
+
+20
+00:01:15.266 --> 00:01:18.395
+À retenir : la régression linéaire projette les
+
+21
+00:01:18.495 --> 00:01:22.449
+observations sur les prédictions possibles. Place au cours,
+
+22
+00:01:22.549 --> 00:01:25.541
+et à votre premier modèle ! Bonne découverte.

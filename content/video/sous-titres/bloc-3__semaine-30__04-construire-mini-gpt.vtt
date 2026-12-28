@@ -1,0 +1,45 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.000
+Prédire le caractère suivant, puis écrire en boucle.
+
+2
+00:00:04.666 --> 00:00:08.539
+Un mini-GPT : des embeddings de caractères et de positions,
+
+3
+00:00:08.639 --> 00:00:12.512
+quatre blocs Transformer avec un masque causal, et une tête
+
+4
+00:00:12.612 --> 00:00:16.216
+qui donne un score à chaque caractère suivant possible.
+
+5
+00:00:16.900 --> 00:00:20.569
+Entraîné sur les textes du parcours, il divise par deux
+
+6
+00:00:20.669 --> 00:00:24.750
+l'erreur du modèle qui ne regarde que le caractère précédent.
+
+7
+00:00:25.433 --> 00:00:28.892
+Le texte généré imite très bien la forme des cours,
+
+8
+00:00:28.992 --> 00:00:31.892
+mais il n'a pas de sens et ses calculs sont
+
+9
+00:00:31.992 --> 00:00:36.358
+faux. La température règle le compromis entre sûreté et variété.
+
+10
+00:00:37.033 --> 00:00:40.394
+À retenir : un GPT, c'est un modèle de langage
+
+11
+00:00:40.494 --> 00:00:44.533
+qui prédit la suite. Place au cours ! Bonne découverte.

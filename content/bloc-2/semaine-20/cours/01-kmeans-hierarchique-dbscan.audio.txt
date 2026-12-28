@@ -1,0 +1,9 @@
+Des données sans étiquettes : peut-on y trouver des groupes ? C'est la question du clustering, et ce cours présente trois façons d'y répondre.
+
+Les K-means d'abord : on choisit un nombre de groupes, puis on alterne deux étapes simples. Chaque point rejoint le centre le plus proche, et chaque centre devient la moyenne de ses points. On verra ce que cet algorithme minimise, pourquoi il dépend de son départ, et comment choisir le nombre de groupes avec la silhouette.
+
+Le clustering hiérarchique ensuite, qui fusionne pas à pas les groupes les plus proches et se lit sur un arbre, le dendrogramme.
+
+Enfin DBSCAN, qui voit un groupe comme une région dense : il trouve lui-même le nombre de groupes, accepte toutes les formes et met de côté les points isolés.
+
+À la fin du cours, vous saurez choisir une méthode, la régler et juger le résultat. Bonne découverte !

@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.289
+Bienvenue dans ce cours sur la SVD, peut-être la
+
+2
+00:00:03.389 --> 00:00:07.950
+décomposition la plus utile de toute l'algèbre linéaire appliquée.
+
+3
+00:00:08.633 --> 00:00:11.876
+Son grand atout : elle marche pour n'importe quelle
+
+4
+00:00:11.976 --> 00:00:15.939
+matrice. Toute matrice est une rotation, suivie d'un étirement
+
+5
+00:00:16.039 --> 00:00:18.758
+selon les axes, suivi d'une autre rotation.
+
+6
+00:00:19.433 --> 00:00:22.455
+L'image à retenir : appliquons la matrice au
+
+7
+00:00:22.555 --> 00:00:26.783
+cercle. Voici deux directions perpendiculaires bien choisies.
+
+8
+00:00:26.866 --> 00:00:31.141
+Première rotation : les deux directions viennent sur les axes.
+
+9
+00:00:31.233 --> 00:00:34.107
+Puis un étirement : six virgule sept sur
+
+10
+00:00:34.207 --> 00:00:36.933
+un axe, deux virgule deux sur l'autre.
+
+11
+00:00:37.033 --> 00:00:41.658
+Puis une seconde rotation. Le cercle est devenu une ellipse.
+
+12
+00:00:41.733 --> 00:00:46.283
+Les longueurs des demi-axes de l'ellipse sont les valeurs singulières.
+
+13
+00:00:46.966 --> 00:00:50.314
+Pour les calculer, on passe par A transposée A, qui est
+
+14
+00:00:50.414 --> 00:00:54.891
+symétrique : ses valeurs propres sont les carrés des valeurs singulières.
+
+15
+00:00:54.966 --> 00:00:58.483
+Enfin, la SVD écrit une matrice comme une somme de couches
+
+16
+00:00:58.583 --> 00:01:02.349
+simples, de la plus importante à la moins importante. Dans des
+
+17
+00:01:02.449 --> 00:01:05.716
+notes de films, ces couches révèlent des goûts cachés.
+
+18
+00:01:06.400 --> 00:01:10.251
+À retenir : toute matrice est une rotation, un étirement
+
+19
+00:01:10.351 --> 00:01:13.850
+et une rotation. Place au cours ! Bonne découverte.

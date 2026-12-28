@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.792
+Entraîner un modèle, c'est rendre petite une espérance. Ce
+
+2
+00:00:03.892 --> 00:00:07.350
+cours présente les deux nombres qui résument une loi.
+
+3
+00:00:08.033 --> 00:00:12.335
+L'espérance est la moyenne des valeurs, chacune pondérée par sa
+
+4
+00:00:12.435 --> 00:00:16.108
+probabilité. Pour un dé, elle vaut trois virgule cinq.
+
+5
+00:00:16.200 --> 00:00:19.805
+Imaginez des masses posées sur une règle : l'espérance
+
+6
+00:00:19.905 --> 00:00:22.825
+est le point où la règle tient en équilibre.
+
+7
+00:00:23.500 --> 00:00:25.986
+Un jeu : on lance un dé. Sur un six, on
+
+8
+00:00:26.086 --> 00:00:29.900
+gagne trois mille francs. Sinon, on perd cinq cents francs.
+
+9
+00:00:29.966 --> 00:00:34.542
+En moyenne, on gagne environ quatre-vingt-trois francs par partie : le
+
+10
+00:00:34.642 --> 00:00:38.416
+jeu est favorable. Pourtant, on perd cinq parties sur six.
+
+11
+00:00:39.100 --> 00:00:43.358
+Mais deux lois de même espérance peuvent être très différentes. Un
+
+12
+00:00:43.458 --> 00:00:46.594
+dé ordinaire, et un dé truqué qui ne donne que un
+
+13
+00:00:46.694 --> 00:00:50.425
+ou six, ont tous deux une espérance de trois virgule cinq.
+
+14
+00:00:50.500 --> 00:00:54.608
+Ce qui les distingue, c'est la dispersion. On la mesure par la
+
+15
+00:00:54.708 --> 00:00:59.700
+variance, la moyenne des carrés des écarts, et par sa racine, l'écart-type.
+
+16
+00:01:00.400 --> 00:01:04.344
+Une dernière idée, essentielle pour l'IA : en moyennant des
+
+17
+00:01:04.444 --> 00:01:08.800
+variables indépendantes, la variance est divisée par leur nombre.
+
+18
+00:01:08.900 --> 00:01:12.303
+L'étalement de la moyenne se resserre : divisé par deux
+
+19
+00:01:12.403 --> 00:01:15.934
+avec quatre dés, par quatre avec seize. C'est pourquoi un
+
+20
+00:01:16.034 --> 00:01:19.375
+ensemble de modèles est plus fiable qu'un modèle seul.
+
+21
+00:01:20.066 --> 00:01:23.181
+À retenir : l'espérance dit ce qu'on obtient en
+
+22
+00:01:23.281 --> 00:01:26.258
+moyenne, la variance dit à quel point on peut
+
+23
+00:01:26.358 --> 00:01:29.541
+s'en écarter. Place au cours ! Bonne découverte.

@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.306
+Les deux bibliothèques qui ont fait
+
+2
+00:00:02.406 --> 00:00:05.125
+du gradient boosting un outil industriel.
+
+3
+00:00:05.800 --> 00:00:10.603
+XGBoost et LightGBM reprennent le gradient boosting, avec des améliorations
+
+4
+00:00:10.703 --> 00:00:14.525
+décisives : un pas de Newton régularisé pour chaque feuille,
+
+5
+00:00:14.625 --> 00:00:19.102
+des histogrammes qui accélèrent énormément la recherche des seuils, et
+
+6
+00:00:19.202 --> 00:00:23.025
+la gestion directe des valeurs manquantes et des catégories.
+
+7
+00:00:23.700 --> 00:00:27.486
+Sur trente mille crédits simulés, avec des valeurs manquantes
+
+8
+00:00:27.586 --> 00:00:31.372
+et des catégories, les trois implémentations du boosting font
+
+9
+00:00:31.472 --> 00:00:34.493
+jeu égal, devant la forêt, et nettement devant la
+
+10
+00:00:34.593 --> 00:00:38.125
+régression logistique, qui ne capte pas les interactions.
+
+11
+00:00:38.200 --> 00:00:41.576
+Le nombre d'arbres se règle par arrêt précoce,
+
+12
+00:00:41.676 --> 00:00:44.750
+sur un jeu de validation distinct du test.
+
+13
+00:00:45.433 --> 00:00:48.880
+Quelques réglages suffisent : le taux d'apprentissage,
+
+14
+00:00:48.980 --> 00:00:51.507
+la taille des arbres, la taille minimale
+
+15
+00:00:51.607 --> 00:00:55.383
+des feuilles, le sous-échantillonnage et la régularisation.
+
+16
+00:00:55.466 --> 00:00:58.547
+Pour lire le modèle, on regarde l'importance des
+
+17
+00:00:58.647 --> 00:01:02.125
+variables, et l'on peut même expliquer chaque décision
+
+18
+00:01:02.225 --> 00:01:04.841
+individuelle avec les valeurs de Shapley.
+
+19
+00:01:05.533 --> 00:01:08.114
+À retenir : le choix par défaut pour les
+
+20
+00:01:08.214 --> 00:01:11.733
+données tabulaires. Place au cours ! Bonne découverte.

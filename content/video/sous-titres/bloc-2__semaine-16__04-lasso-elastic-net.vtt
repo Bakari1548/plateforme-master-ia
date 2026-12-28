@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.340
+Et si la régularisation faisait aussi le tri parmi
+
+2
+00:00:03.440 --> 00:00:06.300
+les variables ? C'est ce que fait le Lasso.
+
+3
+00:00:06.966 --> 00:00:10.687
+Ridge contraint les coefficients dans un disque. Le Lasso,
+
+4
+00:00:10.787 --> 00:00:14.245
+avec la somme des valeurs absolues, les contraint dans
+
+5
+00:00:14.345 --> 00:00:17.341
+un losange, dont les pointes sont sur les axes.
+
+6
+00:00:17.433 --> 00:00:21.270
+L'erreur, qui forme des ellipses, touche souvent le losange
+
+7
+00:00:21.370 --> 00:00:25.008
+sur une pointe. Là, un coefficient vaut exactement zéro.
+
+8
+00:00:25.700 --> 00:00:29.528
+Sur le diabète, quand on renforce la pénalité, les variables
+
+9
+00:00:29.628 --> 00:00:33.260
+sortent du modèle une à une. L'indice de masse corporelle
+
+10
+00:00:33.360 --> 00:00:36.600
+et une mesure sanguine résistent le plus longtemps.
+
+11
+00:00:36.666 --> 00:00:39.649
+Avec cinq variables seulement, le modèle est
+
+12
+00:00:39.749 --> 00:00:42.241
+presque aussi précis qu'avec les dix.
+
+13
+00:00:42.933 --> 00:00:46.647
+Le Lasso brille quand peu de variables comptent : avec cinq
+
+14
+00:00:46.747 --> 00:00:50.462
+variables utiles sur cent, il écrase Ridge. Mais face à des
+
+15
+00:00:50.562 --> 00:00:54.729
+variables jumelles, il en garde une au hasard. Elastic Net combine
+
+16
+00:00:54.829 --> 00:00:57.833
+les deux pénalités : un modèle creux, et stable.
+
+17
+00:00:58.533 --> 00:01:02.217
+À retenir : le Lasso simplifie le modèle en éliminant
+
+18
+00:01:02.317 --> 00:01:06.358
+les variables inutiles. Place au cours ! Bonne découverte.

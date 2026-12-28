@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="933.84pt" height="257.04pt" viewBox="0 0 933.84 257.04" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 257.04 
+L 933.84 257.04 
+L 933.84 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.75 185.37 
+L 161.88 185.37 
+Q 169.01 185.37 169.01 173.88 
+L 169.01 65.92 
+Q 169.01 54.44 161.88 54.44 
+L 30.75 54.44 
+Q 23.62 54.44 23.62 65.92 
+L 23.62 173.88 
+Q 23.62 185.37 30.75 185.37 
+z
+" clip-path="url(#p53cb672275)" style="fill: #ffffff; stroke: #5b5f68; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 216.05 185.37 
+L 347.18 185.37 
+Q 354.31 185.37 354.31 173.88 
+L 354.31 65.92 
+Q 354.31 54.44 347.18 54.44 
+L 216.05 54.44 
+Q 208.92 54.44 208.92 65.92 
+L 208.92 173.88 
+Q 208.92 185.37 216.05 185.37 
+z
+" clip-path="url(#p53cb672275)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 401.35 185.37 
+L 532.48 185.37 
+Q 539.61 185.37 539.61 173.88 
+L 539.61 65.92 
+Q 539.61 54.44 532.48 54.44 
+L 401.35 54.44 
+Q 394.22 54.44 394.22 65.92 
+L 394.22 173.88 
+Q 394.22 185.37 401.35 185.37 
+z
+" clip-path="url(#p53cb672275)" style="fill: #ffffff; stroke: #3d4edb; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 586.65 185.37 
+L 717.78 185.37 
+Q 724.91 185.37 724.91 173.88 
+L 724.91 65.92 
+Q 724.91 54.44 717.78 54.44 
+L 586.65 54.44 
+Q 579.52 54.44 579.52 65.92 
+L 579.52 173.88 
+Q 579.52 185.37 586.65 185.37 
+z
+" clip-path="url(#p53cb672275)" style="fill: #ffffff; stroke: #1f7a4d; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 771.95 185.37 
+L 903.08 185.37 
+Q 910.21 185.37 910.21 173.88 
+L 910.21 65.92 
+Q 910.21 54.44 903.08 54.44 
+L 771.95 54.44 
+Q 764.82 54.44 764.82 65.92 
+L 764.82 173.88 
+Q 764.82 185.37 771.95 185.37 
+z
+" clip-path="url(#p53cb672275)" style="fill: #ffffff; stroke: #c26a12; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(65.42 117.25)">image 8 × 8</text>
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(79.10 130.56)">aplatie</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #5b5f68" x="96.32" y="217.52" transform="rotate(-0 96.32 217.52)">(32, 64)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(259.56 117.25)">64 → 32</text>
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(242.24 130.56)">linéaire + ReLU</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3d4edb" x="281.62" y="217.52" transform="rotate(-0 281.62 217.52)">(32, 32)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(446.12 117.25)">32 → 10</text>
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(448.14 130.56)">linéaire</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #3d4edb" x="466.92" y="217.52" transform="rotate(-0 466.92 217.52)">(32, 10)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(631.46 117.25)">softmax</text>
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(615.55 130.56)">ligne par ligne</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #1f7a4d" x="652.21" y="217.52" transform="rotate(-0 652.21 217.52)">(32, 10)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(823.83 117.25)">perte</text>
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #16181d" transform="translate(813.61 130.56)">moyenne</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #c26a12" x="837.51" y="217.52" transform="rotate(-0 837.51 217.52)">un nombre</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 173.15 119.90 
+Q 188.97 119.90 203.11 119.90 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 198.71 117.70 
+L 203.11 119.90 
+L 198.71 122.10 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 358.45 119.90 
+Q 374.26 119.90 388.41 119.90 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 384.01 117.70 
+L 388.41 119.90 
+L 384.01 122.10 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 543.74 119.90 
+Q 559.56 119.90 573.70 119.90 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 569.30 117.70 
+L 573.70 119.90 
+L 569.30 122.10 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 729.04 119.90 
+Q 744.86 119.90 759.00 119.90 
+" style="fill: none; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 754.60 117.70 
+L 759.00 119.90 
+L 754.60 122.10 
+z
+" style="fill: #5b5f68; stroke: #5b5f68; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #5b5f68" x="25.05" y="33.76" transform="rotate(-0 25.05 33.76)">sous chaque étape : la forme du tableau pour un lot de 32 images</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p53cb672275">
+   <rect x="10.8" y="10.8" width="912.24" height="235.44"/>
+  </clipPath>
+ </defs>
+</svg>
