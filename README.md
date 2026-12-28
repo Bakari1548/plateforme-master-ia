@@ -12,14 +12,13 @@ Les documents de référence sont le cahier des charges et le dossier de concept
 ## Prérequis
 
 - Node.js 22 ou plus récent
-- pnpm 10 (`corepack enable` l'installe automatiquement)
+- npm 10 ou plus récent (fourni avec Node.js)
 - Docker, pour PostgreSQL (ou un PostgreSQL 16 installé localement)
 
 ## Lancer le projet en développement
 
 ```bash
-corepack enable
-pnpm install
+npm install
 
 # 1. Base de données (crée aussi la base de test « mia_test »)
 docker compose up -d db
@@ -28,11 +27,11 @@ docker compose up -d db
 cp apps/api/.env.example apps/api/.env
 
 # 3. Tables et données initiales (formation, 7 blocs, premier administrateur)
-pnpm --filter @mia/api db:migrate
-pnpm --filter @mia/api db:seed
+npm run db:migrate -w @mia/api
+npm run db:seed -w @mia/api
 
 # 4. Interface (http://localhost:5173) et API (http://localhost:3000/api/v1)
-pnpm dev
+npm run dev
 ```
 
 En développement, les e-mails (confirmation d'adresse, mot de passe oublié) ne sont pas envoyés : **le lien s'affiche dans la console de l'API**.
@@ -51,21 +50,21 @@ docker compose exec -e ADMIN_EMAIL=vous@exemple.com -e ADMIN_PASSWORD=motdepasse
 
 ## Commandes utiles
 
-| Commande                             | Rôle                                                      |
-| ------------------------------------ | --------------------------------------------------------- |
-| `pnpm dev`                           | Interface et API en mode développement                    |
-| `pnpm test`                          | Tous les tests (nécessite `TEST_DATABASE_URL` pour l'API) |
-| `pnpm lint` / `pnpm format`          | Vérification du code / mise en forme automatique          |
-| `pnpm typecheck`                     | Vérification des types TypeScript                         |
-| `pnpm build`                         | Construction de production                                |
-| `pnpm --filter @mia/api db:generate` | Crée une migration après une modification du schéma       |
-| `pnpm --filter @mia/api db:migrate`  | Applique les migrations en attente                        |
-| `pnpm --filter @mia/api db:seed`     | Données initiales (sans effet si elles existent déjà)     |
+| Commande                          | Rôle                                                      |
+| --------------------------------- | --------------------------------------------------------- |
+| `npm run dev`                     | Interface et API en mode développement                    |
+| `npm test`                        | Tous les tests (nécessite `TEST_DATABASE_URL` pour l'API) |
+| `npm run lint` / `npm run format` | Vérification du code / mise en forme automatique          |
+| `npm run typecheck`               | Vérification des types TypeScript                         |
+| `npm run build`                   | Construction de production                                |
+| `npm run db:generate -w @mia/api` | Crée une migration après une modification du schéma       |
+| `npm run db:migrate -w @mia/api`  | Applique les migrations en attente                        |
+| `npm run db:seed -w @mia/api`     | Données initiales (sans effet si elles existent déjà)     |
 
 Les tests d'intégration de l'API utilisent une vraie base PostgreSQL, **vidée à chaque test** : `TEST_DATABASE_URL` doit pointer vers une base dédiée (par défaut `mia_test`, créée par `docker compose`).
 
 ```bash
-TEST_DATABASE_URL=postgresql://mia:mia@localhost:5432/mia_test pnpm test
+TEST_DATABASE_URL=postgresql://mia:mia@localhost:5432/mia_test npm test
 ```
 
 ## Ajouter ou corriger du contenu
@@ -155,11 +154,11 @@ Semaine : 5 (facultatif : sert au rapport « semaines à revoir »)
 …
 ```
 
-La banque doit contenir assez de questions de chaque thème pour le tirage (vérifié par `pnpm content:bundle`), et une question ne peut citer qu'une semaine de son bloc. Un diagnostic ou un examen importé pour la première fois arrive **en brouillon** : relisez-le, puis publiez-le depuis **Administration › Diagnostic** ou **Administration › Contenu › Gérer l'examen**. Le diagnostic ne se passe qu'une fois : ne le publiez que complet.
+La banque doit contenir assez de questions de chaque thème pour le tirage (vérifié par `npm run content:bundle`), et une question ne peut citer qu'une semaine de son bloc. Un diagnostic ou un examen importé pour la première fois arrive **en brouillon** : relisez-le, puis publiez-le depuis **Administration › Diagnostic** ou **Administration › Contenu › Gérer l'examen**. Le diagnostic ne se passe qu'une fois : ne le publiez que complet.
 
 À l'import, une question modifiée passe à la version suivante (les tentatives déjà corrigées gardent leur score) ; une question retirée du fichier est désactivée, pas supprimée. Un fichier absent (`quiz.md`, `diagnostic.md`, `examen.md`) laisse intacte l’évaluation existante.
 
-1. Regroupez le contenu en un fichier d'import : `pnpm content:bundle` (crée `content/dist/contenu.json` et signale toute erreur de format).
+1. Regroupez le contenu en un fichier d'import : `npm run content:bundle` (crée `content/dist/contenu.json` et signale toute erreur de format).
 2. Dans la plateforme, **Administration › Import** : choisissez le fichier, lancez la simulation, puis importez.
 3. Les nouvelles semaines arrivent en **brouillon** : relisez-les (bouton « Aperçu de la page apprenant »), puis publiez-les depuis **Administration › Contenu**. Une semaine déjà publiée garde son statut ; toute modification de son contenu crée une nouvelle version.
 

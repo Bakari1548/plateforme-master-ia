@@ -15,7 +15,7 @@ export async function runMigrations(databaseUrl: string): Promise<void> {
   }
 }
 
-// Exécution directe : `pnpm db:migrate`.
+// Exécution directe : `npm run db:migrate -w @mia/api`.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const url = process.env.DATABASE_URL;
   if (!url) {

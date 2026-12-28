@@ -17,7 +17,7 @@
     "content:bundle": "tsx src/cli/bundle-content.ts"
   },
   "dependencies": {
-    "@mia/shared": "workspace:*",
+    "@mia/shared": "*",
     "argon2": "^0.44.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",

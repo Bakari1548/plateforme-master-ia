@@ -15,7 +15,7 @@
  *   content/bloc-0/diagnostic.md   le test de diagnostic (facultatif)
  *   content/bloc-<n>/examen.md     l'examen de bilan du bloc (facultatif)
  *
- * Usage : pnpm content:bundle [dossier-source] [fichier-de-sortie]
+ * Usage : npm run content:bundle [dossier-source] [fichier-de-sortie]
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';

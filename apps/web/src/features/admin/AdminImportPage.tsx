@@ -13,7 +13,7 @@ const ACTION_LABELS = {
 } as const;
 
 /**
- * Import du contenu (ADM-05) : le fichier produit par `pnpm content:bundle` est vérifié, simulé,
+ * Import du contenu (ADM-05) : le fichier produit par `npm run content:bundle` est vérifié, simulé,
  * puis importé. Les nouvelles semaines arrivent en brouillon.
  */
 export function AdminImportPage() {
@@ -51,7 +51,7 @@ export function AdminImportPage() {
       <div>
         <h1 className="font-display text-3xl font-semibold">Importer du contenu</h1>
         <p className="mt-2 text-muted">
-          Choisissez le fichier produit par <code>pnpm content:bundle</code> (dossier{' '}
+          Choisissez le fichier produit par <code>npm run content:bundle</code> (dossier{' '}
           <code>content/dist</code>). Faites d’abord une simulation : rien n’est enregistré avant la
           confirmation.
         </p>

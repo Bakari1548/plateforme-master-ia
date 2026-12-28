@@ -3,7 +3,7 @@
 Lancer depuis la racine du dépôt :  python3 content/illustrations/generer.py
 Chaque figure reprend exactement l'exemple du cours qu'elle illustre ; les valeurs sont
 calculées ici, pas recopiées à la main. Les SVG sont ensuite intégrés au fichier d'import
-par « pnpm content:bundle ».
+par « npm run content:bundle ».
 """
 
 from pathlib import Path

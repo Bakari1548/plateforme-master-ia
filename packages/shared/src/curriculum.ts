@@ -207,7 +207,7 @@ const bundleLessonSchema = z.object({
   audio: lessonAudioSchema.nullable().default(null),
 });
 
-/** Fichier d'import produit par `pnpm content:bundle` à partir du dossier content/. */
+/** Fichier d'import produit par `npm run content:bundle` à partir du dossier content/. */
 export const contentBundleSchema = z.object({
   weeks: z
     .array(

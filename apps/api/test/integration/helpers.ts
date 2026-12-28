@@ -52,7 +52,7 @@ export async function resetDatabase(connection: DatabaseConnection): Promise<voi
   await connection.db.execute(sql`TRUNCATE ${ALL_TABLES_SQL} RESTART IDENTITY CASCADE`);
 }
 
-/** Base vide + formation et 7 blocs (comme `pnpm db:seed`). */
+/** Base vide + formation et 7 blocs (comme `npm run db:seed -w @mia/api`). */
 export async function resetWithCurriculum(connection: DatabaseConnection): Promise<void> {
   await resetDatabase(connection);
   await seedCurriculum(connection.db);

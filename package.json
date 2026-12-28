@@ -2,22 +2,26 @@
   "name": "plateforme-master-ia",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.28.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter @mia/shared build && pnpm --parallel --filter @mia/api --filter @mia/web dev",
-    "build": "pnpm -r build",
-    "typecheck": "pnpm --filter @mia/shared build && pnpm -r typecheck",
-    "test": "pnpm --filter @mia/shared build && pnpm -r test",
+    "dev": "npm run build -w @mia/shared && concurrently -k -n api,web -c blue,green \"npm run dev -w @mia/api\" \"npm run dev -w @mia/web\"",
+    "build": "npm run build -w @mia/shared && npm run build -w @mia/api && npm run build -w @mia/web",
+    "typecheck": "npm run build -w @mia/shared && npm run typecheck --workspaces --if-present",
+    "test": "npm run build -w @mia/shared && npm run test --workspaces --if-present",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "content:bundle": "pnpm --filter @mia/shared build && pnpm --filter @mia/api content:bundle"
+    "content:bundle": "npm run build -w @mia/shared && npm run content:bundle -w @mia/api"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
+    "concurrently": "^9.2.0",
     "eslint": "^9.39.0",
     "eslint-config-prettier": "^10.1.0",
     "eslint-plugin-react-hooks": "^7.0.0",
